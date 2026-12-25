@@ -9,7 +9,7 @@ UA='OpenYourEyesBot/1.0 (public election records; checks once a day)'; J=lambda 
 # state -> (house on neva.gov.in, a second official page that names the Chief Minister)
 ST={'andhra-pradesh':('apa',None),'arunachal-pradesh':('arla','https://www.arunachalpradesh.gov.in/'),'assam':('asla','https://cm.assam.gov.in/'),'bihar':('bla','https://cm.bihar.gov.in/'),'chhattisgarh':('chg','https://cgstate.gov.in/'),'delhi':('dla','https://delhi.gov.in/'),'goa':(None,'https://www.goa.gov.in/'),'gujarat':('gujarat','https://cmogujarat.gov.in/'),'haryana':('hrla','https://haryanacmoffice.gov.in/'),'himachal-pradesh':('hpvs','https://himachal.nic.in/'),'jammu-and-kashmir':('jkla',None),'jharkhand':('jhla','https://www.jharkhand.gov.in/'),'karnataka':('kla','https://cm.karnataka.gov.in/'),'kerala':(None,'https://niyamasabha.org/codes/members.htm'),'madhya-pradesh':('mpla','https://mp.gov.in/'),'maharashtra':('mhla','https://www.maharashtra.gov.in/'),'manipur':('manipur','https://manipur.gov.in/'),'meghalaya':('mgla','https://meghalaya.gov.in/'),'mizoram':('mizo','https://mizoramassembly.in/'),'nagaland':('nagaland','https://nagaland.gov.in/'),'odisha':('odisha','https://cm.odisha.gov.in/'),'puducherry':('puddu','https://www.py.gov.in/'),'punjab':('pvs','https://punjab.gov.in/'),'rajasthan':('raj',None),'sikkim':('sikkim','https://sikkim.gov.in/'),'tamil-nadu':('tnla','https://assembly.tn.gov.in/'),'telangana':(None,'https://www.telangana.gov.in/'),'tripura':('tripura','https://tripura.gov.in/'),'uttar-pradesh':('upvs','https://information.up.gov.in/'),'uttarakhand':('utkh','https://uk.gov.in/'),'west-bengal':('wbla','https://wb.gov.in/')}
 CO={'andhra-pradesh':('apc',1),'bihar':('blc',1),'uttar-pradesh':('uplc',1)}
-NOTE={'karnataka':dict(t='Karnataka’s council lists its members only in Kannada, without their parties, so we have not loaded them.',u='https://kla.kar.nic.in/council/members/CURRENT/CKL1.htm'),'maharashtra':dict(t='The newest official list of Maharashtra’s council we found is from June 2024. That is too old to show as current.',u='https://mls.org.in/Council.aspx')}
+NOTE={'maharashtra':dict(t='We show only the members an official paper proves: the 2026 results, the council’s June 2024 list where the term is still running, and its December 2026 agenda. The other seats are missing here.',u='https://ceoelection.maharashtra.gov.in/ceo/ByeBiennialResults.aspx'),'karnataka':dict(t='Members and parties as the council listed them on 12 November 2026. Five nominated seats were vacant.',u='https://kla.kar.nic.in/council/members/memberslist.htm')}
 PK={'bharatiyajanataparty':'BJP','indiannationalcongress':'INC','jantadalunited':'JD(U)','janatadalunited':'JD(U)','rashtriyajantadal':'RJD','rashtriyajanatadal':'RJD','independent':'IND','samajwadiparty':'SP','telugudesamparty':'TDP','yuvajanasramikarythucongressparty':'YSRCP','janasenaparty':'JSP','apnadalsparty':'AD(S)','rashtriyalokdal':'RLD','suheldevbharatiyasamajparty':'SBSP','nishadparty':'NISHAD','jansattadalloktantrik':'JDL','lokjanshaktipartyrv':'LJP(RV)','rashtriyalokmorcha':'RLM','rashtriyalokjanshaktiparty':'RLJP','hindustaniawameemorchasecular':'HAM(S)','communistpartyofindiamllib':'CPI(ML)(L)','jansurajpary':'JSP(BR)','nominated':'NOM'}
 nz=lambda s:re.sub('[^a-z]','',(s or '').lower()); tx=lambda t:re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'<script.*?</script>|<style.*?</style>','',t,flags=re.S)))).strip()
 def curl(f,*a):
@@ -72,6 +72,7 @@ def chief(s):
 DI=J(H+'/districts.json'); AL={'allahabad':'prayagraj','faizabad':'ayodhya','gayaji':'gaya','badaun':'budaun','kadapa':'ysr','anantapur':'ananthapuramu','nellore':'sripottisriramulunellore','koshi':'','tirhut':'','eastchamparan':'purvichamparan','westchamparan':'pashchimchamparan','kaimur':'kaimurbhabua','lucknow':'lucknow'}
 def districts(s,a):
     """districts this council seat names. It may cover more: only the ones it names are certain"""
+    if a=='Mumbai': return [c for c,n in DI[s].items() if n.startswith('Mumbai')]
     o=[]
     for t in re.split(r',|&|-| and | And ',a.replace('Pilibhit Shah','Pilibhit, Shah')) if a else []:
         k=nz(t); k=AL.get(k,k)
@@ -89,6 +90,20 @@ def council(s):
         area='' if kind in('MLAs','Nominated') else re.sub(r'\s+',' ',re.sub(r'(?i)local ?(authorities|authroties|bodies)|graduates?|teachers?|\bL\.?B\b\.?|constituency|disivion|division| -[^-]*$|’|\'','',re.sub(r'\bVSP\b','VISAKHAPATNAM',k if s!='andhra-pradesh' else k.split('-',1)[-1])if s=='andhra-pradesh' else k.split(' -')[0])).strip(' -,.')
         if n and pt.lower()!='vacant': o.append(dict(n=n,p='IND' if nz(pt)=='independent' else PK.get(nz(pt),pt),of=kind,a=area.title() if area.isupper() else area,d=districts(s,area)))
     return s,o
+XC=J(H+'/council.json'); AF=os.environ.get('OYE_MLC',H+'/../affidavits'); RD=J(AF+'/mlc_read.json') if os.path.exists(AF+'/mlc_read.json') else J(H+'/mlc_read.json') if os.path.exists(H+'/mlc_read.json') else {}; JB={j['k'] for j in J(H+'/mlc_jobs.json')}
+HOLD=set(J(H+'/mlc_hold.json')) if os.path.exists(H+'/mlc_hold.json') else set()   # read by machine, found wrong by eye
+WHY={'Nominated':'Nominated members do not have to file a sworn affidavit.'}
+def records(s,L):
+    """cases read from each member's own sworn paper (mlc.py), or the reason there are none"""
+    K={'andhra-pradesh':'AP','bihar':'BR','uttar-pradesh':'UP','karnataka':'KA','maharashtra':'MH'}.get(s)
+    for m in L:
+        k=f"{K}|{m['n']}"; r=RD.get(k); [m.pop(x,None) for x in ('c','v','y','u','np')]; t=[x for x in (r or {}).get('tries',[]) if x.get('name') and 'name on the paper' not in str(x.get('why'))]
+        if r and r.get('ok') and not k in HOLD: m.update(c=r['c'],u=r['u'],**({'v':r['v']} if r.get('v') else {}),**({'y':r['year']} if r.get('year') and 2017<=r['year']<=datetime.date.today().year else {}))
+        elif r and t: m.update(np='The scan is not clear enough for us to read the case count safely.',u=t[-1]['u'])
+        elif r: m['np']='We could not match a sworn paper to this member with certainty.'
+        elif k in JB: m['np']='We have the sworn paper and are still reading it.'
+        else: m['np']=WHY.get(m['of'],'No sworn paper for this member on the state’s Chief Electoral Officer site.')
+    return L
 if __name__=='__main__':
     old=J(OUT) if os.path.exists(OUT) else dict(st={}); warn=[]; st={}
     with Pool(6) as e:
@@ -103,6 +118,8 @@ if __name__=='__main__':
         L=b.get(s)
         if L and len(L)>=.8*len(prev.get('mlc',L)): d['mlc']=L
         elif prev.get('mlc'): d['mlc']=prev['mlc']; warn.append(f'{s}: council list could not be read ({len(L or [])})')
+        if s in XC: d['mlc']=[dict(n=m['n'],p=m['p'],of=m['of'],a=m['a'],d=districts(s,m['a']) if m['a'] and 'arnataka' not in m['a'] else [],**({'b':m['b']} if m.get('b') else {})) for m in XC[s]['m']]
+        if d.get('mlc'): d['mlc']=records(s,d['mlc'])
         d.update(SN.get(s,{}))
         if s in NOTE: d['note']=NOTE[s]
         st[s]=d

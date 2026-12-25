@@ -23,3 +23,8 @@ Not automated: court results, promise status and Parliament activity.
 
 ## Every state (since 26 December 2026)
 `states.py` reads the Chief Minister of each state from NeVA (the legislatures' own portal) and checks the name against a second state government site, and reads the councils of Bihar, Uttar Pradesh and Andhra Pradesh. If only NeVA answers, the last confirmed name stays: NeVA was months out of date for Karnataka. `districts.json` and `seatnotes.json` go with it. Seat borders are built once, on the Mac, by `pipeline/build_ac.py`.
+
+## Wards, villages and council papers (since 26 December 2026)
+- `towns.py` reads town ward members from each State Election Commission. `scanlist.py` reads a scanned list twice and keeps rows where both reads agree.
+- `villages.py` collects village members from eGramSwaraj, three requests at a time, and can be stopped and resumed. `build_wards.py` turns both into `data/w` and `data/v`; a state's villages appear only when every panchayat has been read.
+- `mlc.py` reads council members' affidavits listed in `mlc_jobs.json`. A count is used only if two reads agree, the list of cases matches, and the member's own name is on the paper. `council.json` holds the Karnataka and Maharashtra members. Put a key in `mlc_hold.json` to withhold a reading found wrong by eye.

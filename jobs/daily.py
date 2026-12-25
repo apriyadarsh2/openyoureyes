@@ -94,7 +94,7 @@ def members():
     a=get('https://sansad.in/api_rs/member/member-list?mpFlag=1&page=1&size=300&locale=en'); assert len(json.loads(a))>=200,'the Rajya Sabha list is too short'; new['rs_sitting.json']=a
     a=get('https://www.telangana.gov.in/legislature/members-of-legislative-council/'); assert a.count('Local Authorities')>=8,'the Telangana council list has changed shape'; new['telangana_mlc.html']=a
     for k,v in new.items(): open(O+k,'w',encoding='utf8').write(v)
-    p=D+'here/national.json'; old=J(p) if os.path.exists(p) else None
+    p=D+'here/national.json'; old=J(p) if os.path.exists(p) else None; q=D+'here/telangana.json'; oldt=J(q) if os.path.exists(q) else None
     r=subprocess.run([sys.executable,H+'/build_here.py','--site',SITE,'--src',O],capture_output=True,text=True,timeout=300)
     if r.returncode: raise RuntimeError('build_here.py stopped: '+(r.stderr.strip().split('\n') or [''])[-1])
     n=J(p); ch=[]
@@ -107,6 +107,8 @@ def members():
         if len(ch)>60:
             json.dump(old,open(p,'w',encoding='utf8'),ensure_ascii=False,separators=(',',':')); raise RuntimeError(f'{len(ch)} members changed at once. That looks like a broken list, so nothing was changed.')
         if not ch and {k:v for k,v in n.items() if k!='asof'}=={k:v for k,v in old.items() if k!='asof'} and old['asof'][:7]==n['asof'][:7]: json.dump(old,open(p,'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))   # only the date moved: refresh it monthly, not daily
+    t=J(q); same=lambda x,y:{k:v for k,v in x.items() if k!='asof'}=={k:v for k,v in y.items() if k!='asof'}
+    if oldt and same(oldt,t) and oldt['asof'][:7]==t['asof'][:7]: json.dump(oldt,open(q,'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))   # as above
     if ch: act.append('**Members changed:**\n  - '+'\n  - '.join(ch[:40]))
     info.append(f"Members: {len(n['mp'])} Lok Sabha seats, {sum(map(len,n['rs'].values()))} Rajya Sabha members, from official lists.")
 # ---------- 2b. Chief Ministers and state councils ----------
@@ -127,6 +129,19 @@ def states():
     for l in r.stdout.split('\n'):
         if l.startswith('CHECK') and not l.startswith('CHECK karnataka: legislature site says SIDDARAMAIAH'): info.append(l[6:])
     info.append(f"States: {sum(bool(d.get('cm')) for d in n['st'].values())} Chief Ministers, {sum(len(d.get('mlc',[])) for d in n['st'].values())} council members, from official sites.")
+# ---------- 2c. Village members: each state goes live once every panchayat in it has been read ----------
+def villages():
+    import subprocess
+    V=os.environ.get('OYE_VILLAGES',H+'/../villages'); p=D+'w/index.json'
+    TW=H+'/../towns'
+    if not os.path.isdir(V+'/raw') or not os.path.exists(p): return
+    old=J(p); r=subprocess.run([sys.executable,H+'/build_wards.py','--site',SITE,'--villages',V]+(['--towns',TW] if os.path.isdir(TW) else []),capture_output=True,text=True,timeout=1500)
+    if r.returncode: raise RuntimeError('build_wards.py stopped: '+(r.stderr.strip().split('\n') or [''])[-1])
+    n=J(p); new=[s for s in n if n[s].get('v') and not old.get(s,{}).get('v')]
+    nt=[s for s in n if n[s].get('n') and not old.get(s,{}).get('n')]
+    if nt: act.append('**Town members added:** '+', '.join(f"{s} ({n[s]['n']:,})" for s in nt))
+    if new: act.append('**Village members added:** '+', '.join(f"{s} ({n[s]['v']:,})" for s in new))
+    info.append(f"Wards: {sum(x.get('n',0) for x in n.values()):,} town members in {sum('n' in x for x in n.values())} states, {sum(x.get('v',0) for x in n.values()):,} village members in {sum('v' in x for x in n.values())} states.")
 # ---------- 3. New ADR reports ----------
 def reports():
     seen=set(state.get('adr',[])); now={}
@@ -146,7 +161,7 @@ def run(n,f):
     try: f()
     except Exception as e: err.append(f'{n} failed: {type(e).__name__}: {str(e)[:300]}')
 if __name__=='__main__':
-    run('ECI portal',filings); run('Affidavits',sworn); run('Members',members); run('States',states); run('ADR reports',reports)
+    run('ECI portal',filings); run('Affidavits',sworn); run('Members',members); run('States',states); run('Villages',villages); run('ADR reports',reports)
     if '--skip-live' not in A: run('Live site',live)
     json.dump(state,open(STATE,'w'),ensure_ascii=False,indent=0); os.makedirs(OUT,exist_ok=True)
     R=[f'# Daily check, {TODAY}','']+(['## New today','']+[f'- {x}' for x in act]+[''] if act else ['Nothing new today.',''])+(['## Problems','']+[f'- {x}' for x in err]+[''] if err else [])+['## Checked','']+[f'- {x}' for x in info]

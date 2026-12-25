@@ -1,5 +1,5 @@
 """python3 jobs/test_daily.py [--site DIR]   Offline checks, including broken pages."""
-import sys,os,json,shutil,tempfile
+import sys,os,json,shutil,tempfile,datetime
 H=os.path.dirname(os.path.abspath(__file__)); src=sys.argv[sys.argv.index('--site')+1] if '--site' in sys.argv else H+'/../india-political-map'
 T=tempfile.mkdtemp(); shutil.copytree(src+'/public/data/m',T+'/public/data/m'); shutil.copytree(src+'/public/data/filed',T+'/public/data/filed'); shutil.copy(src+'/public/data/lookup.json',T+'/public/data/'); os.makedirs(T+'/data'); shutil.copy(src+'/data/mlastates.json',T+'/data/')
 os.makedirs(T+'/public/data/here'); sys.argv=['x','--site',T]; sys.path.insert(0,H); import daily as d,eci
@@ -42,6 +42,10 @@ file(R,3); ok('an incomplete read is not saved',d.err and not read('filed/punjab
 file(R,2); q=read('filed/punjab.json')['rows']; ok('filings are saved by seat',q.get('dhuri')==[['Bhagwant Mann','AAP','Accepted']] and len(q)==2); ok('a new election is announced',any('New election' in a for a in d.act))
 file(R,2,{'1':'x'}); ok('no 2027 election, no action',not d.act)
 file(R+[('ATLANTIS','X Y Z','Independent','Applied','Punjab')],3); ok('an unknown seat in a filing is reported',any('ATLANTIS' in e for e in d.err))
+p_=T+'/public/data/here/telangana.json'
+if os.path.exists(p_):
+    z=json.load(open(p_)); z['asof']=z['asof'][:8]+'01'; json.dump(z,open(p_,'w'),ensure_ascii=False,separators=(',',':')); b4=open(p_).read(); mem(LS); ok('a new date alone changes no file',open(p_).read()==b4 or datetime.date.today().isoformat()[:7]!=z['asof'][:7])
+else: ok('telangana file is where the test expects it',False)
 # Chief Ministers
 import states as Z
 Z.S=T if os.path.isdir(T+'/public/data/m') else src
@@ -53,6 +57,10 @@ _,c,w=cmp_(N('D K Shivakumar'),W('D. K. Shivakumar')); ok('two sites that agree 
 _,c,w=cmp_(N('Conrad K. Sangma'),'<p>Chief Minister Shri Conrad K. Sangma, Deputy Chief Minister Shri Prestone Tynsong</p>','meghalaya'); ok('a deputy is never taken for the Chief Minister','Conrad' in c['n'] and c['two']==1)
 _,c,w=cmp_(N('Zed Quorbb'),W('Somebody Else')); ok('an unknown name that a second site contradicts is not published',c is None)
 _,c,w=cmp_('',''); ok('no site, no name',c is None)
+# council records: machine readings
+Z.RD={'BR|A Good':dict(ok=True,c=2,v=0,year=2022,u='https://x/a.pdf',tries=[]),'BR|B Bad':dict(ok=False,tries=[dict(u='https://x/b.pdf',name='B Bad',why=['the two reads of pending cases differ: 1 and 0'])]),'BR|C Other':dict(ok=False,tries=[dict(u='https://x/c.pdf',name='D Else',why=['the name on the paper is D Else'])])}; Z.JB={'BR|E Wait'}; Z.HOLD=set()
+q={m['n']:m for m in Z.records('bihar',[dict(n=n,of='MLAs') for n in ('A Good','B Bad','C Other','E Wait','F None')]+[dict(n='G Nom',of='Nominated')])}
+ok('an accepted paper gives cases',q['A Good']['c']==2 and q['A Good']['u']); ok('an unclear paper gives no number',not 'c' in q['B Bad'] and q['B Bad']['u']); ok('a paper in another name is never linked',not {'c','u'}&set(q['C Other'])); ok('an unread paper says so','still reading' in q['E Wait']['np']); ok('nominated members are explained','Nominated' in q['G Nom']['np'])
 # the job may never touch cases, convictions or money
 # affidavits of people who filed
 d.OUT=T+'/out'; d.eci.Portal=type('A',(),{'affidavit':lambda s,u,p:True}); d.LINK.clear(); d.LINK[('punjab','dhuri','Bhagwant Mann','AAP')]='u'; reset()

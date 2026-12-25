@@ -17,7 +17,7 @@ back() { [ -d "$B/.sources.bak" ] && rm -rf "$B/sources" && mv "$B/.sources.bak"
 python3 jobs/test_daily.py --site "$S" >log/test.txt 2>&1 || { tail -5 log/test.txt; back; say "OpenYourEyes: the daily job failed its own tests, so it did nothing. Details: $B/log/test.txt"; exit 1; }
 timeout 7h python3 jobs/daily.py --site "$S" --state "$B/state.json" --out "$OUT" || { back; say "OpenYourEyes: the daily job stopped early and published nothing. Details: $LOG"; exit 1; }
 rm -rf "$B/.sources.bak"; G add -A
-if G diff --cached --name-only | grep -vE '^(india-political-map/public/data/(filed|here|m)/[a-z0-9-]+\.json)$'; then G reset -q --hard; say "OpenYourEyes: the daily job tried to change a file that is not data, so it published nothing."; exit 1; fi
+if G diff --cached --name-only | grep -vE '^(india-political-map/public/data/(filed|here|m|w|v/[a-z-]+)/[a-z0-9-]+\.json)$'; then G reset -q --hard; say "OpenYourEyes: the daily job tried to change a file that is not data, so it published nothing."; exit 1; fi
 if ! python3 jobs/guard.py "$REPO"; then G reset -q --hard; say "OpenYourEyes: today's data failed the safety check, so nothing was published. Details: $LOG"; exit 1; fi
 DONE=""; DATA=$(G diff --cached --name-only -- india-political-map | wc -l)
 if [ "$DATA" -gt 0 ] && [ "${DRY:-0}" != 1 ]; then
