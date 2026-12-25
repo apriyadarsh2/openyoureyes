@@ -1,0 +1,1524 @@
+{
+"BR|Abdul Bari Siddiqui": {
+"k": "BR|Abdul Bari Siddiqui",
+"n": "Abdul Bari Siddiqui",
+"tries": [
+{
+"u": "https://ceoelection.bihar.gov.in/election/Bihar_council_2024/Abdul%20Bari%20Siddiqui.pdf",
+"name": "Abdul Bari Siddiqui",
+"year": 2024,
+"ok": true,
+"c": 2,
+"v": 0,
+"listed": 2,
+"reads": [
+[
+2,
+0
+],
+[
+2,
+0
+]
+],
+"why": [],
+"pages": 16,
+"detail": [
+{
+"fir": "Case No. 64/2020, Kotwali P.S. Patna",
+"sections": "IPC 188, 269, 270, Epidemic Disease Act 1897, Disaster Management Act 2005"
+},
+{
+"fir": "Case No. 1126/2019, Kotwali P.S. Patna",
+"sections": "IPC 147, 149, 188, 341, 342, 504, 505, Loudspeaker Act 1979"
+}
+]
+}
+],
+"ok": true,
+"c": 2,
+"v": 0,
+"u": "https://ceoelection.bihar.gov.in/election/Bihar_council_2024/Abdul%20Bari%20Siddiqui.pdf",
+"name": "Abdul Bari Siddiqui",
+"year": 2024
+},
+"BR|Afaque Ahmad Khan": {
+"k": "BR|Afaque Ahmad Khan",
+"n": "Afaque Ahmad Khan",
+"tries": [
+{
+"u": "https://ceoelection.bihar.gov.in/PDF/LCBE_2022/Afaq%20Ahmad%20Khan.pdf",
+"name": "AFAQUE AHMAD KHAN",
+"year": 2022,
+"ok": true,
+"c": 0,
+"v": 0,
+"listed": 0,
+"reads": [
+[
+0,
+0
+],
+[
+0,
+0
+]
+],
+"why": [],
+"pages": 18,
+"detail": []
+}
+],
+"ok": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoelection.bihar.gov.in/PDF/LCBE_2022/Afaq%20Ahmad%20Khan.pdf",
+"name": "AFAQUE AHMAD KHAN",
+"year": 2022
+},
+"BR|Ajay Kumar Singh": {
+"k": "BR|Ajay Kumar Singh",
+"n": "Ajay Kumar Singh",
+"tries": [
+{
+"u": "https://cdn.s3waas.gov.in/s3e0c641195b27425bb056ac56f8953d24/uploads/2022/03/2022031676.pdf",
+"name": "Ajeet Kumar Singh",
+"year": 2022,
+"ok": false,
+"c": null,
+"v": null,
+"listed": null,
+"reads": null,
+"why": [
+"the name on the paper is Ajeet Kumar Singh"
+],
+"pages": null,
+"detail": null
+},
+{
+"u": "https://cdn.s3waas.gov.in/s3e0c641195b27425bb056ac56f8953d24/uploads/2022/03/2022031614.pdf",
+"name": "Ajay Kumar Singh",
+"year": 2022,
+"ok": true,
+"c": 0,
+"v": 0,
+"listed": 0,
+"reads": [
+[
+0,
+0
+],
+[
+0,
+0
+]
+],
+"why": [],
+"pages": 19,
+"detail": []
+}
+],
+"ok": true,
+"c": 0,
+"v": 0,
+"u": "https://cdn.s3waas.gov.in/s3e0c641195b27425bb056ac56f8953d24/uploads/2022/03/2022031614.pdf",
+"name": "Ajay Kumar Singh",
+"year": 2022
+},
+"BR|Ambika Gulab Yadav": {
+"k": "BR|Ambika Gulab Yadav",
+"n": "Ambika Gulab Yadav",
+"tries": [
+{
+"u": "https://cdn.s3waas.gov.in/s35ef0b4eba35ab2d6180b0bca7e46b6f9/uploads/2022/03/2022031616.pdf",
+"name": "Avinaka Gulab Yadav",
+"year": 2022,
+"ok": false,
+"c": 22,
+"v": 22,
+"listed": 0,
+"reads": [
+[
+22,
+22
+],
+[
+0,
+0
+]
+],
+"why": [
+"the two reads of pending cases differ: 22 and 0",
+"the two reads of convictions differ: 22 and 0",
+"the summary says 22 cases but the list shows 0"
+],
+"pages": 17,
+"detail": []
+},
+{
+"u": "https://cdn.s3waas.gov.in/s35ef0b4eba35ab2d6180b0bca7e46b6f9/uploads/2022/03/2022031543-1.pdf",
+"name": "Ambika Gulab Yadav",
+"year": 2022,
+"ok": true,
+"c": 0,
+"v": 0,
+"listed": 0,
+"reads": [
+[
+0,
+0
+],
+[
+0,
+0
+]
+],
+"why": [],
+"pages": 22,
+"detail": []
+}
+],
+"ok": true,
+"c": 0,
+"v": 0,
+"u": "https://cdn.s3waas.gov.in/s35ef0b4eba35ab2d6180b0bca7e46b6f9/uploads/2022/03/2022031543-1.pdf",
+"name": "Ambika Gulab Yadav",
+"year": 2022
+},
+"BR|Anamika Singh": {
+"k": "BR|Anamika Singh",
+"n": "Anamika Singh",
+"tries": [
+{
+"u": "https://ceoelection.bihar.gov.in/election/Bihar_council_2024/Anamika%20Singh.pdf",
+"name": "Anamika Singh",
+"year": 2027,
+"ok": true,
+"c": 1,
+"v": 0,
+"listed": 1,
+"reads": [
+[
+1,
+0
+],
+[
+1,
+0
+]
+],
+"why": [],
+"pages": 10,
+"detail": [
+{
+"fir": "Khagaul P.S Case No 102/19",
+"sections": "147, 148, 149, 188, 171F"
+}
+]
+}
+],
+"ok": true,
+"c": 1,
+"v": 0,
+"u": "https://ceoelection.bihar.gov.in/election/Bihar_council_2024/Anamika%20Singh.pdf",
+"name": "Anamika Singh",
+"year": 2027
+},
+"BR|Anil Kumar": {
+"k": "BR|Anil Kumar",
+"n": "Anil Kumar",
+"tries": [
+{
+"u": "https://ceoelection.bihar.gov.in/PDF/LCBE_2022/Anil%20Kumar.pdf",
+"name": "Anil Kumar",
+"year": 2022,
+"ok": false,
+"c": 1,
+"v": 0,
+"listed": 0,
+"reads": [
+[
+1,
+0
+],
+[
+0,
+1
+]
+],
+"why": [
+"the two reads of pending cases differ: 1 and 0",
+"the two reads of convictions differ: 0 and 1",
+"the summary says 1 cases but the list shows 0"
+],
+"pages": 10,
+"detail": []
+}
+],
+"ok": false
+},
+"BR|Anil Kumar Jha": {
+"k": "BR|Anil Kumar Jha",
+"n": "Anil Kumar Jha",
+"tries": [
+{
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit/3__2026-10-01_07-22-08-660.pdf",
+"name": "Anil Kumar Mahto",
+"year": 2026,
+"ok": false,
+"c": 3,
+"v": 0,
+"listed": 0,
+"reads": [
+[
+3,
+0
+],
+[
+0,
+3
+]
+],
+"why": [
+"the two reads of pending cases differ: 3 and 0",
+"the two reads of convictions differ: 0 and 3",
+"the summary says 3 cases but the list shows 0"
+],
+"pages": 20,
+"detail": []
+},
+{
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit/3__2026-10-01_07-21-17-288.pdf",
+"name": "Anil Kumar Sha",
+"year": 2026,
+"ok": false,
+"c": 3,
+"v": 0,
+"listed": 0,
+"reads": [
+[
+3,
+0
+],
+[
+2,
+3
+]
+],
+"why": [
+"the two reads of pending cases differ: 3 and 2",
+"the two reads of convictions differ: 0 and 3",
+"the summary says 3 cases but the list shows 0"
+],
+"pages": 20,
+"detail": []
+},
+{
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit/3__2026-10-01_07-20-28-963.pdf",
+"name": "Anil Kumar",
+"year": 2026,
+"ok": false,
+"c": 3,
+"v": 0,
+"listed": 3,
+"reads": [
+[
+3,
+0
+],
+[
+0,
+3
+]
+],
+"why": [
+"the two reads of pending cases differ: 3 and 0",
+"the two reads of convictions differ: 0 and 3"
+],
+"pages": 20,
+"detail": [
+{
+"fir": "23/2005, Darbhanga City Police Station",
+"sections": "143, 34 IPC and 14 Arms Act"
+},
+{
+"fir": "23/2013, Darbhanga Nagar Thana",
+"sections": "143, 353, 342 IPC and 149 IPC"
+},
+{
+"fir": "497/2020, Lohiyakhurd Police Station",
+"sections": "188, 143, 269, 270 and 279 IPC"
+}
+]
+},
+{
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit/3__2026-10-01_07-19-41-494.pdf",
+"name": "Anish Kumar Ka",
+"year": 2026,
+"ok": false,
+"c": null,
+"v": null,
+"listed": null,
+"reads": null,
+"why": [
+"the name on the paper is Anish Kumar Ka"
+],
+"pages": null,
+"detail": null
+}
+],
+"ok": false
+},
+"BR|Anil Thakur": {
+"k": "BR|Anil Thakur",
+"n": "Anil Thakur",
+"tries": [
+{
+"u": "https://ceoelection.bihar.gov.in/PDF/LCBE_2022/Anil%20Kumar.pdf",
+"name": "Anil Kumar",
+"year": 2022,
+"ok": false,
+"c": null,
+"v": null,
+"listed": null,
+"reads": null,
+"why": [
+"the name on the paper is Anil Kumar"
+],
+"pages": null,
+"detail": null
+}
+],
+"ok": false
+},
+"BR|Ashok Kumar Pandey": {
+"k": "BR|Ashok Kumar Pandey",
+"n": "Ashok Kumar Pandey",
+"tries": [
+{
+"u": "https://ceoelection.bihar.gov.in/PDF/LCBE_2022/Ashok%20Kumar%20Pandey.pdf",
+"name": "ASHOK KUMAR PANDEY",
+"year": 2022,
+"ok": false,
+"c": null,
+"v": null,
+"listed": 0,
+"reads": [
+[
+null,
+null
+],
+[
+null,
+null
+]
+],
+"why": [
+"the two reads of pending cases differ: None and None",
+"the two reads of convictions differ: None and None"
+],
+"pages": 25,
+"detail": []
+}
+],
+"ok": false
+},
+"BR|Awadhesh Narain Singh": {
+"k": "BR|Awadhesh Narain Singh",
+"n": "Awadhesh Narain Singh",
+"tries": [
+{
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit_15_4_2026/1__2023-03-13_07-36-09-646.pdf",
+"name": "Jagadambika Pal",
+"year": 2023,
+"ok": false,
+"c": null,
+"v": null,
+"listed": null,
+"reads": null,
+"why": [
+"the name on the paper is Jagadambika Pal"
+],
+"pages": null,
+"detail": null
+},
+{
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit_15_4_2026/1__2023-03-13_07-10-43-849.pdf",
+"name": "AWADHESH NARAIN SINGH",
+"year": 2023,
+"ok": true,
+"c": 0,
+"v": 0,
+"listed": 0,
+"reads": [
+[
+0,
+0
+],
+[
+0,
+0
+]
+],
+"why": [],
+"pages": 24,
+"detail": []
+}
+],
+"ok": true,
+"c": 0,
+"v": 0,
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit_15_4_2026/1__2023-03-13_07-10-43-849.pdf",
+"name": "AWADHESH NARAIN SINGH",
+"year": 2023
+},
+"BR|Banshi Dhar Brajwasi": {
+"k": "BR|Banshi Dhar Brajwasi",
+"n": "Banshi Dhar Brajwasi",
+"tries": [
+{
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit/2__2026-10-06_03-02-08-950.pdf",
+"name": "Om Birla",
+"year": 2026,
+"ok": false,
+"c": null,
+"v": null,
+"listed": null,
+"reads": null,
+"why": [
+"the name on the paper is Om Birla"
+],
+"pages": null,
+"detail": null
+},
+{
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit/2__2026-10-05_06-08-33-842.pdf",
+"name": "Om Prakash Bajpai",
+"year": 2026,
+"ok": false,
+"c": null,
+"v": null,
+"listed": null,
+"reads": null,
+"why": [
+"the name on the paper is Om Prakash Bajpai"
+],
+"pages": null,
+"detail": null
+},
+{
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit/2__2026-10-01_02-18-15-417.pdf",
+"name": "Sangeeta Bhardwaj",
+"year": 2026,
+"ok": false,
+"c": null,
+"v": null,
+"listed": null,
+"reads": null,
+"why": [
+"the name on the paper is Sangeeta Bhardwaj"
+],
+"pages": null,
+"detail": null
+}
+],
+"ok": false
+},
+"BR|Dilip Kumar Singh": {
+"k": "BR|Dilip Kumar Singh",
+"n": "Dilip Kumar Singh",
+"tries": [
+{
+"u": "https://cdn.s3waas.gov.in/s3250cf8b51c773f3f8dc8b4be867a9a02/uploads/2022/05/2022053061.pdf",
+"name": "Dileep Kumar Singh",
+"year": 2022,
+"ok": false,
+"c": null,
+"v": null,
+"listed": 0,
+"reads": [
+[
+null,
+null
+],
+[
+null,
+null
+]
+],
+"why": [
+"the two reads of pending cases differ: None and None",
+"the two reads of convictions differ: None and None"
+],
+"pages": 18,
+"detail": []
+},
+{
+"u": "https://cdn.s3waas.gov.in/s3250cf8b51c773f3f8dc8b4be867a9a02/uploads/2022/03/2022031658.pdf",
+"name": "Dileep Kumar Singh",
+"year": 2022,
+"ok": true,
+"c": 0,
+"v": 0,
+"listed": 0,
+"reads": [
+[
+0,
+0
+],
+[
+0,
+0
+]
+],
+"why": [],
+"pages": 12,
+"detail": []
+}
+],
+"ok": true,
+"c": 0,
+"v": 0,
+"u": "https://cdn.s3waas.gov.in/s3250cf8b51c773f3f8dc8b4be867a9a02/uploads/2022/03/2022031658.pdf",
+"name": "Dileep Kumar Singh",
+"year": 2022
+},
+"BR|Dinesh Prasad Singh": {
+"k": "BR|Dinesh Prasad Singh",
+"n": "Dinesh Prasad Singh",
+"tries": [
+{
+"u": "https://cdn.s3waas.gov.in/s38c19f571e251e61cb8dd3612f26d5ecf/uploads/2022/03/2022031677.pdf",
+"name": "Dinesh Pratap Singh",
+"year": 2022,
+"ok": false,
+"c": 3021,
+"v": 3021,
+"listed": 0,
+"reads": [
+[
+3021,
+3021
+],
+[
+3021,
+3021
+]
+],
+"why": [
+"the summary says 3021 cases but the list shows 0"
+],
+"pages": 23,
+"detail": []
+},
+{
+"u": "https://cdn.s3waas.gov.in/s38c19f571e251e61cb8dd3612f26d5ecf/uploads/2022/03/2022031497.pdf",
+"name": "Dinesh Prasad Singh",
+"year": 2022,
+"ok": false,
+"c": 3,
+"v": 0,
+"listed": 3,
+"reads": [
+[
+3,
+0
+],
+[
+2,
+0
+]
+],
+"why": [
+"the two reads of pending cases differ: 3 and 2"
+],
+"pages": 28,
+"detail": [
+{
+"fir": "PS Kankarbagh, Patna, FIR No. 33/2005",
+"sections": "IPC 111(F), 171, IPC 134, R.P. Act."
+},
+{
+"fir": "PS Muzaffarpur, FIR No. 83/1991",
+"sections": "IPC 41, 48, 149, IPC 27, Arms Act."
+},
+{
+"fir": "PS Rajendra Nagar, Patna, FIR No. 43/2005",
+"sections": "IPC 43, 48, 149, IPC 27, Arms Act, 3/4 S&P Sub Act, (3)(x) SC/ST Act."
+}
+]
+}
+],
+"ok": false
+},
+"BR|Virendra Narayan Yadav": {
+"k": "BR|Virendra Narayan Yadav",
+"n": "Virendra Narayan Yadav",
+"tries": [
+{
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit_15_4_2026/2__2023-03-10_06-01-25-307.pdf",
+"name": "Virendra Narayan Yadav",
+"year": 2023,
+"ok": false,
+"c": 1,
+"v": 0,
+"listed": 1,
+"reads": [
+[
+1,
+0
+],
+[
+null,
+null
+]
+],
+"why": [
+"the two reads of pending cases differ: 1 and None",
+"the two reads of convictions differ: 0 and None"
+],
+"pages": 19,
+"detail": [
+{
+"fir": "FIR No. 60/2017, Nigohi Police Station, dated 01.08.2017",
+"sections": "IPC Sections 420, 467, 468, 471, 166A, 120B and Arms Act Sections 13(2), 13(1)"
+}
+]
+},
+{
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit_15_4_2026/2__2023-03-10_05-43-37-894.pdf",
+"name": "Virendra Narayan Yadav",
+"year": 2023,
+"ok": false,
+"c": null,
+"v": null,
+"listed": 1,
+"reads": [
+[
+null,
+null
+],
+[
+1,
+null
+]
+],
+"why": [
+"the two reads of pending cases differ: None and 1",
+"the two reads of convictions differ: None and None"
+],
+"pages": 22,
+"detail": [
+{
+"fir": "FIR No. 60/2017, dated 01-08-2017, registered at Nigahi Police Station",
+"sections": "IPC Sections 420, 467, 468, 471, 166A, 120B and Section 13(2) read with 13(1)(d) of Prevention of Corruption Act"
+}
+]
+}
+],
+"ok": false
+},
+"BR|Hari Sahni": {
+"k": "BR|Hari Sahni",
+"n": "Hari Sahni",
+"tries": [
+{
+"u": "https://ceoelection.bihar.gov.in/PDF/LCBE_2022/Hari%20Sahni.pdf",
+"name": "Hari Sahni",
+"year": 2022,
+"ok": true,
+"c": 1,
+"v": 0,
+"listed": 1,
+"reads": [
+[
+1,
+0
+],
+[
+1,
+0
+]
+],
+"why": [],
+"pages": 24,
+"detail": [
+{
+"fir": "77/2006, Bahadurpur PS, District - Darbhanga",
+"sections": "188 IPC & 9 loud Speaker Act 1955"
+}
+]
+}
+],
+"ok": true,
+"c": 1,
+"v": 0,
+"u": "https://ceoelection.bihar.gov.in/PDF/LCBE_2022/Hari%20Sahni.pdf",
+"name": "Hari Sahni",
+"year": 2022
+},
+"BR|Jeevan Kumar": {
+"k": "BR|Jeevan Kumar",
+"n": "Jeevan Kumar",
+"tries": [
+{
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit_15_4_2026/3__2023-03-13_08-56-57-424.pdf",
+"name": "SRI. JEEVAN KUMAR",
+"year": 2023,
+"ok": true,
+"c": 5,
+"v": 0,
+"listed": 5,
+"reads": [
+[
+5,
+0
+],
+[
+5,
+0
+]
+],
+"why": [],
+"pages": 39,
+"detail": [
+{
+"fir": "Ara Nawada P.S. Case No. 64/2015",
+"sections": "420, 467, 468, 471, 120(b) of the IPC"
+},
+{
+"fir": "Patna Bihhta PS Case No. 123/2023",
+"sections": "172, 174, 186, 187, 188 and 120(b) of the IPC"
+},
+{
+"fir": "Complaint Case No. 1872/2017",
+"sections": "420, 406, 467, 468, and 120b of the IPC"
+},
+{
+"fir": "Gandhi Maidan P.S. Case No. 109/2019",
+"sections": "147, 353, 354(A), 504, 384 of the IPC"
+},
+{
+"fir": "Koílwar PS case No. 98/2016",
+"sections": "420, 467, 468, 471, and 34 of the IPC"
+}
+]
+}
+],
+"ok": true,
+"c": 5,
+"v": 0,
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit_15_4_2026/3__2023-03-13_08-56-57-424.pdf",
+"name": "SRI. JEEVAN KUMAR",
+"year": 2023
+},
+"BR|Lal Mohan Gupta": {
+"k": "BR|Lal Mohan Gupta",
+"n": "Lal Mohan Gupta",
+"tries": [
+{
+"u": "https://ceoelection.bihar.gov.in/election/Bihar_council_2024/Lal%20Mohan%20Gupta.pdf",
+"name": "Lal Mohan Gupta",
+"year": 2022,
+"ok": false,
+"c": null,
+"v": 0,
+"listed": 0,
+"reads": [
+[
+null,
+0
+],
+[
+null,
+0
+]
+],
+"why": [
+"the two reads of pending cases differ: None and None"
+],
+"pages": 10,
+"detail": []
+}
+],
+"ok": false
+},
+"BR|Lalan Prasad": {
+"k": "BR|Lalan Prasad",
+"n": "Lalan Prasad",
+"tries": [
+{
+"u": "https://ceoelection.bihar.gov.in/election/Bihar-council_2026%20%20Bye-election/CandidateAffidavit/ShriLAlanPrasad_Affidavit.pdf",
+"name": "Lalan Prasad",
+"year": 2026,
+"ok": true,
+"c": 0,
+"v": 0,
+"listed": 0,
+"reads": [
+[
+0,
+0
+],
+[
+0,
+0
+]
+],
+"why": [],
+"pages": 14,
+"detail": []
+}
+],
+"ok": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoelection.bihar.gov.in/election/Bihar-council_2026%20%20Bye-election/CandidateAffidavit/ShriLAlanPrasad_Affidavit.pdf",
+"name": "Lalan Prasad",
+"year": 2026
+},
+"BR|Md. Sohaib": {
+"k": "BR|Md. Sohaib",
+"n": "Md. Sohaib",
+"tries": [
+{
+"u": "https://ceoelection.bihar.gov.in/PDF/LCBE_2022/Md%20Sohaib.pdf",
+"name": "Mohsoen",
+"year": 2022,
+"ok": false,
+"c": null,
+"v": null,
+"listed": null,
+"reads": null,
+"why": [
+"the name on the paper is Mohsoen"
+],
+"pages": null,
+"detail": null
+}
+],
+"ok": false
+},
+"BR|Munni Devi": {
+"k": "BR|Munni Devi",
+"n": "Munni Devi",
+"tries": [
+{
+"u": "https://ceoelection.bihar.gov.in/PDF/LCBE_2022/Munni%20Devi.pdf",
+"name": "Munni Devi",
+"year": 2022,
+"ok": false,
+"c": 0,
+"v": 0,
+"listed": 0,
+"reads": [
+[
+0,
+0
+],
+[
+204,
+204
+]
+],
+"why": [
+"the two reads of pending cases differ: 0 and 204",
+"the two reads of convictions differ: 0 and 204"
+],
+"pages": 14,
+"detail": []
+}
+],
+"ok": false
+},
+"BR|Narendra Prasad Singh": {
+"k": "BR|Narendra Prasad Singh",
+"n": "Narendra Prasad Singh",
+"tries": [
+{
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit/7__2026-10-01_01-42-17-041.pdf",
+"name": "Narendra Prasad Singh",
+"year": 2026,
+"ok": false,
+"c": 0,
+"v": 0,
+"listed": 0,
+"reads": [
+[
+0,
+0
+],
+[
+21,
+21
+]
+],
+"why": [
+"the two reads of pending cases differ: 0 and 21",
+"the two reads of convictions differ: 0 and 21"
+],
+"pages": 36,
+"detail": []
+},
+{
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit/7__2026-10-01_01-40-09-045.pdf",
+"name": "Narendra Prasad Singh",
+"year": 2026,
+"ok": false,
+"c": 2,
+"v": 2,
+"listed": 0,
+"reads": [
+[
+2,
+2
+],
+[
+0,
+0
+]
+],
+"why": [
+"the two reads of pending cases differ: 2 and 0",
+"the two reads of convictions differ: 2 and 0",
+"the summary says 2 cases but the list shows 0"
+],
+"pages": 33,
+"detail": []
+},
+{
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit/7__2026-10-01_01-51-25-388.pdf",
+"name": "Narendra Prasad Singh",
+"year": 2026,
+"ok": true,
+"c": 0,
+"v": 0,
+"listed": 0,
+"reads": [
+[
+0,
+0
+],
+[
+0,
+0
+]
+],
+"why": [],
+"pages": 35,
+"detail": []
+}
+],
+"ok": true,
+"c": 0,
+"v": 0,
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit/7__2026-10-01_01-51-25-388.pdf",
+"name": "Narendra Prasad Singh",
+"year": 2026
+},
+"BR|Neeraj Kumar": {
+"k": "BR|Neeraj Kumar",
+"n": "Neeraj Kumar",
+"tries": [
+{
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit/1__2026-10-06_08-57-21-670.pdf",
+"name": "veeraj kumar",
+"year": 2026,
+"ok": false,
+"c": 24,
+"v": 24,
+"listed": 0,
+"reads": [
+[
+24,
+24
+],
+[
+24,
+24
+]
+],
+"why": [
+"the summary says 24 cases but the list shows 0"
+],
+"pages": 28,
+"detail": []
+},
+{
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit/1__2026-10-06_08-56-45-639.pdf",
+"name": "Niraj Kumar",
+"year": 2026,
+"ok": false,
+"c": null,
+"v": null,
+"listed": null,
+"reads": null,
+"why": [
+"the name on the paper is Niraj Kumar"
+],
+"pages": null,
+"detail": null
+},
+{
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit/1__2026-10-05_07-35-23-708.pdf",
+"name": "Neeraj Kumar",
+"year": 2026,
+"ok": true,
+"c": 0,
+"v": 0,
+"listed": 0,
+"reads": [
+[
+0,
+0
+],
+[
+0,
+0
+]
+],
+"why": [],
+"pages": 34,
+"detail": []
+}
+],
+"ok": true,
+"c": 0,
+"v": 0,
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit/1__2026-10-05_07-35-23-708.pdf",
+"name": "Neeraj Kumar",
+"year": 2026
+},
+"BR|Rabri Devi": {
+"k": "BR|Rabri Devi",
+"n": "Rabri Devi",
+"tries": [
+{
+"u": "https://ceoelection.bihar.gov.in/election/Bihar_council_2024/Rabri%20Devi.pdf",
+"name": "RABRI DEVI",
+"year": 2024,
+"ok": false,
+"c": null,
+"v": null,
+"listed": 6,
+"reads": [
+[
+null,
+null
+],
+[
+null,
+null
+]
+],
+"why": [
+"the two reads of pending cases differ: None and None",
+"the two reads of convictions differ: None and None"
+],
+"pages": 22,
+"detail": [
+{
+"fir": "FIR No. 1/25 ED Vs. Amit Katyal & Others",
+"sections": "U/s 3 & 4 of PMLA 2002"
+},
+{
+"fir": "CC no. 59/2022 - CBI Vs. Lalu Prasad Yadav & Others",
+"sections": "120B IPC r/w Section 11, 12 of PC Act, 1988 (as stood before amendment of 2018) and 13(2) r/w Section 13(1)(d) of the PC Act, 1988 (as stood before amendment of 2018)"
+},
+{
+"fir": "CC No. 44/2023 - CBI Vs. Lalu Prasad Yadav & Others",
+"sections": "U/s 120B r/w 420, 471 IPC and Section 8, 11, 12, 13(2) r/w 13(1)(d) of PC Act, 1988"
+},
+{
+"fir": "CIS No. 55/2019- CBI Vs. Lalu Prasad Yadav & Others",
+"sections": "U/s 120B r/w 420, IPC and Section 13(2) r/w 13(1)(d) of PC Act, 1988"
+},
+{
+"fir": "CT . Case No. 22/2019 Directorate of Enforcement Vs. Lara Project LLP & Others",
+"sections": "U/s 3&4 of PMLA 2002"
+},
+{
+"fir": "FIR No. 190/2010,awai Adda Thana, Patna",
+"sections": "U/s -188 and Others"
+}
+]
+}
+],
+"ok": false
+},
+"BR|Rahul Raj": {
+"k": "BR|Rahul Raj",
+"n": "Rahul Raj",
+"tries": [
+{
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit/6__2026-10-05_07-38-08-566.pdf",
+"name": "Rahul Raj",
+"year": 2026,
+"ok": true,
+"c": 0,
+"v": 0,
+"listed": 0,
+"reads": [
+[
+0,
+0
+],
+[
+0,
+0
+]
+],
+"why": [],
+"pages": 28,
+"detail": []
+}
+],
+"ok": true,
+"c": 0,
+"v": 0,
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit/6__2026-10-05_07-38-08-566.pdf",
+"name": "Rahul Raj",
+"year": 2026
+},
+"BR|Ravindra Prasad Singh": {
+"k": "BR|Ravindra Prasad Singh",
+"n": "Ravindra Prasad Singh",
+"tries": [
+{
+"u": "https://ceoelection.bihar.gov.in/PDF/LCBE_2022/Ravindra%20Prasad%20Singh.pdf",
+"name": "RABINDRA PRASAD SINGH",
+"year": 2022,
+"ok": true,
+"c": 0,
+"v": 0,
+"listed": 0,
+"reads": [
+[
+0,
+0
+],
+[
+0,
+0
+]
+],
+"why": [],
+"pages": 13,
+"detail": []
+}
+],
+"ok": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoelection.bihar.gov.in/PDF/LCBE_2022/Ravindra%20Prasad%20Singh.pdf",
+"name": "RABINDRA PRASAD SINGH",
+"year": 2022
+},
+"BR|Rekha Kumari": {
+"k": "BR|Rekha Kumari",
+"n": "Rekha Kumari",
+"tries": [
+{
+"u": "https://cdn.s3waas.gov.in/s3140f6969d5213fd0ece03148e62e461e/uploads/2022/03/2022030916.pdf",
+"name": "Rekha Kumari",
+"year": 2022,
+"ok": false,
+"c": null,
+"v": null,
+"listed": 0,
+"reads": [
+[
+null,
+null
+],
+[
+0,
+0
+]
+],
+"why": [
+"the two reads of pending cases differ: None and 0",
+"the two reads of convictions differ: None and 0"
+],
+"pages": 45,
+"detail": []
+},
+{
+"u": "https://cdn.s3waas.gov.in/s3140f6969d5213fd0ece03148e62e461e/uploads/2022/03/2022030918.pdf",
+"name": "Rekha Kumari",
+"year": 2022,
+"ok": true,
+"c": 0,
+"v": 0,
+"listed": 0,
+"reads": [
+[
+0,
+0
+],
+[
+0,
+0
+]
+],
+"why": [],
+"pages": 45,
+"detail": []
+}
+],
+"ok": true,
+"c": 0,
+"v": 0,
+"u": "https://cdn.s3waas.gov.in/s3140f6969d5213fd0ece03148e62e461e/uploads/2022/03/2022030918.pdf",
+"name": "Rekha Kumari",
+"year": 2022
+},
+"BR|Sanjay Prakash": {
+"k": "BR|Sanjay Prakash",
+"n": "Sanjay Prakash",
+"tries": [
+{
+"u": "http://ceoelection.bihar.gov.in/election/Bihar-council_2020/Sanjay%20Prakash.pdf",
+"name": "Sanjay Mayukh",
+"year": 2020,
+"ok": false,
+"c": null,
+"v": null,
+"listed": null,
+"reads": null,
+"why": [
+"the name on the paper is Sanjay Mayukh"
+],
+"pages": null,
+"detail": null
+}
+],
+"ok": false
+},
+"BR|Sanjeev Kumar Singh": {
+"k": "BR|Sanjeev Kumar Singh",
+"n": "Sanjeev Kumar Singh",
+"tries": [
+{
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit_15_4_2026/5__2023-03-13_05-15-28-010.pdf",
+"name": "Sanjeev Kumar Singh",
+"year": 2023,
+"ok": false,
+"c": 0,
+"v": 0,
+"listed": 0,
+"reads": [
+[
+0,
+0
+],
+[
+null,
+null
+]
+],
+"why": [
+"the two reads of pending cases differ: 0 and None",
+"the two reads of convictions differ: 0 and None"
+],
+"pages": 38,
+"detail": []
+},
+{
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit_15_4_2026/5__2023-03-13_12-16-51-007.pdf",
+"name": "Sanjay Kumar Singh",
+"year": 2023,
+"ok": false,
+"c": null,
+"v": null,
+"listed": null,
+"reads": null,
+"why": [
+"the name on the paper is Sanjay Kumar Singh"
+],
+"pages": null,
+"detail": null
+},
+{
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit_15_4_2026/5__2023-03-13_12-16-05-326.pdf",
+"name": "Sanjeev Kumar Singh",
+"year": 2023,
+"ok": true,
+"c": 0,
+"v": 0,
+"listed": 0,
+"reads": [
+[
+0,
+0
+],
+[
+0,
+0
+]
+],
+"why": [],
+"pages": 40,
+"detail": []
+}
+],
+"ok": true,
+"c": 0,
+"v": 0,
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit_15_4_2026/5__2023-03-13_12-16-05-326.pdf",
+"name": "Sanjeev Kumar Singh",
+"year": 2023
+},
+"BR|Santosh Kumar Singh": {
+"k": "BR|Santosh Kumar Singh",
+"n": "Santosh Kumar Singh",
+"tries": [
+{
+"u": "https://cdn.s3waas.gov.in/s3cbcb58ac2e496207586df2854b17995f/uploads/2022/03/2022031673.pdf",
+"name": "Santosh Kumar Singh",
+"year": 2022,
+"ok": true,
+"c": 0,
+"v": 0,
+"listed": 0,
+"reads": [
+[
+0,
+0
+],
+[
+0,
+0
+]
+],
+"why": [],
+"pages": 12,
+"detail": []
+}
+],
+"ok": true,
+"c": 0,
+"v": 0,
+"u": "https://cdn.s3waas.gov.in/s3cbcb58ac2e496207586df2854b17995f/uploads/2022/03/2022031673.pdf",
+"name": "Santosh Kumar Singh",
+"year": 2022
+},
+"BR|Santosh Kumar Suman": {
+"k": "BR|Santosh Kumar Suman",
+"n": "Santosh Kumar Suman",
+"tries": [
+{
+"u": "https://ceoelection.bihar.gov.in/election/Bihar_council_2024/santosh%20kumar%20suman%20(1).pdf",
+"name": "SANTOSH KUMAR SUMAN",
+"year": 2024,
+"ok": false,
+"c": 1,
+"v": 0,
+"listed": 2,
+"reads": [
+[
+1,
+0
+],
+[
+1,
+0
+]
+],
+"why": [
+"the summary says 1 cases but the list shows 2"
+],
+"pages": 17,
+"detail": [
+{
+"fir": "CASE NO.-199/2017 BODHGAYA POLICE STATION",
+"sections": "IPC-109, 147, 148, 149, 188, 341, 323, 325, 338, 354 (B), 333, 353, 427, 506"
+},
+{
+"fir": "CASE NO-406/2015 AURANGABAD TOWN POLICE STATION",
+"sections": "IPC-188, 143"
+}
+]
+},
+{
+"u": "https://ceoelection.bihar.gov.in/election/Bihar_council_2024/Santosh%20Kumar%20Suman.pdf",
+"name": "SANTOSH KUMAR SUMAN",
+"year": 2024,
+"ok": false,
+"c": 1,
+"v": 0,
+"listed": 2,
+"reads": [
+[
+1,
+0
+],
+[
+1,
+0
+]
+],
+"why": [
+"the summary says 1 cases but the list shows 2"
+],
+"pages": 17,
+"detail": [
+{
+"fir": "CASE NO.-199/2017, BODHGAYA POLICE STATION",
+"sections": "IPC-109, 147, 148, 149, 188, 341, 323, 325, 338, 354 (B), 333, 353, 427, 506"
+},
+{
+"fir": "CASE NO-406/2015, AURANGABAD TOWN POLICE STATION",
+"sections": "IPC-188, 143"
+}
+]
+}
+],
+"ok": false
+},
+"BR|Shashi Yadav": {
+"k": "BR|Shashi Yadav",
+"n": "Shashi Yadav",
+"tries": [
+{
+"u": "https://ceoelection.bihar.gov.in/election/Bihar_council_2024/Shashi%20Yadav.pdf",
+"name": "Shashi Yadav",
+"year": 2020,
+"ok": false,
+"c": 0,
+"v": 0,
+"listed": 3,
+"reads": [
+[
+0,
+0
+],
+[
+2,
+0
+]
+],
+"why": [
+"the two reads of pending cases differ: 0 and 2",
+"the summary says 0 cases but the list shows 3"
+],
+"pages": 13,
+"detail": [
+{
+"fir": "FIR No. 247/2020",
+"sections": "142, 149, 341, 188, 269, 353 IPC"
+},
+{
+"fir": "FIR No. 780/2019",
+"sections": "147, 149, 186, 353, 342 IPC"
+},
+{
+"fir": "FIR No. 181/2008",
+"sections": "143, 427, 353, 186 IPC"
+}
+]
+}
+],
+"ok": false
+}
+}
