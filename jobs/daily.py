@@ -4,7 +4,7 @@ Reads official sources only: the ECI affidavit portal, Parliament's member lists
 Writes: data/filed/*.json, data/here/*.json, the state file and the report.
 It never writes a criminal case, a conviction or an amount of money. Those come from affidavits, through affidavit.py or pipeline/."""
 import json,re,os,sys,html,time,difflib,datetime,urllib.request as U,urllib.error
-sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import eci
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import eci,affidavit
 H=os.path.dirname(os.path.abspath(__file__)); A=sys.argv; SITE=A[A.index('--site')+1] if '--site' in A else os.path.join(H,'..','india-political-map'); D=SITE+'/public/data/'; STATE=A[A.index('--state')+1] if '--state' in A else H+'/state.json'; OUT=A[A.index('--out')+1] if '--out' in A else H+'/out'
 ST={'punjab':('Punjab','S19'),'uttar-pradesh':('Uttar Pradesh','S24'),'uttarakhand':('Uttarakhand','S28'),'goa':('Goa','S05'),'manipur':('Manipur','S14')}
 LIVE='https://openyoureyes.in'; TODAY=datetime.date.today().isoformat(); J=lambda p:json.load(open(p,encoding='utf8'))
@@ -56,11 +56,35 @@ def filings():
                 i=find(seat); 
                 if not i: un.add(seat); continue
                 out.setdefault(i,[]); r=[n.title(),party(pa),stt]
-                if r not in out[i]: out[i].append(r)
+                if r not in out[i]: out[i].append(r); LINK[(slug,i,r[0],r[1])]=p.links.get((seat,n,pa))
             if un: err.append(f'{name}: {len(un)} seat names not recognised: {", ".join(sorted(un)[:12])}. Add them to seat_alias.json.')
             old=J(D+f'filed/{slug}.json') if os.path.exists(D+f'filed/{slug}.json') else {'rows':{}}
+            had={(s,x[0],x[1]):x[3] for s,L in old['rows'].items() for x in L if len(x)>3}     # figures already read stay with the same seat, name and party
+            for s_,L in out.items():
+                for x in L:
+                    if (s_,x[0],x[1]) in had: x.append(had[(s_,x[0],x[1])])
             a={(s,x[0],x[1]) for s,L in old['rows'].items() for x in L}; b={(s,x[0],x[1]) for s,L in out.items() for x in L}
             if out!=old['rows']: act.append(f'**{name}:** {len(b)} people have filed for {len(out)} seats ({len(b-a)} new, {len(a-b)} gone, statuses updated).'); save(D+f'filed/{slug}.json',dict(asof=TODAY,rows=out))
+LINK={}
+def sworn():
+    """Reads the affidavits of people who have filed, with the GX10's model. Saves a figure only if affidavit.py is sure. Big parties first. Stops after OYE_MINUTES."""
+    end=time.time()+60*int(os.environ.get('OYE_MINUTES','300')); tried=state.setdefault('tried',{}); good=no=0; port=eci.Portal(); T={}
+    big={k:i for i,k in enumerate(('BJP','INC','SP','BSP','AAP','SAD','TMC','NPP','UKD','RLD'))}
+    for key in sorted((k for k,u in LINK.items() if u),key=lambda k:(big.get(k[3],50),k)):
+        slug,i,n,pa=key; f=T.setdefault(slug,J(D+f'filed/{slug}.json')); x=next((x for x in f['rows'].get(i,[]) if x[0]==n and x[1]==pa),None); tag='|'.join(key)
+        if not x or len(x)>3 or x[2].lower() in('rejected','withdrawn') or tried.get(tag,0)>=2: continue
+        if time.time()>end: info.append('Affidavits: stopped at the time limit, the rest continue tomorrow.'); break
+        pdf=OUT+'/a.pdf'; os.makedirs(OUT,exist_ok=True)
+        try:
+            if not port.affidavit(LINK[key],pdf): continue
+            r=affidavit.read(pdf); tried[tag]=tried.get(tag,0)+1
+        except Exception as e: err.append(f'Affidavit of {n}: {type(e).__name__}: {str(e)[:120]}'); 
+        else:
+            if r['ok'] and strong(r.get('name') or '',n): x.append({k:v for k,v in dict(c=r['cases'],v=r['convicted']).items()   # not wealth: in trials the machine's totals did not match ADR's
+                    if v is not None}); good+=1; save(D+f'filed/{slug}.json',f)
+            else: no+=1
+        if len(err)>12: break
+    if good or no: act.append(f'**Affidavits read:** {good} added to the site, {no} not clear enough to use.')
 # ---------- 2. Who sits in Parliament and in Telangana's council today ----------
 def members():
     """Fetches the official lists, rebuilds the "my area" data and says who changed. build_here.py refuses to write if a seat does not match."""
@@ -104,7 +128,7 @@ def run(n,f):
     try: f()
     except Exception as e: err.append(f'{n} failed: {type(e).__name__}: {str(e)[:300]}')
 if __name__=='__main__':
-    run('ECI portal',filings); run('Members',members); run('ADR reports',reports)
+    run('ECI portal',filings); run('Affidavits',sworn); run('Members',members); run('ADR reports',reports)
     if '--skip-live' not in A: run('Live site',live)
     json.dump(state,open(STATE,'w'),ensure_ascii=False,indent=0); os.makedirs(OUT,exist_ok=True)
     R=[f'# Daily check, {TODAY}','']+(['## New today','']+[f'- {x}' for x in act]+[''] if act else ['Nothing new today.',''])+(['## Problems','']+[f'- {x}' for x in err]+[''] if err else [])+['## Checked','']+[f'- {x}' for x in info]

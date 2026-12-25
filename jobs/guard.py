@@ -8,7 +8,7 @@ def shape(p,o):
         return sum('n' in x for x in o['mp'].values())
     if '/here/telangana' in p: assert len(o['ac'])==119 and len({a[0] for a in o['ac']})==119; return 119+len(o['mlc'])
     if '/here/pc' in p: assert len(o)==543; return 543
-    if '/filed/' in p: assert all(len(r)==3 for L in o['rows'].values() for r in L); return sum(map(len,o['rows'].values()))
+    if '/filed/' in p: assert all(len(r)==3 or (len(r)==4 and set(r[3])<={'c','v'} and all(isinstance(z,int) and z>=0 for z in r[3].values()) and r[3]['c']<400) for L in o['rows'].values() for r in L); return sum(map(len,o['rows'].values()))
     if '/m/' in p: return len(o['seats'])
     return None
 for p in g('diff','--cached','--name-only').stdout.split():

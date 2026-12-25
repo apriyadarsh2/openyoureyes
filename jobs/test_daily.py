@@ -32,7 +32,7 @@ g=dict(pending_cases=3,convicted_cases=0,movable=[100],immovable=[50])
 ok('two equal reads that match the list are accepted',aff(g,g,3)['ok'] and aff(g,g,3)['assets']==150); ok('two reads that differ are refused',not aff(g,g|{'pending_cases':8},3)['ok']); ok('a total that does not match the list is refused',not aff(g,g,2)['ok']); ok('an unreadable figure is refused',not aff(g|{'pending_cases':None},g|{'pending_cases':None},3)['ok']); ok('no summary page, no figures',(lambda:(setattr(V,'ask',lambda *a:{}),not V.read('x')['ok'])[1])()); ok('assets are left out when the reads differ',aff(g,g|{'movable':[10]},3)['assets'] is None)
 # filings
 class P:
-    def __init__(s,rows,total,el): s.r,s.t,s.e=rows,total,el
+    def __init__(s,rows,total,el): s.r,s.t,s.e=rows,total,el; s.links={}
     def home(s): return s
     def elections(s): return s.e
     def all(s,k,c,n): return s.r,s.t
@@ -43,6 +43,13 @@ file(R,2); q=read('filed/punjab.json')['rows']; ok('filings are saved by seat',q
 file(R,2,{'1':'x'}); ok('no 2027 election, no action',not d.act)
 file(R+[('ATLANTIS','X Y Z','Independent','Applied','Punjab')],3); ok('an unknown seat in a filing is reported',any('ATLANTIS' in e for e in d.err))
 # the job may never touch cases, convictions or money
+# affidavits of people who filed
+d.OUT=T+'/out'; d.eci.Portal=type('A',(),{'affidavit':lambda s,u,p:True}); d.LINK.clear(); d.LINK[('punjab','dhuri','Bhagwant Mann','AAP')]='u'; reset()
+file(R,2); d.LINK[('punjab','dhuri','Bhagwant Mann','AAP')]='u'; d.eci.Portal=type('A',(),{'affidavit':lambda s,u,p:True})
+d.affidavit.read=lambda p:dict(ok=False,name='Bhagwant Mann'); reset(); d.sworn(); ok('an unclear affidavit adds nothing',len(read('filed/punjab.json')['rows']['dhuri'][0])==3)
+d.affidavit.read=lambda p:dict(ok=True,name='Some Body Else',cases=9,convicted=0,assets=1); reset(); d.sworn(); ok('an affidavit in another name adds nothing',len(read('filed/punjab.json')['rows']['dhuri'][0])==3)
+d.state['tried']={}; d.affidavit.read=lambda p:dict(ok=True,name='Bhagwant Mann',cases=2,convicted=0,assets=5); reset(); d.sworn(); ok('a clear affidavit is saved, and never its wealth',read('filed/punjab.json')['rows']['dhuri'][0][3]=={'c':2,'v':0})
+file(R,2); ok('figures already read are kept the next day',read('filed/punjab.json')['rows']['dhuri'][0][3]=={'c':2,'v':0})
 a=json.load(open(src+'/public/data/m/punjab.json'))['seats']; ok('MLA records are untouched',a==read('m/punjab.json')['seats'])
 import importlib; E=importlib.reload(eci)
 class Q(E.Portal):

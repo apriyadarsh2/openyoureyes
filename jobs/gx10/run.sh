@@ -11,12 +11,13 @@ echo "=== $(date)"
 for i in 1 2 3 4 5; do curl -s -m 8 -o /dev/null https://github.com && break; sleep 60; done
 if [ ! -d "$REPO/.git" ]; then git clone -q --depth 1 --filter=blob:none --sparse https://github.com/$R.git "$REPO" && G sparse-checkout set india-political-map/public/data india-political-map/data jobs; fi
 if ! { G fetch -q --depth 1 origin master && G reset -q --hard FETCH_HEAD && G clean -fdq; }; then say "OpenYourEyes: could not read the site's data from GitHub today. The live site is not affected."; exit 1; fi
+[ -f state.json ] || cp "$REPO/jobs/state.json" state.json
 S=$REPO/india-political-map; OUT=$B/out; rm -rf "$OUT"; cp -r "$B/sources" "$B/.sources.bak" 2>/dev/null
 back() { [ -d "$B/.sources.bak" ] && rm -rf "$B/sources" && mv "$B/.sources.bak" "$B/sources"; }
 python3 jobs/test_daily.py --site "$S" >log/test.txt 2>&1 || { tail -5 log/test.txt; back; say "OpenYourEyes: the daily job failed its own tests, so it did nothing. Details: $B/log/test.txt"; exit 1; }
-timeout 80m python3 jobs/daily.py --site "$S" --state "$REPO/jobs/state.json" --out "$OUT" || { back; say "OpenYourEyes: the daily job stopped early and published nothing. Details: $LOG"; exit 1; }
+timeout 7h python3 jobs/daily.py --site "$S" --state "$B/state.json" --out "$OUT" || { back; say "OpenYourEyes: the daily job stopped early and published nothing. Details: $LOG"; exit 1; }
 rm -rf "$B/.sources.bak"; G add -A
-if G diff --cached --name-only | grep -vE '^(india-political-map/public/data/(filed|here|m)/[a-z0-9-]+\.json|jobs/state\.json)$'; then G reset -q --hard; say "OpenYourEyes: the daily job tried to change a file that is not data, so it published nothing."; exit 1; fi
+if G diff --cached --name-only | grep -vE '^(india-political-map/public/data/(filed|here|m)/[a-z0-9-]+\.json)$'; then G reset -q --hard; say "OpenYourEyes: the daily job tried to change a file that is not data, so it published nothing."; exit 1; fi
 if ! python3 jobs/guard.py "$REPO"; then G reset -q --hard; say "OpenYourEyes: today's data failed the safety check, so nothing was published. Details: $LOG"; exit 1; fi
 DONE=""; DATA=$(G diff --cached --name-only -- india-political-map | wc -l)
 if [ "$DATA" -gt 0 ] && [ "${DRY:-0}" != 1 ]; then

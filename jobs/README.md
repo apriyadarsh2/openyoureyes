@@ -1,18 +1,22 @@
 # Daily job
 
-`daily.py` runs every morning at 7:10, India time, on the GX10. It reads the Election Commission's affidavit portal, the names parties have announced (Wikipedia), ADR's list of reports, and the live site.
+Runs on the GX10 every morning at 7:10, India time. It reads official sources, checks them, publishes to `master`, and then checks the live site. Nobody has to approve anything.
 
-- **It proposes, a person approves.** It saves a proposal and sends a Telegram message. It has no GitHub login, so it cannot publish.
-- **It never writes a criminal case, a conviction or an amount of money.** Affidavits are scanned PDFs, so those numbers need a person or an ADR report.
-- **It refuses bad reads.** If the portal's total does not match, if a page is empty, or if many names vanish at once, it changes nothing and says so.
-- **It stays quiet** when nothing is new, apart from one line on Mondays. It repeats waiting news every third day.
+**Sources:** the Election Commission's affidavit portal, Parliament's member lists, the Telangana government, and ADR's list of new reports. Never Wikipedia or news.
+
+**Brakes**
+- Its own tests must pass first (`test_daily.py`).
+- A short list, an empty page or many changes at once is refused.
+- Someone who replaces an MP never gets the old MP's record.
+- A case count from a scanned affidavit is used only if two readings agree, the list of cases adds up to the same number, and the name matches. Otherwise the site says "Not read yet". Wealth is never read by machine.
+- Only data files may change (`run.sh`), and they must keep their shape (`guard.py`).
+- If the live site does not show the update within about 13 minutes, the job undoes it and sends a Telegram message.
 
 | File | What it does |
 | --- | --- |
-| `daily.py`, `eci.py` | The checks |
-| `message.py` | The Telegram message |
-| `test_daily.py` | Tests, run before every check |
+| `daily.py`, `eci.py`, `build_here.py` | Read the sources and build the data |
+| `affidavit.py` | Reads a scanned affidavit with the GX10's own model |
+| `sworn.json` | Figures read from affidavits and checked against the page by eye |
 | `gx10/` | The runner and its timer |
-| `publish.sh` | On the Mac: turns the latest proposal into a pull request. `--check` tests it without pushing |
 
-Not automated: court results, promise status, and Parliament activity.
+Not automated: court results, promise status and Parliament activity.

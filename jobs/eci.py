@@ -2,7 +2,7 @@
 import re,html,time,urllib.request as U,urllib.parse as Q,http.cookiejar as K
 UA='OpenYourEyesBot/1.0 (public election records; checks once a day)'; H='https://affidavit.eci.gov.in'; PAUSE=1.2
 class Portal:
-    def __init__(s): s.o=U.build_opener(U.HTTPCookieProcessor(K.CookieJar())); s.o.addheaders=[('User-Agent',UA)]; s.t=''; s.n=0
+    def __init__(s): s.links={}; s.o=U.build_opener(U.HTTPCookieProcessor(K.CookieJar())); s.o.addheaders=[('User-Agent',UA)]; s.t=''; s.n=0
     def get(s,url,data=None):
         for i in range(3):
             try:
@@ -22,11 +22,24 @@ class Portal:
         d={'_token':s.tok,'electionType':election,'election':election,'states':state,'phase':'','constId':'','submitName':'','search':''}; t=s.get(H+'/CandidateCustomFilter',d)
         m=re.search(r'<span>\s*([\d,]+)\s*</span>\s*</p>\s*<h4>All</h4>',t); total=int(m.group(1).replace(',','')) if m else -1; out=[]; p=1
         while True:
-            c=cards(t)
+            c=cards(t); s.links.update(links(t))
             if any(x[4]!=name for x in c): return [],0
             out+=c; m=re.search(r'href="([^"]*[?&](?:amp;)?page=%d(?:&[^"]*)?)"'%(p+1),t)
             if not m or not c or p>1500: return out,total
             p+=1; u=html.unescape(m.group(1)).replace('http://','https://'); t=s.get(u if u.startswith('http') else H+u)
+    def affidavit(s,url,path):
+        """Saves the sworn PDF that the page's own Download button gives. False if none was submitted."""
+        t=s.get(url.replace('http://','https://')); m=re.search(r'data-affidavit-id="(\d+)"',t); u=m and re.search(r'id="pdfUrl%s"[^>]*value="([^"]+)"|value="([^"]+)"[^>]*id="pdfUrl%s"'%(m[1],m[1]),t)
+        if not u: return False
+        time.sleep(PAUSE); b=s.o.open(U.Request(H+'/affidavit-pdf-download/'+html.unescape(u[1] or u[2])),timeout=120).read(60_000_000)
+        if b[:4]!=b'%PDF': raise RuntimeError('ECI portal: the affidavit is not a PDF')
+        open(path,'wb').write(b); return True
+def links(t):
+    o={}
+    for b in re.split(r'<div class="details-name">',t)[1:]:
+        u=re.search(r'href="([^"]*/show-profile/[^"]*)"',b); c=cards('<div class="details-name">'+b)
+        if u and c: o[c[0][:3]]=html.unescape(u[1])
+    return o
 def cards(t):
     o=[]; f=lambda b,k:html.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>','',(re.search(k+r'\s*:\s*</strong>(.*?)</p>',b,re.S) or ['',''])[1]))).strip()
     for b in re.split(r'<div class="details-name">',t)[1:]:
