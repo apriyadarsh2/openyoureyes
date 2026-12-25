@@ -28,8 +28,8 @@ import affidavit as V
 V.render=lambda pdf,d_,dpi,a=None,b=None:{i:f'{dpi}-{i}' for i in range(1,7)}
 def aff(r1,r2,n):
     V.ask=lambda im,q,k=0:({'cases':im[0].endswith('-2'),'abstract':im[0].endswith('-5')} if q is V.KIND else r1 if q is V.Q1 else r2 if q is V.Q2 else {'cases':[{'fir':f'FIR {i}/2020','sections':'147'} for i in range(n)]}); return V.read('x')
-g=dict(pending_cases=3,convicted_cases=0,movable=[100],immovable=[50])
-ok('two equal reads that match the list are accepted',aff(g,g,3)['ok'] and aff(g,g,3)['assets']==150); ok('two reads that differ are refused',not aff(g,g|{'pending_cases':8},3)['ok']); ok('a total that does not match the list is refused',not aff(g,g,2)['ok']); ok('an unreadable figure is refused',not aff(g|{'pending_cases':None},g|{'pending_cases':None},3)['ok']); ok('no summary page, no figures',(lambda:(setattr(V,'ask',lambda *a:{}),not V.read('x')['ok'])[1])()); ok('assets are left out when the reads differ',aff(g,g|{'movable':[10]},3)['assets'] is None)
+g=dict(pending_text=3,convicted_text=0,movable=[100],immovable=[50])
+ok('two equal reads that match the list are accepted',aff(g,g,3)['ok'] and aff(g,g,3)['assets']==150); ok('two reads that differ are refused',not aff(g,g|{'pending_text':'8'},3)['ok']); ok('a total that does not match the list is refused',not aff(g,g,2)['ok']); ok('an unreadable figure is refused',not aff(g|{'pending_text':None},g|{'pending_text':None},3)['ok']); ok('no summary page, no figures',(lambda:(setattr(V,'ask',lambda *a:{}),not V.read('x')['ok'])[1])()); ok('assets are left out when the reads differ',aff(g,g|{'movable':[10]},3)['assets'] is None)
 # filings
 class P:
     def __init__(s,rows,total,el): s.r,s.t,s.e=rows,total,el; s.links={}
@@ -61,13 +61,19 @@ _,c,w=cmp_('',''); ok('no site, no name',c is None)
 Z.RD={'BR|A Good':dict(ok=True,c=2,v=0,year=2022,u='https://x/a.pdf',tries=[]),'BR|B Bad':dict(ok=False,tries=[dict(u='https://x/b.pdf',name='B Bad',why=['the two reads of pending cases differ: 1 and 0'])]),'BR|C Other':dict(ok=False,tries=[dict(u='https://x/c.pdf',name='D Else',why=['the name on the paper is D Else'])])}; Z.JB={'BR|E Wait'}; Z.HOLD=set()
 q={m['n']:m for m in Z.records('bihar',[dict(n=n,of='MLAs') for n in ('A Good','B Bad','C Other','E Wait','F None')]+[dict(n='G Nom',of='Nominated')])}
 ok('an accepted paper gives cases',q['A Good']['c']==2 and q['A Good']['u']); ok('an unclear paper gives no number',not 'c' in q['B Bad'] and q['B Bad']['u']); ok('a paper in another name is never linked',not {'c','u'}&set(q['C Other'])); ok('an unread paper says so','still reading' in q['E Wait']['np']); ok('nominated members are explained','Nominated' in q['G Nom']['np'])
+import guard as GU
+def held(**m):
+    o=json.load(open(src+'/public/data/here/states.json')); o['st']['bihar']['mlc'][0]={'n':'X','p':'','of':'MLAs','a':'','d':[],**m}
+    try: GU.shape('/here/states.json',o); return False
+    except AssertionError: return True
+ok('the guard accepts a count with its paper',not held(c=2,u='https://x/a.pdf')); ok('the guard stops a count without a paper',held(c=2) and held(c=2,u='')); ok('the guard stops a member with neither',held()); ok('the guard stops wealth',held(c=1,u='https://x',t=5))
 # the job may never touch cases, convictions or money
 # affidavits of people who filed
 d.OUT=T+'/out'; d.eci.Portal=type('A',(),{'affidavit':lambda s,u,p:True}); d.LINK.clear(); d.LINK[('punjab','dhuri','Bhagwant Mann','AAP')]='u'; reset()
 file(R,2); d.LINK[('punjab','dhuri','Bhagwant Mann','AAP')]='u'; d.eci.Portal=type('A',(),{'affidavit':lambda s,u,p:True})
-d.affidavit.read=lambda p:dict(ok=False,name='Bhagwant Mann'); reset(); d.sworn(); ok('an unclear affidavit adds nothing',len(read('filed/punjab.json')['rows']['dhuri'][0])==3)
-d.affidavit.read=lambda p:dict(ok=True,name='Some Body Else',cases=9,convicted=0,assets=1); reset(); d.sworn(); ok('an affidavit in another name adds nothing',len(read('filed/punjab.json')['rows']['dhuri'][0])==3)
-d.state['tried']={}; d.affidavit.read=lambda p:dict(ok=True,name='Bhagwant Mann',cases=2,convicted=0,assets=5); reset(); d.sworn(); ok('a clear affidavit is saved, and never its wealth',read('filed/punjab.json')['rows']['dhuri'][0][3]=={'c':2,'v':0})
+d.affidavit.read=lambda p,**k:dict(ok=False,name='Bhagwant Mann'); reset(); d.sworn(); ok('an unclear affidavit adds nothing',len(read('filed/punjab.json')['rows']['dhuri'][0])==3)
+d.affidavit.read=lambda p,**k:dict(ok=True,name='Some Body Else',cases=9,convicted=0,assets=1); reset(); d.sworn(); ok('an affidavit in another name adds nothing',len(read('filed/punjab.json')['rows']['dhuri'][0])==3)
+d.state['tried']={}; d.affidavit.read=lambda p,**k:dict(ok=True,name='Bhagwant Mann',cases=2,convicted=0,assets=5); reset(); d.sworn(); ok('a clear affidavit is saved, and never its wealth',read('filed/punjab.json')['rows']['dhuri'][0][3]=={'c':2,'v':0})
 file(R,2); ok('figures already read are kept the next day',read('filed/punjab.json')['rows']['dhuri'][0][3]=={'c':2,'v':0})
 a=json.load(open(src+'/public/data/m/punjab.json'))['seats']; ok('MLA records are untouched',a==read('m/punjab.json')['seats'])
 import importlib; E=importlib.reload(eci)
@@ -80,4 +86,34 @@ def raises(page):
 ok('a changed portal page is an error, not silence',raises('<html>under maintenance</html>'))
 good='<input name="_token" value="t"><select id="electionType"><option value="40-AC-GENERAL-3-70">Assembly 2027</option></select>'
 ok('a normal portal page is read',not raises(good) and (lambda q:(setattr(q,'page',good),q.home().elections())[1])(Q())=={'40-AC-GENERAL-3-70':'Assembly 2027'})
+import second as S2,mlc as M2
+yes=lambda p,c:{'row':True,'pending_text':p,'convicted_text':c}
+ok('a second model is believed only if it reads the same twice',S2.agree([(yes(3,0),yes(3,0))])==[(3,0),(3,0)] and S2.agree([(yes(3,0),yes(2,0))])==[(3,0),(2,0)])
+ok('a page without the summary row gives nothing',S2.agree([({'row':False,'pending_text':'NIL','convicted_text':'NIL'},{})]) is None and S2.agree([({},{})]) is None)
+ok('two pages that both claim the row give nothing',S2.agree([(yes(0,0),yes(0,0)),(yes(1,0),yes(1,0))]) is None)
+ok('a covered figure stays unread',S2.agree([(yes(None,0),yes(0,0))])==[(None,0),(0,0)] and S2.parse('not json')=={})
+S2.KEY='/nonexistent'
+def nokey():
+    try: S2.ask('x','y'); return False
+    except S2.Wait: return True
+ok('without a key the second model is skipped',nokey())
+ok('only unfinished papers are read again',M2.again({'ok':False,'tries':[{'why':['the two reads of pending cases differ: 1 and 2']}]}) and not M2.again({'ok':False,'tries':[{'s':1,'why':['the two reads of pending cases differ: 1 and 2']}]}) and M2.again({'ok':False,'tries':[{'why':'waiting: Groq answered 429'}]}) and not M2.again({'ok':True,'tries':[]}) and not M2.again({'ok':False,'tries':[{'why':['the name on the paper is X']}]}))
+import affidavit as AV
+AV=importlib.reload(AV)
+ok('the second model cannot erase a case the first one saw',not AV.settles([(3,0),(0,3)],[(0,0),(0,0)]) and not AV.settles([(1,0),(0,1)],[(0,0),(0,0)]))
+ok('the second model can break a tie or fill a gap',AV.settles([(3,0),(2,0)],[(3,0),(3,0)]) and AV.settles([(None,None),(None,None)],[(0,0),(0,0)]))
+def paper(first,second,q3,g=None):
+    n=[0]
+    def ask(im,q,k=500):
+        if q is AV.KIND: n[0]+=1; return {'cases':True} if n[0]==1 and q3 is not None else {'abstract':n[0]==2}
+        return dict(first) if q is AV.Q1 else dict(second) if q is AV.Q2 else (q3 or {})
+    AV.ask=ask; AV.render=lambda p,d,dpi,a=None,b=None:{i:str(i) for i in range(a or 1,(b or 2)+1)}
+    return AV.read('x',workers=1,second=g)
+z={'pending_text':'NIL','convicted_text':'शून्य'}; y={'pending_text':'2','convicted_text':'NIL'}
+ok('zero needs a page that declares none',not paper(z,z,None)['ok'] and paper(z,z,{'none_declared':True,'cases':[]})['ok'])
+ok('a count needs a list of the same length',paper(y,y,{'cases':[{'fir':'1/20'},{'fir':'2/20'}]})['ok'] and not paper(y,y,{'cases':[{'fir':'1/20'}]})['ok'])
+ok('words on the paper become the right number',[AV.said(x) for x in ('NIL','एक','1 (One)','4(Four)','Four Cases.','01','शून्य','कोई नहीं','लागू नहीं','3','-','Not Applicable','०','३')]==[0,1,1,4,4,1,0,0,0,3,0,0,0,3])
+ok('words not understood are never taken as zero',[AV.said(x) for x in (None,'','see annexure','3 (Four)','12770','शपथ',True)]==[None]*7)
+q={'none_declared':True,'cases':[]}
+ok('both models must agree before a figure is used',paper(z,z,q,lambda *a:[(0,0),(0,0)])['ok'] and not paper(z,z,q,lambda *a:[(1,0),(1,0)])['ok'] and not paper(z,z,q,lambda *a:None)['ok'])
 shutil.rmtree(T); print('\n%d failed'%len(BAD)); sys.exit(bool(BAD))

@@ -4,7 +4,7 @@ Reads official sources only: the ECI affidavit portal, Parliament's member lists
 Writes: data/filed/*.json, data/here/*.json, the state file and the report.
 It never writes a criminal case, a conviction or an amount of money. Those come from affidavits, through affidavit.py or pipeline/."""
 import json,re,os,sys,html,time,difflib,datetime,urllib.request as U,urllib.error
-sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import eci,affidavit
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import eci,affidavit,second
 H=os.path.dirname(os.path.abspath(__file__)); A=sys.argv; SITE=A[A.index('--site')+1] if '--site' in A else os.path.join(H,'..','india-political-map'); D=SITE+'/public/data/'; STATE=A[A.index('--state')+1] if '--state' in A else H+'/state.json'; OUT=A[A.index('--out')+1] if '--out' in A else H+'/out'
 ST={'punjab':('Punjab','S19'),'uttar-pradesh':('Uttar Pradesh','S24'),'uttarakhand':('Uttarakhand','S28'),'goa':('Goa','S05'),'manipur':('Manipur','S14')}
 LIVE='https://openyoureyes.in'; TODAY=datetime.date.today().isoformat(); J=lambda p:json.load(open(p,encoding='utf8'))
@@ -77,7 +77,9 @@ def sworn():
         pdf=OUT+'/a.pdf'; os.makedirs(OUT,exist_ok=True)
         try:
             if not port.affidavit(LINK[key],pdf): continue
-            r=affidavit.read(pdf); tried[tag]=tried.get(tag,0)+1
+            try: r=affidavit.read(pdf,second=second.read)          # both models must agree
+            except second.Wait: break                              # the second model has no allowance left today: go on tomorrow
+            tried[tag]=tried.get(tag,0)+1
         except Exception as e: err.append(f'Affidavit of {n}: {type(e).__name__}: {str(e)[:120]}'); 
         else:
             if r['ok'] and strong(r.get('name') or '',n): x.append({k:v for k,v in dict(c=r['cases'],v=r['convicted']).items()   # not wealth: in trials the machine's totals did not match ADR's

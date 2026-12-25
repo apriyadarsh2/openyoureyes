@@ -98,7 +98,7 @@ def records(s,L):
     K={'andhra-pradesh':'AP','bihar':'BR','uttar-pradesh':'UP','karnataka':'KA','maharashtra':'MH'}.get(s)
     for m in L:
         k=f"{K}|{m['n']}"; r=RD.get(k); [m.pop(x,None) for x in ('c','v','y','u','np')]; t=[x for x in (r or {}).get('tries',[]) if x.get('name') and 'name on the paper' not in str(x.get('why'))]
-        if r and r.get('ok') and not k in HOLD: m.update(c=r['c'],u=r['u'],**({'v':r['v']} if r.get('v') else {}),**({'y':r['year']} if r.get('year') and 2017<=r['year']<=datetime.date.today().year else {}))
+        if r and r.get('ok') and not k in HOLD: m.update(c=r['c'],u=r['u'],**({'v':r['v']} if r.get('v') else {}),**({'w':r['w']} if r.get('w') and r.get('v') else {}),**({'y':r['year']} if r.get('year') and 2017<=r['year']<=datetime.date.today().year else {}))
         elif r and t: m.update(np='The scan is not clear enough for us to read the case count safely.',u=t[-1]['u'])
         elif r: m['np']='We could not match a sworn paper to this member with certainty.'
         elif k in JB: m['np']='We have the sworn paper and are still reading it.'
