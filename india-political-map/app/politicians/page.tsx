@@ -1,21 +1,17 @@
-"use client";
-
-import PoliticianBrowser from "@/src/components/politicians/PoliticianBrowser";
-
-export default function PoliticiansPage() {
+import type { Metadata } from "next";
+import PeopleTable from "@/components/PeopleTable";
+import { Head, Src } from "@/components/ui";
+import { people } from "@/lib/data";
+import { num } from "@/lib/fmt";
+export const metadata: Metadata = { title: "Members of the Lok Sabha since 2009" };
+export default function Page() {
   return (
-    <main className="mx-auto max-w-7xl px-6 py-10">
-      <div className="mb-10">
-        <h1 className="text-3xl sm:text-4xl font-bold text-politic-text tracking-tight">
-          Is Your <span className="text-politic-accent">neta</span> Working for You?
-        </h1>
-
-        <p className="mt-3 text-politic-muted text-base sm:text-lg max-w-2xl leading-relaxed">
-          Explore every politician's complete track record from 1947 to today.
-        </p>
+    <>
+      <Head t="Members of Parliament"><p className="lead">{num(people.length)} people elected to the Lok Sabha in 2009, 2014, 2019 or 2024, with what each one declared under oath.</p></Head>
+      <div className="w" style={{ paddingBottom: 80 }}>
+        <PeopleTable />
+        <Src>ADR reports on Lok Sabha winners 2009 to 2024 and the candidate affidavit dataset for 2004 to 2019. A declared case is not a conviction. The same person can appear twice if their name was written very differently in two elections.</Src>
       </div>
-
-      <PoliticianBrowser />
-    </main>
+    </>
   );
 }

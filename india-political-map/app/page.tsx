@@ -1,238 +1,111 @@
-
-"use client";
-
-import { useState, useMemo } from "react";
-import IndiaMap from "@/src/components/map/IndiaMap";
-import TimelineSlider from "@/src/components/map/TimelineSlider";
-import InfoPanel from "@/src/components/map/InfoPanel";
-import PartyLegend from "@/src/components/map/PartyLegend";
-import SnapshotPanel from "@/src/components/kpi/SnapshotPanel";
-
-import { getDataForYear } from "@/src/hooks/usePoliticalData";
-import { getSnapshotForYear } from "@/src/hooks/useSnapshotData";
-import { PARTY_COLORS } from "@/data/partyColors";
-
-interface StatBarProps {
-  label: string;
-  value: number;
-  max: number;
-  unit: string;
-  color?: string;
-}
-
-function StatBar({ label, value, max, unit, color }: StatBarProps) {
-  const pct = Math.min(100, Math.max(0, (value / max) * 100));
-  return (
-    <div className="mb-1.5">
-      <div className="flex justify-between items-end mb-0.5">
-        <span className="text-[9px] font-bold text-politic-muted uppercase tracking-wide">{label}</span>
-        <span className="text-[11px] font-black text-politic-text">
-          {typeof value === "number" ? value.toFixed(1) : value}
-          <span className="text-politic-muted text-[9px] ml-0.5">{unit}</span>
-        </span>
-      </div>
-      {/* ProgressBar track uses inner color for depth */}
-      <div className="h-1 bg-politic-inner rounded-full overflow-hidden border border-politic-border">
-        <div
-          className="h-full rounded-full transition-all duration-500"
-          style={{ width: `${pct}%`, background: color || "#4F46E5" }}
-        />
-      </div>
-    </div>
-  );
-}
-
-function StateDetailsCard({ selectedState, stateInfo, stateStats, onClose }: any) {
-  if (!selectedState || !stateInfo) return null;
-  return (
-    <>
-      <div className="flex items-center justify-between mb-2">
-        <span className="text-[9px] font-bold text-politic-muted uppercase tracking-widest">
-          State Details
-        </span>
-        <button
-          onClick={onClose}
-          className="w-5 h-5 bg-politic-inner border border-politic-border rounded-full text-politic-muted hover:text-politic-text hover:bg-white/5 flex items-center justify-center text-[10px] font-bold transition-colors"
-        >
-          ✕
-        </button>
-      </div>
-
-      <div className="text-lg font-black text-politic-text mb-2 leading-tight">
-        {selectedState}
-      </div>
-
-      {stateInfo.party === "UNKNOWN" ? (
-        <div className="text-xs text-politic-muted py-1.5 bg-politic-inner px-3 rounded-lg border border-politic-border">
-          This state did not exist at this time.
-        </div>
-      ) : (
-        <div className="flex items-center gap-2 mb-3">
-          <span
-            className="px-2 py-0.5 rounded text-white text-[10px] font-bold shadow-sm"
-            style={{ background: PARTY_COLORS[stateInfo.party] || "#999" }}
-          >
-            {stateInfo.party}
-          </span>
-          <span className="text-[10px] font-bold text-politic-muted truncate">
-            {stateInfo.cm && stateInfo.cm !== "State not yet formed" ? stateInfo.cm : ""}
-          </span>
-        </div>
-      )}
-
-      {stateStats && (
-        <div className="mt-2 pt-2 border-t border-politic-border">
-          <div className="grid grid-cols-2 gap-x-3 gap-y-1">
-            <StatBar label="Literacy" value={stateStats.literacyRate} max={100} unit="%" color="#3B82F6" />
-            <StatBar label="Urban" value={stateStats.urbanization} max={100} unit="%" color="#F59E0B" />
-            <StatBar label="Health" value={stateStats.healthIndex * 100} max={100} unit="" color="#14B8A6" />
-            <StatBar label="GDP/Cap" value={stateStats.gdpPerCapita} max={400} unit="k" color="#22C55E" />
-          </div>
-          <div className="mt-1.5">
-            <StatBar label="Crime Rate" value={stateStats.crimeRate} max={700} unit="/lakh" color="#EF4444" />
-          </div>
-        </div>
-      )}
-    </>
-  );
-}
+import Charges from "@/components/Charges";
+import EyeHero from "@/components/EyeHero";
+import Film from "@/components/Film";
+import NextStates from "@/components/NextStates";
+import PartyBars from "@/components/PartyBars";
+import Promises from "@/components/Promises";
+import SeatPicker from "@/components/SeatPicker";
+import Tally from "@/components/Tally";
+import { Chip, Src } from "@/components/ui";
+import { colour, money } from "@/lib/data";
+import { cr } from "@/lib/fmt";
+import { chargeList, chargeSets, marks, partyHouses } from "@/lib/props";
+import { CAND24, accused, convicted, promises } from "@/lib/record";
 
 export default function Home() {
-  const [year, setYear] = useState(2024);
-  const [selectedState, setSelectedState] = useState<string | null>(null);
-
-  const data = getDataForYear(year);
-  const snapshotData = getSnapshotForYear(year);
-
-  const stateInfo = selectedState ? data.states[selectedState] : null;
-  const stateStats = selectedState ? data.stateStats[selectedState] : null;
-
-  const topParties = useMemo(() => {
-    const counts: Record<string, number> = {};
-    if (data?.states) {
-      Object.values(data.states).forEach((state: any) => {
-        if (state.party && state.party !== "UNKNOWN" && state.party !== "State not yet formed") {
-          counts[state.party] = (counts[state.party] || 0) + 1;
-        }
-      });
-    }
-    return Object.entries(counts)
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 4);
-  }, [data]);
-
-  const centerGovt = snapshotData?.snapshot?.ruling_party?.party || "NDA";
-
+  const n = (s: string[]) => promises.filter((p) => s.includes(p.st)).length, kept = n(["kept"]), broken = n(["broken"]), rest = promises.length - kept - broken;
+  const pick = ["Piped water to every household by 2024", "₹2,500 a month for women", "Electricity for every household in five years", "A $5 trillion economy by 2025", "A legal right to 100 days of paid work", "Remove Article 370"];
+  const lead = pick.map((t) => promises.find((p) => p.t === t)!);
+  const cleared = convicted.filter((c) => c.k === "cleared" || c.k === "stayed").length, bonds = money.bondsParty, riot = accused.mpsT[4] as unknown as Record<string, number>;
   return (
-    <main className="h-[calc(100vh-64px)] w-full bg-politic-base text-politic-text flex flex-col relative overflow-x-hidden overflow-y-auto xl:overflow-hidden">
-      <div className="max-w-[1600px] w-full mx-auto flex flex-col xl:grid xl:grid-cols-12 gap-4 xl:h-full p-4 pb-6 xl:pb-4 relative">
-        
-        {/* 1. MAP AREA */}
-        <div className="order-1 xl:order-none xl:col-span-6 flex flex-col items-center justify-center w-full h-[55vh] min-h-[400px] xl:h-full relative z-0">
-          
-          <div 
-            className={`w-full flex-1 flex items-center justify-center transition-transform duration-700 ease-in-out ${
-              selectedState ? "xl:-translate-x-12 translate-x-0" : "translate-x-0"
-            } scale-125 xl:scale-100 -mt-2 xl:mt-0 origin-center`}
-          >
-            <IndiaMap
-              yearData={data}
-              selectedState={selectedState}
-              onStateSelect={setSelectedState}
-            />
+    <>
+      <EyeHero><h1>We voted blind.</h1><p>See what every candidate swore about themselves, before you vote again.</p><a className="btn" href="/compare/">Check my candidates</a></EyeHero>
+
+      <section className="sec">
+        <h2 className="shout" style={{ maxWidth: "none" }}>251 of your 543 MPs stood accused of crimes.</h2>
+        <p className="lead">Every scratch on this wall is one person elected to the Lok Sabha in 2024. Touch one to see who it is. Accused does not mean guilty: 27 seats went to someone who declared a conviction. Most of those were small fines, often for protests. Seven people had been given prison terms.</p>
+        <Tally marks={marks} totals={[543, 251, 170, 27]} />
+        <Src>ADR, winning candidates, Lok Sabha 2024, from their own sworn affidavits. Two seats were won by the same person.</Src>
+      </section>
+
+      <section className="sec black">
+        <h2 className="shout">Five states vote next.</h2>
+        <p className="lead">Look at who you have now, and who is asking to replace them.</p>
+        <NextStates />
+        <p style={{ marginTop: 32 }}><a className="btn" href="/next/">Find my assembly seat</a></p>
+        <Src>ADR, sitting MLAs, December 2026. Elections are expected in February and March 2027. Dates are not announced yet.</Src>
+      </section>
+
+      <section className="sec red-sec">
+        <h2 className="shout">The accused win more often.</h2>
+        <div className="odds">
+          <div><b>15.3%</b><span>chance of winning with criminal cases</span></div>
+          <div className="lo"><b>4.4%</b><span>chance of winning with none</span></div>
+        </div>
+        <p className="lead">Of {CAND24.n.toLocaleString("en-IN")} candidates checked in 2024, {CAND24.c.toLocaleString("en-IN")} declared criminal cases. Parties gave them tickets. We gave them seats.</p>
+        <Src>ADR, Lok Sabha 2024, candidates and winners reports. Big parties field more accused candidates and also win more seats, which is part of the gap.</Src>
+      </section>
+
+      <section className="sec">
+        <h2 className="shout">Which parties send them?</h2>
+        <p className="lead">Black is accused. Red is accused of something serious, such as murder, rape, kidnapping or corruption.</p>
+        <PartyBars houses={partyHouses} />
+        <p style={{ marginTop: 32 }}><a className="btn" href="/accused/">See it by seat, MP, MLA and MLC</a></p>
+      </section>
+
+      <section className="sec black">
+        <h2 className="shout">What are they accused of?</h2>
+        <p className="lead">{riot.riot} MPs face rioting charges. {riot.att} face attempt to murder. {riot.corr} face charges under the corruption law.</p>
+        <Charges offences={chargeList} sets={chargeSets} />
+        <Src>Our count of people with at least one such charge, from the cases listed in ADR’s 2024 annexures. For MPs, our totals for murder, attempt to murder, crimes against women, kidnapping and hate speech match the ones ADR printed. <a href="/accused/#sections">Which sections of law we counted</a>.</Src>
+      </section>
+
+      <section className="sec">
+        <h2 className="shout">Promises.</h2>
+        <p className="score"><span><b>{promises.length}</b> we checked</span><span><b>{kept}</b> kept</span><span className="red"><b>{broken}</b> broken</span><span><b>{rest}</b> late, partial or unproven</span></p>
+        <Promises rows={lead} />
+        <p style={{ marginTop: 32 }}><a className="btn" href="/promises/">All {promises.length} promises, with proof</a></p>
+      </section>
+
+      <section className="sec black">
+        <span className="huge">₹12,769 crore</span>
+        <div className="split" style={{ marginTop: 28 }}>
+          <div>
+            <h2>in secret donations</h2>
+            <p className="lead">Electoral bonds hid who was paying the parties. The Supreme Court struck them down in 2024, and the names came out.</p>
+            <p style={{ marginTop: 28 }}><a className="btn" href="/money/">Who paid, and who cashed in</a></p>
           </div>
-
-          {/* MOBILE MINI LEGEND (Top 4 + Center Govt) */}
-          <div className="absolute bottom-0 left-2 right-2 xl:hidden flex gap-2 pointer-events-none z-10">
-            <div className="bg-politic-card/95 backdrop-blur-md border border-politic-border rounded-xl p-2 flex flex-col justify-center pointer-events-auto shadow-lg shrink-0 min-w-[80px]">
-              <span className="text-[8px] font-bold text-politic-muted uppercase tracking-wider mb-0.5">Center</span>
-              <div className="flex items-center gap-1.5">
-                <span 
-                  className="w-2.5 h-2.5 rounded-full" 
-                  style={{ background: PARTY_COLORS[centerGovt] || "#4F46E5" }} 
-                />
-                <span className="text-[11px] font-black text-politic-text truncate">
-                  {centerGovt}
-                </span>
-              </div>
-            </div>
-
-            <div className="flex-1 bg-politic-card/95 backdrop-blur-md border border-politic-border rounded-xl p-2 flex flex-wrap items-center justify-evenly pointer-events-auto shadow-lg gap-2">
-              {topParties.map(([party, count]) => (
-                <div key={party} className="flex items-center gap-1">
-                  <span className="w-2.5 h-2.5 rounded-full" style={{ background: PARTY_COLORS[party] || "#999" }} />
-                  <span className="text-[10px] font-bold text-politic-text">{party}</span>
-                  <span className="text-[9px] text-politic-muted">({count})</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* DESKTOP STATE POPUP */}
-          <div
-            className={`hidden xl:block absolute top-[48%] right-4 w-64 max-h-[350px] overflow-y-auto bg-politic-card/95 backdrop-blur-xl border border-politic-border rounded-2xl p-4 shadow-2xl z-50 [&::-webkit-scrollbar]:hidden transition-all duration-500 ease-out ${
-              selectedState && stateInfo
-                ? "opacity-100 translate-x-0 pointer-events-auto"
-                : "opacity-0 translate-x-8 pointer-events-none"
-            }`}
-          >
-            <StateDetailsCard 
-              selectedState={selectedState} 
-              stateInfo={stateInfo} 
-              stateStats={stateStats} 
-              onClose={() => setSelectedState(null)} 
-            />
+          <div>
+            <ul className="bonds" style={{ marginTop: 0 }}>{bonds.slice(0, 7).map(([k, , v]) => <li key={k}><Chip k={k} /><i style={{ width: `${(v / bonds[0][2]) * 100}%`, background: colour(k) }} /><b>{cr(v)}</b></li>)}</ul>
+            <Src>ADR table of bonds cashed, April 2019 to January 2024, from Election Commission data.</Src>
           </div>
         </div>
+      </section>
 
-        {/* 2. TIMELINE SLIDER */}
-        <div className="order-2 xl:order-none xl:absolute xl:bottom-2 xl:left-0 xl:w-full xl:px-4 z-40 mt-2 xl:mt-0 pointer-events-none">
-          <div className="max-w-[1600px] mx-auto">
-            {/* Replaced invalid bg-politic-panel with bg-politic-card and fixed borders */}
-            <div className="w-full pointer-events-auto bg-politic-card border border-politic-border rounded-2xl shadow-lg px-4 py-3 xl:px-6 xl:py-4 text-politic-text">
-              <TimelineSlider year={year} setYear={setYear} />
-            </div>
-          </div>
+      <section className="sec split">
+        <div><span className="huge red">+43%</span><h2>richer in five years</h2></div>
+        <div>
+          <p className="lead" style={{ marginTop: 0 }}>324 MPs stood again in 2024. On average each declared ₹21.6 crore in 2019 and ₹30.9 crore in 2024.</p>
+          <p style={{ marginTop: 28 }}><a className="btn" href="/politicians/">Look up any MP</a></p>
+          <Src>ADR, Lok Sabha 2024, asset comparison of re-contesting MPs. As declared, not adjusted for inflation.</Src>
         </div>
+      </section>
 
-        {/* 3. MOBILE STATE CARD */}
-        <div 
-          className={`order-3 xl:hidden w-full transition-all duration-500 ease-in-out transform origin-top overflow-hidden bg-politic-card rounded-2xl shadow-xl ${
-            selectedState && stateInfo 
-              ? "max-h-[600px] opacity-100 translate-y-0 mt-3 border border-politic-border" 
-              : "max-h-0 opacity-0 -translate-y-4 mt-0 border-transparent"
-          }`}
-        >
-          <div className={`${selectedState && stateInfo ? "p-4" : "p-0 h-0"}`}>
-            <StateDetailsCard 
-              selectedState={selectedState} 
-              stateInfo={stateInfo} 
-              stateStats={stateStats} 
-              onClose={() => setSelectedState(null)} 
-            />
-          </div>
+      <section className="sec black split">
+        <div>
+          <h2 className="shout">Accused is not convicted.</h2>
+          <p className="lead">This record is only worth something if it is fair. We checked {convicted.length} MPs and MLAs who lost a seat after a conviction since 2013. For {cleared} of them, a court later cleared them or paused the conviction.</p>
+          <p style={{ marginTop: 28 }}><a className="btn" href="/accused/#convicted">See all {convicted.length}, and what happened next</a></p>
         </div>
+        <ul className="fate" aria-hidden>{[...convicted].sort((a, b) => +(b.k === "cleared" || b.k === "stayed") - +(a.k === "cleared" || a.k === "stayed")).map((c) => <li key={c.n} className={c.k === "cleared" || c.k === "stayed" ? "off" : ""}>{c.n}</li>)}</ul>
+      </section>
 
-        {/* RIGHT SIDEBAR ITEMS */}
-        <div className="contents xl:flex xl:flex-col xl:col-span-3 xl:mt-20 gap-3 xl:h-full xl:pb-20 xl:overflow-y-auto [&::-webkit-scrollbar]:hidden">
-          
-          {/* 4. INFO PANEL */}
-          <div className="order-4 xl:order-none w-full mt-4 xl:mt-0">
-            <InfoPanel data={data} selectedState={null} />
-          </div>
+      <section className="sec red-sec ask">
+        <h2 className="shout">Before you vote again, look.</h2>
+        <SeatPicker label="Your constituency" />
+      </section>
 
-          {/* Party Legend */}
-          <div className="hidden xl:block xl:order-none w-full">
-            <PartyLegend yearData={data} />
-          </div>
-        </div>
-
-        {/* 5. SNAPSHOT PANEL */}
-        <div className="order-5 xl:order-none xl:col-span-3 xl:col-start-1 xl:row-start-1 h-auto xl:h-full pt-2 xl:pt-0 xl:mt-20 w-full">
-          <SnapshotPanel year={year} data={snapshotData?.snapshot} mapData={data} />
-        </div>
-
-      </div>
-    </main>
+      <Film />
+    </>
   );
 }

@@ -1,0 +1,29 @@
+"use client";
+import { useEffect, useMemo, useState } from "react";
+export type Seat = [number, string, string, string, string];
+let cache: Promise<Seat[]> | null = null;
+export const loadSeats = () => (cache ??= fetch("/data/seatlist.json").then((r) => r.json()));
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z ]/g, "");
+/** Find your seat by typing it, or by choosing the state first. */
+export default function SeatPicker({ go, label = "Where do you vote?" }: { go?: (id: number) => void; label?: string }) {
+  const [seats, setSeats] = useState<Seat[]>([]), [q, setQ] = useState(""), [st, setSt] = useState(""), [on, setOn] = useState(-1);
+  useEffect(() => { loadSeats().then(setSeats); }, []);
+  const to = (id: number) => { setQ(""); if (go) go(id); else location.href = `/compare/?seat=${id}`; };
+  const states = useMemo(() => [...new Set(seats.map((s) => s[2]))], [seats]);
+  const res = useMemo(() => { const k = norm(q).trim(); return k.length < 2 ? [] : seats.filter((s) => norm(s[1]).includes(k) || norm(s[2]).startsWith(k)).sort((a, b) => +!norm(a[1]).startsWith(k) - +!norm(b[1]).startsWith(k)).slice(0, 7); }, [q, seats]);
+  return (
+    <div className="pick">
+      <label htmlFor="seat-q">{label}</label>
+      <div className="pick-in">
+        <input id="seat-q" role="combobox" aria-expanded={res.length > 0} aria-controls="seat-l" autoComplete="off" placeholder="Type your constituency" value={q} onChange={(e) => { setQ(e.target.value); setOn(-1); }}
+          onKeyDown={(e) => { if (e.key === "ArrowDown") { e.preventDefault(); setOn((o) => Math.min(res.length - 1, o + 1)); } if (e.key === "ArrowUp") { e.preventDefault(); setOn((o) => Math.max(0, o - 1)); } if (e.key === "Enter" && res.length) to(res[Math.max(0, on)][0]); if (e.key === "Escape") setQ(""); }} />
+        {res.length > 0 && <ul id="seat-l" role="listbox">{res.map((s, i) => <li key={s[0]} role="option" aria-selected={i === on}><button onClick={() => to(s[0])}>{s[1]}<span>{s[2]}</span></button></li>)}</ul>}
+        {q.length > 2 && seats.length > 0 && !res.length && <p className="none">No constituency matches “{q}”. Choose your state instead.</p>}
+      </div>
+      <div className="pick-or">
+        <select aria-label="State" value={st} onChange={(e) => setSt(e.target.value)}><option value="">or choose a state</option>{states.map((s) => <option key={s}>{s}</option>)}</select>
+        {st && <select aria-label="Constituency" value="" onChange={(e) => to(+e.target.value)}><option value="">then a constituency</option>{seats.filter((s) => s[2] === st).map((s) => <option key={s[0]} value={s[0]}>{s[1]}</option>)}</select>}
+      </div>
+    </div>
+  );
+}

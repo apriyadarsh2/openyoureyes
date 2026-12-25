@@ -1,0 +1,57 @@
+import type { Metadata } from "next";
+import { Head } from "@/components/ui";
+export const metadata: Metadata = { title: "Sources, method and gaps" };
+const S: [string, string, string, string][] = [
+  ["Seats, votes and margins, 1951 to 2004", "Election Commission of India statistical reports, fourteen volumes", "https://www.eci.gov.in", "Candidate votes add up to the printed valid votes in every seat of the ten volumes that print both."],
+  ["Turnout, 1951 to 2024", "ECI Atlas 2024", "https://www.eci.gov.in/EBooks/atlas-2024/files/basic-html/page90.html", ""],
+  ["Party totals, 1991", "Wikipedia, 1991 Indian general election", "https://en.wikipedia.org/wiki/1991_Indian_general_election", "Used because the folder only holds the 1992 Punjab poll."],
+  ["Winners, cases and assets, 2009 to 2024", "ADR reports on Lok Sabha winners, and candidate affidavit data for 2004 to 2019", "https://adrindia.org", "Counts of MPs with cases, serious cases and assets above ₹1 crore match ADR's printed totals for 2014, 2019 and 2024."],
+  ["All 2024 candidates and every declared case", "ADR, Lok Sabha 2024, Annexures 1 and 2 (2,330 pages)", "https://adrindia.org", "8,337 candidates, 1,643 with cases and 98 with convictions, the same as ADR printed. For MPs, murder, attempt to murder, crimes against women, kidnapping and hate speech all match ADR’s lists."],
+  ["Candidates in 2009, 2014 and 2019", "Affidavit file for 2004 to 2019, and ADR Annexure II for 2019", "https://adrindia.org", "All 543 winners matched by party or declared assets, because namesakes often stand in the same seat."],
+  ["All 4,084 sitting MLAs", "ADR, sitting MLAs, December 2026, and winners reports for the five states voting next, 2022", "https://adrindia.org/content/Analysis-of-Sitting-MLAs-from-28-State-Assemblies-and-3-Union-Territories-of-India-2026", "All 31 state totals match ADR. All 50 MLAs on its murder list and 227 on its attempt to murder list were joined by seat, name and case count."],
+  ["Candidates announced for 2027", "Wikipedia for Punjab and Uttar Pradesh, Amar Ujala for Uttarakhand", "/next/", "Read on 25 December 2026. Party lists only. Seven of 86 BSP names in Uttar Pradesh could not be read."],
+  ["MLCs", "ADR, Uttar Pradesh council, July 2022, as reprinted by ADR", "https://adrindia.org/content/32-mlcs-have-criminal-cases-adr", "Totals only."],
+  ["Convictions and lost seats", "News reports linked beside each name", "/accused/#convicted", "Later court results were searched for each name. 18 of 28 are shown."],
+  ["Promises", "Manifestos in the project folder, and official replies", "/promises/", "Each one links to its source."],
+  ["Attendance and questions", "ADR, performance of MPs in the 16th and 17th Lok Sabha", "https://adrindia.org", "511 of 559 and 458 of 518 members were matched by name."],
+  ["Rajya Sabha", "ADR, sitting Rajya Sabha MPs, March 2026", "https://adrindia.org", "Matches ADR's totals of 73 with cases and 36 serious."],
+  ["Party income and spending", "ADR analyses of audited accounts, 2015-16 to 2024-25", "https://adrindia.org", "Party figures add up to the printed income total in all ten years."],
+  ["Electoral bonds, by party", "ADR table of bonds encashed", "https://www.adrindia.org/sites/default/files/Part_1_Party-wise_EBs_Encashed.pdf", "Adds up to 20,421 bonds and ₹12,769.09 crore."],
+  ["Electoral bonds, by buyer", "ADR table of donors", "https://www.adrindia.org/sites/default/files/Part_3_Donor-wise_EBs_details_Final.pdf", "Top 25 buyers."],
+  ["State debt and spending", "Reserve Bank of India, State Finances, Statements 19, 20, 26 and 27", "https://www.rbi.org.in", ""],
+  ["State income", "State GDP workbooks dated 15 April 2026", "https://www.mospi.gov.in", ""],
+  ["Crime, 2001 to 2012", "National Crime Records Bureau district tables", "https://ncrb.gov.in", "District figures add up to the state totals."],
+  ["Right to information", "Central Information Commission, Annual Report 2023-24", "https://cic.gov.in", ""],
+  ["Rural housing", "Ministry of Rural Development, PMAY-G", "https://pmayg.nic.in", "States add up to the printed target of 4,14,53,959."],
+  ["MPLADS limits", "Ministry of Statistics, MPLADS allocation list", "https://www.mplads.gov.in", "543 rows add up to ₹8,248.40 crore."],
+  ["Map", "DataMeet constituency boundaries, CC0", "https://github.com/datameet/maps", "Older state borders are drawn from today’s constituency shapes, so they are close, not exact."],
+];
+const G = [
+  "Winner names for the main 1991 election are missing, and so are by-elections.",
+  "The affidavit file for 2009 covers 520 of 543 winners. Headline figures for that year use ADR's printed totals.",
+  "ADR could not analyse five winners: Jamshedpur in 2014, and Akbarpur, Sasaram, Virudhunagar and Vellore in 2019.",
+  "Seats redrawn in Assam and Jammu and Kashmir before 2024 are shown on the nearest seat from the 2019 map.",
+  "Seats before 2009 are matched by name. Where no name matches, the map shows the leading party of the state at that time, in a darker shade.",
+  "Votes for each candidate are not loaded for 2009 to 2024, so the comparison page cannot show them.",
+  "Records for each MLC are not loaded.",
+  "No candidate for 2027 has sworn an affidavit yet. The record shown is from their last election.",
+  "Outside the five states that vote next, ADR names MLAs only for murder, attempt to murder and rape charges.",
+  "People are linked across elections by name, seat and ADR's lists of re-elected MPs. A few may still show as two people.",
+  "District crime data stops at 2012.",
+  "Findings inside CAG reports, state assembly results and chief ministers are not covered yet.",
+];
+export default function Page() {
+  return (
+    <>
+      <Head t="Sources and gaps"><p className="lead">Where every number comes from, how it was checked, and what is still missing.</p></Head>
+      <div className="w" style={{ paddingBottom: 72 }}><div className="tw" style={{ marginTop: 0 }}><table><thead><tr><th>Data</th><th>Document</th><th>Check</th></tr></thead><tbody>{S.map(([a, b, u, c]) => <tr key={a}><td>{a}</td><td><a href={u}>{b}</a></td><td className="small">{c || <span className="soft">Copied as printed</span>}</td></tr>)}</tbody></table></div></div>
+      <section className="sec split"><h2>What is missing</h2><ul>{G.map((g) => <li key={g} style={{ padding: "14px 0", borderBottom: "1px solid var(--line)" }}>{g}</li>)}</ul></section>
+      <section className="sec split"><h2>How to read it</h2><div style={{ display: "grid", gap: 18 }}>
+        <p><b>Declared cases</b> are those a candidate listed in their own sworn affidavit. They are accusations before a court. Nobody here is called a criminal.</p>
+        <p><b>Serious cases</b> follow ADR&rsquo;s definition, which covers offences with a maximum sentence of five years or more, non-bailable offences, and crimes such as murder, rape, assault and kidnapping.</p>
+        <p><b>Declared assets</b> usually include the spouse and dependants. They are in the rupees of that year.</p>
+        <p><b>No scores.</b> Lists are sorted by plain counts, such as declared cases. The site does not rate or recommend any person or party.</p></div></section>
+      <section className="sec split" id="corrections"><h2>Report a mistake</h2><div><p className="lead" style={{ marginTop: 0 }}>If a number about you, or anyone, is wrong, open an issue with the page address and the document that shows the right figure. The request stays public, so anyone can follow it.</p><p style={{ marginTop: 24 }}><a className="btn" href="https://github.com/apriyadarsh2/openyoureyes/issues/new">Open a correction request</a></p></div></section>
+    </>
+  );
+}

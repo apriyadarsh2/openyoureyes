@@ -1,0 +1,87 @@
+"use client";
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { MlaState } from "@/lib/mla";
+type Link = { ls: string; c: number; s: number; v: number; t: number; off: string[]; won: number; id: string | null; a: number | null };
+type Row = [string, string, string, string, string, number | null, string, number, number, number, number, string | null, string[], [string, string] | 0 | null, string | null, number, number | null, number];
+type Ann = [string, string, string, number, Link | null];
+type File = { st: string; seats: Row[]; vac: [string, string, string, string, string][]; ann: Record<string, Ann[]>; src: Record<string, [string, string]> };
+const money = (v: number) => (v >= 1e7 ? `₹${(v / 1e7).toLocaleString("en-IN", { maximumFractionDigits: v >= 1e9 ? 0 : 1 })} crore` : v >= 1e5 ? `₹${(v / 1e5).toLocaleString("en-IN", { maximumFractionDigits: 1 })} lakh` : v ? `₹${v.toLocaleString("en-IN")}` : "Nothing");
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]/g, "");
+
+export default function MlaTool({ states, offence, parties, path }: { states: MlaState[]; offence: Record<string, string>; parties: Record<string, [string, string]>; path: string }) {
+  const [st, setSt] = useState(""), [id, setId] = useState(""), [d, setD] = useState<File | null>(null), [q, setQ] = useState(""), [by, setBy] = useState<"c" | "t" | "n">("c"), [n, setN] = useState(25), [err, setErr] = useState(false);
+  const card = useRef<HTMLDivElement>(null), jump = useRef(false);
+  useEffect(() => {
+    const read = () => { const u = new URLSearchParams(location.search), s = u.get("state") ?? ""; if (states.some((x) => x.slug === s)) { setSt(s); setId(u.get("seat") ?? ""); } };
+    read(); addEventListener("popstate", read); return () => removeEventListener("popstate", read);
+  }, [states]);
+  useEffect(() => {
+    if (!st) return; let dead = false;
+    fetch(`/data/m/${st}.json`).then((r) => { if (!r.ok) throw 0; return r.json(); }).then((x) => { if (!dead) { setD(x); setErr(false); } }).catch(() => !dead && setErr(true));
+    return () => { dead = true; };
+  }, [st]);
+  useEffect(() => { if (jump.current && d && id) { jump.current = false; card.current?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } }, [d, id]);
+  const url = (s: string, i: string) => history.replaceState(null, "", `${path}?state=${s}${i ? `&seat=${i}` : ""}`);
+  const pickState = (s: string) => { if (s === st) return; setSt(s); setId(""); setD(null); setQ(""); setN(25); url(s, ""); };
+  const pick = (i: string) => { jump.current = true; setId(i); setQ(""); url(st, i); };
+  const S = states.find((x) => x.slug === st), pn = (k: string) => (k === "IND" ? "Independent" : parties[k]?.[0] ?? k), pc = (k: string) => parties[k]?.[1] ?? "#8a8a8a";
+  const names = useMemo(() => (d ? [...d.seats.map((r) => ({ i: r[0], s: r[1], r: r[2] })), ...d.vac.map((v) => ({ i: v[0], s: v[1], r: "" }))].sort((a, b) => a.s.localeCompare(b.s)) : []), [d]);
+  const list = useMemo(() => { if (!d) return []; const k = norm(q).trim(); const r = d.seats.filter((x) => !k || norm(x[1]).includes(k) || norm(x[3]).includes(k) || (d.ann[x[0]] ?? []).some((a) => norm(a[0]).includes(k))); return r.sort((a, b) => (by === "n" ? a[1].localeCompare(b[1]) : by === "t" ? b[7] - a[7] : b[9] - a[9] || b[10] - a[10])); }, [d, q, by]);
+  const row = d?.seats.find((r) => r[0] === id), vac = d?.vac.find((v) => v[0] === id), ann = d?.ann[id] ?? [], other = ann.filter((a) => !a[3]);
+  const of = (r: Row) => { const t = r[12].map((k) => offence[k]).join(", "); return !r[9] ? "Nothing declared" : r[13] !== null ? t || "Other offences" : t ? `${t}, and maybe more` : "Not named in our source"; };
+  return (
+    <div className="mla">
+      <div className="pick">
+        <label htmlFor="mla-st">Your state</label>
+        <div className="pick-or" style={{ marginTop: 8 }}>
+          <select id="mla-st" value={st} onChange={(e) => pickState(e.target.value)}><option value="">Choose your state</option>{states.map((s) => <option key={s.slug} value={s.slug}>{s.st}</option>)}</select>
+          {d && <select aria-label="Assembly seat" value={id} onChange={(e) => pick(e.target.value)}><option value="">Choose your assembly seat</option>{names.map((s) => <option key={s.i} value={s.i}>{s.s}{s.r ? ` (${s.r})` : ""}</option>)}</select>}
+        </div>
+      </div>
+      {err && <p className="note">This state did not load. Check your connection and choose it again.</p>}
+      {st && !d && !err && <p className="soft" style={{ marginTop: 24 }}>Loading {S?.st}…</p>}
+      <div ref={card} style={{ scrollMarginTop: 84 }}>{d && id && (row || vac) && <>
+        <div className="cmp-h"><h2>{row?.[1] ?? vac![1]}<small>{d.st}{row?.[2] ? `, reserved (${row[2]})` : ""}</small></h2></div>
+        {vac && <p className="note">This seat is empty. {vac[2]} ({pn(vac[3])}): {vac[4].charAt(0).toLowerCase() + vac[4].slice(1)}.</p>}
+        <div className="cards" style={{ "--n": Math.max(1, (row ? 1 : 0) + other.length) } as React.CSSProperties}>
+          {row && <article className="card won" style={{ "--c": pc(row[4]) } as React.CSSProperties}>
+            <header><span className="pty">{pn(row[4])}</span><h3>{row[3]}</h3><b className="stamp">Your MLA</b>{ann.some((a) => a[3]) && <b className="stamp red">Standing again</b>}</header>
+            <dl>
+              <div className={row[9] ? "bad" : ""}><dt>Criminal cases declared</dt><dd>{row[9]}</dd></div>
+              <div className={row[10] ? "bad" : ""}><dt>Serious charges</dt><dd>{row[10] || "None"}</dd></div>
+              {Array.isArray(row[13]) && <div className={row[13][0] === "aside" ? "" : "bad"}><dt>Conviction declared</dt><dd className="sm">{row[13][1]}</dd></div>}
+              <div><dt>Accused of</dt><dd className="sm">{of(row)}</dd></div>
+              <div><dt>Assets declared</dt><dd>{money(row[7])}</dd></div>
+              <div><dt>Debts declared</dt><dd className="sm">{row[8] ? money(row[8]) : "None"}</dd></div>
+              <div><dt>Age and education</dt><dd className="sm">{row[5] ?? "Age not given"}{row[11] ? `, ${row[11]}` : ""}</dd></div>
+            </dl>
+            <p className="src">Sworn when elected in {row[17]}{row[14] ? " (by-election)" : ""}. ADR 2026, page {row[15]}{row[16] ? `; ADR 2022, page ${row[16]}` : ""}.</p>
+          </article>}
+          {other.map((a) => <article key={a[0]} className="card" style={{ "--c": pc(a[1]) } as React.CSSProperties}>
+            <header><span className="pty">{pn(a[1])}</span><h3>{a[4]?.id ? <a href={`/politicians/${a[4].id}/`}>{a[0]}</a> : a[0]}</h3><b className="stamp">Announced</b></header>
+            {a[4] ? <><dl>
+              <div className={a[4].c ? "bad" : ""}><dt>Criminal cases declared</dt><dd>{a[4].c}</dd></div>
+              <div className={a[4].s ? "bad" : ""}><dt>Serious charges</dt><dd>{a[4].s || "None"}</dd></div>
+              <div><dt>Accused of</dt><dd className="sm">{a[4].off.length ? a[4].off.map((k) => offence[k]).join(", ") : a[4].c ? "Other offences" : "Nothing declared"}</dd></div>
+              <div><dt>Assets declared</dt><dd>{money(a[4].t)}</dd></div>
+            </dl><p className="src">Sworn in 2024, when {a[4].won ? "elected to" : "standing for"} the Lok Sabha from {a[4].ls}. ADR 2024, Annexures 1 and 2.</p></>
+              : <div className="nosworn"><b>Nothing on record yet.</b><p>We found no earlier affidavit we could safely tie to this person. They must swear one when they file their papers. Ask them now.</p></div>}
+          </article>)}
+        </div>
+        {!ann.length && S?.next && <p className="soft" style={{ marginTop: 16 }}>No party list we could read names a candidate here yet.</p>}
+        {ann.length > 0 && <p className="src">Announced names: <a href={d.src[ann[0][2]][1]}>{d.src[ann[0][2]][0]}</a>. Parties can still change them. Nobody has filed nomination papers.</p>}
+      </>}</div>
+      {d && S && <>
+        <h2 style={{ marginTop: 64 }}>All of {S.st}</h2>
+        <p className="cmp-sum"><b className="red">{S.c}</b> of {S.n} sitting MLAs declared criminal cases, <b className="red">{S.s}</b> of them serious.{S.ann ? <> <b>{S.ann}</b> candidates announced for 2027.</> : null}</p>
+        <div className="ctrls"><input className="in" style={{ flex: "1 1 240px", width: "auto" }} aria-label="Find a seat or a name" placeholder="Find a seat or a name" value={q} onChange={(e) => { setQ(e.target.value); setN(25); }} />
+          <div className="seg" role="group" aria-label="Sort by">{([["c", "Most cases"], ["t", "Richest"], ["n", "Seat name"]] as const).map(([k, t]) => <button key={k} aria-pressed={by === k} onClick={() => setBy(k)}>{t}</button>)}</div></div>
+        <div className="tw" style={{ marginTop: 14 }}><table><thead><tr><th>Seat</th><th>MLA</th><th className="n">Cases</th><th className="n">Assets</th>{S.ann > 0 && <th>Announced for 2027</th>}</tr></thead><tbody>
+          {list.slice(0, n).map((r) => <tr key={r[0]} className={r[0] === id ? "on" : ""}><td><button className="rowb" onClick={() => pick(r[0])}>{r[1]}</button></td><td>{r[3]}<br /><span className="chip small" style={{ "--c": pc(r[4]), whiteSpace: "normal" } as React.CSSProperties}>{pn(r[4])}</span></td><td className={`n${r[9] ? " red" : ""}`}><b>{r[9]}</b></td><td className="n">{money(r[7])}</td>{S.ann > 0 && <td>{(d.ann[r[0]] ?? []).map((a) => <span key={a[0]} style={{ display: "block" }}>{a[3] ? "The same MLA" : a[0]} <span className="soft">{a[1]}</span></span>)}</td>}</tr>)}
+        </tbody></table></div>
+        {!list.length && <p style={{ marginTop: 16 }}>Nothing matches “{q}”.</p>}
+        {list.length > n && <button className="link" onClick={() => setN(n + 100)}>Show more of {list.length} seats</button>}
+      </>}
+    </div>
+  );
+}
