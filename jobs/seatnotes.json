@@ -1,0 +1,74 @@
+{
+ "andhra-pradesh": {
+  "nm": {
+   "puttaparthi": [
+    "Palle Sindura Reddy",
+    "Telugu Desam Party"
+   ]
+  }
+ },
+ "gujarat": {
+  "nm": {
+   "visavadar": [
+    "Gopalbhai Gordhanbhai Italia",
+    "Aam Aadmi Party"
+   ],
+   "umreth": [
+    "Harshadbhai Govindbhai Parmar",
+    "Bharatiya Janata Party"
+   ],
+   "shehra": [
+    "Jethabhai Ghelabhai Ahir (Bharwad)",
+    "Bharatiya Janata Party"
+   ]
+  }
+ },
+ "jharkhand": {
+  "nm": {
+   "bermo": [
+    "kumar Jaymangal",
+    "INDIAN NATIONAL CONGRESS (INC)"
+   ]
+  }
+ },
+ "tamil-nadu": {
+  "nm": {
+   "thiruvallur": [
+    "T Arunkumar",
+    "Tamilaga Vettri Kazhagam"
+   ],
+   "dharapuram": [
+    "SATHYABAMA P.",
+    "Tamilaga Vettri Kazhagam"
+   ]
+  }
+ },
+ "west-bengal": {
+  "nm": {
+   "noapara": [
+    "Arjun Singh",
+    "Bharatiya Janata Party"
+   ]
+  }
+ },
+ "punjab": {
+  "nv": {
+   "sanour": "",
+   "amritsar-north": "",
+   "samana": "",
+   "chamkaur-sahib": "",
+   "bathinda-urban": "",
+   "shutrana": "",
+   "faridkot": "",
+   "patti": "",
+   "amritsar-west": "",
+   "baba-bakala": "",
+   "tarn-taran": ""
+  }
+ },
+ "madhya-pradesh": {
+  "nv": {
+   "vijaypur": "Ramniwas Rawat"
+  }
+ }
+}

@@ -4,10 +4,18 @@ import type { MlaState } from "@/lib/mla";
 type Per = { n?: string; p?: string; id?: string; c?: number; s?: number; v?: number; t?: number; off?: string[]; vac?: string; u?: string; y?: number; k?: string };
 type Mp = Per & { seat: string; st: string; slug: string };
 type Nat = { asof: string; pm: Mp; mp: Record<string, Mp>; rs: Record<string, Per[]> };
-type Tel = { ac: [string, number, string, number[][]][]; mlc: (Per & { n: string; p: string; of: string; d: string[] })[]; cm: { n: string; p: string; seat: string }; body: Record<string, { b: string; t: string; u: string }> };
+type Tel = { mlc: (Per & { n: string; p: string; of: string; d: string[] })[]; ac: [string, number, string, number[][]][]; body: Record<string, { b: string; t: string; u: string }> };
+type Cm = { n: string; p: string | null; seat: string | null; two: number; u: string; src?: string };
+type Mlc = { n: string; p: string; of: string; a: string; d: string[] };
+type States = { asof: string; st: Record<string, { cm?: Cm; mlc?: Mlc[]; note?: { t: string; u: string }; nm?: Record<string, [string, string]>; nv?: Record<string, string> }> };
+type AcFile = { ex: number; grp: Record<string, string[]>; ac: [string, number, string, string, number[][]][] };
+type Seats = Record<string, Record<string, [number, string, string?]>>;
+type Near = { seat: string; pc: string; m: number };
 type Row = [string, string, string, string, string, number | null, string, number, number, number, number, string | null, string[], [string, string] | 0 | null, string | null, number, number | null, number];
 type StFile = { st: string; seats: Row[]; vac: [string, string, string, string, string][] };
-type Spot = { pc: string; st: string; seat: string; alt: { seat: string; pc: string; m: number }[]; acc: number | null };
+/** ask: the map cannot tell these seats apart here, so the voter picks. alt: sure, but a border is close. */
+type Spot = { pc: string; st: string; slug: string; seat: string; ask: Near[]; alt: Near[]; saved?: boolean; at?: [number, number] };
+const SURE = 3000, REACH = 2500, KEEP = "oye-seat";   // metres: measured against four official state maps
 const money = (v: number) => (v >= 1e7 ? `₹${(v / 1e7).toLocaleString("en-IN", { maximumFractionDigits: v >= 1e9 ? 0 : 1 })} crore` : v >= 1e5 ? `₹${(v / 1e5).toLocaleString("en-IN", { maximumFractionDigits: 1 })} lakh` : v ? `₹${v.toLocaleString("en-IN")}` : "Nothing");
 const key = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
 const J = <T,>(u: string): Promise<T> => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); });
@@ -22,20 +30,39 @@ function test(rings: number[][], x: number, y: number) {
   return { inside, d };
 }
 
+const bare = (s: string) => key(s).replace("and", "");
+const recall = (slug: string, x: number, y: number, among: Near[]) => { try { const k = JSON.parse(localStorage.getItem(KEEP) ?? "null"); return k && k.slug === slug && among.some((n) => n.seat === k.seat) && Math.hypot((k.x - x) * 105000, (k.y - y) * 111000) < 3000 ? (k.seat as string) : ""; } catch { return ""; } };
+
 export default function Here({ states, offence, parties }: { states: MlaState[]; offence: Record<string, string>; parties: Record<string, [string, string]> }) {
-  const [spot, setSpot] = useState<Spot | null>(null), [nat, setNat] = useState<Nat | null>(null), [tel, setTel] = useState<Tel | null>(null), [sf, setSf] = useState<StFile | null>(null), [msg, setMsg] = useState(""), [busy, setBusy] = useState(false), [ps, setPs] = useState("");
+  const [spot, setSpot] = useState<Spot | null>(null), [nat, setNat] = useState<Nat | null>(null), [tel, setTel] = useState<Tel | null>(null), [sts, setSts] = useState<States | null>(null), [seats, setSeats] = useState<Seats | null>(null), [sf, setSf] = useState<StFile | null>(null), [msg, setMsg] = useState(""), [busy, setBusy] = useState(false), [ps, setPs] = useState("");
   const res = useRef<HTMLDivElement>(null), started = useRef(false);
-  const pn = (k?: string) => (!k ? "" : k === "IND" ? "Independent" : parties[k]?.[0] ?? k), pc = (k?: string) => parties[k ?? ""]?.[1] ?? "#8a8a8a";
-  const slugOf = useCallback((st: string) => states.find((s) => key(s.st).replace("and", "") === key(st).replace("and", ""))?.slug ?? "", [states]);
+  const pn = (k?: string) => (!k ? "" : k === "IND" ? "Independent" : k === "NOM" ? "Nominated" : parties[k]?.[0] ?? k), pc = (k?: string) => parties[k ?? ""]?.[1] ?? "#8a8a8a";
+  const slugOf = useCallback((st: string) => states.find((s) => bare(s.st) === bare(st))?.slug ?? "", [states]);
   const place = useCallback(async (x: number, y: number, acc: number) => {
-    const [N, P] = await Promise.all([J<Nat>("/data/here/national.json"), J<[number, number[][]][]>("/data/here/pc.json")]); setNat(N);
+    const [N, P, I, S, T] = await Promise.all([J<Nat>("/data/here/national.json"), J<[number, number[][]][]>("/data/here/pc.json"), J<Record<string, number[]>>("/data/here/ac/index.json"), J<States>("/data/here/states.json"), J<Seats>("/data/here/ac/seats.json")]); setNat(N); setSts(S); setSeats(T);
+    const done = (s: Spot) => { setMsg(""); setSpot({ ...s, at: [x, y] }); setPs(s.slug); };
     let hit = P.find(([, r]) => test(r, x, y).inside); if (!hit) { const near = P.map((p) => ({ p, d: test(p[1], x, y).d })).sort((a, b) => a.d - b.d)[0]; if (near.d < 5000) hit = near.p; }
-    if (!hit) { setMsg("That spot is outside India, so we have nobody to show. Choose a state below."); return; }
-    let s: Spot = { pc: String(hit[0]), st: N.mp[hit[0]].st, seat: "", alt: [], acc };
-    const T = await J<Tel>("/data/here/telangana.json"); const A = T.ac.map((a) => ({ a, ...test(a[3], x, y) })), own = A.find((q) => q.inside);     // the state's own map decides here
-    if (own) { setTel(T); s = { ...s, st: "Telangana", seat: own.a[0], pc: String(own.a[1]), alt: A.filter((q) => q !== own && q.d < Math.max(700, Math.min(acc, 3000))).sort((a, b) => a.d - b.d).slice(0, 3).map((q) => ({ seat: q.a[0], pc: String(q.a[1]), m: Math.round(q.d / 50) * 50 })) }; }
-    setMsg(""); setSpot(s); setPs(slugOf(s.st));
-  }, [slugOf]);
+    const home = hit ? slugOf(N.mp[hit[0]].st) : "", box = Object.entries(I).filter(([, b]) => x > b[0] - 0.03 && x < b[2] + 0.03 && y > b[1] - 0.03 && y < b[3] + 0.03).sort((a, b) => b[1][4] - a[1][4] || Number(b[0] === home) - Number(a[0] === home));
+    const ut = !!hit && !home && test(hit[1], x, y).inside;      // union territories with no assembly of their own
+    let near: { slug: string; q: { a: AcFile["ac"][0]; inside: boolean; d: number }[]; f: AcFile } | null = null;
+    for (const [slug, b] of ut ? box.filter(([, b]) => b[4]) : box) {      // states with their own official map first, then the state the national map suggests
+      let f: AcFile; if (slug === "telangana") { const t = await J<Tel>("/data/here/telangana.json"); setTel(t); f = { ex: 1, grp: {}, ac: t.ac.map((a) => [a[0], a[1], "", a[2], a[3]]) }; } else f = await J<AcFile>(`/data/here/ac/${slug}.json`);
+      const q = f.ac.filter((a) => a[4].length).map((a) => ({ a, ...test(a[4], x, y) })).sort((m, n) => Number(n.inside) - Number(m.inside) || m.d - n.d);
+      if (q[0]?.inside) { near = { slug, q, f }; break; }
+      if (!b[4] && q[0]?.d < 5000 && (!near || q[0].d < near.q[0].d)) near = { slug, q, f };
+    }
+    if (!near) {
+      if (!hit) { setSpot(null); setMsg("That spot is outside India, so we have nobody to show. Choose a state below."); return; }
+      done({ pc: String(hit[0]), st: N.mp[hit[0]].st, slug: home, seat: "", ask: [], alt: [] }); return;
+    }
+    const { slug, q, f } = near, st = states.find((s) => s.slug === slug)?.st ?? "", own = q[0], n = (i: typeof own): Near => ({ seat: i.a[0], pc: String(i.a[1]), m: Math.round(i.d / 50) * 50 }), base = { st, slug, ask: [] as Near[], alt: [] as Near[] };
+    if (f.ex) { done({ ...base, seat: own.a[0], pc: String(own.a[1]), alt: q.slice(1).filter((i) => i.d < Math.max(700, Math.min(acc, 3000))).slice(0, 3).map(n) }); return; }
+    const grp = f.grp[own.a[0]];        // the national map draws some inner-city seats as one
+    if (own.inside && own.d >= Math.max(SURE, acc) && !grp) { done({ ...base, seat: own.a[0], pc: String(own.a[1]) }); return; }
+    const ask = [n(own), ...(grp ?? []).map((g) => ({ seat: g, pc: String(f.ac.find((a) => a[0] === g)![1]), m: 0 })), ...q.slice(1).filter((i) => i.d < Math.max(REACH, Math.min(acc, 5000))).slice(0, grp ? 4 : 6).map(n)];
+    const known = recall(slug, x, y, ask), k = ask.find((a) => a.seat === known);
+    done(k ? { ...base, seat: k.seat, pc: k.pc, saved: true, alt: ask.filter((a) => a !== k) } : { ...base, seat: "", pc: ask.every((a) => a.pc === ask[0].pc) ? ask[0].pc : "", ask });
+  }, [slugOf, states]);
   const locate = useCallback(() => {
     if (!("geolocation" in navigator)) { setMsg("This browser cannot share a location. Choose your state below."); return; }
     setBusy(true); setMsg("");
@@ -47,18 +74,22 @@ export default function Here({ states, offence, parties }: { states: MlaState[];
   useEffect(() => {
     if (!ps) return; let dead = false; J<StFile>(`/data/m/${ps}.json`).then((f) => !dead && setSf(f)).catch(() => !dead && setMsg("This state did not load. Try again."));
     if (!nat) J<Nat>("/data/here/national.json").then((n) => !dead && setNat(n)).catch(() => {});
+    if (!sts) J<States>("/data/here/states.json").then((n) => !dead && setSts(n)).catch(() => {});
+    if (!seats) J<Seats>("/data/here/ac/seats.json").then((n) => !dead && setSeats(n)).catch(() => {});
     if (ps === "telangana" && !tel) J<Tel>("/data/here/telangana.json").then((t) => !dead && setTel(t)).catch(() => {});
     return () => { dead = true; };
-  }, [ps, nat, tel]);
+  }, [ps, nat, tel, sts, seats]);
   useEffect(() => { if (spot && nat) res.current?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }, [spot, nat]);
-  const choose = (seat: string) => { const a = tel?.ac.find((q) => q[0] === seat); setSpot((s) => ({ pc: ps === "telangana" && a ? String(a[1]) : s && slugOf(s.st) === ps ? s.pc : "", st: sf?.st ?? "", seat, alt: s?.alt ?? [], acc: s?.acc ?? null })); };
+  const pick = (a: Near) => { if (!spot) return; try { if (spot.at) localStorage.setItem(KEEP, JSON.stringify({ slug: spot.slug, seat: a.seat, x: spot.at[0], y: spot.at[1] })); } catch { /* private mode: we simply ask again next time */ } setSpot({ ...spot, seat: a.seat, pc: a.pc, ask: [], alt: spot.ask.filter((q) => q.seat !== a.seat), saved: true }); };
+  const choose = (seat: string) => { const q = seats?.[ps]?.[seat]; if (!seat) return; setSpot({ st: sf?.st ?? "", slug: ps, seat, pc: q ? String(q[0]) : "", ask: [], alt: [], at: spot?.at }); if (spot?.at && spot.slug === ps) try { localStorage.setItem(KEEP, JSON.stringify({ slug: ps, seat, x: spot.at[0], y: spot.at[1] })); } catch { /* as above */ } };
   const pickState = (s: string) => { setPs(s); setSf(null); setSpot(null); };
 
-  const file = sf && slugOf(sf.st) === ps ? sf : null, isT = ps === "telangana" && !!tel, ac = isT && spot ? tel!.ac.find((q) => q[0] === spot.seat) : undefined;
-  const mla = spot && file?.seats.find((r) => r[0] === spot.seat), vac = spot && file?.vac.find((v) => v[0] === spot.seat), mp = spot?.pc && nat ? nat.mp[spot.pc] : null;
+  const file = sf && slugOf(sf.st) === ps ? sf : null, me = spot ? sts?.st[spot.slug] : undefined, at = spot?.seat ? seats?.[spot.slug]?.[spot.seat] : undefined;
+  const mla = spot && file?.seats.find((r) => r[0] === spot.seat), vac = spot && file?.vac.find((v) => v[0] === spot.seat), mp = spot?.pc && nat ? nat.mp[spot.pc] : null, nm = spot ? me?.nm?.[spot.seat] : undefined, nv = spot ? me?.nv?.[spot.seat] : undefined;
   const rec = (r: Row): Per => ({ n: r[3], p: r[4], c: r[9], s: r[10], t: r[7], off: r[12], v: Array.isArray(r[13]) && r[13][0] !== "aside" ? 1 : 0 });
-  const seatName = (i: string) => file?.seats.find((r) => r[0] === i)?.[1] ?? file?.vac.find((v) => v[0] === i)?.[1] ?? i.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
-  const cmRow = isT && file ? file.seats.find((r) => r[0] === tel!.cm.seat) : undefined, rs = nat && spot ? nat.rs[key(spot.st)] ?? nat.rs[key(spot.st).replace("and", "")] ?? [] : [], mlc = ac ? tel!.mlc.filter((m) => m.d.includes(ac[2])) : [];
+  const seatName = (i: string) => file?.seats.find((r) => r[0] === i)?.[1] ?? file?.vac.find((v) => v[0] === i)?.[1] ?? seats?.[ps]?.[i]?.[2] ?? i.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
+  const cm = me?.cm, cmRow = cm?.seat && file ? file.seats.find((r) => r[0] === cm.seat) : undefined, rs = nat && spot ? nat.rs[key(spot.st)] ?? nat.rs[bare(spot.st)] ?? [] : [];
+  const td = spot?.slug === "telangana" && tel ? tel.ac.find((q) => q[0] === spot.seat)?.[2] : undefined, mlcT = td ? tel!.mlc.filter((m) => m.d.includes(td)) : [], council = me?.mlc ?? [], mine = at ? council.filter((m) => m.d.includes(at[1])) : [], body = spot?.slug === "telangana" ? tel?.body[spot.seat] : undefined;
   const card = (x: Per, href?: string, sub?: string) => (
     <article key={x.n} className={`pol${x.c ? " bad" : ""}`} style={{ "--c": pc(x.p) } as React.CSSProperties}>
       <div className="who"><h3>{href ? <a href={href}>{x.n}</a> : x.n}</h3><p><span className="chip">{pn(x.p)}</span>{sub && <span className="soft"> {sub}</span>}</p></div>
@@ -70,7 +101,7 @@ export default function Here({ states, offence, parties }: { states: MlaState[];
       {!!x.v && <p className="off"><b>{x.v === 1 ? "Declared a conviction." : `Declared ${x.v} convictions.`}</b> The report card gives the punishment. Many are small fines.</p>}
       {href && <p className="more"><a href={href}>Full report card</a></p>}
     </article>);
-  const all: Per[] = [...(mla ? [rec(mla)] : []), ...mlc, ...(mp && !mp.vac ? [mp] : []), ...rs, ...(cmRow ? [rec(cmRow)] : []), ...(nat ? [nat.pm] : [])], uniq = [...new Map(all.map((x) => [x.n, x])).values()], known = uniq.filter((x) => x.c !== undefined), accused = known.filter((x) => x.c);
+  const all: Per[] = [...(mla ? [rec(mla)] : []), ...mlcT, ...(mp && !mp.vac ? [mp] : []), ...rs, ...(cmRow ? [rec(cmRow)] : []), ...(nat ? [nat.pm] : [])], uniq = [...new Map(all.map((x) => [x.n, x])).values()], known = uniq.filter((x) => x.c !== undefined), accused = known.filter((x) => x.c);
   return (
     <div className="here">
       <div className="here-ask"><button className="btn big" onClick={locate} disabled={busy}>{busy ? "Finding you…" : spot ? "Find me again" : "Use my location"}</button>
@@ -78,23 +109,30 @@ export default function Here({ states, offence, parties }: { states: MlaState[];
       {msg && <p className="note" role="status">{msg}</p>}
       <div className="pick"><label htmlFor="here-st">Or choose</label><div className="pick-or" style={{ marginTop: 8 }}>
         <select id="here-st" value={ps} onChange={(e) => pickState(e.target.value)}><option value="">Choose your state</option>{states.map((s) => <option key={s.slug} value={s.slug}>{s.st}</option>)}</select>
-        {file && <select aria-label="Assembly seat" value={spot?.seat ?? ""} onChange={(e) => choose(e.target.value)}><option value="">Choose your assembly seat</option>{[...file.seats.map((r) => [r[0], r[1]]), ...file.vac.map((v) => [v[0], v[1]])].sort((a, b) => a[1].localeCompare(b[1])).map(([i, n]) => <option key={i} value={i}>{n}</option>)}</select>}
+        {file && <select aria-label="Assembly seat" value={spot?.seat ?? ""} onChange={(e) => choose(e.target.value)}><option value="">Choose your assembly seat</option>{[...file.seats.map((r) => [r[0], r[1]]), ...file.vac.map((v) => [v[0], v[1]]), ...Object.entries(seats?.[ps] ?? {}).filter(([, v]) => v[2]).map(([i, v]) => [i, v[2]!])].sort((a, b) => a[1].localeCompare(b[1])).map(([i, n]) => <option key={i} value={i}>{n}</option>)}</select>}
       </div></div>
 
       {spot && nat && <div aria-live="polite" ref={res} className="here-r">
-        <h2 className="here-t">{spot.seat ? seatName(spot.seat) : mp?.seat}<small>{spot.st}</small></h2>
-        {spot.alt.length > 0 && <div className="edge"><p>You are close to a border. If this is not where you vote, switch:</p>{spot.alt.filter((a) => a.seat !== spot.seat).map((a) => <button key={a.seat} onClick={() => setSpot({ ...spot, seat: a.seat, pc: a.pc, alt: [...spot.alt.filter((q) => q.seat !== a.seat), { seat: spot.seat, pc: spot.pc, m: a.m }] })}>{seatName(a.seat)}</button>)}</div>}
+        <h2 className="here-t">{spot.seat ? seatName(spot.seat) : mp?.seat ?? spot.st}<small>{spot.st}</small></h2>
+        {spot.ask.length > 0 && <div className="edge"><p><b>Which of these is your seat?</b> The public map is not exact enough here to say. It is printed on your voter ID card. We will remember your answer on this phone.</p>{spot.ask.map((a) => <button key={a.seat} onClick={() => pick(a)}>{seatName(a.seat)}</button>)}<p className="small soft">Not here? Choose it from the list above.</p></div>}
+        {spot.alt.length > 0 && <div className="edge"><p>{spot.saved ? "Not your seat? Switch:" : "You are close to a border. If this is not where you vote, switch:"}</p>{spot.alt.filter((a) => a.seat !== spot.seat).map((a) => <button key={a.seat} onClick={() => { try { if (spot.saved && spot.at) localStorage.setItem(KEEP, JSON.stringify({ slug: spot.slug, seat: a.seat, x: spot.at[0], y: spot.at[1] })); } catch { /* as above */ } setSpot({ ...spot, seat: a.seat, pc: a.pc, alt: [...spot.alt.filter((q) => q.seat !== a.seat), { seat: spot.seat, pc: spot.pc, m: a.m }] }); }}>{seatName(a.seat)}</button>)}</div>}
         <p className="here-sum"><b className={accused.length ? "red" : ""}>{accused.length}</b> of the {known.length} people we hold a sworn record for have declared criminal cases.</p>
         <ol className="ladder">
-          <li><h4>Your ward</h4>{ac && tel!.body[spot.seat] ? <div className="gap"><b>{tel!.body[spot.seat].b}</b><p>{tel!.body[spot.seat].t} <a href={tel!.body[spot.seat].u}>Official site</a></p></div> : <div className="gap"><b>Not loaded yet</b><p>We have not found an official list of ward members, with sworn records, for this place.</p></div>}</li>
-          <li><h4>Your MLA<small>{spot.seat ? `${seatName(spot.seat)}, state assembly` : "State assembly"}</small></h4>{mla ? card(rec(mla), `/mlas/?state=${ps}&seat=${spot.seat}`, `Elected ${mla[17]}`) : vac ? <div className="gap"><b>This seat is empty</b></div> : spot.seat ? <div className="gap"><b>No record</b><p>ADR’s list of sitting MLAs has no entry for this seat.</p></div> : <div className="gap"><b>One more step</b><p>Choose your assembly seat above to see your MLA. We only have exact assembly borders for Telangana so far.</p></div>}</li>
-          {mlc.length > 0 && <li><h4>Your MLCs<small>State council. Graduates, teachers or local bodies vote for them, not everyone.</small></h4>{mlc.map((m) => card(m, undefined, `Elected by ${m.of.toLowerCase()}`))}</li>}
-          {(mp || !spot.pc) && <li><h4>Your MP<small>{mp ? `${mp.seat}, Lok Sabha` : "Lok Sabha"}</small></h4>{!mp ? <div className="gap"><b>We need your location for this</b><p>Tap “Use my location”, or <a href="/compare/">find your constituency by name</a>.</p></div> : mp.vac ? <div className="gap"><b>This seat is empty</b><p>{mp.vac}</p></div> : card(mp, mp.id ? `/politicians/${mp.id}/` : undefined, mp.id ? "Elected 2024" : "Elected after 2024")}</li>}
+          <li><h4>Your ward</h4>{body ? <div className="gap"><b>{body.b}</b><p>{body.t} <a href={body.u}>Official site</a></p></div> : <div className="gap"><b>Not loaded yet</b><p>We have not found an official list of ward members, with sworn records, for this place.</p></div>}</li>
+          {spot.slug && <li><h4>Your MLA<small>{spot.seat ? `${seatName(spot.seat)}, state assembly` : "State assembly"}</small></h4>{mla ? card(rec(mla), `/mlas/?state=${ps}&seat=${spot.seat}`, `Elected ${mla[17]}`) : vac ? <div className="gap"><b>This seat is empty</b></div> : nm ? <div className="gap"><b>{nm[0]}</b><p>{nm[1]}. Named by the state assembly’s own site. ADR’s list has no sworn record for this seat, so we cannot show cases or wealth.</p></div> : spot.seat ? <div className="gap"><b>No record</b><p>ADR’s list of sitting MLAs has no entry for this seat.</p></div> : <div className="gap"><b>Pick your seat above</b><p>Then we can show your MLA.</p></div>}
+            {nv !== undefined && <p className="off">{nv ? `The state assembly’s own site names ${nv} for this seat.` : "The state assembly’s own site now lists this seat as vacant."} ADR’s December 2026 report names the person shown here.</p>}</li>}
+          {mlcT.length > 0 && <li><h4>Your MLCs<small>State council. Graduates, teachers or local bodies vote for them, not everyone.</small></h4>{mlcT.map((m) => card(m, undefined, `Elected by ${m.of.toLowerCase()}`))}</li>}
+          {council.length > 0 && <li><h4>State council<small>{council.length} members (MLCs). Graduates, teachers, local bodies or MLAs vote for them, not everyone.</small></h4>
+            {mine.length > 0 && <ul className="mlcs">{mine.map((m) => <li key={m.n}><b>{m.n}</b> <span className="chip small" style={{ "--c": pc(m.p) } as React.CSSProperties}>{pn(m.p)}</span><span className="small soft">Elected by {m.of.toLowerCase()} in {m.a}</span></li>)}</ul>}
+            <details><summary>{mine.length ? `The other ${council.length - mine.length} members` : `All ${council.length} members`}</summary><ul className="mlcs">{council.filter((m) => !mine.includes(m)).map((m) => <li key={m.n + m.a}><b>{m.n}</b> <span className="chip small" style={{ "--c": pc(m.p) } as React.CSSProperties}>{pn(m.p)}</span><span className="small soft">{m.of === "Nominated" ? "Nominated" : `Elected by ${m.of === "MLAs" ? "MLAs" : m.of.toLowerCase()}${m.a ? ` in ${m.a}` : ""}`}</span></li>)}</ul></details>
+            <p className="small soft">We hold no sworn records for these members yet. {mine.length > 0 && "Some graduate and teacher seats that cover you may be in the longer list."}</p></li>}
+          {me?.note && <li><h4>State council</h4><div className="gap"><b>Not loaded</b><p>{me.note.t} <a href={me.note.u}>Official site</a></p></div></li>}
+          <li><h4>Your MP<small>{mp ? `${mp.seat}, Lok Sabha` : "Lok Sabha"}</small></h4>{!mp ? <div className="gap"><b>Pick your seat above</b><p>Then we can show your MP. You can also <a href="/compare/">find your constituency by name</a>.</p></div> : mp.vac ? <div className="gap"><b>This seat is empty</b><p>{mp.vac}</p></div> : card(mp, mp.id ? `/politicians/${mp.id}/` : undefined, mp.id ? "Elected 2024" : "Elected after 2024")}</li>
           {rs.length > 0 && <li><h4>Your state in the Rajya Sabha<small>{rs.length} {rs.length === 1 ? "member" : "members"}, chosen by MLAs</small></h4><div className="tw"><table><thead><tr><th>Name</th><th className="n">Cases</th><th className="n">Serious charges</th><th className="n">Wealth</th></tr></thead><tbody>{[...rs].sort((a, b) => (b.c ?? -1) - (a.c ?? -1)).map((r) => <tr key={r.n}><td><b>{r.u ? <a href={r.u}>{r.n}</a> : r.n}</b><br /><span className="chip small" style={{ "--c": pc(r.p) } as React.CSSProperties}>{pn(r.p)}</span>{r.k && <span className="small soft" style={{ display: "block" }}>{r.k}</span>}</td>{r.c === undefined ? <td colSpan={3} className="soft">No sworn record loaded</td> : <><td className={`n${r.c ? " red" : ""}`}><b>{r.c}</b></td><td className="n">{r.s ?? ""}</td><td className="n">{r.t === undefined ? "" : money(r.t)}</td></>}</tr>)}</tbody></table></div></li>}
-          <li><h4>Chief Minister<small>{spot.st}</small></h4>{cmRow ? card(rec(cmRow), `/mlas/?state=telangana&seat=${tel!.cm.seat}`, `MLA for ${cmRow[1]}`) : <div className="gap"><b>Not loaded yet</b><p>We have an official source for Telangana’s Chief Minister only, so far.</p></div>}</li>
+          {spot.slug && <li><h4>Chief Minister<small>{spot.st}</small></h4>{cm ? <>{cmRow ? card({ ...rec(cmRow), n: cm.n }, `/mlas/?state=${ps}&seat=${cm.seat}`, `MLA for ${cmRow[1]}`) : <div className="gap"><b>{cm.n}</b><p>We hold no sworn record for this Chief Minister yet.</p></div>}{cm.src === "house" && <p className="small soft">Named by <a href={cm.u}>the state legislature’s site</a>. We could not confirm it on a second official site.</p>}</> : <div className="gap"><b>Not loaded yet</b></div>}</li>}
           <li><h4>Prime Minister<small>India</small></h4>{card(nat.pm, `/politicians/${nat.pm.id}/`, `MP for ${nat.pm.seat}`)}</li>
         </ol>
-        <p className="src">Members as listed by Parliament on {new Date(nat.asof).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}. Telangana’s council list carries no date.</p>
+        <p className="src">Members as listed by Parliament on {new Date(nat.asof).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}. Chief Ministers and state councils as listed by official state sites{sts ? ` on ${new Date(sts.asof).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}` : ""}. Seat borders: official state maps in Telangana, Karnataka, Andhra Pradesh and Delhi; a public copy of the government’s national map elsewhere, with volunteer copies of the redrawn maps for Assam and Jammu and Kashmir. <a href="/sources/">How exact are they?</a></p>
       </div>}
     </div>
   );

@@ -20,3 +20,6 @@ Runs on the GX10 every morning at 7:10, India time. It reads official sources, c
 | `gx10/` | The runner and its timer |
 
 Not automated: court results, promise status and Parliament activity.
+
+## Every state (since 26 December 2026)
+`states.py` reads the Chief Minister of each state from NeVA (the legislatures' own portal) and checks the name against a second state government site, and reads the councils of Bihar, Uttar Pradesh and Andhra Pradesh. If only NeVA answers, the last confirmed name stays: NeVA was months out of date for Karnataka. `districts.json` and `seatnotes.json` go with it. Seat borders are built once, on the Mac, by `pipeline/build_ac.py`.

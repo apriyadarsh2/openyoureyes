@@ -109,6 +109,24 @@ def members():
         if not ch and {k:v for k,v in n.items() if k!='asof'}=={k:v for k,v in old.items() if k!='asof'} and old['asof'][:7]==n['asof'][:7]: json.dump(old,open(p,'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))   # only the date moved: refresh it monthly, not daily
     if ch: act.append('**Members changed:**\n  - '+'\n  - '.join(ch[:40]))
     info.append(f"Members: {len(n['mp'])} Lok Sabha seats, {sum(map(len,n['rs'].values()))} Rajya Sabha members, from official lists.")
+# ---------- 2b. Chief Ministers and state councils ----------
+def states():
+    import subprocess
+    p=D+'here/states.json'; old=J(p) if os.path.exists(p) else None
+    r=subprocess.run([sys.executable,H+'/states.py','--site',SITE,'--cache',os.environ.get('OYE_CACHE',H+'/cache/states')],capture_output=True,text=True,timeout=900)
+    if r.returncode: raise RuntimeError('states.py stopped: '+(r.stderr.strip().split('\n') or [''])[-1])
+    n=J(p); ch=[]
+    for s,d in n['st'].items():
+        o=(old or {'st':{}})['st'].get(s,{}); a,b=(o.get('cm') or {}).get('n'),(d.get('cm') or {}).get('n')
+        if old and a!=b: ch.append(f"{s}: the Chief Minister was {a}, now {b}")
+        f=lambda z:{m['n'] for m in z.get('mlc',[])}
+        if old and f(o)!=f(d): ch.append(f"{s} council: joined {', '.join(sorted(f(d)-f(o))) or 'nobody'}; left {', '.join(sorted(f(o)-f(d))) or 'nobody'}")
+    if sum('Chief Minister' in c for c in ch)>4:
+        json.dump(old,open(p,'w',encoding='utf8'),ensure_ascii=False,separators=(',',':')); raise RuntimeError('more than four Chief Ministers changed at once. That looks like a broken page, so nothing was changed.')
+    if ch: act.append('**States changed:**\n  - '+'\n  - '.join(ch[:30]))
+    for l in r.stdout.split('\n'):
+        if l.startswith('CHECK') and not l.startswith('CHECK karnataka: legislature site says SIDDARAMAIAH'): info.append(l[6:])
+    info.append(f"States: {sum(bool(d.get('cm')) for d in n['st'].values())} Chief Ministers, {sum(len(d.get('mlc',[])) for d in n['st'].values())} council members, from official sites.")
 # ---------- 3. New ADR reports ----------
 def reports():
     seen=set(state.get('adr',[])); now={}
@@ -128,7 +146,7 @@ def run(n,f):
     try: f()
     except Exception as e: err.append(f'{n} failed: {type(e).__name__}: {str(e)[:300]}')
 if __name__=='__main__':
-    run('ECI portal',filings); run('Affidavits',sworn); run('Members',members); run('ADR reports',reports)
+    run('ECI portal',filings); run('Affidavits',sworn); run('Members',members); run('States',states); run('ADR reports',reports)
     if '--skip-live' not in A: run('Live site',live)
     json.dump(state,open(STATE,'w'),ensure_ascii=False,indent=0); os.makedirs(OUT,exist_ok=True)
     R=[f'# Daily check, {TODAY}','']+(['## New today','']+[f'- {x}' for x in act]+[''] if act else ['Nothing new today.',''])+(['## Problems','']+[f'- {x}' for x in err]+[''] if err else [])+['## Checked','']+[f'- {x}' for x in info]
