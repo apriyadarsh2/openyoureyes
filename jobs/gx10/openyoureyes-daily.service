@@ -1,9 +1,9 @@
 [Unit]
-Description=OpenYourEyes daily check (proposes only, never publishes)
+Description=OpenYourEyes daily check (reads official sources, publishes checked data)
 [Service]
 Type=oneshot
 ExecStart=%h/ai-stack/openyoureyes/run.sh
-TimeoutStartSec=100min
+TimeoutStartSec=8h
 Nice=10
 MemoryMax=1500M
 NoNewPrivileges=yes
