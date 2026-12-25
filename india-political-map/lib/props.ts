@@ -11,7 +11,7 @@ const row = (r: Roll): PRow => ({ k: r[0], n: nm(r[0]), c: colour(r[0]), href: h
 const { mla, mlc } = houses;
 export const partyHouses: House[] = [
   { id: "ls", t: "Lok Sabha MPs", who: "Elected in 2024", rows: accused.mps.map(row), total: [543, 251, 170], src: "ADR, winners of the 2024 Lok Sabha election" },
-  { id: "rs", t: "Rajya Sabha MPs", who: "Sitting members, March 2026", rows: accused.rs.map(row), total: [229, 73, 36], src: "ADR, sitting Rajya Sabha MPs, March 2026" },
+  { id: "rs", t: "Rajya Sabha MPs", who: "Sitting members, March 2026", rows: accused.rs.map(row), total: [229, 74, 36], src: "ADR, sitting Rajya Sabha MPs, March 2026, with one member corrected from the sworn affidavit" },
   { id: "mla", t: "MLAs", who: "Sitting MLAs, December 2026", rows: mla.party.map((p) => ({ k: p[0], n: nm(p[0]), c: colour(p[0]), href: href(p[0]), a: p[1], d: p[2], s: p[3] })), total: [mla.n, mla.c, mla.s], src: "ADR, sitting MLAs, December 2026", url: mla.url },
   { id: "mlc", t: "MLCs, Uttar Pradesh", who: "Members analysed, July 2022", rows: mlc.party.map((p) => ({ k: p[0], n: nm(p[0]), c: colour(p[0]), href: href(p[0]), a: p[1], d: null, s: p[2] })), total: [mlc.n, null, mlc.s], src: "ADR, Uttar Pradesh Legislative Council, July 2022. No other council report was found", url: mlc.url },
   { id: "cand", t: "2024 candidates", who: "Candidates in 2024", rows: accused.cand.filter((r) => r[0] !== "IND" && r[1] >= 4).map(row), total: [8337, 1643, 1191], src: "ADR, candidates in the 2024 Lok Sabha election. Independents are left out" },

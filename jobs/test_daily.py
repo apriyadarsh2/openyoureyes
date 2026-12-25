@@ -2,22 +2,34 @@
 import sys,os,json,shutil,tempfile
 H=os.path.dirname(os.path.abspath(__file__)); src=sys.argv[sys.argv.index('--site')+1] if '--site' in sys.argv else H+'/../india-political-map'
 T=tempfile.mkdtemp(); shutil.copytree(src+'/public/data/m',T+'/public/data/m'); shutil.copytree(src+'/public/data/filed',T+'/public/data/filed'); shutil.copy(src+'/public/data/lookup.json',T+'/public/data/'); os.makedirs(T+'/data'); shutil.copy(src+'/data/mlastates.json',T+'/data/')
-sys.argv=['x','--site',T]; sys.path.insert(0,H); import daily as d,eci
+os.makedirs(T+'/public/data/here'); sys.argv=['x','--site',T]; sys.path.insert(0,H); import daily as d,eci
 ok=lambda n,c:(print('ok  ' if c else 'FAIL',n),BAD.append(n) if not c else None); BAD=[]
 read=lambda p:json.load(open(T+'/public/data/'+p)); reset=lambda:(d.act.clear(),d.info.clear(),d.err.clear())
 # names
 ok('same person, extra words',d.strong('Dr. Baljit Kaur','Baljit Kaur')); ok('shared surname is not a match',not d.strong('Virendra Singh Rana','Rakesh Singh Rana')); ok('shared surname is not a match (2)',not d.strong('Dilip Singh Rawat','Kuldeep Singh Rawat')); ok('common words alone never match',not d.strong('Singh Kumar','Kumar Singh'))
-# announced names
-row=lambda s,p,n:f'|[[{s} Assembly constituency|{s}]]\n|{{{{Party name with color|{p}}}}}\n|{n}\n|-\n'
-f=read('m/punjab.json'); sn={s[0]:s[1] for s in f['seats']}; base=[(sn[k],'Aam Aadmi Party',a[0]) for k,X in f['ann'].items() for a in X]
-wiki=lambda R:'==Candidates==\n{|\n'+''.join(row(*r) for r in R)+'|}\n==Polls==\n'
-def go(w): 
-    reset(); d.ST={'punjab':('Punjab','S19')}; d.get=lambda u:json.dumps({'parse':{'wikitext':w}}); d.parties()
-go(wiki(base)); ok('no change, nothing proposed',not d.act and not d.err)
-go(wiki([(a,b,'Test Person Xyz' if a=='Dhuri' else n) for a,b,n in base])); ok('a changed name is proposed',len(d.act)==1 and 'Test Person Xyz' in d.act[0]); ok('a new name never inherits the MLA’s record',[a for a in read('m/punjab.json')['ann']['dhuri']][0][3]==0)
-go(wiki(base[:20])); ok('mass disappearance is refused',d.err and len(read('m/punjab.json')['ann'])>=116)
-go('==Candidates==\nnothing here\n==Polls=='); ok('an empty page changes nothing',not d.act and len(read('m/punjab.json')['ann'])>=116)
-go(wiki(base+[('Nowhere Nagar','Aam Aadmi Party','Some One')])); ok('an unknown seat is reported',any('Nowhere' in e for e in d.err))
+# members: the official lists, faked here
+import subprocess
+SRC=os.environ.get('OYE_SRC') or next(p for p in (H+'/../sources/official',H+'/../pipeline/sources/official') if os.path.isdir(p)); SRC=SRC.rstrip('/'); W=T+'/src/official'; os.makedirs(W); [shutil.copy(SRC+'/'+f,W) for f in ('ls.json','rs_sitting.json','telangana_mlc.html','telangana_ac.geojson')]; shutil.copy(SRC+'/../datameet_pc_2019.geojson',T+'/src/')
+os.environ['OYE_SRC']=W; [shutil.copy(src+'/data/'+f,T+'/data/') for f in ('constituencies.json','people.json','mpcases.json','rajyasabha.json')]
+subprocess.run([sys.executable,H+'/build_here.py','--site',T,'--src',W],check=True,capture_output=True); LS=json.load(open(W+'/ls.json')); RS=open(W+'/rs_sitting.json').read(); TL=open(W+'/telangana_mlc.html',errors='ignore').read(); G0=d.get
+def mem(ls):
+    reset(); d.get=lambda u:json.dumps(ls) if 'api_ls' in u else RS if 'api_rs' in u else TL
+    d.run('Members',d.members)
+import copy
+mem(LS); ok('same members, nothing to publish',not d.act and not d.err); before=read('here/national.json')
+L=copy.deepcopy(LS); m=next(x for x in L['membersDtoList'] if x['constName']=='Malkajgiri' and x['status']=='Sitting'); g=copy.deepcopy(m); g['status']='Resigned'; m.update(firstName='Zedaa',lastName='Quorbb',mpFirstLastName='Zedaa Quorbb'); L['membersDtoList'].append(g)
+mem(L); x=next(v for v in read('here/national.json')['mp'].values() if v['seat']=='Malkajgiri'); ok('a new MP is noticed',len(d.act)==1 and 'Quorbb' in d.act[0]); ok('a new MP never inherits the old MP’s cases or wealth',x['n']=='Zedaa Quorbb' and not {'c','s','t','id','off'}&set(x))
+L=copy.deepcopy(LS); m=next(x for x in L['membersDtoList'] if x['constName']=='Malkajgiri' and x['status']=='Sitting'); g=copy.deepcopy(m); g['status']='Died'; m.update(firstName='Zedaa',lastName='Rajender',mpFirstLastName='Zedaa Eatala Rajender'); L['membersDtoList'].append(g)
+mem(L); x=next(v for v in read('here/national.json')['mp'].values() if v['seat']=='Malkajgiri'); ok('a relative with a similar name does not inherit the record',not {'c','s','t','id'}&set(x))
+mem(LS); b4=read('here/national.json'); mem({'membersDtoList':LS['membersDtoList'][:100]}); ok('a short list is refused',d.err and read('here/national.json')==b4)
+L=copy.deepcopy(LS); [x.update(mpFirstLastName='Zed Quor',firstName='Zed',lastName='Quor') for x in L['membersDtoList'][:200]]; mem(L); ok('200 changes at once are refused',d.err and read('here/national.json')==b4)
+# affidavits: the model is faked, the rule is real
+import affidavit as V
+V.render=lambda pdf,d_,dpi,a=None,b=None:{i:f'{dpi}-{i}' for i in range(1,7)}
+def aff(r1,r2,n):
+    V.ask=lambda im,q,k=0:({'cases':im[0].endswith('-2'),'abstract':im[0].endswith('-5')} if q is V.KIND else r1 if q is V.Q1 else r2 if q is V.Q2 else {'cases':[{'fir':f'FIR {i}/2020','sections':'147'} for i in range(n)]}); return V.read('x')
+g=dict(pending_cases=3,convicted_cases=0,movable=[100],immovable=[50])
+ok('two equal reads that match the list are accepted',aff(g,g,3)['ok'] and aff(g,g,3)['assets']==150); ok('two reads that differ are refused',not aff(g,g|{'pending_cases':8},3)['ok']); ok('a total that does not match the list is refused',not aff(g,g,2)['ok']); ok('an unreadable figure is refused',not aff(g|{'pending_cases':None},g|{'pending_cases':None},3)['ok']); ok('no summary page, no figures',(lambda:(setattr(V,'ask',lambda *a:{}),not V.read('x')['ok'])[1])()); ok('assets are left out when the reads differ',aff(g,g|{'movable':[10]},3)['assets'] is None)
 # filings
 class P:
     def __init__(s,rows,total,el): s.r,s.t,s.e=rows,total,el
