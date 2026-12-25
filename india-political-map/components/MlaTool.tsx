@@ -4,12 +4,13 @@ import type { MlaState } from "@/lib/mla";
 type Link = { ls: string; c: number; s: number; v: number; t: number; off: string[]; won: number; id: string | null; a: number | null };
 type Row = [string, string, string, string, string, number | null, string, number, number, number, number, string | null, string[], [string, string] | 0 | null, string | null, number, number | null, number];
 type Ann = [string, string, string, number, Link | null];
+type Filed = { asof: string; rows: Record<string, [string, string, string][]> };
 type File = { st: string; seats: Row[]; vac: [string, string, string, string, string][]; ann: Record<string, Ann[]>; src: Record<string, [string, string]> };
 const money = (v: number) => (v >= 1e7 ? `₹${(v / 1e7).toLocaleString("en-IN", { maximumFractionDigits: v >= 1e9 ? 0 : 1 })} crore` : v >= 1e5 ? `₹${(v / 1e5).toLocaleString("en-IN", { maximumFractionDigits: 1 })} lakh` : v ? `₹${v.toLocaleString("en-IN")}` : "Nothing");
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]/g, "");
 
 export default function MlaTool({ states, offence, parties, path }: { states: MlaState[]; offence: Record<string, string>; parties: Record<string, [string, string]>; path: string }) {
-  const [st, setSt] = useState(""), [id, setId] = useState(""), [d, setD] = useState<File | null>(null), [q, setQ] = useState(""), [by, setBy] = useState<"c" | "t" | "n">("c"), [n, setN] = useState(25), [err, setErr] = useState(false);
+  const [st, setSt] = useState(""), [id, setId] = useState(""), [d, setD] = useState<File | null>(null), [q, setQ] = useState(""), [by, setBy] = useState<"c" | "t" | "n">("c"), [n, setN] = useState(25), [err, setErr] = useState(false), [filed, setFiled] = useState<Filed | null>(null);
   const card = useRef<HTMLDivElement>(null), jump = useRef(false);
   useEffect(() => {
     const read = () => { const u = new URLSearchParams(location.search), s = u.get("state") ?? ""; if (states.some((x) => x.slug === s)) { setSt(s); setId(u.get("seat") ?? ""); } };
@@ -18,11 +19,12 @@ export default function MlaTool({ states, offence, parties, path }: { states: Ml
   useEffect(() => {
     if (!st) return; let dead = false;
     fetch(`/data/m/${st}.json`).then((r) => { if (!r.ok) throw 0; return r.json(); }).then((x) => { if (!dead) { setD(x); setErr(false); } }).catch(() => !dead && setErr(true));
+    if (states.find((x) => x.slug === st)?.next) fetch(`/data/filed/${st}.json`).then((r) => (r.ok ? r.json() : null)).then((x) => !dead && setFiled(x)).catch(() => !dead && setFiled(null));
     return () => { dead = true; };
-  }, [st]);
+  }, [st, states]);
   useEffect(() => { if (jump.current && d && id) { jump.current = false; card.current?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } }, [d, id]);
   const url = (s: string, i: string) => history.replaceState(null, "", `${path}?state=${s}${i ? `&seat=${i}` : ""}`);
-  const pickState = (s: string) => { if (s === st) return; setSt(s); setId(""); setD(null); setQ(""); setN(25); url(s, ""); };
+  const pickState = (s: string) => { if (s === st) return; setSt(s); setId(""); setD(null); setFiled(null); setQ(""); setN(25); url(s, ""); };
   const pick = (i: string) => { jump.current = true; setId(i); setQ(""); url(st, i); };
   const S = states.find((x) => x.slug === st), pn = (k: string) => (k === "IND" ? "Independent" : parties[k]?.[0] ?? k), pc = (k: string) => parties[k]?.[1] ?? "#8a8a8a";
   const names = useMemo(() => (d ? [...d.seats.map((r) => ({ i: r[0], s: r[1], r: r[2] })), ...d.vac.map((v) => ({ i: v[0], s: v[1], r: "" }))].sort((a, b) => a.s.localeCompare(b.s)) : []), [d]);
@@ -68,8 +70,10 @@ export default function MlaTool({ states, offence, parties, path }: { states: Ml
               : <div className="nosworn"><b>Nothing on record yet.</b><p>We found no earlier affidavit we could safely tie to this person. They must swear one when they file their papers. Ask them now.</p></div>}
           </article>)}
         </div>
-        {!ann.length && S?.next && <p className="soft" style={{ marginTop: 16 }}>No party list we could read names a candidate here yet.</p>}
-        {ann.length > 0 && <p className="src">Announced names: <a href={d.src[ann[0][2]][1]}>{d.src[ann[0][2]][0]}</a>. Parties can still change them. Nobody has filed nomination papers.</p>}
+        {filed?.rows[id]?.length ? <><h3 style={{ marginTop: 36 }}>They have filed their papers</h3><p className="small soft" style={{ marginTop: 6 }}>From the Election Commission, {filed.asof}. Their cases and assets are in the sworn affidavit, which you can <a href="https://affidavit.eci.gov.in/">read on its site</a>.</p>
+          <div className="tw" style={{ marginTop: 10 }}><table><thead><tr><th>Name</th><th>Party</th><th>Status</th></tr></thead><tbody>{filed.rows[id].map((r, i) => <tr key={i}><td><b>{r[0]}</b></td><td><span className="chip" style={{ "--c": pc(r[1]), whiteSpace: "normal" } as React.CSSProperties}>{pn(r[1])}</span></td><td>{r[2]}</td></tr>)}</tbody></table></div></> : null}
+        {!ann.length && !filed?.rows[id]?.length && S?.next && <p className="soft" style={{ marginTop: 16 }}>No party list we could read names a candidate here yet.</p>}
+        {ann.length > 0 && <p className="src">Announced names: <a href={d.src[ann[0][2]][1]}>{d.src[ann[0][2]][0]}</a>. Parties can still change them.{filed && !Object.keys(filed.rows).length ? " Nobody has filed nomination papers." : ""}</p>}
       </>}</div>
       {d && S && <>
         <h2 style={{ marginTop: 64 }}>All of {S.st}</h2>
