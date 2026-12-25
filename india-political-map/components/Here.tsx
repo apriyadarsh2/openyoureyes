@@ -1,10 +1,10 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { MlaState } from "@/lib/mla";
-type Per = { n?: string; p?: string; id?: string; c?: number; s?: number; v?: number; t?: number; off?: string[]; vac?: string };
+type Per = { n?: string; p?: string; id?: string; c?: number; s?: number; v?: number; t?: number; off?: string[]; vac?: string; u?: string; y?: number; k?: string };
 type Mp = Per & { seat: string; st: string; slug: string };
 type Nat = { asof: string; pm: Mp; mp: Record<string, Mp>; rs: Record<string, Per[]> };
-type Tel = { ac: [string, number, string, number[][]][]; mlc: { n: string; p: string; k: string; d: string[] }[]; cm: { n: string; p: string; seat: string }; body: Record<string, { b: string; t: string; u: string }> };
+type Tel = { ac: [string, number, string, number[][]][]; mlc: (Per & { n: string; p: string; of: string; d: string[] })[]; cm: { n: string; p: string; seat: string }; body: Record<string, { b: string; t: string; u: string }> };
 type Row = [string, string, string, string, string, number | null, string, number, number, number, number, string | null, string[], [string, string] | 0 | null, string | null, number, number | null, number];
 type StFile = { st: string; seats: Row[]; vac: [string, string, string, string, string][] };
 type Spot = { pc: string; st: string; seat: string; alt: { seat: string; pc: string; m: number }[]; acc: number | null };
@@ -63,7 +63,9 @@ export default function Here({ states, offence, parties }: { states: MlaState[];
     <article key={x.n} className={`pol${x.c ? " bad" : ""}`} style={{ "--c": pc(x.p) } as React.CSSProperties}>
       <div className="who"><h3>{href ? <a href={href}>{x.n}</a> : x.n}</h3><p><span className="chip">{pn(x.p)}</span>{sub && <span className="soft"> {sub}</span>}</p></div>
       {x.c === undefined ? <p className="none">We hold no sworn record for this person yet.</p> : <dl>
-        <div className={x.c ? "red" : ""}><dt>Criminal cases</dt><dd>{x.c}</dd></div><div className={x.s ? "red" : ""}><dt>Serious</dt><dd>{x.s}</dd></div><div><dt>Declared wealth</dt><dd>{money(x.t ?? 0)}</dd></div></dl>}
+        <div className={x.c ? "red" : ""}><dt>Criminal cases</dt><dd>{x.c}</dd></div>{x.s !== undefined && <div className={x.s ? "red" : ""}><dt>Serious charges</dt><dd>{x.s}</dd></div>}{x.t !== undefined && <div><dt>Declared wealth</dt><dd>{money(x.t)}</dd></div>}</dl>}
+      {x.k && <p className="off">{x.k}.</p>}
+      {x.u && <p className="more"><a href={x.u}>Sworn in {x.y}. See the affidavit</a></p>}
       {!!x.off?.length && <p className="off">Accused of: {x.off.map((k) => offence[k]).join(", ")}.</p>}
       {!!x.v && <p className="off"><b>{x.v === 1 ? "Declared a conviction." : `Declared ${x.v} convictions.`}</b> The report card gives the punishment. Many are small fines.</p>}
       {href && <p className="more"><a href={href}>Full report card</a></p>}
@@ -86,9 +88,9 @@ export default function Here({ states, offence, parties }: { states: MlaState[];
         <ol className="ladder">
           <li><h4>Your ward</h4>{ac && tel!.body[spot.seat] ? <div className="gap"><b>{tel!.body[spot.seat].b}</b><p>{tel!.body[spot.seat].t} <a href={tel!.body[spot.seat].u}>Official site</a></p></div> : <div className="gap"><b>Not loaded yet</b><p>We have not found an official list of ward members, with sworn records, for this place.</p></div>}</li>
           <li><h4>Your MLA<small>{spot.seat ? `${seatName(spot.seat)}, state assembly` : "State assembly"}</small></h4>{mla ? card(rec(mla), `/mlas/?state=${ps}&seat=${spot.seat}`, `Elected ${mla[17]}`) : vac ? <div className="gap"><b>This seat is empty</b></div> : spot.seat ? <div className="gap"><b>No record</b><p>ADR’s list of sitting MLAs has no entry for this seat.</p></div> : <div className="gap"><b>One more step</b><p>Choose your assembly seat above to see your MLA. We only have exact assembly borders for Telangana so far.</p></div>}</li>
-          {mlc.length > 0 && <li><h4>Your MLCs<small>State council. Graduates, teachers or local bodies vote for them, not everyone.</small></h4>{mlc.map((m) => card(m, undefined, `Elected by ${m.k.toLowerCase()}`))}</li>}
+          {mlc.length > 0 && <li><h4>Your MLCs<small>State council. Graduates, teachers or local bodies vote for them, not everyone.</small></h4>{mlc.map((m) => card(m, undefined, `Elected by ${m.of.toLowerCase()}`))}</li>}
           {(mp || !spot.pc) && <li><h4>Your MP<small>{mp ? `${mp.seat}, Lok Sabha` : "Lok Sabha"}</small></h4>{!mp ? <div className="gap"><b>We need your location for this</b><p>Tap “Use my location”, or <a href="/compare/">find your constituency by name</a>.</p></div> : mp.vac ? <div className="gap"><b>This seat is empty</b><p>{mp.vac}</p></div> : card(mp, mp.id ? `/politicians/${mp.id}/` : undefined, mp.id ? "Elected 2024" : "Elected after 2024")}</li>}
-          {rs.length > 0 && <li><h4>Your state in the Rajya Sabha<small>{rs.length} {rs.length === 1 ? "member" : "members"}, chosen by MLAs</small></h4><div className="tw"><table><thead><tr><th>Name</th><th className="n">Cases</th><th className="n">Serious</th><th className="n">Wealth</th></tr></thead><tbody>{[...rs].sort((a, b) => (b.c ?? -1) - (a.c ?? -1)).map((r) => <tr key={r.n}><td><b>{r.n}</b><br /><span className="chip small" style={{ "--c": pc(r.p) } as React.CSSProperties}>{pn(r.p)}</span></td>{r.c === undefined ? <td colSpan={3} className="soft">No sworn record loaded</td> : <><td className={`n${r.c ? " red" : ""}`}><b>{r.c}</b></td><td className="n">{r.s}</td><td className="n">{money(r.t ?? 0)}</td></>}</tr>)}</tbody></table></div></li>}
+          {rs.length > 0 && <li><h4>Your state in the Rajya Sabha<small>{rs.length} {rs.length === 1 ? "member" : "members"}, chosen by MLAs</small></h4><div className="tw"><table><thead><tr><th>Name</th><th className="n">Cases</th><th className="n">Serious charges</th><th className="n">Wealth</th></tr></thead><tbody>{[...rs].sort((a, b) => (b.c ?? -1) - (a.c ?? -1)).map((r) => <tr key={r.n}><td><b>{r.u ? <a href={r.u}>{r.n}</a> : r.n}</b><br /><span className="chip small" style={{ "--c": pc(r.p) } as React.CSSProperties}>{pn(r.p)}</span></td>{r.c === undefined ? <td colSpan={3} className="soft">No sworn record loaded</td> : <><td className={`n${r.c ? " red" : ""}`}><b>{r.c}</b></td><td className="n">{r.s ?? ""}</td><td className="n">{r.t === undefined ? "" : money(r.t)}</td></>}</tr>)}</tbody></table></div></li>}
           <li><h4>Chief Minister<small>{spot.st}</small></h4>{cmRow ? card(rec(cmRow), `/mlas/?state=telangana&seat=${tel!.cm.seat}`, `MLA for ${cmRow[1]}`) : <div className="gap"><b>Not loaded yet</b><p>We have an official source for Telangana’s Chief Minister only, so far.</p></div>}</li>
           <li><h4>Prime Minister<small>India</small></h4>{card(nat.pm, `/politicians/${nat.pm.id}/`, `MP for ${nat.pm.seat}`)}</li>
         </ol>

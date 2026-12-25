@@ -1,0 +1,21 @@
+"""Last check before publishing: every changed data file must parse, keep its shape and not lose people. Exit 1 stops the release."""
+import json,subprocess,sys
+R=sys.argv[1]; g=lambda *a:subprocess.run(['git','-C',R,*a],capture_output=True,text=True); bad=[]
+def shape(p,o):
+    if '/here/national' in p:
+        assert len(o['mp'])==543 and 200<=sum(map(len,o['rs'].values()))<=250 and o['pm']['n']; [x.get('vac') or x['n'] for x in o['mp'].values()]
+        for x in o['mp'].values(): assert ('c' in x)==('id' in x),x['seat']          # figures only with a linked record
+        return sum('n' in x for x in o['mp'].values())
+    if '/here/telangana' in p: assert len(o['ac'])==119 and len({a[0] for a in o['ac']})==119; return 119+len(o['mlc'])
+    if '/here/pc' in p: assert len(o)==543; return 543
+    if '/filed/' in p: assert all(len(r)==3 for L in o['rows'].values() for r in L); return sum(map(len,o['rows'].values()))
+    if '/m/' in p: return len(o['seats'])
+    return None
+for p in g('diff','--cached','--name-only').stdout.split():
+    try:
+        n=shape(p,json.load(open(f'{R}/{p}',encoding='utf8'))); q=g('show','HEAD:'+p)
+        if n is not None and q.returncode==0:
+            m=shape(p,json.loads(q.stdout))
+            if n<m*.9: bad.append(f'{p}: {m} people before, {n} now')
+    except Exception as e: bad.append(f'{p}: {type(e).__name__} {e}')
+print('guard:',bad or 'ok'); sys.exit(bool(bad))

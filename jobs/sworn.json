@@ -1,0 +1,78 @@
+{
+ "note": "Figures read from the sworn affidavit itself. Each was checked against the scanned page on 25 December 2026. They replace ADR's figure where the two differ.",
+ "rs": {
+  "Vem Narendar Reddy": {
+   "c": 0,
+   "v": 0,
+   "y": 2026,
+   "u": "https://ceotelangana.nic.in/RAJYA%20SABHA/2026/Affidavits_05_03_2026/Affidavit%20of%20Vem%20Narendar%20Reddy%20-%2005.03.2026_0001.pdf"
+  },
+  "Dr. Abhishek Manu Singhvi": {
+   "c": 1,
+   "v": 0,
+   "y": 2026,
+   "u": "https://ceotelangana.nic.in/RAJYA%20SABHA/2026/Affidavits_05_03_2026/Affidavit%20of%20Dr.%20Abhishek%20Manu%20Singhvi%20-%2005.03.2026_0001.pdf",
+   "k": "A tax complaint"
+  },
+  "Anil Kumar Yadav Mandadi": {
+   "c": 17,
+   "v": 0,
+   "y": 2024,
+   "u": "https://ceotelangana.nic.in/RAJYA%20SABHA/2024/Affidavits/ANIL%20KUMAR%20YADAV%20MANDADI.pdf"
+  },
+  "Renuka Chowdhury": {
+   "c": 5,
+   "v": 0,
+   "y": 2024,
+   "u": "https://ceotelangana.nic.in/RAJYA%20SABHA/2024/Affidavits/RENUKA%20CHOWDHURY.pdf"
+  },
+  "Ravi Chandra Vaddiraju": {
+   "c": 6,
+   "v": 0,
+   "y": 2024,
+   "u": "https://ceotelangana.nic.in/RAJYA%20SABHA/2024/Affidavits/RAVI%20CHANDRA%20VADDIRAJU_0001.pdf"
+  },
+  "Damodar Rao Divakonda": {
+   "c": 1,
+   "v": 0,
+   "y": 2022,
+   "u": "https://ceotelangana.nic.in/RAJYA%20SABHA/2022/Bienial_Affidavits/DIVAKONDA%20DAMODAR%20RAO.pdf"
+  },
+  "B. Parthasaradhi Reddy": {
+   "c": 4,
+   "v": 0,
+   "y": 2022,
+   "u": "https://ceotelangana.nic.in/RAJYA%20SABHA/2022/Bienial_Affidavits/DR%20BANDI%20PARTHA%20SARADHI%20REDDY.pdf"
+  }
+ },
+ "mlc": {
+  "Surabhi Vani Devi": {
+   "c": 0,
+   "v": 0,
+   "t": 51361674,
+   "y": 2021,
+   "u": "https://ceotserms2.telangana.gov.in/TS_AFFIDAVITS/NOM_TS_GRADUATES_2021_Candidate_Report.aspx"
+  },
+  "AVN Reddy": {
+   "c": 1,
+   "v": 0,
+   "t": 248563509,
+   "y": 2023,
+   "k": "Election offences, 2017",
+   "u": "https://ceotserms2.telangana.gov.in/MLC_AFFIDAVITS/MLC_NOM_2023/NOM_TS_TEACHERS_2023_Candidate_Report.aspx"
+  },
+  "Sunkari Raju": {
+   "c": 0,
+   "v": 0,
+   "t": 30635220,
+   "y": 2021,
+   "u": "https://ceotserms2.telangana.gov.in/Council_LAC/LOCA_NOM_2021/LOCALAUTHORITIES_2021_Candidate_Report.aspx"
+  },
+  "Patnam Mahender Reddy": {
+   "c": 0,
+   "v": 0,
+   "y": 2021,
+   "u": "https://ceotserms2.telangana.gov.in/Council_LAC/LOCA_NOM_2021/LOCALAUTHORITIES_2021_Candidate_Report.aspx"
+  }
+ }
+}

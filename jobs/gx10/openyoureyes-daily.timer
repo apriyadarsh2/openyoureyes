@@ -1,0 +1,7 @@
+[Unit]
+Description=OpenYourEyes daily check, every morning at 7:10 India time
+[Timer]
+OnCalendar=*-*-* 07:10:00 Asia/Kolkata
+Persistent=true
+[Install]
+WantedBy=timers.target
