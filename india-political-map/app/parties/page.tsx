@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Chip, Head, Src } from "@/components/ui";
-import { elections, parties } from "@/lib/data";
+import { elections as every, parties } from "@/lib/data";
 import { num } from "@/lib/fmt";
+const elections = every.filter((e) => e.party.length);     // 1991 is left out: no official party totals yet
 export const metadata: Metadata = { title: "Parties" };
 export default function Page() {
   const rows = parties.filter((p) => p.k !== "IND" && p.k !== "OTH").map((p) => {

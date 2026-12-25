@@ -35,7 +35,7 @@ export default function EyeHero({ children }: { children?: ReactNode }) {
   const [year, setYear] = useState(1951), [cases, setCases] = useState(false), [play, setPlay] = useState(false), [ready, setReady] = useState(false), [opened, setOpened] = useState(false);
   const [data, setData] = useState<D | null>(null);
   const [tip, setTip] = useState<{ x: number; y: number; i: number } | null>(null);
-  const R = useRef({ frames: [] as (HTMLImageElement | null)[], hi: null as HTMLImageElement | null, d: null as D | null, m: null as M | null, paths: [] as Path2D[], coast: null as Path2D | null, border: {} as Record<string, Path2D>, from: [] as number[][], to: [] as number[][], delay: [] as number[], t0: 0, y: 1951, prevY: 1951, open: 0, openT0: 0, dive: 0, px: 0, py: 0, k: 1, z: 1, dirty: true, still: false, map: null as HTMLCanvasElement | null, mapKey: "" });
+  const R = useRef({ frames: [] as (HTMLImageElement | null)[], hi: null as HTMLImageElement | null, d: null as D | null, m: null as M | null, paths: [] as Path2D[], coast: null as Path2D | null, border: {} as Record<string, Path2D>, from: [] as number[][], to: [] as number[][], delay: [] as number[], t0: 0, y: 1951, prevY: 1951, open: 0, openT0: 0, dive: 0, px: 0, py: 0, k: 1, z: 1, dirty: true, still: false, map: null as HTMLCanvasElement | null, seams: null as HTMLCanvasElement | null, live: [] as number[], mapKey: "" });
 
   const colours = useCallback((d: D, y: number, c: boolean) => d.years[y].map((v, i) => {
     if (c && d.cases[y]) return [...CASE[d.cases[y][i]], 1];
@@ -45,7 +45,8 @@ export default function EyeHero({ children }: { children?: ReactNode }) {
   const show = useCallback((y: number, c: boolean, fast = false) => {
     const r = R.current; if (!r.d) return;
     const now = performance.now(), cur = r.to.length ? r.to.map((b, i) => { const q = Math.min(1, Math.max(0, (now - r.t0 - r.delay[i]) / 420)); return b.map((v, j) => r.from[i][j] + (v - r.from[i][j]) * q); }) : colours(r.d, y, c);
-    r.from = cur; r.to = colours(r.d, y, c); r.t0 = fast || r.still ? -1e9 : now; r.prevY = r.y; r.y = y; r.mapKey = ""; r.dirty = true;
+    r.from = cur; r.to = colours(r.d, y, c); r.t0 = fast || r.still ? -1e9 : now; r.prevY = r.y; r.y = y; r.dirty = true;
+    r.live = r.to.flatMap((b, i) => (cur[i].some((v, j) => v !== b[j]) ? [i] : []));     // only these seats need painting
   }, [colours]);
 
   // load
@@ -73,7 +74,7 @@ export default function EyeHero({ children }: { children?: ReactNode }) {
   // draw
   useEffect(() => {
     const c = cv.current!, g = c.getContext("2d")!, r = R.current; let id = 0, vis = true, W = 0, H = 0, dpr = 1;
-    const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = c.clientWidth; H = c.clientHeight; c.width = W * dpr; c.height = H * dpr; r.dirty = true; r.mapKey = ""; };
+    const size = () => { dpr = Math.min(c.clientWidth < 761 ? 1.6 : 2, devicePixelRatio || 1); W = c.clientWidth; H = c.clientHeight; c.width = W * dpr; c.height = H * dpr; r.dirty = true; r.mapKey = ""; };
     const ro = new ResizeObserver(size); ro.observe(c);
     const io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis) r.dirty = true; }); io.observe(wrap.current!);
     const scroll = () => { const b = wrap.current!.getBoundingClientRect(), p = Math.min(1, Math.max(0, -b.top / (b.height - innerHeight))); if (Math.abs(p - r.dive) > 1e-4) { r.dive = p; r.dirty = true; wrap.current!.style.setProperty("--dive", p.toFixed(3)); } };
@@ -84,23 +85,30 @@ export default function EyeHero({ children }: { children?: ReactNode }) {
       const moving = r.to.length > 0 && now - r.t0 < 1050; if (!moving && !r.dirty) return; r.dirty = false;
       const cover = Math.max(W, (H * 16) / 9), pw = (PUP / UNIT) * cover;                    // pupil radius at scale 1
       const z0 = Math.min(1.45, Math.max(0.96, Math.min(H * 0.255, W * 0.44) / pw)), z1 = Math.max(z0, Math.min(H * 0.475, W * 0.61) / pw), dv = ease(Math.min(1, r.dive * 1.25));
-      const z = z0 + (z1 - z0) * dv, k = (cover * z) / UNIT, cx = W / 2, cy = H / 2 - (W < 761 ? H * 0.045 : H * 0.015); r.k = k; r.z = z;
+      const z = z0 + (z1 - z0) * dv, k = (cover * z) / UNIT, cx = W / 2, cy = H / 2 - (W < 761 ? H * (0.045 + 0.045 * dv) : H * 0.015); r.k = k; r.z = z;
       g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = "#000"; g.fillRect(0, 0, W, H);
       const n = Math.round(r.open * (FR - 1)); let im: HTMLImageElement | null = null; for (let j = n; j < FR && !im; j++) im = r.frames[j] ?? null; if (n === FR - 1 && r.hi) im = r.hi;
       const iw = cover * z, ih = (iw * 9) / 16; if (im) g.drawImage(im, cx - iw / 2, cy - ih / 2, iw, ih);
       if (r.m && r.open > 0.02) {
-        const pr = PUP * k, ms = (pr * 1.74) / r.m.h, mw = Math.ceil(r.m.w * ms * dpr), mh = Math.ceil(r.m.h * ms * dpr), key = `${mw}x${moving ? now : r.y + "" + r.t0}`;
-        const mc = (r.map ??= document.createElement("canvas"));
-        if (r.mapKey !== key && mw > 0) {
-          r.mapKey = key; mc.width = mw; mc.height = mh; const q = mc.getContext("2d")!; q.setTransform(mw / r.m.w, 0, 0, mh / r.m.h, 0, 0); q.lineJoin = "round";
-          for (let i = 0; i < r.paths.length; i++) { const a = moving ? ease(Math.min(1, Math.max(0, (now - r.t0 - r.delay[i]) / 420))) : 1, f = r.from[i], t = r.to[i]; const v = [0, 1, 2].map((j) => Math.round(f[j] + (t[j] - f[j]) * a)); q.fillStyle = q.strokeStyle = `rgb(${v})`; q.fill(r.paths[i]); q.lineWidth = 0.35; q.stroke(r.paths[i]); }
-          q.lineWidth = 0.42; q.strokeStyle = "rgba(0,0,0,.5)"; for (const p of r.paths) q.stroke(p);
-          const a = moving ? Math.min(1, (now - r.t0) / 700) : 1; q.lineWidth = 1.15; if (a < 1) { q.strokeStyle = `rgba(255,248,232,${0.85 * (1 - a)})`; q.stroke(r.border[r.prevY]); } q.strokeStyle = `rgba(255,248,232,${0.85 * a})`; q.stroke(r.border[r.y]); q.lineWidth = 0.9; q.strokeStyle = "rgba(255,248,232,.7)"; q.stroke(r.coast!);
+        const pr = PUP * k, ms = (pr * 1.74) / r.m.h, mw = Math.ceil(r.m.w * ms * dpr), mh = Math.ceil(r.m.h * ms * dpr);
+        const mc = (r.map ??= document.createElement("canvas")), sm = (r.seams ??= document.createElement("canvas")), size = `${mw}x${mh}`;
+        const col = (i: number) => { const a = ease(Math.min(1, Math.max(0, (now - r.t0 - r.delay[i]) / 420))), f = r.from[i], t = r.to[i]; return `rgb(${Math.round(f[0] + (t[0] - f[0]) * a)},${Math.round(f[1] + (t[1] - f[1]) * a)},${Math.round(f[2] + (t[2] - f[2]) * a)})`; };
+        if (mw > 0) {
+          const q = mc.getContext("2d")!; let paint = r.live;
+          if (r.mapKey !== size) {
+            r.mapKey = size; mc.width = sm.width = mw; mc.height = sm.height = mh; paint = r.paths.map((_, i) => i);
+            const o = sm.getContext("2d")!; o.setTransform(mw / r.m.w, 0, 0, mh / r.m.h, 0, 0); o.lineJoin = "round"; o.lineWidth = 0.42; o.strokeStyle = "rgba(0,0,0,.5)"; for (const p of r.paths) o.stroke(p); o.lineWidth = 0.9; o.strokeStyle = "rgba(255,248,232,.7)"; o.stroke(r.coast!);   // never changes, so it is drawn once
+          }
+          q.setTransform(mw / r.m.w, 0, 0, mh / r.m.h, 0, 0); q.lineJoin = "round"; q.lineWidth = 0.35;
+          for (const i of paint) { if (paint === r.live && now - r.t0 < r.delay[i]) continue; q.fillStyle = q.strokeStyle = col(i); q.fill(r.paths[i]); q.stroke(r.paths[i]); }
+          r.live = r.live.filter((i) => now - r.t0 - r.delay[i] < 420);
         }
         g.save(); g.translate(cx, cy); aperture(g, r.open, k); g.clip(); g.beginPath(); g.arc(0, 0, pr, 0, 7); g.clip();
         if (dv > 0) { const b = g.createRadialGradient(0, 0, pr * 0.9, 0, 0, pr); b.addColorStop(0, `rgba(3,2,2,${dv})`); b.addColorStop(1, "rgba(3,2,2,0)"); g.fillStyle = b; g.fillRect(-pr, -pr, pr * 2, pr * 2); }   // the room fades as you go in
         const w = r.m.w * ms, h = r.m.h * ms, ox = -w * 0.468, oy = -h * 0.5; g.globalAlpha = Math.min(1, r.open * 1.6);
-        g.drawImage(mc, ox, oy, w, h); g.globalAlpha = 1;
+        g.drawImage(mc, ox, oy, w, h); g.drawImage(sm, ox, oy, w, h);
+        const fade = moving ? Math.min(1, (now - r.t0) / 700) : 1, ga = g.globalAlpha; g.save(); g.translate(ox, oy); g.scale(ms, ms); g.lineJoin = "round"; g.lineWidth = 1.15; g.strokeStyle = "#fff8e8";
+        if (fade < 1) { g.globalAlpha = ga * 0.85 * (1 - fade); g.stroke(r.border[r.prevY]); } g.globalAlpha = ga * 0.85 * fade; g.stroke(r.border[r.y]); g.restore(); g.globalAlpha = 1;
         if (im) { g.globalCompositeOperation = "screen"; g.globalAlpha = 0.55 * (1 - dv); g.drawImage(im, -iw / 2, -ih / 2, iw, ih); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; }   // window reflection stays on top of the map
         g.restore(); r.px = cx + ox; r.py = cy + oy;
       }
@@ -143,7 +151,7 @@ export default function EyeHero({ children }: { children?: ReactNode }) {
         </div>
         <div className="eye-time">
           <button className="play" onClick={toggle} aria-label={play ? "Pause" : "Play the years"}><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden>{play ? <path d="M3 1h3.5v14H3zM9.5 1H13v14H9.5z" fill="currentColor" /> : <path d="M3 1l11 7-11 7z" fill="currentColor" />}</svg></button>
-          <ol>{YEARS.map((y) => <li key={y} style={{ "--c": data ? col(data.tally[y][0][0][0]) : "#666" } as React.CSSProperties}><button aria-pressed={y === year} onClick={() => pick(y)}><i /><span>{y}</span></button></li>)}</ol>
+          <ol>{YEARS.map((y) => <li key={y} style={{ "--c": data ? col(data.tally[y][0][0]?.[0] ?? "") : "#666" } as React.CSSProperties}><button aria-pressed={y === year} onClick={() => pick(y)}><i /><span>{y}</span></button></li>)}</ol>
           <button className="mode" aria-pressed={cases} onClick={() => pick(year >= 2009 ? year : 2024, !cases)}>{cases ? "Show who won" : "Show who is accused"}</button>
         </div>
       </div>

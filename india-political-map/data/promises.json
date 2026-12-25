@@ -7,11 +7,9 @@
   "src": "BJP manifesto 2019, PDF page 16",
   "due": "2024",
   "st": "broken",
-  "what": "The deadline passed. The Union Cabinet moved it to December 2028. In December 2026 about 83 in 100 rural homes had a tap connection.",
-  "os": "PM India: Cabinet extends Jal Jeevan Mission",
-  "url": "https://www.pmindia.gov.in/en/news_updates/cabinet-approves-extension-of-jal-jeevan-mission-jjm-period-up-to-december-2028/",
-  "os2": "ANI via Asianet Newsable, 82.73% coverage",
-  "url2": "https://newsable.asianetnews.com/india/jal-jeevan-mission-extends-reach-to-over-16-crore-rural-households-articleshow-8kb0wpl"
+  "what": "The deadline passed. The Union Cabinet moved it to December 2028.",
+  "os": "Prime Minister’s Office: Cabinet extends Jal Jeevan Mission",
+  "url": "https://www.pmindia.gov.in/en/news_updates/cabinet-approves-extension-of-jal-jeevan-mission-jjm-period-up-to-december-2028/"
  },
  {
   "p": "BJP",
@@ -33,11 +31,9 @@
   "src": "BJP manifesto 2019, PDF page 10",
   "due": "2022",
   "st": "unproven",
-  "what": "In July 2022 the government told Parliament incomes had more than doubled, but gave no figure. The last official survey shows ₹6,426 a month in 2012-13 and ₹10,218 in 2018-19, a rise of 59%.",
+  "what": "The last official survey shows a farm household earned ₹6,426 a month in 2012-13 and ₹10,218 in 2018-19, a rise of 59%. We found no official figure showing it doubled by 2022.",
   "os": "PIB, survey figures",
-  "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1842783",
-  "os2": "Down To Earth, on the reply to Parliament",
-  "url2": "https://www.downtoearth.org.in/agriculture/govt-says-farmers-incomes-more-than-doubled-but-doesn-t-give-any-number-83814"
+  "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1842783"
  },
  {
   "p": "BJP",
@@ -47,9 +43,9 @@
   "src": "BJP manifesto 2019, PDF page 17",
   "due": "2025",
   "st": "broken",
-  "what": "India’s economy was $3.92 trillion in 2025-26, the Finance Ministry told the Rajya Sabha in August 2026.",
-  "os": "KNN India, on the Rajya Sabha reply",
-  "url": "https://knnindia.co.in/news/newsdetails/economy//indias-gdp-stood-at-usd-392-trillion-in-2025-26-sixth-largest-globally-govt"
+  "what": "The government put the economy at $4.18 trillion in December 2025.",
+  "os": "Press Information Bureau, December 2025",
+  "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/dec/doc20251229746901.pdf"
  },
  {
   "p": "BJP",
@@ -71,9 +67,9 @@
   "src": "BJP manifesto 2014, PDF page 29",
   "due": "No date given",
   "st": "waiting",
-  "what": "The law passed in 2023, nine years later. Parliament changed it again in December 2026. No general election has used it yet.",
-  "os": "PRS, Constitution (132nd Amendment) Bill, 2026",
-  "url": "https://prsindia.org/billtrack/the-constitution-132nd-amendment-bill-2026"
+  "what": "The law passed in 2023, nine years later. It came into force on 16 April 2026, and seats must be redrawn first. No general election has used it yet.",
+  "os": "Press Information Bureau, December 2026",
+  "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/dec/doc_10736_20261212_18275401.pdf"
  },
  {
   "p": "BJP",
@@ -85,7 +81,7 @@
   "st": "kept",
   "what": "Special status for Jammu and Kashmir ended in August 2019. The Supreme Court upheld it in December 2023.",
   "os": "Supreme Court of India, In Re: Article 370, 11 December 2023",
-  "url": "https://www.sci.gov.in/"
+  "url": "https://api.sci.gov.in/supremecourt/2019/29796/29796_2019_1_1501_49019_Judgement_11-Dec-2023.pdf"
  },
  {
   "p": "BJP",
@@ -108,21 +104,21 @@
   "due": "No date given",
   "st": "kept",
   "what": "Parliament passed the law in December 2019. The rules came in March 2024.",
-  "os": "PRS, Citizenship (Amendment) Bill, 2019",
-  "url": "https://prsindia.org/billtrack/the-citizenship-amendment-bill-2019"
+  "os": "Gazette of India, Citizenship (Amendment) Rules, 11 March 2024",
+  "url": "https://indiancitizenshiponline.nic.in/UserGuide/E_gazette_11032024.pdf"
  },
  {
   "p": "INC",
   "gov": "UPA Union government",
   "y": "2004",
   "t": "Electricity for every household in five years",
-  "src": "Common Minimum Programme, May 2004",
+  "src": "Common Minimum Programme, May 2004, as quoted by the CAG",
   "due": "2009",
   "st": "broken",
-  "what": "The rural electricity scheme set up for this was extended in 2008 and again in 2013, the auditor recorded.",
-  "os": "CAG audit report on rural electrification",
-  "url": "https://cag.gov.in/uploads/download_audit_report/2022/03%20Chapter%20I%20DDUGJY-0632ae17cb4f2b9.96794657.pdf",
-  "surl": "https://www.outlookindia.com/amp/story/national/consensus-made-possible-news-224023"
+  "what": "The scheme set up to finish this by 2009 missed the date and was extended, in 2008 and again in 2013.",
+  "os": "CAG, Report 27 of 2013",
+  "url": "https://cag.gov.in/en/audit-report/details/913",
+  "surl": "https://cag.gov.in/en/audit-report/details/913"
  },
  {
   "p": "INC",
@@ -133,9 +129,8 @@
   "due": "No date given",
   "st": "broken",
   "what": "The Rajya Sabha passed a Bill in March 2010. The Lok Sabha never voted on it, and it lapsed in 2014.",
-  "os": "PRS, Constitution (108th Amendment) Bill, 2008",
-  "url": "https://prsindia.org/billtrack/womens-reservation-bill-the-constitution-108th-amendment-bill-2008-45",
-  "surl": "https://www.outlookindia.com/amp/story/national/consensus-made-possible-news-224023"
+  "os": "Press Information Bureau, 70 Years of the Constitution, page 52",
+  "url": "https://static.pib.gov.in/WriteReadData/ebooklat/Flip-Book/constfiles/files/basic-html/page52.html"
  },
  {
   "p": "INC",
@@ -146,22 +141,21 @@
   "due": "No date given",
   "st": "late",
   "what": "The law passed in December 2013, in the last months of the second term, more than nine years later.",
-  "os": "PRS, Lokpal and Lokayuktas Bill, 2011",
-  "url": "https://prsindia.org/billtrack/the-lok-pal-and-lokayuktas-bill-2011",
-  "surl": "https://www.outlookindia.com/amp/story/national/consensus-made-possible-news-224023"
+  "os": "Lokpal of India, Lokpal and Lokayuktas Act, 2013",
+  "url": "https://lokpal.gov.in/"
  },
  {
   "p": "INC",
   "gov": "UPA Union government",
   "y": "2004",
   "t": "A legal right to 100 days of paid work",
-  "src": "Common Minimum Programme, May 2004",
+  "src": "President’s address to Parliament, 7 June 2004",
   "due": "Immediately",
   "st": "kept",
   "what": "The National Rural Employment Guarantee Act passed in 2005.",
   "os": "India Code, Act 42 of 2005",
   "url": "https://www.indiacode.nic.in/",
-  "surl": "https://www.outlookindia.com/amp/story/national/consensus-made-possible-news-224023"
+  "surl": "https://eparlib.sansad.in/bitstream/123456789/2964520/1/lsd_14_01_07-06-2004.pdf"
  },
  {
   "p": "INC",
@@ -170,10 +164,10 @@
   "t": "₹2,500 a month for women",
   "src": "Congress manifesto, Telangana 2023, PDF page 6",
   "due": "No date given",
-  "st": "broken",
-  "what": "Payments had not begun by August 2026, two and a half years after taking office.",
-  "os": "The South First, 14 August 2026",
-  "url": "https://thesouthfirst.com/opinion/promises-kept-promises-broken-how-the-congress-government-in-telangana-has-fared/"
+  "st": "unproven",
+  "what": "The state’s 2025-26 budget speech reports the free buses and ₹500 gas cylinders from the same scheme. It gives no figure for this payment.",
+  "os": "Telangana Budget Speech 2025-26",
+  "url": "https://finance.telangana.gov.in/PreviewPage.do?filePath=budget-2025-26-books&fileName=english.pdf"
  },
  {
   "p": "INC",
@@ -183,9 +177,11 @@
   "src": "Congress campaign promise, Telangana 2023",
   "due": "No date given",
   "st": "part",
-  "what": "The state paid ₹17,034 crore for 22.4 lakh farmers by 15 August 2024 and called it complete. Farmers with larger loans, and some with smaller ones, said they were left out.",
-  "os": "Deccan Chronicle, 15 August 2024",
-  "url": "https://www.deccanchronicle.com/southern-states/telangana/revanth-completes-crop-loan-waiver-scheme-within-a-month-creates-record-on-i-day-1816727"
+  "what": "The state says it paid ₹20,617 crore for 25.35 lakh farmers by February 2025. When it began, it said about ₹31,000 crore was needed.",
+  "os": "Telangana Socio-Economic Outlook 2025",
+  "url": "https://www.telangana.gov.in/wp-content/uploads/2026/08/Socio-Economic-Outlook-2025.pdf",
+  "os2": "State press release, 2024",
+  "url2": "https://www.telangana.gov.in/news/press-releases/2024/08/state-govt-waived-farm-loans-up-to-rs-2-lakhs/"
  },
  {
   "p": "AITC",
@@ -195,8 +191,8 @@
   "src": "TMC manifesto 2021, PDF page 10",
   "due": "No date given",
   "st": "kept",
-  "what": "Lakshmir Bhandar started in 2021. The state said it reached 2.16 crore women by June 2024.",
-  "os": "Lokmat Times, on the minister’s reply to the Assembly",
-  "url": "https://www.lokmattimes.com/national/over-215-crore-in-bengal-received-payment-under-special-dole-scheme-for-women-minister/amp"
+  "what": "Lakshmir Bhandar started in 2021. The state says 2.21 crore women have been covered.",
+  "os": "West Bengal Budget Speech 2026-27",
+  "url": "https://finance.wb.gov.in/writereaddata/Budget_Speech/2026-2027_English_I.pdf"
  }
 ]

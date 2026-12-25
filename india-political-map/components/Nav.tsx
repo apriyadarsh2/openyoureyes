@@ -1,6 +1,6 @@
 "use client";
 import { usePathname } from "next/navigation";
-const L = [["/next/", "2027 elections"], ["/compare/", "Compare"], ["/accused/", "Accused"], ["/promises/", "Promises"], ["/money/", "Money"], ["/mlas/", "MLAs"], ["/politicians/", "MPs"], ["/constituencies/", "Constituencies"], ["/search/", "Search"]];
+const L = [["/here/", "My area"], ["/next/", "2027 elections"], ["/compare/", "Compare"], ["/accused/", "Accused"], ["/promises/", "Promises"], ["/money/", "Money"], ["/mlas/", "MLAs"], ["/politicians/", "MPs"], ["/constituencies/", "Constituencies"], ["/search/", "Search"]];
 export default function Nav() {
   const p = usePathname(), home = p === "/";
   const items = L.map(([h, t]) => <li key={h}><a href={h} aria-current={p.startsWith(h) ? "page" : undefined}>{t}</a></li>);

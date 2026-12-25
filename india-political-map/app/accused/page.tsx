@@ -2,13 +2,12 @@ import type { Metadata } from "next";
 import Charges from "@/components/Charges";
 import MostTable from "@/components/MostTable";
 import PartyBars from "@/components/PartyBars";
-import { Chip, Head, Src } from "@/components/ui";
+import { Head, Src } from "@/components/ui";
 import { conById, pcHref } from "@/lib/data";
 import { chargeList, chargeSets, partyHouses, topRows } from "@/lib/props";
 import { mlaStates } from "@/lib/mla";
-import { CAND24, OFFENCE, WINNERS, accused, convicted, houses } from "@/lib/record";
+import { CAND24, OFFENCE, WINNERS, accused, houses } from "@/lib/record";
 export const metadata: Metadata = { title: "Who is accused of what", description: "Declared criminal cases, serious cases and convictions by party, constituency, MP, MLA and MLC, with sources." };
-const K = { stands: "Still stands", cleared: "Cleared", stayed: "Conviction paused", unknown: "No later result found" };
 export default function Page() {
   const { mla, mlc } = houses, seats = accused.seats.map((s) => ({ id: s[0], n: s[1], s: s[2], h: pcHref(conById.get(s[0])!), a: s[3], c: s[4], x: s[5], v: s[6], t: s[7] }));
   return (<>
@@ -36,10 +35,6 @@ export default function Page() {
       <Src><a href={mla.url}>ADR, sitting MLAs, December 2026</a>. The year is when each assembly was elected.</Src></section>
 
     <section className="sec" id="mlcs"><h2>MLCs</h2><p className="lead">Six states have a legislative council. We found one published count, for {mlc.where} in {mlc.d}: {mlc.s} of {mlc.n} members checked had declared serious cases, {mlc.murder} of them murder.</p><Src><a href={mlc.url}>ADR, Uttar Pradesh Legislative Council</a>. No report was found for Bihar, Maharashtra, Karnataka, Telangana or Andhra Pradesh.</Src></section>
-
-    <section className="sec" id="convicted"><h2>They lost their seats. Then what?</h2><p className="lead">MPs and MLAs who lost a seat after a conviction since 2013, and what the courts did next, as far as we could confirm it.</p>
-      <div className="tw"><table className="conv"><thead><tr><th>Name</th><th>Seat</th><th>Convicted of</th><th>What happened next</th></tr></thead><tbody>{convicted.map((c) => <tr key={c.n + c.y}><td><b>{c.n}</b><br /><Chip k={c.p} /></td><td>{c.h}, {c.seat}</td><td>{c.off}<br /><span className="soft">{c.sen === "Life" ? "Life in prison" : c.sen}, {c.y}</span></td><td><b className={`tag ${c.k}`}>{K[c.k]}</b><br />{c.out} <a href={c.url}>Report</a></td></tr>)}</tbody></table></div>
-      <Src>News reports linked in each row, starting from <a href="https://en.wikipedia.org/wiki/Disqualification_of_convicted_representatives_in_India">Wikipedia’s list of 28</a>. Ten are left out because we could not confirm their current court status. Party is the one at the time.</Src></section>
 
     <section className="sec" id="sections"><h2>What we counted</h2><p className="lead">“Serious” is ADR’s definition: crimes that carry five years or more, that are non-bailable, or that involve murder, rape, kidnapping, corruption, bribery or harm to women.</p>
       <div className="tw"><table><thead><tr><th>Type</th><th>Sections of the Indian Penal Code</th></tr></thead><tbody>{accused.offences.map(([k, n, s]) => <tr key={k}><td>{n}</td><td>{s.length ? s.join(", ") : "Prevention of Corruption Act"}</td></tr>)}</tbody></table></div>
