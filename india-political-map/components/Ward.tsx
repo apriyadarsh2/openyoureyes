@@ -1,17 +1,39 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { inside } from "@/lib/geo";
-type Idx = Record<string, { y?: number; u?: string; n?: number; t?: number; v?: number; va?: string }>;
+type Idx = Record<string, { y?: number | string; u?: string; n?: number; t?: number; v?: number; va?: string }>;
 type Row = [string, string, string];
-type Towns = { y: number; u: string; t: [string, [string, Row[]][]][] };
+type Towns = { y: number | string; u: string; t: [string, [string, Row[]][]][] };
 type VIdx = [number, string, number][];
 type VFile = { b: [string, [string, Row[]][]][] };
 type Keep = { slug: string; k: "t" | "v"; a: string; b: string; c: string };
 // no official list we can read: the site is down, the file is scrambled, or no council sits there now
-const NONE = new Set(["rajasthan", "karnataka", "tamil-nadu", "bihar", "jammu-and-kashmir", "nagaland", "mizoram", "meghalaya"]);
+// why a state's towns, or some of them, are missing
+const NONE: Record<string, string> = {
+  karnataka: "The state commission publishes party totals for towns, not the names of the winners.",
+  "madhya-pradesh": "The state commission’s 2022 report gives totals only. The names are in a separate state gazette for each town.",
+  chhattisgarh: "The state commission’s 2025 report gives totals only, not the names of the winners.",
+  jharkhand: "Towns voted in February 2026, but the state commission’s site has not published the winners’ names.",
+  rajasthan: "Towns voted in September 2026, but the state commission’s site does not open for us.",
+  "west-bengal": "We found no list of elected councillors on the state commission’s site.",
+  "jammu-and-kashmir": "Town councils were last elected in 2018 for five years. We found no newer official list.",
+  puducherry: "We found no list of elected councillors on the commission’s site.",
+};
+const NOV = new Set(["delhi", "puducherry", "meghalaya", "nagaland", "mizoram"]);   // no gram panchayats on eGramSwaraj
+const PART: Record<string, string> = {
+  maharashtra: "The 29 city corporations, Mumbai and Pune among them, are missing: the commission’s site gives only their party totals. So are the nagar panchayats elected in 2022.",
+  "tamil-nadu": "The 21 city corporations, Chennai among them, are missing: these two gazettes cover municipalities and town panchayats. They print no party names.",
+  gujarat: "Towns that voted in 2025 are missing: the commission’s site has no list for them.",
+  "himachal-pradesh": "Shimla city, Shimla district’s towns and the new corporations of Hamirpur, Una and Baddi are missing: the commission’s search returns no names for them. It prints no party names.",
+  goa: "Eleven other councils have no elected members until their next election is held.",
+  assam: "This report covers the 80 boards that voted in March 2022. Guwahati, Silchar and the towns of the autonomous councils are not in it.",
+  bihar: "Town elections in Bihar are fought without party labels.",
+  mizoram: "Only Aizawl’s corporation publishes its list.",
+  haryana: "Towns voted in different years, from 2022 to 2026.",
+};
 const KEEP = "oye-ward", J = <T,>(u: string): Promise<T> => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); });
 const EG = "https://egramswaraj.gov.in/ElectedRepresentativeReportVp.do";
-const POST = ["Mayor", "Chairperson"], head = (r: Row) => /^(sarpanch|president|pradhan|chairman|gaon ?bura|mukhiya|adhyaksh)/i.test(r[1]);
+const POST = ["Mayor", "Deputy Mayor", "Chairperson", "Vice chairperson", "President", "Chief councillor", "Deputy chief councillor"], head = (r: Row) => /^(sarpanch|president|pradhan|chairman|gaon ?bura|mukhiya|adhyaksh)/i.test(r[1]);
 const saved = (slug: string): Keep | null => { try { const k = JSON.parse(localStorage.getItem(KEEP) ?? "null") as Keep | null; return k?.slug === slug ? k : null; } catch { return null; } };
 
 /** The lowest rung: town ward members from the State Election Commission, village members from eGramSwaraj. */
@@ -34,13 +56,13 @@ export default function Ward({ slug, state, at, pn, pc }: { slug: string; state:
   const li = (n: string, sub: string, p?: string) => <li key={n + sub}><b>{n}</b> {p && <span className="chip small" style={{ "--c": pc(p) } as React.CSSProperties}>{pn(p)}</span>}<span className="small soft">{sub}</span></li>;
   if (bad) return <div className="gap"><b>This did not load</b><p>Check your connection and open the page again.</p></div>;
   if (!idx) return <p className="soft">Loading…</p>;
-  if (!me?.n && !me?.v) return <div className="gap"><b>Not loaded</b><p>{NONE.has(slug) ? `We have not found an official list of ward members for ${state} that we can read reliably.` : `We are still reading the official list for ${state}. It appears here once all of it has been read.`}</p></div>;
+  if (!me?.n && !me?.v) return <div className="gap"><b>Not loaded</b><p>{NONE[slug] ?? `We have no complete official list of ward members for ${state} yet.`} {!NOV.has(slug) && "Its village members are being collected from eGramSwaraj and appear here once complete."}</p></div>;
   return (<div className="ward">
     {!!me.n && !!me.v && <div className="wkind" role="group" aria-label="Where do you live">{([["t", "Town or city"], ["v", "Village"]] as const).map(([i, n]) => <button key={i} aria-pressed={k === i} onClick={() => { setK(i); setA(""); setB(""); setC(""); setF(null); }}>{n}</button>)}</div>}
     {k && !here && <div className="wrow">
       {D.length > 1 && sel("District", a, D, (x) => { setA(x); setB(""); setC(""); setF(null); })}
       {!!one && L2.length > 1 && sel(k === "t" ? "Town or city" : "Block", b, L2.map(([n]) => [n, n]), (x) => { setB(x); setC(""); })}
-      {k === "t" && !!tw && list.length > 0 && sel("Ward", c, list.map((r) => [r[0], r[0]]), (x) => { setC(x); keep({ a: one, b: tw, c: x }); })}
+      {k === "t" && !!tw && list.length > 0 && sel("Ward", c, [...new Set(list.map((r) => r[0]))].map((r) => [r, r]), (x) => { setC(x); keep({ a: one, b: tw, c: x }); })}
       {k === "v" && !!tw && sel("Village panchayat", c, L3.map(([n]) => [n, n]), (x) => { setC(x); keep({ a: one, b: tw, c: x }); })}
     </div>}
     {(k === "t" ? !!tw && rows.length > 0 : rows.length > 0) && <ul className="mlcs">
@@ -48,7 +70,8 @@ export default function Ward({ slug, state, at, pn, pc }: { slug: string; state:
       {heads.map((r) => (k === "t" ? li(r[1], `${r[0]}, ${tw}`, r[2]) : li(r[0], `${r[1]}, ${c}`)))}
       {k === "v" && mine.map((r) => li(r[0], [r[1], r[2]].filter(Boolean).join(", ")))}
     </ul>}
-    {k === "t" && T && <p className="small soft">Elected {T.y}, as published by <a href={T.u}>the State Election Commission</a>. Is your town missing? It votes in a different year and is not loaded. By-elections since then may be missing too. We hold no sworn records for ward members yet.</p>}
+    {k === "t" && T && <p className="small soft">Elected {T.y}, from this <a href={T.u}>official list</a>. {PART[slug] ?? "Is your town missing? It votes in a different year and is not loaded."} By-elections since then may be missing too. We hold no sworn records for ward members yet.</p>}
+    {k === "v" && !me.n && NONE[slug] && <p className="small soft">Towns are not loaded. {NONE[slug]}</p>}
     {k === "v" && <p className="small soft">From <a href={EG}>eGramSwaraj</a>, the government’s own panchayat system. It prints no election date, so a recent change may be missing. Village members are elected without party labels in most states. We hold no sworn records for them.</p>}
   </div>);
 }

@@ -68,7 +68,7 @@ def uttarakhand():
         for v,n in sel(t0,'ddlUlb'):
             t=step(t0,j,'ddlUlb',ddlDistrict=d,ddlUlb=v)
             for g in re.findall(r"(GridView1\$ctl\d+\$lbView)",html.unescape(t)):
-                r=[x for x in rows(step(t,j,g,ddlDistrict=d,ddlUlb=v)) if len(x)==7 and x[6].startswith('जीते')]
+                r=[x for x in rows(step(t,j,g,ddlDistrict=d,ddlUlb=v)) if len(x)==7 and re.match('जीते|निर्विरोध',x[6])]
                 o+=[[dn,n,re.sub(r'\s+',' ',x[1]),x[4],x[3]] for x in r]
         return o
     D=sel(start('lbWM1','/tmp/uk_s.jar'),'ddlDistrict'); 
@@ -157,7 +157,24 @@ def odisha():
                     if len(nm)>2 and T: o.append([D.title(),T,ward.title() if len(r)>6 else ward,nm.title() if nm.isupper() else nm,pt])
     w=[]; [w.append(x) for x in o if x not in w]
     return dict(u='https://sec.odisha.gov.in/Landing/ULBGEto2022',y=2022,w=w)
-F={'andhra-pradesh':andhra_pradesh,'telangana':telangana,'uttarakhand':uttarakhand,'tripura':tripura,'punjab':punjab,'uttar-pradesh':uttar_pradesh,'kerala':kerala,'odisha':odisha}
+def bihar():
+    """Five result sets on the Bihar commission's server: the 2022 general elections in two phases, then by-elections, newest last. The answers also carry phone numbers, addresses and birth dates: only ward, name and post are taken out of them."""
+    B='https://sec2021.bihar.gov.in/'; out={}; miss=[]
+    for ph in ('SEC_NP_P1_01','SEC_NP_P2_01','SEC_NP_P4_01','SEC_NP_P3_01','SEC_NP_2025_P1'):
+        p=cu(B+ph+'/Admin/WinningCandidatesPost_Wise.aspx','/dev/null'); c=cu(B+ph+'/assets/js/'+re.search(r'assets/js/(ControlNP[^"\']+\.js)',p)[1],'/dev/null'); arr=lambda v:json.loads(re.search(r'(?s)var\s+'+v+r'\s*=\s*(\[.*?\])\s*;',c)[1]); N={x['i']:x for x in arr('NagarNikayNames')}
+        def ask(a):
+            post,x=a
+            for k in range(4):
+                r=subprocess.run(['curl','-s','-A',UA,'-m','80','-H','Content-Type: application/json; charset=utf-8','-d','{district_id:%s, subdivision_id: -1, post_id:%s, npid:%s}'%(x['d'],post,x['i']),B+ph+'/Admin/WinningCandidatesPost_Wise.aspx/GetWinningCandidtes'],capture_output=True).stdout
+                try: return [(q['DistrictNameHn'],re.sub(r'\s+',' ',q['NPNameHn']).strip(),str(q['wardno']) if post==3 else {1:'Chief councillor',2:'Deputy chief councillor'}[post],re.sub(r'\s+',' ',q['name_hn']).strip()) for q in json.loads(json.loads(r)['d'])]
+                except Exception: time.sleep(3*(k+1))
+            miss.append((ph,post,x['n'])); return []
+        with Pool(4) as e: R=[z for r in e.map(ask,[(q,x) for x in N.values() for q in (3,1,2)]) for z in r]
+        for d,t,w,n in R: out[d,t,w]=n
+        print('bihar',ph,len(N),'towns',len(R),'winners, unanswered',len(miss),flush=True)
+    assert len(miss)<4,miss[:5]
+    return dict(u='https://sec.bihar.gov.in/WinningCandidates.aspx',y=2022,w=[[d,t,w,n,''] for (d,t,w),n in out.items()])
+F={'bihar':bihar,'andhra-pradesh':andhra_pradesh,'telangana':telangana,'uttarakhand':uttarakhand,'tripura':tripura,'punjab':punjab,'uttar-pradesh':uttar_pradesh,'kerala':kerala,'odisha':odisha}
 if __name__=='__main__':
     def run(s):
         try: r=F[s](); json.dump(r,open(f'{O}/{s}.json','w',encoding='utf8'),ensure_ascii=False); print(s,len(r['w']),'towns',len({(x[0],x[1]) for x in r['w']}),r['w'][:1],r['w'][-1:],flush=True)
