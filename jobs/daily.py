@@ -123,6 +123,8 @@ def states():
         if old and a!=b: ch.append(f"{s}: the Chief Minister was {a}, now {b}")
         f=lambda z:{m['n'] for m in z.get('mlc',[])}
         if old and f(o)!=f(d): ch.append(f"{s} council: joined {', '.join(sorted(f(d)-f(o))) or 'nobody'}; left {', '.join(sorted(f(o)-f(d))) or 'nobody'}")
+    rd=lambda z:sum('c' in m for d in (z or {'st':{}})['st'].values() for m in d.get('mlc',[]))
+    if old and rd(n)>rd(old): act.append(f"**Council members' sworn papers read:** {rd(n)-rd(old)} more, {rd(n)} in all.")
     if sum('Chief Minister' in c for c in ch)>4:
         json.dump(old,open(p,'w',encoding='utf8'),ensure_ascii=False,separators=(',',':')); raise RuntimeError('more than four Chief Ministers changed at once. That looks like a broken page, so nothing was changed.')
     if ch: act.append('**States changed:**\n  - '+'\n  - '.join(ch[:30]))

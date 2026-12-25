@@ -116,7 +116,8 @@ if __name__=='__main__':
         elif c: d['cm']=c
         elif prev.get('cm'): d['cm']=prev['cm']   # a site that is down never blanks the page
         L=b.get(s)
-        if L and len(L)>=.8*len(prev.get('mlc',L)): d['mlc']=L
+        if s in XC: pass
+        elif L and len(L)>=.8*len(prev.get('mlc',L)): d['mlc']=L
         elif prev.get('mlc'): d['mlc']=prev['mlc']; warn.append(f'{s}: council list could not be read ({len(L or [])})')
         if s in XC: d['mlc']=[dict(n=m['n'],p=m['p'],of=m['of'],a=m['a'],d=districts(s,m['a']) if m['a'] and 'arnataka' not in m['a'] else [],**({'b':m['b']} if m.get('b') else {})) for m in XC[s]['m']]
         if d.get('mlc'): d['mlc']=records(s,d['mlc'])
