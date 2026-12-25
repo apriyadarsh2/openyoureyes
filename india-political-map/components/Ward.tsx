@@ -7,6 +7,8 @@ type Towns = { y: number; u: string; t: [string, [string, Row[]][]][] };
 type VIdx = [number, string, number][];
 type VFile = { b: [string, [string, Row[]][]][] };
 type Keep = { slug: string; k: "t" | "v"; a: string; b: string; c: string };
+// no official list we can read: the site is down, the file is scrambled, or no council sits there now
+const NONE = new Set(["rajasthan", "karnataka", "tamil-nadu", "bihar", "jammu-and-kashmir", "nagaland", "mizoram", "meghalaya"]);
 const KEEP = "oye-ward", J = <T,>(u: string): Promise<T> => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); });
 const EG = "https://egramswaraj.gov.in/ElectedRepresentativeReportVp.do";
 const POST = ["Mayor", "Chairperson"], head = (r: Row) => /^(sarpanch|president|pradhan|chairman|gaon ?bura|mukhiya|adhyaksh)/i.test(r[1]);
@@ -32,7 +34,7 @@ export default function Ward({ slug, state, at, pn, pc }: { slug: string; state:
   const li = (n: string, sub: string, p?: string) => <li key={n + sub}><b>{n}</b> {p && <span className="chip small" style={{ "--c": pc(p) } as React.CSSProperties}>{pn(p)}</span>}<span className="small soft">{sub}</span></li>;
   if (bad) return <div className="gap"><b>This did not load</b><p>Check your connection and open the page again.</p></div>;
   if (!idx) return <p className="soft">Loading…</p>;
-  if (!me?.n && !me?.v) return <div className="gap"><b>Not loaded</b><p>We have not found an official list of ward members for {state} that we can read reliably.</p></div>;
+  if (!me?.n && !me?.v) return <div className="gap"><b>Not loaded</b><p>{NONE.has(slug) ? `We have not found an official list of ward members for ${state} that we can read reliably.` : `We are still reading the official list for ${state}. It appears here once all of it has been read.`}</p></div>;
   return (<div className="ward">
     {!!me.n && !!me.v && <div className="wkind" role="group" aria-label="Where do you live">{([["t", "Town or city"], ["v", "Village"]] as const).map(([i, n]) => <button key={i} aria-pressed={k === i} onClick={() => { setK(i); setA(""); setB(""); setC(""); setF(null); }}>{n}</button>)}</div>}
     {k && !here && <div className="wrow">
