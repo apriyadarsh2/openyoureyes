@@ -7,6 +7,9 @@ def shape(p,o):
         for x in o['mp'].values(): assert ('c' in x)==('id' in x),x['seat']          # figures only with a linked record
         return sum('n' in x for x in o['mp'].values())
     if '/here/telangana' in p: assert len(o['ac'])==119 and len({a[0] for a in o['ac']})==119; return 119+len(o['mlc'])
+    if '/here/states' in p:
+        assert len(o['st'])==31 and all(v['cm']['n'] and v['cm']['u'].startswith('https://') for v in o['st'].values()),'Chief Minister missing'
+        assert not any('c' in m or 't' in m for v in o['st'].values() for m in v.get('mlc',[])); return 31+sum(len(v.get('mlc',[])) for v in o['st'].values())
     if '/here/pc' in p: assert len(o)==543; return 543
     if '/filed/' in p: assert all(len(r)==3 or (len(r)==4 and set(r[3])<={'c','v'} and all(isinstance(z,int) and z>=0 for z in r[3].values()) and r[3]['c']<400) for L in o['rows'].values() for r in L); return sum(map(len,o['rows'].values()))
     if '/m/' in p: return len(o['seats'])

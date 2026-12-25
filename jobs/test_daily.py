@@ -42,6 +42,17 @@ file(R,3); ok('an incomplete read is not saved',d.err and not read('filed/punjab
 file(R,2); q=read('filed/punjab.json')['rows']; ok('filings are saved by seat',q.get('dhuri')==[['Bhagwant Mann','AAP','Accepted']] and len(q)==2); ok('a new election is announced',any('New election' in a for a in d.act))
 file(R,2,{'1':'x'}); ok('no 2027 election, no action',not d.act)
 file(R+[('ATLANTIS','X Y Z','Independent','Applied','Punjab')],3); ok('an unknown seat in a filing is reported',any('ATLANTIS' in e for e in d.err))
+# Chief Ministers
+import states as Z
+Z.S=T if os.path.isdir(T+'/public/data/m') else src
+def cmp_(house,second,s='karnataka'):
+    Z.curl=lambda f,*a:(second if f.startswith('cm_') else house); return Z.chief(s)
+N=lambda n:'<a href="/Member/Details/1"><p>Hon\'ble Chief Minister</p><img alt="%s"><h4>%s</h4></a>'%(n,n); W=lambda n:'<p>Chief Minister Shri %s today</p>'%n
+_,c,w=cmp_(N('Siddaramaiah'),W('D. K. Shivakumar')); ok('an out of date legislature site loses to the Chief Minister’s own',c['n'].replace('.','').replace(' ','')=='DKShivakumar' and w)
+_,c,w=cmp_(N('D K Shivakumar'),W('D. K. Shivakumar')); ok('two sites that agree are marked so',c['two']==1 and c['seat']=='kanakapura')
+_,c,w=cmp_(N('Conrad K. Sangma'),'<p>Chief Minister Shri Conrad K. Sangma, Deputy Chief Minister Shri Prestone Tynsong</p>','meghalaya'); ok('a deputy is never taken for the Chief Minister','Conrad' in c['n'] and c['two']==1)
+_,c,w=cmp_(N('Zed Quorbb'),W('Somebody Else')); ok('an unknown name that a second site contradicts is not published',c is None)
+_,c,w=cmp_('',''); ok('no site, no name',c is None)
 # the job may never touch cases, convictions or money
 # affidavits of people who filed
 d.OUT=T+'/out'; d.eci.Portal=type('A',(),{'affidavit':lambda s,u,p:True}); d.LINK.clear(); d.LINK[('punjab','dhuri','Bhagwant Mann','AAP')]='u'; reset()
