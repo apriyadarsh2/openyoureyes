@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# OpenYourEyes
 
-## Getting Started
+India's political record as a fast static website. Next.js 16, no server, no database, no API keys.
 
-First, run the development server:
+## Run it
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+    npm install
+    npm run dev        # http://localhost:3000
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Publish it
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+    npm run build      # writes the finished site to out/
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Upload `out/` to any static host. On Netlify, `netlify.toml` already does this.
+On other hosts, set `URL=https://your-domain` when you build so link previews work.
 
-## Learn More
+## Where things are
 
-To learn more about Next.js, take a look at the following resources:
+| Folder | What it holds |
+| --- | --- |
+| `app/` | One folder per page |
+| `components/` | The eye, map, charts, search and tables |
+| `data/` | JSON read at build time to make the pages |
+| `public/data/` | Small JSON files the browser loads for the eye, map and search |
+| `etl/` | First version of the data scripts. The current ones are in `../pipeline/` |
+| `scripts/trim.mjs` | Deletes router files the static site never requests |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Rebuild the data
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The scripts in `etl/` expect the OpenYourEyes `data` folder beside them and text extracted from the PDFs in `txt/`.
+Paths at the top of each script point to the machine they were written on, so change them first.
+Order: `parse_ge`, `mps`, `mps2`, `build2`, `build3`, `geo.mjs`, `tidy`.
 
-## Deploy on Vercel
+## Rules the site follows
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Every number names its source. Checks and known gaps are listed on `/sources/`.
+- "Declared case", never "criminal". A declared case is not a conviction.
+- No scores. Lists may be sorted by plain counts.
+- A person approves anything that puts a name next to a crime.
+- TCPD data is not used, because of its licence.

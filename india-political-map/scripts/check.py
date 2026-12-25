@@ -1,0 +1,29 @@
+"""Checks the built site in out/: links, data files, ids, and numbers on the page. python3 scripts/check.py"""
+import os,re,json,sys
+from concurrent.futures import ProcessPoolExecutor as P
+O=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','out')
+def one(f):
+    t=open(f,encoding='utf8').read(); bad=[]; ids=set(re.findall(r'\bid="([^"]+)"',t))
+    for h in set(re.findall(r'(?:href|src|poster)="(/[^"]*)"',t)):
+        p,_,fr=h.replace('&amp;','&').partition('#'); p=p.split('?')[0]; q=O+p+('index.html' if p.endswith('/') else '')
+        if not os.path.exists(q): bad.append(('missing',h))
+        elif fr and q.endswith('.html') and f'id="{fr}"' not in open(q,encoding='utf8').read(): bad.append(('no anchor',h))
+    txt=re.sub(r'<script.*?</script>|<[^>]+>',' ',t,flags=re.S)
+    for w in ('undefined','NaN','[object','null '):
+        if w in txt: bad.append(('text',w))
+    return (os.path.relpath(f,O),bad,t.count('<h1'))
+if __name__=='__main__':
+    F=[os.path.join(d,x) for d,_,fs in os.walk(O) for x in fs if x.endswith('.html')]
+    with P(6) as e: R=list(e.map(one,F,chunksize=40))
+    b=[(f,x) for f,x,_ in R if x]; h=[f for f,_,n in R if n!=1]
+    print(len(F),'pages;',len(b),'with problems;',len(h),'without exactly one h1',h[:5]); print(b[:12])
+    ml=0; ca=0; se=0; bad=0; ann=0
+    for f in os.listdir(O+'/data/m'):
+        d=json.load(open(f'{O}/data/m/{f}')); ids={x[0] for x in d['seats']}|{v[0] for v in d['vac']}; ml+=len(d['seats']); ca+=sum(x[9]>0 for x in d['seats']); se+=sum(x[10]>0 for x in d['seats']); bad+=sum(k not in ids for k in d['ann'])+(len(ids)!=len(d['seats'])+len(d['vac'])); ann+=sum(map(len,d['ann'].values()))
+        bad+=sum(1 for x in d['seats'] if (x[12] or x[13]) and not x[9])   # nobody without a declared case may carry a charge or conviction
+    print('MLAs',ml,ca,se,'announced',ann,'bad',bad); assert (ml,ca,se,bad)==(4084,1868,1264,0)
+    n=[f for f in os.listdir(O+'/data/c')]; print(len(n),'seat files'); tot={y:0 for y in ('2009','2014','2019','2024')}; win=dict(tot); dup=0
+    for f in n:
+        d=json.load(open(f'{O}/data/c/{f}'))
+        for y,L in d.items(): tot[y]+=len(L); win[y]+=sum(c[10] for c in L); dup+=any((c[6] or 0) and not c[4] for c in L)
+    print('candidates',tot,'winners',win,'convicted without a case',dup); sys.exit(bool(b or h or len(n)!=543 or set(win.values())!={543} or dup))

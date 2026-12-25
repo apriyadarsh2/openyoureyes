@@ -1,9 +1,18 @@
-import StateBrowser from "@/src/components/constituencies/StateBrowser";
-
-export default async function ConstituenciesPage() {
+import type { Metadata } from "next";
+import PcMap from "@/components/PcMap";
+import Search from "@/components/Search";
+import { Head } from "@/components/ui";
+import { cons, pcHref, states } from "@/lib/data";
+export const metadata: Metadata = { title: "Constituencies" };
+export default function Page() {
   return (
-    <main className="mx-auto max-w-7xl px-6 py-10">
-      <StateBrowser />
-    </main>
+    <>
+      <Head t="543 constituencies"><div style={{ maxWidth: 760, marginTop: 32 }}><Search limit={6} /></div></Head>
+      <div className="w" style={{ maxWidth: 1080, paddingBottom: 72 }}><PcMap /></div>
+      <section className="sec">
+        <h2>By state</h2>
+        <div className="grid2">{states.map((s) => <div key={s.slug}><h3><a href={`/states/${s.slug}/`}>{s.n}</a></h3><p className="small" style={{ marginTop: 10, lineHeight: 1.9 }}>{cons.filter((c) => c.s === s.n).sort((a, b) => a.n.localeCompare(b.n)).map((c, i, a) => <span key={c.id}><a href={pcHref(c)}>{c.n}</a>{i < a.length - 1 ? ", " : ""}</span>)}</p></div>)}</div>
+      </section>
+    </>
   );
 }
