@@ -15,6 +15,7 @@ if ! { G fetch -q --depth 1 origin master && G reset -q --hard FETCH_HEAD && G c
 S=$REPO/india-political-map; OUT=$B/out; rm -rf "$OUT"; cp -r "$B/sources" "$B/.sources.bak" 2>/dev/null
 back() { [ -d "$B/.sources.bak" ] && rm -rf "$B/sources" && mv "$B/.sources.bak" "$B/sources"; }
 python3 jobs/test_daily.py --site "$S" >log/test.txt 2>&1 || { tail -5 log/test.txt; back; say "OpenYourEyes: the daily job failed its own tests, so it did nothing. Details: $B/log/test.txt"; exit 1; }
+[ "${NOREAD:-0}" = 1 ] || timeout 60m python3 jobs/mlc.py jobs/mlc_jobs.json affidavits/mlc_read.json >>log/mlc.txt 2>&1   # only papers nobody has read yet; never stops the day's work
 timeout 7h python3 jobs/daily.py --site "$S" --state "$B/state.json" --out "$OUT" || { back; say "OpenYourEyes: the daily job stopped early and published nothing. Details: $LOG"; exit 1; }
 rm -rf "$B/.sources.bak"; G add -A
 if G diff --cached --name-only | grep -vE '^(india-political-map/public/data/(filed|here|m|w|v/[a-z-]+)/[a-z0-9-]+\.json)$'; then G reset -q --hard; say "OpenYourEyes: the daily job tried to change a file that is not data, so it published nothing."; exit 1; fi

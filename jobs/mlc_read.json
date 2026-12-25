@@ -40,7 +40,8 @@
 "v": 0,
 "u": "https://ceoelection.bihar.gov.in/election/Bihar_council_2024/Abdul%20Bari%20Siddiqui.pdf",
 "name": "Abdul Bari Siddiqui",
-"year": 2024
+"year": 2024,
+"eye": true
 },
 "BR|Afaque Ahmad Khan": {
 "k": "BR|Afaque Ahmad Khan",
@@ -74,7 +75,8 @@
 "v": 0,
 "u": "https://ceoelection.bihar.gov.in/PDF/LCBE_2022/Afaq%20Ahmad%20Khan.pdf",
 "name": "AFAQUE AHMAD KHAN",
-"year": 2022
+"year": 2022,
+"eye": true
 },
 "BR|Ajay Kumar Singh": {
 "k": "BR|Ajay Kumar Singh",
@@ -123,7 +125,8 @@
 "v": 0,
 "u": "https://cdn.s3waas.gov.in/s3e0c641195b27425bb056ac56f8953d24/uploads/2022/03/2022031614.pdf",
 "name": "Ajay Kumar Singh",
-"year": 2022
+"year": 2022,
+"eye": true
 },
 "BR|Ambika Gulab Yadav": {
 "k": "BR|Ambika Gulab Yadav",
@@ -183,7 +186,8 @@
 "v": 0,
 "u": "https://cdn.s3waas.gov.in/s35ef0b4eba35ab2d6180b0bca7e46b6f9/uploads/2022/03/2022031543-1.pdf",
 "name": "Ambika Gulab Yadav",
-"year": 2022
+"year": 2022,
+"eye": true
 },
 "BR|Anamika Singh": {
 "k": "BR|Anamika Singh",
@@ -222,174 +226,41 @@
 "v": 0,
 "u": "https://ceoelection.bihar.gov.in/election/Bihar_council_2024/Anamika%20Singh.pdf",
 "name": "Anamika Singh",
-"year": 2027
+"year": 2027,
+"eye": true
 },
 "BR|Anil Kumar": {
 "k": "BR|Anil Kumar",
 "n": "Anil Kumar",
+"ok": true,
+"eye": true,
+"c": 1,
+"v": 0,
+"u": "https://ceoelection.bihar.gov.in/PDF/LCBE_2022/Anil%20Kumar.pdf",
+"year": 2022,
 "tries": [
 {
 "u": "https://ceoelection.bihar.gov.in/PDF/LCBE_2022/Anil%20Kumar.pdf",
 "name": "Anil Kumar",
-"year": 2022,
-"ok": false,
-"c": 1,
-"v": 0,
-"listed": 0,
-"reads": [
-[
-1,
-0
-],
-[
-0,
-1
-]
-],
-"why": [
-"the two reads of pending cases differ: 1 and 0",
-"the two reads of convictions differ: 0 and 1",
-"the summary says 1 cases but the list shows 0"
-],
-"pages": 10,
-"detail": []
-}
-],
-"ok": false
-},
-"BR|Anil Kumar Jha": {
-"k": "BR|Anil Kumar Jha",
-"n": "Anil Kumar Jha",
-"tries": [
-{
-"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit/3__2026-10-01_07-22-08-660.pdf",
-"name": "Anil Kumar Mahto",
-"year": 2026,
-"ok": false,
-"c": 3,
-"v": 0,
-"listed": 0,
-"reads": [
-[
-3,
-0
-],
-[
-0,
-3
-]
-],
-"why": [
-"the two reads of pending cases differ: 3 and 0",
-"the two reads of convictions differ: 0 and 3",
-"the summary says 3 cases but the list shows 0"
-],
-"pages": 20,
-"detail": []
-},
-{
-"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit/3__2026-10-01_07-21-17-288.pdf",
-"name": "Anil Kumar Sha",
-"year": 2026,
-"ok": false,
-"c": 3,
-"v": 0,
-"listed": 0,
-"reads": [
-[
-3,
-0
-],
-[
-2,
-3
-]
-],
-"why": [
-"the two reads of pending cases differ: 3 and 2",
-"the two reads of convictions differ: 0 and 3",
-"the summary says 3 cases but the list shows 0"
-],
-"pages": 20,
-"detail": []
-},
-{
-"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit/3__2026-10-01_07-20-28-963.pdf",
-"name": "Anil Kumar",
-"year": 2026,
-"ok": false,
-"c": 3,
-"v": 0,
-"listed": 3,
-"reads": [
-[
-3,
-0
-],
-[
-0,
-3
-]
-],
-"why": [
-"the two reads of pending cases differ: 3 and 0",
-"the two reads of convictions differ: 0 and 3"
-],
-"pages": 20,
-"detail": [
-{
-"fir": "23/2005, Darbhanga City Police Station",
-"sections": "143, 34 IPC and 14 Arms Act"
-},
-{
-"fir": "23/2013, Darbhanga Nagar Thana",
-"sections": "143, 353, 342 IPC and 149 IPC"
-},
-{
-"fir": "497/2020, Lohiyakhurd Police Station",
-"sections": "188, 143, 269, 270 and 279 IPC"
+"ok": true
 }
 ]
-},
-{
-"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit/3__2026-10-01_07-19-41-494.pdf",
-"name": "Anish Kumar Ka",
-"year": 2026,
-"ok": false,
-"c": null,
-"v": null,
-"listed": null,
-"reads": null,
-"why": [
-"the name on the paper is Anish Kumar Ka"
-],
-"pages": null,
-"detail": null
-}
-],
-"ok": false
 },
 "BR|Anil Thakur": {
 "k": "BR|Anil Thakur",
 "n": "Anil Thakur",
+"ok": false,
+"eye": true,
 "tries": [
 {
 "u": "https://ceoelection.bihar.gov.in/PDF/LCBE_2022/Anil%20Kumar.pdf",
-"name": "Anil Kumar",
-"year": 2022,
-"ok": false,
-"c": null,
-"v": null,
-"listed": null,
-"reads": null,
+"name": "Anil Thakur",
+"s": 1,
 "why": [
 "the name on the paper is Anil Kumar"
-],
-"pages": null,
-"detail": null
+]
 }
-],
-"ok": false
+]
 },
 "BR|Ashok Kumar Pandey": {
 "k": "BR|Ashok Kumar Pandey",
@@ -399,11 +270,25 @@
 "u": "https://ceoelection.bihar.gov.in/PDF/LCBE_2022/Ashok%20Kumar%20Pandey.pdf",
 "name": "ASHOK KUMAR PANDEY",
 "year": 2022,
-"ok": false,
-"c": null,
-"v": null,
+"ok": true,
+"c": 0,
+"v": 0,
 "listed": 0,
 "reads": [
+[
+0,
+0
+],
+[
+0,
+0
+]
+],
+"why": [],
+"pages": 25,
+"detail": [],
+"by": "second",
+"local": [
 [
 null,
 null
@@ -413,15 +298,16 @@ null,
 null
 ]
 ],
-"why": [
-"the two reads of pending cases differ: None and None",
-"the two reads of convictions differ: None and None"
-],
-"pages": 25,
-"detail": []
+"s": 1
 }
 ],
-"ok": false
+"ok": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoelection.bihar.gov.in/PDF/LCBE_2022/Ashok%20Kumar%20Pandey.pdf",
+"name": "ASHOK KUMAR PANDEY",
+"year": 2022,
+"eye": true
 },
 "BR|Awadhesh Narain Singh": {
 "k": "BR|Awadhesh Narain Singh",
@@ -470,59 +356,25 @@ null
 "v": 0,
 "u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit_15_4_2026/1__2023-03-13_07-10-43-849.pdf",
 "name": "AWADHESH NARAIN SINGH",
-"year": 2023
+"year": 2023,
+"eye": true
 },
 "BR|Banshi Dhar Brajwasi": {
 "k": "BR|Banshi Dhar Brajwasi",
 "n": "Banshi Dhar Brajwasi",
+"ok": true,
+"eye": true,
+"c": 3,
+"v": 0,
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit/2__2026-10-06_03-02-08-950.pdf",
+"year": 2026,
 "tries": [
 {
 "u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit/2__2026-10-06_03-02-08-950.pdf",
-"name": "Om Birla",
-"year": 2026,
-"ok": false,
-"c": null,
-"v": null,
-"listed": null,
-"reads": null,
-"why": [
-"the name on the paper is Om Birla"
-],
-"pages": null,
-"detail": null
-},
-{
-"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit/2__2026-10-05_06-08-33-842.pdf",
-"name": "Om Prakash Bajpai",
-"year": 2026,
-"ok": false,
-"c": null,
-"v": null,
-"listed": null,
-"reads": null,
-"why": [
-"the name on the paper is Om Prakash Bajpai"
-],
-"pages": null,
-"detail": null
-},
-{
-"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit/2__2026-10-01_02-18-15-417.pdf",
-"name": "Sangeeta Bhardwaj",
-"year": 2026,
-"ok": false,
-"c": null,
-"v": null,
-"listed": null,
-"reads": null,
-"why": [
-"the name on the paper is Sangeeta Bhardwaj"
-],
-"pages": null,
-"detail": null
+"name": "Banshi Dhar Brajwasi",
+"ok": true
 }
-],
-"ok": false
+]
 },
 "BR|Dilip Kumar Singh": {
 "k": "BR|Dilip Kumar Singh",
@@ -581,142 +433,42 @@ null
 "v": 0,
 "u": "https://cdn.s3waas.gov.in/s3250cf8b51c773f3f8dc8b4be867a9a02/uploads/2022/03/2022031658.pdf",
 "name": "Dileep Kumar Singh",
-"year": 2022
+"year": 2022,
+"eye": true
 },
 "BR|Dinesh Prasad Singh": {
 "k": "BR|Dinesh Prasad Singh",
 "n": "Dinesh Prasad Singh",
-"tries": [
-{
-"u": "https://cdn.s3waas.gov.in/s38c19f571e251e61cb8dd3612f26d5ecf/uploads/2022/03/2022031677.pdf",
-"name": "Dinesh Pratap Singh",
+"ok": true,
+"eye": true,
+"c": 3,
+"v": 0,
+"u": "https://cdn.s3waas.gov.in/s38c19f571e251e61cb8dd3612f26d5ecf/uploads/2022/03/2022031497.pdf",
 "year": 2022,
-"ok": false,
-"c": 3021,
-"v": 3021,
-"listed": 0,
-"reads": [
-[
-3021,
-3021
-],
-[
-3021,
-3021
-]
-],
-"why": [
-"the summary says 3021 cases but the list shows 0"
-],
-"pages": 23,
-"detail": []
-},
+"tries": [
 {
 "u": "https://cdn.s3waas.gov.in/s38c19f571e251e61cb8dd3612f26d5ecf/uploads/2022/03/2022031497.pdf",
 "name": "Dinesh Prasad Singh",
-"year": 2022,
-"ok": false,
-"c": 3,
-"v": 0,
-"listed": 3,
-"reads": [
-[
-3,
-0
-],
-[
-2,
-0
-]
-],
-"why": [
-"the two reads of pending cases differ: 3 and 2"
-],
-"pages": 28,
-"detail": [
-{
-"fir": "PS Kankarbagh, Patna, FIR No. 33/2005",
-"sections": "IPC 111(F), 171, IPC 134, R.P. Act."
-},
-{
-"fir": "PS Muzaffarpur, FIR No. 83/1991",
-"sections": "IPC 41, 48, 149, IPC 27, Arms Act."
-},
-{
-"fir": "PS Rajendra Nagar, Patna, FIR No. 43/2005",
-"sections": "IPC 43, 48, 149, IPC 27, Arms Act, 3/4 S&P Sub Act, (3)(x) SC/ST Act."
+"ok": true
 }
 ]
-}
-],
-"ok": false
 },
 "BR|Virendra Narayan Yadav": {
 "k": "BR|Virendra Narayan Yadav",
 "n": "Virendra Narayan Yadav",
+"ok": true,
+"eye": true,
+"c": 1,
+"v": 0,
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit_15_4_2026/2__2023-03-10_06-01-25-307.pdf",
+"year": 2023,
 "tries": [
 {
 "u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit_15_4_2026/2__2023-03-10_06-01-25-307.pdf",
 "name": "Virendra Narayan Yadav",
-"year": 2023,
-"ok": false,
-"c": 1,
-"v": 0,
-"listed": 1,
-"reads": [
-[
-1,
-0
-],
-[
-null,
-null
-]
-],
-"why": [
-"the two reads of pending cases differ: 1 and None",
-"the two reads of convictions differ: 0 and None"
-],
-"pages": 19,
-"detail": [
-{
-"fir": "FIR No. 60/2017, Nigohi Police Station, dated 01.08.2017",
-"sections": "IPC Sections 420, 467, 468, 471, 166A, 120B and Arms Act Sections 13(2), 13(1)"
+"ok": true
 }
 ]
-},
-{
-"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit_15_4_2026/2__2023-03-10_05-43-37-894.pdf",
-"name": "Virendra Narayan Yadav",
-"year": 2023,
-"ok": false,
-"c": null,
-"v": null,
-"listed": 1,
-"reads": [
-[
-null,
-null
-],
-[
-1,
-null
-]
-],
-"why": [
-"the two reads of pending cases differ: None and 1",
-"the two reads of convictions differ: None and None"
-],
-"pages": 22,
-"detail": [
-{
-"fir": "FIR No. 60/2017, dated 01-08-2017, registered at Nigahi Police Station",
-"sections": "IPC Sections 420, 467, 468, 471, 166A, 120B and Section 13(2) read with 13(1)(d) of Prevention of Corruption Act"
-}
-]
-}
-],
-"ok": false
 },
 "BR|Hari Sahni": {
 "k": "BR|Hari Sahni",
@@ -755,7 +507,8 @@ null
 "v": 0,
 "u": "https://ceoelection.bihar.gov.in/PDF/LCBE_2022/Hari%20Sahni.pdf",
 "name": "Hari Sahni",
-"year": 2022
+"year": 2022,
+"eye": true
 },
 "BR|Jeevan Kumar": {
 "k": "BR|Jeevan Kumar",
@@ -810,38 +563,25 @@ null
 "v": 0,
 "u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit_15_4_2026/3__2023-03-13_08-56-57-424.pdf",
 "name": "SRI. JEEVAN KUMAR",
-"year": 2023
+"year": 2023,
+"eye": true
 },
 "BR|Lal Mohan Gupta": {
 "k": "BR|Lal Mohan Gupta",
 "n": "Lal Mohan Gupta",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoelection.bihar.gov.in/election/Bihar_council_2024/Lal%20Mohan%20Gupta.pdf",
+"year": 2024,
 "tries": [
 {
 "u": "https://ceoelection.bihar.gov.in/election/Bihar_council_2024/Lal%20Mohan%20Gupta.pdf",
 "name": "Lal Mohan Gupta",
-"year": 2022,
-"ok": false,
-"c": null,
-"v": 0,
-"listed": 0,
-"reads": [
-[
-null,
-0
-],
-[
-null,
-0
-]
-],
-"why": [
-"the two reads of pending cases differ: None and None"
-],
-"pages": 10,
-"detail": []
+"ok": true
 }
-],
-"ok": false
+]
 },
 "BR|Lalan Prasad": {
 "k": "BR|Lalan Prasad",
@@ -875,61 +615,42 @@ null,
 "v": 0,
 "u": "https://ceoelection.bihar.gov.in/election/Bihar-council_2026%20%20Bye-election/CandidateAffidavit/ShriLAlanPrasad_Affidavit.pdf",
 "name": "Lalan Prasad",
-"year": 2026
+"year": 2026,
+"eye": true
 },
 "BR|Md. Sohaib": {
 "k": "BR|Md. Sohaib",
 "n": "Md. Sohaib",
+"ok": true,
+"eye": true,
+"c": 5,
+"v": 0,
+"u": "https://ceoelection.bihar.gov.in/PDF/LCBE_2022/Md%20Sohaib.pdf",
+"year": 2022,
 "tries": [
 {
 "u": "https://ceoelection.bihar.gov.in/PDF/LCBE_2022/Md%20Sohaib.pdf",
-"name": "Mohsoen",
-"year": 2022,
-"ok": false,
-"c": null,
-"v": null,
-"listed": null,
-"reads": null,
-"why": [
-"the name on the paper is Mohsoen"
-],
-"pages": null,
-"detail": null
+"name": "Md. Sohaib",
+"ok": true
 }
-],
-"ok": false
+]
 },
 "BR|Munni Devi": {
 "k": "BR|Munni Devi",
 "n": "Munni Devi",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoelection.bihar.gov.in/PDF/LCBE_2022/Munni%20Devi.pdf",
+"year": 2022,
 "tries": [
 {
 "u": "https://ceoelection.bihar.gov.in/PDF/LCBE_2022/Munni%20Devi.pdf",
 "name": "Munni Devi",
-"year": 2022,
-"ok": false,
-"c": 0,
-"v": 0,
-"listed": 0,
-"reads": [
-[
-0,
-0
-],
-[
-204,
-204
-]
-],
-"why": [
-"the two reads of pending cases differ: 0 and 204",
-"the two reads of convictions differ: 0 and 204"
-],
-"pages": 14,
-"detail": []
+"ok": true
 }
-],
-"ok": false
+]
 },
 "BR|Narendra Prasad Singh": {
 "k": "BR|Narendra Prasad Singh",
@@ -1014,7 +735,8 @@ null,
 "v": 0,
 "u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit/7__2026-10-01_01-51-25-388.pdf",
 "name": "Narendra Prasad Singh",
-"year": 2026
+"year": 2026,
+"eye": true
 },
 "BR|Neeraj Kumar": {
 "k": "BR|Neeraj Kumar",
@@ -1087,64 +809,25 @@ null,
 "v": 0,
 "u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit/1__2026-10-05_07-35-23-708.pdf",
 "name": "Neeraj Kumar",
-"year": 2026
+"year": 2026,
+"eye": true
 },
 "BR|Rabri Devi": {
 "k": "BR|Rabri Devi",
 "n": "Rabri Devi",
+"ok": true,
+"eye": true,
+"c": 6,
+"v": 0,
+"u": "https://ceoelection.bihar.gov.in/election/Bihar_council_2024/Rabri%20Devi.pdf",
+"year": 2024,
 "tries": [
 {
 "u": "https://ceoelection.bihar.gov.in/election/Bihar_council_2024/Rabri%20Devi.pdf",
-"name": "RABRI DEVI",
-"year": 2024,
-"ok": false,
-"c": null,
-"v": null,
-"listed": 6,
-"reads": [
-[
-null,
-null
-],
-[
-null,
-null
-]
-],
-"why": [
-"the two reads of pending cases differ: None and None",
-"the two reads of convictions differ: None and None"
-],
-"pages": 22,
-"detail": [
-{
-"fir": "FIR No. 1/25 ED Vs. Amit Katyal & Others",
-"sections": "U/s 3 & 4 of PMLA 2002"
-},
-{
-"fir": "CC no. 59/2022 - CBI Vs. Lalu Prasad Yadav & Others",
-"sections": "120B IPC r/w Section 11, 12 of PC Act, 1988 (as stood before amendment of 2018) and 13(2) r/w Section 13(1)(d) of the PC Act, 1988 (as stood before amendment of 2018)"
-},
-{
-"fir": "CC No. 44/2023 - CBI Vs. Lalu Prasad Yadav & Others",
-"sections": "U/s 120B r/w 420, 471 IPC and Section 8, 11, 12, 13(2) r/w 13(1)(d) of PC Act, 1988"
-},
-{
-"fir": "CIS No. 55/2019- CBI Vs. Lalu Prasad Yadav & Others",
-"sections": "U/s 120B r/w 420, IPC and Section 13(2) r/w 13(1)(d) of PC Act, 1988"
-},
-{
-"fir": "CT . Case No. 22/2019 Directorate of Enforcement Vs. Lara Project LLP & Others",
-"sections": "U/s 3&4 of PMLA 2002"
-},
-{
-"fir": "FIR No. 190/2010,awai Adda Thana, Patna",
-"sections": "U/s -188 and Others"
+"name": "Rabri Devi",
+"ok": true
 }
 ]
-}
-],
-"ok": false
 },
 "BR|Rahul Raj": {
 "k": "BR|Rahul Raj",
@@ -1178,7 +861,8 @@ null
 "v": 0,
 "u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit/6__2026-10-05_07-38-08-566.pdf",
 "name": "Rahul Raj",
-"year": 2026
+"year": 2026,
+"eye": true
 },
 "BR|Ravindra Prasad Singh": {
 "k": "BR|Ravindra Prasad Singh",
@@ -1212,7 +896,8 @@ null
 "v": 0,
 "u": "https://ceoelection.bihar.gov.in/PDF/LCBE_2022/Ravindra%20Prasad%20Singh.pdf",
 "name": "RABINDRA PRASAD SINGH",
-"year": 2022
+"year": 2022,
+"eye": true
 },
 "BR|Rekha Kumari": {
 "k": "BR|Rekha Kumari",
@@ -1271,29 +956,25 @@ null
 "v": 0,
 "u": "https://cdn.s3waas.gov.in/s3140f6969d5213fd0ece03148e62e461e/uploads/2022/03/2022030918.pdf",
 "name": "Rekha Kumari",
-"year": 2022
+"year": 2022,
+"eye": true
 },
 "BR|Sanjay Prakash": {
 "k": "BR|Sanjay Prakash",
 "n": "Sanjay Prakash",
+"ok": true,
+"eye": true,
+"c": 1,
+"v": 0,
+"u": "http://ceoelection.bihar.gov.in/election/Bihar-council_2020/Sanjay%20Prakash.pdf",
+"year": 2020,
 "tries": [
 {
 "u": "http://ceoelection.bihar.gov.in/election/Bihar-council_2020/Sanjay%20Prakash.pdf",
-"name": "Sanjay Mayukh",
-"year": 2020,
-"ok": false,
-"c": null,
-"v": null,
-"listed": null,
-"reads": null,
-"why": [
-"the name on the paper is Sanjay Mayukh"
-],
-"pages": null,
-"detail": null
+"name": "Sanjay Prakash",
+"ok": true
 }
-],
-"ok": false
+]
 },
 "BR|Sanjeev Kumar Singh": {
 "k": "BR|Sanjeev Kumar Singh",
@@ -1367,7 +1048,8 @@ null
 "v": 0,
 "u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit_15_4_2026/5__2023-03-13_12-16-05-326.pdf",
 "name": "Sanjeev Kumar Singh",
-"year": 2023
+"year": 2023,
+"eye": true
 },
 "BR|Santosh Kumar Singh": {
 "k": "BR|Santosh Kumar Singh",
@@ -1401,124 +1083,2861 @@ null
 "v": 0,
 "u": "https://cdn.s3waas.gov.in/s3cbcb58ac2e496207586df2854b17995f/uploads/2022/03/2022031673.pdf",
 "name": "Santosh Kumar Singh",
-"year": 2022
+"year": 2022,
+"eye": true
 },
 "BR|Santosh Kumar Suman": {
 "k": "BR|Santosh Kumar Suman",
 "n": "Santosh Kumar Suman",
+"ok": true,
+"eye": true,
+"c": 1,
+"v": 0,
+"u": "https://ceoelection.bihar.gov.in/election/Bihar_council_2024/santosh%20kumar%20suman%20(1).pdf",
+"year": 2024,
 "tries": [
 {
 "u": "https://ceoelection.bihar.gov.in/election/Bihar_council_2024/santosh%20kumar%20suman%20(1).pdf",
-"name": "SANTOSH KUMAR SUMAN",
-"year": 2024,
-"ok": false,
-"c": 1,
-"v": 0,
-"listed": 2,
-"reads": [
-[
-1,
-0
-],
-[
-1,
-0
-]
-],
-"why": [
-"the summary says 1 cases but the list shows 2"
-],
-"pages": 17,
-"detail": [
-{
-"fir": "CASE NO.-199/2017 BODHGAYA POLICE STATION",
-"sections": "IPC-109, 147, 148, 149, 188, 341, 323, 325, 338, 354 (B), 333, 353, 427, 506"
-},
-{
-"fir": "CASE NO-406/2015 AURANGABAD TOWN POLICE STATION",
-"sections": "IPC-188, 143"
+"name": "Santosh Kumar Suman",
+"ok": true
 }
 ]
-},
-{
-"u": "https://ceoelection.bihar.gov.in/election/Bihar_council_2024/Santosh%20Kumar%20Suman.pdf",
-"name": "SANTOSH KUMAR SUMAN",
-"year": 2024,
-"ok": false,
-"c": 1,
-"v": 0,
-"listed": 2,
-"reads": [
-[
-1,
-0
-],
-[
-1,
-0
-]
-],
-"why": [
-"the summary says 1 cases but the list shows 2"
-],
-"pages": 17,
-"detail": [
-{
-"fir": "CASE NO.-199/2017, BODHGAYA POLICE STATION",
-"sections": "IPC-109, 147, 148, 149, 188, 341, 323, 325, 338, 354 (B), 333, 353, 427, 506"
-},
-{
-"fir": "CASE NO-406/2015, AURANGABAD TOWN POLICE STATION",
-"sections": "IPC-188, 143"
-}
-]
-}
-],
-"ok": false
 },
 "BR|Shashi Yadav": {
 "k": "BR|Shashi Yadav",
 "n": "Shashi Yadav",
+"ok": true,
+"eye": true,
+"c": 3,
+"v": 0,
+"u": "https://ceoelection.bihar.gov.in/election/Bihar_council_2024/Shashi%20Yadav.pdf",
+"year": 2024,
 "tries": [
 {
 "u": "https://ceoelection.bihar.gov.in/election/Bihar_council_2024/Shashi%20Yadav.pdf",
 "name": "Shashi Yadav",
+"ok": true
+}
+]
+},
+"BR|Sunil Kumar Singh": {
+"k": "BR|Sunil Kumar Singh",
+"n": "Sunil Kumar Singh",
+"ok": true,
+"eye": true,
+"c": 7,
+"v": 0,
+"u": "http://ceoelection.bihar.gov.in/election/Bihar-council_2020/Shri%20Sunil%20Kumar%20Singh.pdf",
 "year": 2020,
-"ok": false,
+"tries": [
+{
+"u": "http://ceoelection.bihar.gov.in/election/Bihar-council_2020/Shri%20Sunil%20Kumar%20Singh.pdf",
+"name": "Sunil Kumar Singh",
+"ok": true
+}
+]
+},
+"BR|Suresh Prasad Roy": {
+"k": "BR|Suresh Prasad Roy",
+"n": "Suresh Prasad Roy",
+"tries": [
+{
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit/8__2026-10-06_08-22-09-792.pdf",
+"name": "Suresh Prasad Raj",
+"year": 2026,
+"ok": true,
 "c": 0,
 "v": 0,
-"listed": 3,
+"listed": 0,
 "reads": [
 [
 0,
 0
 ],
 [
-2,
+0,
+0
+]
+],
+"why": [],
+"pages": 22,
+"detail": []
+}
+],
+"ok": true,
+"c": 0,
+"v": 0,
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit/8__2026-10-06_08-22-09-792.pdf",
+"name": "Suresh Prasad Raj",
+"year": 2026,
+"eye": true
+},
+"BR|Surya Kumar Sharma": {
+"k": "BR|Surya Kumar Sharma",
+"n": "Surya Kumar Sharma",
+"ok": true,
+"eye": true,
+"c": 3,
+"v": 0,
+"u": "https://ceoelection.bihar.gov.in/election/Bihar-council_2026%20%20Bye-election/CandidateAffidavit/Letter%201997%20date-30.04.2026%20Affidavit.pdf",
+"year": 2026,
+"tries": [
+{
+"u": "https://ceoelection.bihar.gov.in/election/Bihar-council_2026%20%20Bye-election/CandidateAffidavit/Letter%201997%20date-30.04.2026%20Affidavit.pdf",
+"name": "Surya Kumar Sharma",
+"ok": true
+}
+]
+},
+"BR|Syed Faisal Ali": {
+"k": "BR|Syed Faisal Ali",
+"n": "Syed Faisal Ali",
+"tries": [
+{
+"u": "https://ceoelection.bihar.gov.in/election/Bihar_council_2024/Syed%20Faisal%20Ali.pdf",
+"name": "SYED FAISAL ALI",
+"year": 2024,
+"ok": true,
+"c": 4,
+"v": 0,
+"listed": 4,
+"reads": [
+[
+4,
+0
+],
+[
+4,
+0
+]
+],
+"why": [],
+"pages": 21,
+"detail": [
+{
+"fir": "Case No. 83/2019, Sheohar, Bihar",
+"sections": "U/s 188 & 171 IPC"
+},
+{
+"fir": "Case No. 0814/2022, Metropolitan Magistrate Court, Andheri, Mumbai",
+"sections": "U/s 54,509,506,34 IPC"
+},
+{
+"fir": "Case No. 183/2022, Metropolitan Magistrate, 44th Court, Andheri, Mumbai",
+"sections": "U/s 2,18,20,21,22 & 23 of the Protection of women from domestic Violation Act, 2005"
+},
+{
+"fir": "Case No. D/46/2023, Judge-4, Court No. 4, Bandra Family Court",
+"sections": "U/s 7,25,9 of the Guardians and Wards Act, read with section 7 of the Family Court s Act"
+}
+]
+}
+],
+"ok": true,
+"c": 4,
+"v": 0,
+"u": "https://ceoelection.bihar.gov.in/election/Bihar_council_2024/Syed%20Faisal%20Ali.pdf",
+"name": "SYED FAISAL ALI",
+"year": 2024,
+"eye": true
+},
+"BR|Tarun Kumar": {
+"k": "BR|Tarun Kumar",
+"n": "Tarun Kumar",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://cdn.s3waas.gov.in/s32838023a778dfaecdc212708f721b788/uploads/2022/03/2022031516.pdf",
+"year": 2022,
+"tries": [
+{
+"u": "https://cdn.s3waas.gov.in/s32838023a778dfaecdc212708f721b788/uploads/2022/03/2022031516.pdf",
+"name": "Tarun Kumar",
+"ok": true
+}
+]
+},
+"BR|Urmila Thakur": {
+"k": "BR|Urmila Thakur",
+"n": "Urmila Thakur",
+"tries": [
+{
+"u": "https://ceoelection.bihar.gov.in/election/Bihar_council_2024/Urmila%20Thakur.pdf",
+"name": "Doctor Urmila Thakur",
+"year": 2024,
+"ok": true,
+"c": 4,
+"v": 0,
+"listed": 4,
+"reads": [
+[
+4,
+0
+],
+[
+4,
+0
+]
+],
+"why": [],
+"pages": 25,
+"detail": [
+{
+"fir": "FIR No- 360/2020 P.S Budha Colony Patna",
+"sections": "Section 188/143/145/269/279 IPC. And The Epidemic Dieases Act 1897"
+},
+{
+"fir": "FIR No- 269/2021 P.S- Biraul Darbhanga",
+"sections": "Section 188/171/IPC"
+},
+{
+"fir": "Comp.case. 912/2023 Civil Court patna Sadar",
+"sections": "Under Section- 406,420,138"
+},
+{
+"fir": "Ct. Case- 1247/2023 C.M.M. North west, R.H.C. Delhi",
+"sections": "Under Section Cr.P.C- 200"
+}
+]
+}
+],
+"ok": true,
+"c": 4,
+"v": 0,
+"u": "https://ceoelection.bihar.gov.in/election/Bihar_council_2024/Urmila%20Thakur.pdf",
+"name": "Doctor Urmila Thakur",
+"year": 2024,
+"eye": true
+},
+"UP|Akash Agarwal": {
+"k": "UP|Akash Agarwal",
+"n": "Akash Agarwal",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceouttarpradesh.nic.in/affi/Teacher_2026/Agra/Akash%20Agrawal%20Tr.pdf",
+"year": 2026,
+"tries": [
+{
+"u": "https://ceouttarpradesh.nic.in/affi/Teacher_2026/Agra/Akash%20Agrawal%20Tr.pdf",
+"name": "Akash Agarwal",
+"ok": true
+}
+]
+},
+"UP|Ashutosh Sinha": {
+"k": "UP|Ashutosh Sinha",
+"n": "Ashutosh Sinha",
+"ok": true,
+"eye": true,
+"c": 4,
+"v": 0,
+"u": "https://ceouttarpradesh.nic.in/affi/Graduate_2026/Varanasi/Ashutosh%20Sinha.pdf",
+"year": 2026,
+"tries": [
+{
+"u": "https://ceouttarpradesh.nic.in/affi/Graduate_2026/Varanasi/Ashutosh%20Sinha.pdf",
+"name": "Ashutosh Sinha",
+"ok": true
+}
+]
+},
+"UP|Devendra Pratap Singh": {
+"k": "UP|Devendra Pratap Singh",
+"n": "Devendra Pratap Singh",
+"tries": [
+{
+"u": "https://ceouttarpradesh.nic.in/affi/Graduate_2023/Gorakhpur-Faizabad/DEVENDRA%20PRATAP%20SINGH.pdf",
+"name": "Devendra Pratap Singh",
+"year": 2023,
+"ok": true,
+"c": 0,
+"v": 0,
+"listed": 0,
+"reads": [
+[
+0,
+0
+],
+[
+0,
+0
+]
+],
+"why": [],
+"pages": 50,
+"detail": []
+}
+],
+"ok": true,
+"c": 0,
+"v": 0,
+"u": "https://ceouttarpradesh.nic.in/affi/Graduate_2023/Gorakhpur-Faizabad/DEVENDRA%20PRATAP%20SINGH.pdf",
+"name": "Devendra Pratap Singh",
+"year": 2023,
+"eye": true
+},
+"UP|Dhruv Kumar Tripathi": {
+"k": "UP|Dhruv Kumar Tripathi",
+"n": "Dhruv Kumar Tripathi",
+"tries": [
+{
+"u": "https://ceouttarpradesh.nic.in/affi/Teacher_2020/gorakhpurfaizabad/Dhruv%20Kumar%20Tripathi%204.pdf",
+"name": "Dhruv Kumar Tripathi",
+"year": 2020,
+"ok": true,
+"c": 0,
+"v": 0,
+"listed": 0,
+"reads": [
+[
+0,
+0
+],
+[
+0,
+0
+]
+],
+"why": [],
+"pages": 20,
+"detail": []
+}
+],
+"ok": true,
+"c": 0,
+"v": 0,
+"u": "https://ceouttarpradesh.nic.in/affi/Teacher_2020/gorakhpurfaizabad/Dhruv%20Kumar%20Tripathi%204.pdf",
+"name": "Dhruv Kumar Tripathi",
+"year": 2020,
+"eye": true
+},
+"UP|Dinesh Kumar Goyal": {
+"k": "UP|Dinesh Kumar Goyal",
+"n": "Dinesh Kumar Goyal",
+"ok": true,
+"eye": true,
+"c": 1,
+"v": 0,
+"u": "https://ceouttarpradesh.nic.in/affi/Graduate_2020/Meerut/Dinesh%20Kumar%20Goel.pdf",
+"year": 2020,
+"tries": [
+{
+"u": "https://ceouttarpradesh.nic.in/affi/Graduate_2020/Meerut/Dinesh%20Kumar%20Goel.pdf",
+"name": "Dinesh Kumar Goyal",
+"ok": true
+}
+]
+},
+"UP|Hari Singh Dhillo": {
+"k": "UP|Hari Singh Dhillo",
+"n": "Hari Singh Dhillo",
+"ok": true,
+"eye": true,
+"c": 2,
+"v": 0,
+"u": "https://ceouttarpradesh.nic.in/affi/Teacher_2020/bareily-moradabad/Dr.%20HARI%20SINGH%20DHILLO_Bareilly-Moradabad%20Teachers%20Constituency_2020.pdf",
+"year": 2020,
+"tries": [
+{
+"u": "https://ceouttarpradesh.nic.in/affi/Teacher_2020/bareily-moradabad/Dr.%20HARI%20SINGH%20DHILLO_Bareilly-Moradabad%20Teachers%20Constituency_2020.pdf",
+"name": "Hari Singh Dhillo",
+"ok": true
+}
+]
+},
+"UP|Jai Pal Singh 'Vyast'": {
+"k": "UP|Jai Pal Singh 'Vyast'",
+"n": "Jai Pal Singh 'Vyast'",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceouttarpradesh.nic.in/affi/Graduate_2023/Bareilly-Moradabad/JAYPAL%20SINGH%20VYAST.pdf",
+"year": 2023,
+"tries": [
+{
+"u": "https://ceouttarpradesh.nic.in/affi/Graduate_2023/Bareilly-Moradabad/JAYPAL%20SINGH%20VYAST.pdf",
+"name": "Jai Pal Singh 'Vyast'",
+"ok": true
+}
+]
+},
+"UP|Lal Bihari Yadav": {
+"k": "UP|Lal Bihari Yadav",
+"n": "Lal Bihari Yadav",
+"tries": [
+{
+"u": "https://ceouttarpradesh.nic.in/affi/Teacher_2026/Varanasi/Lal%20Bihari%20Yadav%20Set-4%20%C3%A0%C2%A4%C2%B5%C3%A0%C2%A4%C2%BE%C3%A0%C2%A4%C2%B0%C3%A0%C2%A4%C2%BE%C3%A0%C2%A4%C2%A3%C3%A0%C2%A4%C2%B8%C3%A0%C2%A5%E2%82%AC%20%C3%A0%C2%A4%E2%80%93%C3%A0%C2%A4%C2%A3%C3%A0%C2%A5%C3%A0%C2%A4%C2%A1%20%C3%A0%C2%A4%C2%B6%C3%A0%C2%A4%C2%BF%C3%A0%C2%A4%E2%80%A2%C3%A0%C2%A5%C3%A0%C2%A4%C2%B7%C3%A0%C2%A4%E2%80%A2%20%C3%A0%C2%A4%C2%A8%C3%A0%C2%A4%C2%BF%C3%A0%C2%A4%C2%B0%C3%A0%C2%A5%C3%A0%C2%A4%C2%B5%C3%A0%C2%A4%C2%BE%C3%A0%C2%A4%C5%A1%C3%A0%C2%A4%C2%A8%20-%202026.pdf",
+"why": "no pdf (22)"
+},
+{
+"u": "https://ceouttarpradesh.nic.in/affi/Teacher_2026/Varanasi/Lal%20Bihari%20Yadav%20Set-3%20%C3%A0%C2%A4%C2%B5%C3%A0%C2%A4%C2%BE%C3%A0%C2%A4%C2%B0%C3%A0%C2%A4%C2%BE%C3%A0%C2%A4%C2%A3%C3%A0%C2%A4%C2%B8%C3%A0%C2%A5%E2%82%AC%20%C3%A0%C2%A4%E2%80%93%C3%A0%C2%A4%C2%A3%C3%A0%C2%A5%C3%A0%C2%A4%C2%A1%20%C3%A0%C2%A4%C2%B6%C3%A0%C2%A4%C2%BF%C3%A0%C2%A4%E2%80%A2%C3%A0%C2%A5%C3%A0%C2%A4%C2%B7%C3%A0%C2%A4%E2%80%A2%20%C3%A0%C2%A4%C2%A8%C3%A0%C2%A4%C2%BF%C3%A0%C2%A4%C2%B0%C3%A0%C2%A5%C3%A0%C2%A4%C2%B5%C3%A0%C2%A4%C2%BE%C3%A0%C2%A4%C5%A1%C3%A0%C2%A4%C2%A8%20-%202026.pdf",
+"why": "no pdf (22)"
+},
+{
+"u": "https://ceouttarpradesh.nic.in/affi/Teacher_2026/Varanasi/Lal%20Bihari%20Yadav%20Set-2%20%C3%A0%C2%A4%C2%B5%C3%A0%C2%A4%C2%BE%C3%A0%C2%A4%C2%B0%C3%A0%C2%A4%C2%BE%C3%A0%C2%A4%C2%A3%C3%A0%C2%A4%C2%B8%C3%A0%C2%A5%E2%82%AC%20%C3%A0%C2%A4%E2%80%93%C3%A0%C2%A4%C2%A3%C3%A0%C2%A5%C3%A0%C2%A4%C2%A1%20%C3%A0%C2%A4%C2%B6%C3%A0%C2%A4%C2%BF%C3%A0%C2%A4%E2%80%A2%C3%A0%C2%A5%C3%A0%C2%A4%C2%B7%C3%A0%C2%A4%E2%80%A2%20%C3%A0%C2%A4%C2%A8%C3%A0%C2%A4%C2%BF%C3%A0%C2%A4%C2%B0%C3%A0%C2%A5%C3%A0%C2%A4%C2%B5%C3%A0%C2%A4%C2%BE%C3%A0%C2%A4%C5%A1%C3%A0%C2%A4%C2%A8%20-%202026.pdf",
+"why": "no pdf (22)"
+},
+{
+"u": "https://ceouttarpradesh.nic.in/affi/Teacher_2026/Varanasi/Lal%20Bihari%20Yadav%20Set-1%20%C3%A0%C2%A4%C2%B5%C3%A0%C2%A4%C2%BE%C3%A0%C2%A4%C2%B0%C3%A0%C2%A4%C2%BE%C3%A0%C2%A4%C2%A3%C3%A0%C2%A4%C2%B8%C3%A0%C2%A5%E2%82%AC%20%C3%A0%C2%A4%E2%80%93%C3%A0%C2%A4%C2%A3%C3%A0%C2%A5%C3%A0%C2%A4%C2%A1%20%C3%A0%C2%A4%C2%B6%C3%A0%C2%A4%C2%BF%C3%A0%C2%A4%E2%80%A2%C3%A0%C2%A5%C3%A0%C2%A4%C2%B7%C3%A0%C2%A4%E2%80%A2%20%C3%A0%C2%A4%C2%A8%C3%A0%C2%A4%C2%BF%C3%A0%C2%A4%C2%B0%C3%A0%C2%A5%C3%A0%C2%A4%C2%B5%C3%A0%C2%A4%C2%BE%C3%A0%C2%A4%C5%A1%C3%A0%C2%A4%C2%A8%20-%202026.pdf",
+"why": "no pdf (22)"
+}
+],
+"ok": false
+},
+"UP|Man Singh Yadav": {
+"k": "UP|Man Singh Yadav",
+"n": "Man Singh Yadav",
+"tries": [
+{
+"u": "https://ceouttarpradesh.nic.in/affi/Graduate_2020/Allahabad-Jhansi/18-%C3%A0%C2%A4%C2%AE%C3%A0%C2%A4%C2%BE%C3%A0%C2%A4%C2%A8%20%C3%A0%C2%A4%C2%B8%C3%A0%C2%A4%C2%BF%C3%A0%C2%A4%E2%80%9A%C3%A0%C2%A4%C2%B9%20%C3%A0%C2%A4%C2%AA%C3%A0%C2%A5%C3%A0%C2%A4%C2%B0%C3%A0%C2%A4%C2%AF%C3%A0%C2%A4%C2%BE%C3%A0%C2%A4%E2%80%94%C3%A0%C2%A4%C2%B0%C3%A0%C2%A4%C2%BE%C3%A0%C2%A4%C5%93-.pdf",
+"why": "no pdf (22)"
+},
+{
+"u": "https://ceouttarpradesh.nic.in/affi/Graduate_2020/Allahabad-Jhansi/13-%C3%A0%C2%A4%C2%AE%C3%A0%C2%A4%C2%BE%C3%A0%C2%A4%C2%A8%20%C3%A0%C2%A4%C2%B8%C3%A0%C2%A4%C2%BF%C3%A0%C2%A4%E2%80%9A%C3%A0%C2%A4%C2%B9%20%C3%A0%C2%A4%C2%AA%C3%A0%C2%A5%C3%A0%C2%A4%C2%B0%C3%A0%C2%A4%C2%AF%C3%A0%C2%A4%C2%BE%C3%A0%C2%A4%E2%80%94%C3%A0%C2%A4%C2%B0%C3%A0%C2%A4%C2%BE%C3%A0%C2%A4%C5%93-.pdf",
+"why": "no pdf (22)"
+}
+],
+"ok": false
+},
+"UP|Manvendra Pratap Singh Guru Ji": {
+"k": "UP|Manvendra Pratap Singh Guru Ji",
+"n": "Manvendra Pratap Singh Guru Ji",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceouttarpradesh.nic.in/affi/Graduate_2026/Agra/Dr.%20Maanvendra%20Pratap%20Singh%20(3).pdf",
+"year": 2026,
+"tries": [
+{
+"u": "https://ceouttarpradesh.nic.in/affi/Graduate_2026/Agra/Dr.%20Maanvendra%20Pratap%20Singh%20(3).pdf",
+"name": "Manvendra Pratap Singh Guru Ji",
+"ok": true
+}
+]
+},
+"UP|Shrichandra Sharma": {
+"k": "UP|Shrichandra Sharma",
+"n": "Shrichandra Sharma",
+"tries": [
+{
+"u": "https://ceouttarpradesh.nic.in/affi/Teacher_2026/Meerut/Shrichand%20Sharma%20teach.pdf",
+"name": "Shrichand Sharma",
+"year": 2026,
+"ok": true,
+"c": 0,
+"v": 0,
+"listed": 0,
+"reads": [
+[
+0,
+0
+],
+[
+0,
+0
+]
+],
+"why": [],
+"pages": 16,
+"detail": []
+}
+],
+"ok": true,
+"c": 0,
+"v": 0,
+"u": "https://ceouttarpradesh.nic.in/affi/Teacher_2026/Meerut/Shrichand%20Sharma%20teach.pdf",
+"name": "Shrichand Sharma",
+"year": 2026,
+"eye": true
+},
+"UP|Umesh Dwivedi": {
+"k": "UP|Umesh Dwivedi",
+"n": "Umesh Dwivedi",
+"ok": true,
+"eye": true,
+"c": 2,
+"v": 0,
+"u": "https://ceouttarpradesh.nic.in/affi/Teacher_2026/Lucknow/5-%20Umesh%20Diwedi-Teachers%20Namankan%2005%20oct.pdf",
+"year": 2026,
+"tries": [
+{
+"u": "https://ceouttarpradesh.nic.in/affi/Teacher_2026/Lucknow/5-%20Umesh%20Diwedi-Teachers%20Namankan%2005%20oct.pdf",
+"name": "Umesh Dwivedi",
+"ok": true
+}
+]
+},
+"MH|Ramraje Naik-Nimbalkar": {
+"k": "MH|Ramraje Naik-Nimbalkar",
+"n": "Ramraje Naik-Nimbalkar",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLC/MLC2022/Ramraje-Nimbalkar.PDF",
+"year": 2022,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLC/MLC2022/Ramraje-Nimbalkar.PDF",
+"name": "Ramraje Naik-Nimbalkar",
+"ok": true
+}
+]
+},
+"MH|Sachin Ahir": {
+"k": "MH|Sachin Ahir",
+"n": "Sachin Ahir",
+"ok": true,
+"eye": true,
+"c": 5,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLC/MLC2022/Sachin-Ahir.PDF",
+"year": 2022,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLC/MLC2022/Sachin-Ahir.PDF",
+"name": "Sachin Ahir",
+"ok": true
+}
+]
+},
+"MH|Uma Khapre": {
+"k": "MH|Uma Khapre",
+"n": "Uma Khapre",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLC/MLC2022/Uma-Khapre.PDF",
+"year": 2022,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLC/MLC2022/Uma-Khapre.PDF",
+"name": "Uma Khapre",
+"ok": true
+}
+]
+},
+"MH|Pravin Darekar": {
+"k": "MH|Pravin Darekar",
+"n": "Pravin Darekar",
+"ok": true,
+"eye": true,
+"c": 14,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLC/MLC2022/Pravin-Darekar.PDF",
+"year": 2022,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLC/MLC2022/Pravin-Darekar.PDF",
+"name": "Pravin Darekar",
+"ok": true
+}
+]
+},
+"MH|Shrikant Bharatiya": {
+"k": "MH|Shrikant Bharatiya",
+"n": "Shrikant Bharatiya",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLC/MLC2022/Shrikant-Bhartiya.PDF",
+"year": 2022,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLC/MLC2022/Shrikant-Bhartiya.PDF",
+"name": "Shrikant Bharatiya",
+"ok": true
+}
+]
+},
+"MH|Prasad Lad": {
+"k": "MH|Prasad Lad",
+"n": "Prasad Lad",
+"ok": true,
+"eye": true,
+"c": 2,
+"v": 3,
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLC/MLC2022/Prasad-Lad.PDF",
+"year": 2022,
+"w": "Three fines of ₹2,000 each for defacing public property. He pleaded guilty.",
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLC/MLC2022/Prasad-Lad.PDF",
+"name": "Prasad Lad",
+"ok": true
+}
+]
+},
+"MH|Satej (Bunty) Patil": {
+"k": "MH|Satej (Bunty) Patil",
+"n": "Satej (Bunty) Patil",
+"ok": true,
+"eye": true,
+"c": 1,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLC/BiMLC2021/SATEJ%20ALIAS%20BUNTY%20DNYANDEV%20PATIL-Kol.PDF",
+"year": 2021,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLC/BiMLC2021/SATEJ%20ALIAS%20BUNTY%20DNYANDEV%20PATIL-Kol.PDF",
+"name": "Satej (Bunty) Patil",
+"ok": true
+}
+]
+},
+"MH|Vasant Khandelwal": {
+"k": "MH|Vasant Khandelwal",
+"n": "Vasant Khandelwal",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLC/BiMLC2021/VASANT%20MADANLAL%20KHANDELWAL-Akola.PDF",
+"year": 2021,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLC/BiMLC2021/VASANT%20MADANLAL%20KHANDELWAL-Akola.PDF",
+"name": "Vasant Khandelwal",
+"ok": true
+}
+]
+},
+"MH|Amrishbhai Patel": {
+"k": "MH|Amrishbhai Patel",
+"n": "Amrishbhai Patel",
+"ok": true,
+"eye": true,
+"c": 2,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLC/BiMLC2021/AMRISHBHAI%20RASIKLAL%20PATEL-dhule.PDF",
+"year": 2021,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLC/BiMLC2021/AMRISHBHAI%20RASIKLAL%20PATEL-dhule.PDF",
+"name": "Amrishbhai Patel",
+"ok": true
+}
+]
+},
+"MH|Sunil Shinde": {
+"k": "MH|Sunil Shinde",
+"n": "Sunil Shinde",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLC/BiMLC2021/SUNIL%20GOVIND%20SHINDE-mumbai.PDF",
+"year": 2021,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLC/BiMLC2021/SUNIL%20GOVIND%20SHINDE-mumbai.PDF",
+"name": "Sunil Shinde",
+"ok": true
+}
+]
+},
+"MH|Rajhans Singh": {
+"k": "MH|Rajhans Singh",
+"n": "Rajhans Singh",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLC/BiMLC2021/RAJHANS%20SINGH-Mumbai.PDF",
+"year": 2021,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLC/BiMLC2021/RAJHANS%20SINGH-Mumbai.PDF",
+"name": "Rajhans Singh",
+"ok": true
+}
+]
+},
+"MH|Kaustubh Murlidhar Gawade": {
+"k": "MH|Kaustubh Murlidhar Gawade",
+"n": "Kaustubh Murlidhar Gawade",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitBYEELECTION/06-10-2026/Teachers%27/Pune%20Division%20Teachers%27/Kaustubh%20Murlidhar%20Gawade_Independent.pdf",
+"year": 2026,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitBYEELECTION/06-10-2026/Teachers%27/Pune%20Division%20Teachers%27/Kaustubh%20Murlidhar%20Gawade_Independent.pdf",
+"name": "Kaustubh Murlidhar Gawade",
+"ok": true
+}
+]
+},
+"MH|Kiran Ramrao Sarnaik": {
+"k": "MH|Kiran Ramrao Sarnaik",
+"n": "Kiran Ramrao Sarnaik",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitBYEELECTION/05-10-2026/Teachers%27/Amravati%20Division%20Teachers%27/Kiran%20Ramrao%20Sarnaik_Shivsena.pdf",
+"year": 2026,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitBYEELECTION/05-10-2026/Teachers%27/Amravati%20Division%20Teachers%27/Kiran%20Ramrao%20Sarnaik_Shivsena.pdf",
+"name": "Kiran Ramrao Sarnaik",
+"ok": true
+}
+]
+},
+"MH|Dr. Pratapsinh Vedprakash Patil": {
+"k": "MH|Dr. Pratapsinh Vedprakash Patil",
+"n": "Dr. Pratapsinh Vedprakash Patil",
+"ok": true,
+"eye": true,
+"c": 2,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitBYEELECTION/06-10-2026/Graduates%27/Aurangabad%20Division%20Graduates%27/Pratapsinh%20Vedprakash%20Patil_Nationalist%20Congress%20Party(SP).pdf",
+"year": 2026,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitBYEELECTION/06-10-2026/Graduates%27/Aurangabad%20Division%20Graduates%27/Pratapsinh%20Vedprakash%20Patil_Nationalist%20Congress%20Party(SP).pdf",
+"name": "Dr. Pratapsinh Vedprakash Patil",
+"ok": true
+}
+]
+},
+"MH|Pravin Ramchandra Pote": {
+"k": "MH|Pravin Ramchandra Pote",
+"n": "Pravin Ramchandra Pote",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/YourWebsiteRootFolder/LC_16Authorities_2026/Amravati/06_Pravin%20Ramchandra%20Pote_Bharatiya%20Janata%20Party.pdf",
+"year": 2026,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/YourWebsiteRootFolder/LC_16Authorities_2026/Amravati/06_Pravin%20Ramchandra%20Pote_Bharatiya%20Janata%20Party.pdf",
+"name": "Pravin Ramchandra Pote",
+"ok": true
+}
+]
+},
+"MH|Avinash Anandrao Bramhankar": {
+"k": "MH|Avinash Anandrao Bramhankar",
+"n": "Avinash Anandrao Bramhankar",
+"ok": true,
+"eye": true,
+"c": 1,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/YourWebsiteRootFolder/LC_16Authorities_2026/Bhandara%20cum%20Gondia/08_Avinash%20Anandrao%20Bramhankar_Bharatiya%20Janata%20Party.pdf",
+"year": 2026,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/YourWebsiteRootFolder/LC_16Authorities_2026/Bhandara%20cum%20Gondia/08_Avinash%20Anandrao%20Bramhankar_Bharatiya%20Janata%20Party.pdf",
+"name": "Avinash Anandrao Bramhankar",
+"ok": true
+}
+]
+},
+"MH|Nandkishor Bhagwat Mahajan": {
+"k": "MH|Nandkishor Bhagwat Mahajan",
+"n": "Nandkishor Bhagwat Mahajan",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/YourWebsiteRootFolder/LC_16Authorities_2026/Jalgaon/07_Nandkishore%20Bhagwat%20Mahajan_Bharatiya%20Janata%20Party.pdf",
+"year": 2026,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/YourWebsiteRootFolder/LC_16Authorities_2026/Jalgaon/07_Nandkishore%20Bhagwat%20Mahajan_Bharatiya%20Janata%20Party.pdf",
+"name": "Nandkishor Bhagwat Mahajan",
+"ok": true
+}
+]
+},
+"MH|Dr. Rajeev Bhaskarrao Potdar": {
+"k": "MH|Dr. Rajeev Bhaskarrao Potdar",
+"n": "Dr. Rajeev Bhaskarrao Potdar",
+"ok": true,
+"eye": true,
+"c": 2,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/YourWebsiteRootFolder/LC_Nagpur_2026/Nagpur/03_Rajeev%20Bhaskarrao%20Potdar_Bharatiya%20Janata%20Party.pdf",
+"year": 2026,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/YourWebsiteRootFolder/LC_Nagpur_2026/Nagpur/03_Rajeev%20Bhaskarrao%20Potdar_Bharatiya%20Janata%20Party.pdf",
+"name": "Dr. Rajeev Bhaskarrao Potdar",
+"ok": true
+}
+]
+},
+"MH|Gokul Baban Gite": {
+"k": "MH|Gokul Baban Gite",
+"n": "Gokul Baban Gite",
+"ok": true,
+"eye": true,
+"c": 1,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/YourWebsiteRootFolder/LC_16Authorities_2026/Nashik/06_Gite%20Gokul%20Baban_Independent.pdf",
+"year": 2026,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/YourWebsiteRootFolder/LC_16Authorities_2026/Nashik/06_Gite%20Gokul%20Baban_Independent.pdf",
+"name": "Gokul Baban Gite",
+"ok": true
+}
+]
+},
+"MH|Basavraj Madhavrao Patil": {
+"k": "MH|Basavraj Madhavrao Patil",
+"n": "Basavraj Madhavrao Patil",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/YourWebsiteRootFolder/LC_16Authorities_2026/Osmanabad%20cum%20Latur%20cum%20Beed/04_Basavraj%20Madhavrao%20Patil_Bharatiya%20Janata%20Party.pdf",
+"year": 2026,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/YourWebsiteRootFolder/LC_16Authorities_2026/Osmanabad%20cum%20Latur%20cum%20Beed/04_Basavraj%20Madhavrao%20Patil_Bharatiya%20Janata%20Party.pdf",
+"name": "Basavraj Madhavrao Patil",
+"ok": true
+}
+]
+},
+"MH|Saeed Khan Shergul Khan": {
+"k": "MH|Saeed Khan Shergul Khan",
+"n": "Saeed Khan Shergul Khan",
+"ok": true,
+"eye": true,
+"c": 2,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/YourWebsiteRootFolder/LC_16Authorities_2026/Parbhani%20cum%20Hingoli/5_Saeed%20Khan%20Shergul%20Khan_Shivsena.pdf",
+"year": 2026,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/YourWebsiteRootFolder/LC_16Authorities_2026/Parbhani%20cum%20Hingoli/5_Saeed%20Khan%20Shergul%20Khan_Shivsena.pdf",
+"name": "Saeed Khan Shergul Khan",
+"ok": true
+}
+]
+},
+"MH|Dhairyashil Dnyandev Kadam": {
+"k": "MH|Dhairyashil Dnyandev Kadam",
+"n": "Dhairyashil Dnyandev Kadam",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/YourWebsiteRootFolder/LC_16Authorities_2026/Sangli%20cum%20Satara/09_Dhairyashil%20Dnyandev%20Kadam_Bharatiya%20Janata%20Party.pdf",
+"year": 2026,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/YourWebsiteRootFolder/LC_16Authorities_2026/Sangli%20cum%20Satara/09_Dhairyashil%20Dnyandev%20Kadam_Bharatiya%20Janata%20Party.pdf",
+"name": "Dhairyashil Dnyandev Kadam",
+"ok": true
+}
+]
+},
+"MH|Rajendra Vitthal Raut": {
+"k": "MH|Rajendra Vitthal Raut",
+"n": "Rajendra Vitthal Raut",
+"ok": true,
+"eye": true,
+"c": 2,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/YourWebsiteRootFolder/LC_16Authorities_2026/Solapur/05_Rajendra%20Vitthal%20Raut_Bharatiya%20Janata%20Party.pdf",
+"year": 2026,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/YourWebsiteRootFolder/LC_16Authorities_2026/Solapur/05_Rajendra%20Vitthal%20Raut_Bharatiya%20Janata%20Party.pdf",
+"name": "Rajendra Vitthal Raut",
+"ok": true
+}
+]
+},
+"MH|Suhas Trimbakrao Shirsath": {
+"k": "MH|Suhas Trimbakrao Shirsath",
+"n": "Suhas Trimbakrao Shirsath",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/YourWebsiteRootFolder/LC_16Authorities_2026/Aurangabad%20cum%20Jalna/11_Suhas%20Trimbakrao%20Shirsath_Bharatiya%20Janata%20Party.pdf",
+"year": 2026,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/YourWebsiteRootFolder/LC_16Authorities_2026/Aurangabad%20cum%20Jalna/11_Suhas%20Trimbakrao%20Shirsath_Bharatiya%20Janata%20Party.pdf",
+"name": "Suhas Trimbakrao Shirsath",
+"ok": true
+}
+]
+},
+"MH|Sandeep Divakar Joshi": {
+"k": "MH|Sandeep Divakar Joshi",
+"n": "Sandeep Divakar Joshi",
+"ok": true,
+"eye": true,
+"c": 17,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLA2025/Joshi_Sandeep_Divakar.pdf",
+"year": 2025,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLA2025/Joshi_Sandeep_Divakar.pdf",
+"name": "Sandeep Divakar Joshi",
+"ok": true
+}
+]
+},
+"MH|Dadarao Yadavrao Keche": {
+"k": "MH|Dadarao Yadavrao Keche",
+"n": "Dadarao Yadavrao Keche",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLA2025/Keche_Dadarao_Yadavrao.pdf",
+"year": 2025,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLA2025/Keche_Dadarao_Yadavrao.pdf",
+"name": "Dadarao Yadavrao Keche",
+"ok": true
+}
+]
+},
+"MH|Sanjay Kishanrao Kenekar": {
+"k": "MH|Sanjay Kishanrao Kenekar",
+"n": "Sanjay Kishanrao Kenekar",
+"ok": true,
+"eye": true,
+"c": 10,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLA2025/Kenekar_Sanjay_Kishanrao.pdf",
+"year": 2025,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLA2025/Kenekar_Sanjay_Kishanrao.pdf",
+"name": "Sanjay Kishanrao Kenekar",
+"ok": true
+}
+]
+},
+"MH|Sanjay Vinayak Khodke": {
+"k": "MH|Sanjay Vinayak Khodke",
+"n": "Sanjay Vinayak Khodke",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLA2025/Khodke_Sanjay_Vinayak.pdf",
+"year": 2025,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLA2025/Khodke_Sanjay_Vinayak.pdf",
+"name": "Sanjay Vinayak Khodke",
+"ok": true
+}
+]
+},
+"MH|Chandrakant Batesing Raghuvanshi": {
+"k": "MH|Chandrakant Batesing Raghuvanshi",
+"n": "Chandrakant Batesing Raghuvanshi",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLA2025/Raghuvanshi_Chandrakant_Batesing.pdf",
+"year": 2025,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLA2025/Raghuvanshi_Chandrakant_Batesing.pdf",
+"name": "Chandrakant Batesing Raghuvanshi",
+"ok": true
+}
+]
+},
+"MH|Neelam Diwakar Gorhe": {
+"k": "MH|Neelam Diwakar Gorhe",
+"n": "Neelam Diwakar Gorhe",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/BIEMLA2026/Neelam%20Diwakar%20Gorhe.pdf",
+"year": 2026,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/BIEMLA2026/Neelam%20Diwakar%20Gorhe.pdf",
+"name": "Neelam Diwakar Gorhe",
+"ok": true
+}
+]
+},
+"MH|Ambadas Eknathrao Danve": {
+"k": "MH|Ambadas Eknathrao Danve",
+"n": "Ambadas Eknathrao Danve",
+"ok": true,
+"eye": true,
+"c": 10,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/BIEMLA2026/Ambadas%20Eknathrao%20Danve.pdf",
+"year": 2026,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/BIEMLA2026/Ambadas%20Eknathrao%20Danve.pdf",
+"name": "Ambadas Eknathrao Danve",
+"ok": true
+}
+]
+},
+"MH|Zeeshan Ziauddin Siddique": {
+"k": "MH|Zeeshan Ziauddin Siddique",
+"n": "Zeeshan Ziauddin Siddique",
+"ok": true,
+"eye": true,
+"c": 1,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/BIEMLA2026/Zeeshan%20Ziauddin%20Siddique.pdf",
+"year": 2026,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/BIEMLA2026/Zeeshan%20Ziauddin%20Siddique.pdf",
+"name": "Zeeshan Ziauddin Siddique",
+"ok": true
+}
+]
+},
+"MH|Omprakash (Bacchu) Kadu": {
+"k": "MH|Omprakash (Bacchu) Kadu",
+"n": "Omprakash (Bacchu) Kadu",
+"ok": true,
+"eye": true,
+"c": 48,
+"v": 5,
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/BIEMLA2026/Omprakash%20alias%20Bacchu%20Babarao%20Kadu.pdf",
+"year": 2026,
+"w": "Three jail terms, suspended while he appeals, and two punished with fines. The paper counts six, but one of them is an acquittal the state has appealed.",
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/BIEMLA2026/Omprakash%20alias%20Bacchu%20Babarao%20Kadu.pdf",
+"name": "Omprakash (Bacchu) Kadu",
+"ok": true
+}
+]
+},
+"MH|Pramod Shantaram Jathar": {
+"k": "MH|Pramod Shantaram Jathar",
+"n": "Pramod Shantaram Jathar",
+"ok": true,
+"eye": true,
+"c": 4,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/BIEMLA2026/Pramod%20Shantaram%20Jathar.pdf",
+"year": 2026,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/BIEMLA2026/Pramod%20Shantaram%20Jathar.pdf",
+"name": "Pramod Shantaram Jathar",
+"ok": true
+}
+]
+},
+"MH|Vivek Bipindada Kolhe": {
+"k": "MH|Vivek Bipindada Kolhe",
+"n": "Vivek Bipindada Kolhe",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/BIEMLA2026/Vivek%20Bipindada%20Kolhe.pdf",
+"year": 2026,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/BIEMLA2026/Vivek%20Bipindada%20Kolhe.pdf",
+"name": "Vivek Bipindada Kolhe",
+"ok": true
+}
+]
+},
+"MH|Sanjay Natthuji Bhende": {
+"k": "MH|Sanjay Natthuji Bhende",
+"n": "Sanjay Natthuji Bhende",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/BIEMLA2026/Sanjay%20Natthuji%20Bhende.pdf",
+"year": 2026,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/BIEMLA2026/Sanjay%20Natthuji%20Bhende.pdf",
+"name": "Sanjay Natthuji Bhende",
+"ok": true
+}
+]
+},
+"MH|Sunil Vinayak Karjatkar": {
+"k": "MH|Sunil Vinayak Karjatkar",
+"n": "Sunil Vinayak Karjatkar",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/BIEMLA2026/Sunil%20Vinayak%20Karjatkar.pdf",
+"year": 2026,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/BIEMLA2026/Sunil%20Vinayak%20Karjatkar.pdf",
+"name": "Sunil Vinayak Karjatkar",
+"ok": true
+}
+]
+},
+"MH|Madhavi Sanjay Naik": {
+"k": "MH|Madhavi Sanjay Naik",
+"n": "Madhavi Sanjay Naik",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/BIEMLA2026/Madhavi%20Sanjay%20Naik.pdf",
+"year": 2026,
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/BIEMLA2026/Madhavi%20Sanjay%20Naik.pdf",
+"name": "Madhavi Sanjay Naik",
+"ok": true
+}
+]
+},
+"MH|Dr. Pradnya Rajeev Satav": {
+"k": "MH|Dr. Pradnya Rajeev Satav",
+"n": "Dr. Pradnya Rajeev Satav",
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/BYMLA2026/Dr%20Pradnya%20Rajeev%20Satav.pdf",
+"why": "no pdf (35)"
+}
+],
+"ok": false
+},
+"MH|Milind Keshav Narvekar": {
+"k": "MH|Milind Keshav Narvekar",
+"n": "Milind Keshav Narvekar",
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLC/MLC2024/Milind%20Narvekar.PDF",
+"why": "no pdf (35)"
+}
+],
+"ok": false
+},
+"MH|Dr. Parinay Ramesh Fuke": {
+"k": "MH|Dr. Parinay Ramesh Fuke",
+"n": "Dr. Parinay Ramesh Fuke",
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLC/MLC2024/Parinay%20Fuke.PDF",
+"why": "no pdf (35)"
+}
+],
+"ok": false
+},
+"KA|Dr. Chandrashekara Basavaraja Patil": {
+"k": "KA|Dr. Chandrashekara Basavaraja Patil",
+"n": "Dr. Chandrashekara Basavaraja Patil",
+"ok": true,
+"eye": true,
+"c": 1,
+"v": 0,
+"u": "https://ceo.karnataka.gov.in/uploads/52541715695625.pdf",
+"year": 2024,
+"tries": [
+{
+"u": "https://ceo.karnataka.gov.in/uploads/52541715695625.pdf",
+"name": "Dr. Chandrashekara Basavaraja Patil",
+"ok": true
+}
+]
+},
+"KA|Dr. Dhananjaya Sarji": {
+"k": "KA|Dr. Dhananjaya Sarji",
+"n": "Dr. Dhananjaya Sarji",
+"ok": true,
+"eye": true,
+"c": 1,
+"v": 0,
+"u": "https://ceo.karnataka.gov.in/uploads/28741715598535.pdf",
+"year": 2024,
+"tries": [
+{
+"u": "https://ceo.karnataka.gov.in/uploads/28741715598535.pdf",
+"name": "Dr. Dhananjaya Sarji",
+"ok": true
+}
+]
+},
+"KA|Ramojigowda": {
+"k": "KA|Ramojigowda",
+"n": "Ramojigowda",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceo.karnataka.gov.in/uploads/59901715613743.pdf",
+"year": 2024,
+"tries": [
+{
+"u": "https://ceo.karnataka.gov.in/uploads/59901715613743.pdf",
+"name": "Ramojigowda",
+"ok": true
+}
+]
+},
+"KA|K.M. Suresha": {
+"k": "KA|K.M. Suresha",
+"n": "K.M. Suresha",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceo.karnataka.gov.in/uploads/15861791202445.pdf",
+"year": 2026,
+"tries": [
+{
+"u": "https://ceo.karnataka.gov.in/uploads/15861791202445.pdf",
+"name": "K.M. Suresha",
+"ok": true
+}
+]
+},
+"KA|S.L. Bhojegowda": {
+"k": "KA|S.L. Bhojegowda",
+"n": "S.L. Bhojegowda",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceo.karnataka.gov.in/uploads/53191715598789.pdf",
+"year": 2024,
+"tries": [
+{
+"u": "https://ceo.karnataka.gov.in/uploads/53191715598789.pdf",
+"name": "S.L. Bhojegowda",
+"ok": true
+}
+]
+},
+"KA|K. Vivekananda": {
+"k": "KA|K. Vivekananda",
+"n": "K. Vivekananda",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceo.karnataka.gov.in/uploads/15671715858079.pdf",
+"year": 2024,
+"tries": [
+{
+"u": "https://ceo.karnataka.gov.in/uploads/15671715858079.pdf",
+"name": "K. Vivekananda",
+"ok": true
+}
+]
+},
+"KA|D.T. Srinivas": {
+"k": "KA|D.T. Srinivas",
+"n": "D.T. Srinivas",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceo.karnataka.gov.in/uploads/61331715610616.pdf",
+"year": 2024,
+"tries": [
+{
+"u": "https://ceo.karnataka.gov.in/uploads/61331715610616.pdf",
+"name": "D.T. Srinivas",
+"ok": true
+}
+]
+},
+"KA|Shashil G. Namoshi": {
+"k": "KA|Shashil G. Namoshi",
+"n": "Shashil G. Namoshi",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceo.karnataka.gov.in/uploads/61361791198263.pdf",
+"year": 2026,
+"tries": [
+{
+"u": "https://ceo.karnataka.gov.in/uploads/61361791198263.pdf",
+"name": "Shashil G. Namoshi",
+"ok": true
+}
+]
+},
+"KA|A.P. Ranganatha": {
+"k": "KA|A.P. Ranganatha",
+"n": "A.P. Ranganatha",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceo.karnataka.gov.in/uploads/11821791196635.pdf",
+"year": 2026,
+"tries": [
+{
+"u": "https://ceo.karnataka.gov.in/uploads/11821791196635.pdf",
+"name": "A.P. Ranganatha",
+"ok": true
+}
+]
+},
+"BR|Ashok Kumar": {
+"k": "BR|Ashok Kumar",
+"n": "Ashok Kumar",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://cdn.s3waas.gov.in/s3a4f23670e1833f3fdb077ca70bbd5d66/uploads/2022/03/2022031651.pdf",
+"year": 2022,
+"tries": [
+{
+"u": "https://cdn.s3waas.gov.in/s3a4f23670e1833f3fdb077ca70bbd5d66/uploads/2022/03/2022031651.pdf",
+"name": "Ashok Kumar",
+"ok": true
+}
+]
+},
+"BR|Ashok Kumar Agarwal": {
+"k": "BR|Ashok Kumar Agarwal",
+"n": "Ashok Kumar Agarwal",
+"ok": true,
+"eye": true,
+"c": 4,
+"v": 0,
+"u": "https://cdn.s3waas.gov.in/s3b5b41fac0361d157d9673ecb926af5ae/uploads/2022/03/2022032124.pdf",
+"year": 2022,
+"tries": [
+{
+"u": "https://cdn.s3waas.gov.in/s3b5b41fac0361d157d9673ecb926af5ae/uploads/2022/03/2022032124.pdf",
+"name": "Ashok Kumar Agarwal",
+"ok": true
+}
+]
+},
+"BR|Bhushan Kumar": {
+"k": "BR|Bhushan Kumar",
+"n": "Bhushan Kumar",
+"tries": [
+{
+"u": "https://cdn.s3waas.gov.in/s3285e19f20beded7d215102b49d5c09a0/uploads/2022/03/2022031869.pdf",
+"name": "Bhushan Kumar",
+"year": 2022,
+"ok": true,
+"c": 3,
+"v": 0,
+"listed": 3,
+"reads": [
+[
+3,
+0
+],
+[
+3,
+0
+]
+],
+"why": [],
+"pages": 20,
+"detail": [
+{
+"fir": "Sadar (Hajipur) P.S. Case No. 25/2012",
+"sections": "40 of Bihar Minor Mineral Act"
+},
+{
+"fir": "Sadar (Hajipur) Case No. 11/2016",
+"sections": "420, 379/34, IPC & 26(a) of Bihar Macro Mining Act, 1972 and 40 of Bihar Mining Act, 2003"
+},
+{
+"fir": "Agam Kuan P.S. Case No 874 / 2020",
+"sections": "379 and 406 of IPC"
+}
+]
+}
+],
+"ok": true,
+"c": 3,
+"v": 0,
+"u": "https://cdn.s3waas.gov.in/s3285e19f20beded7d215102b49d5c09a0/uploads/2022/03/2022031869.pdf",
+"name": "Bhushan Kumar",
+"year": 2022,
+"eye": true
+},
+"BR|Bijay Kumar Singh": {
+"k": "BR|Bijay Kumar Singh",
+"n": "Bijay Kumar Singh",
+"tries": [
+{
+"u": "https://cdn.s3waas.gov.in/s3c52f1bd66cc19d05628bd8bf27af3ad6/uploads/2022/03/2022031084.pdf",
+"name": "Bijay Kumar Singh",
+"year": 2022,
+"ok": false,
+"c": null,
+"v": null,
+"listed": 3,
+"reads": [
+[
+null,
+null
+],
+[
+null,
+null
+]
+],
+"why": [
+"the two reads of pending cases differ: None and None",
+"the two reads of convictions differ: None and None"
+],
+"pages": 24,
+"detail": [
+{
+"fir": "P.S. Case No. 86/2015, Chandra Mandi Police Station, Distt. Jamui",
+"sections": "Sec. 171(6)/172(c) IPC and 123 r/w 126 R.P. Act"
+},
+{
+"fir": "Sone P.S. Case No. 158/2015, Sone Police Station, Distt. Jamui",
+"sections": "Sec. 186, 171(6) IPC & 13/14 R.P. Act"
+},
+{
+"fir": "Sone P.S. Case No. 249/2020, Sone Police Station, Distt. Jamui",
+"sections": "Sec. 188/171(11) IPC"
+}
+]
+},
+{
+"u": "https://cdn.s3waas.gov.in/s3c52f1bd66cc19d05628bd8bf27af3ad6/uploads/2022/03/2022031085.pdf",
+"name": "Bijay Kumar Singh",
+"year": 2022,
+"ok": true,
+"c": 3,
+"v": 0,
+"listed": 3,
+"reads": [
+[
+3,
+0
+],
+[
+3,
+0
+]
+],
+"why": [],
+"pages": 24,
+"detail": [
+{
+"fir": "P.S. Case No. 86/2015, Chandra Mandi Police Station, Distt. Jammu",
+"sections": "Sec. 171(6), 172(c) IPC and 123 R.P. Act"
+},
+{
+"fir": "Sono P.S. Case No. 158/2015, Sono Police Station, Distt. Jammu",
+"sections": "Sec. 186, 171(c) IPC & 131 R.P. Act"
+},
+{
+"fir": "Sono P.S. Case No. 249/2020, Sono Police Station, Distt. Jammu",
+"sections": "Sec. 188, 171(ii) IPC"
+}
+]
+}
+],
+"ok": true,
+"c": 3,
+"v": 0,
+"u": "https://cdn.s3waas.gov.in/s3c52f1bd66cc19d05628bd8bf27af3ad6/uploads/2022/03/2022031085.pdf",
+"name": "Bijay Kumar Singh",
+"year": 2022,
+"eye": true
+},
+"BR|Binod Kumar Jaisawal": {
+"k": "BR|Binod Kumar Jaisawal",
+"n": "Binod Kumar Jaisawal",
+"ok": true,
+"eye": true,
+"c": 2,
+"v": 0,
+"u": "https://cdn.s3waas.gov.in/s30d0fd7c6e093f7b804fa0150b875b868/uploads/2022/03/2022031196.pdf",
+"year": 2022,
+"tries": [
+{
+"u": "https://cdn.s3waas.gov.in/s30d0fd7c6e093f7b804fa0150b875b868/uploads/2022/03/2022031196.pdf",
+"name": "Binod Kumar Jaisawal",
+"ok": true
+}
+]
+},
+"BR|Dilip Kumar jaiswal": {
+"k": "BR|Dilip Kumar jaiswal",
+"n": "Dilip Kumar jaiswal",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://cdn.s3waas.gov.in/s300ec53c4682d36f5c4359f4ae7bd7ba1/uploads/2022/03/2022031497.pdf",
+"year": 2022,
+"tries": [
+{
+"u": "https://cdn.s3waas.gov.in/s300ec53c4682d36f5c4359f4ae7bd7ba1/uploads/2022/03/2022031497.pdf",
+"name": "Dilip Kumar jaiswal",
+"ok": true
+}
+]
+},
+"BR|Kartik Kumar": {
+"k": "BR|Kartik Kumar",
+"n": "Kartik Kumar",
+"tries": [
+{
+"u": "https://cdn.s3waas.gov.in/s3fb7b9ffa5462084c5f4e7e85a093e6d7/uploads/2022/03/2022031416.pdf",
+"name": "Kartik Kumar",
+"year": 2022,
+"ok": false,
+"c": null,
+"v": null,
+"listed": 4,
+"reads": [
+[
+null,
+null
+],
+[
+null,
+null
+]
+],
+"why": [
+"the two reads of pending cases differ: None and None",
+"the two reads of convictions differ: None and None"
+],
+"pages": 25,
+"detail": [
+{
+"fir": "FIR No- 23/16, KOTWALI (PATNA) P.S",
+"sections": "147,149,452, 379,387 & 120B of IPC"
+},
+{
+"fir": "FIR No - 109/15, MOKAMA P.S",
+"sections": "147,148,149,431, 427,337,323,353 and 120B of IPC and 3/4 of Damage to Public Property Act 1984"
+},
+{
+"fir": "FIR No- 26/15, MOKAMA RAIL P.S",
+"sections": "147,341,353,342,42 7 of IPC and 141,145,150B of RP Act"
+},
+{
+"fir": "FIR No-859/14, BIHTA P.S",
+"sections": "363,365/34 of IPC, (Amended 364/34 of IPC)"
+}
+]
+},
+{
+"u": "https://cdn.s3waas.gov.in/s3fb7b9ffa5462084c5f4e7e85a093e6d7/uploads/2022/03/2022031466.pdf",
+"name": "Kartik Kumar",
+"year": 2022,
+"ok": true,
+"c": 4,
+"v": 0,
+"listed": 4,
+"reads": [
+[
+4,
+0
+],
+[
+4,
+0
+]
+],
+"why": [],
+"pages": 30,
+"detail": [
+{
+"fir": "FIR No- 23/16, Kotwali (Patna) P.S",
+"sections": "147, 149, 452, 379, 387 & 120B of IPC"
+},
+{
+"fir": "FIR No - 109/15, Mokama P.S",
+"sections": "147, 148, 149, 431, 427, 337, 323, 353 and 120B of IPC and 3/4 of Damage to Public Property Act 1984"
+},
+{
+"fir": "FIR No- 26/15, Mokama Rail P.S",
+"sections": "147, 341, 353, 342, 427 of IPC and 141, 145, 150B of RP Act"
+},
+{
+"fir": "FIR No-859/14, Bihata P.S",
+"sections": "363, 365/34 of IPC, (Amemded 364/34 of IPC)"
+}
+]
+}
+],
+"ok": true,
+"c": 4,
+"v": 0,
+"u": "https://cdn.s3waas.gov.in/s3fb7b9ffa5462084c5f4e7e85a093e6d7/uploads/2022/03/2022031466.pdf",
+"name": "Kartik Kumar",
+"year": 2022,
+"eye": true
+},
+"BR|Maheshwar Singh": {
+"k": "BR|Maheshwar Singh",
+"n": "Maheshwar Singh",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://cdn.s3waas.gov.in/s3bac9162b47c56fc8a4d2a519803d51b3/uploads/2022/03/2022031426.pdf",
+"year": 2022,
+"tries": [
+{
+"u": "https://cdn.s3waas.gov.in/s3bac9162b47c56fc8a4d2a519803d51b3/uploads/2022/03/2022031426.pdf",
+"name": "Maheshwar Singh",
+"ok": true
+}
+]
+},
+"BR|Mohammad Khalid Anwar": {
+"k": "BR|Mohammad Khalid Anwar",
+"n": "Mohammad Khalid Anwar",
+"tries": [
+{
+"u": "https://ceoelection.bihar.gov.in/election/Bihar_council_2024/Md%20Khalid%20Anwar.pdf",
+"name": "Mohammad Khalid Anwar",
+"year": 2024,
+"ok": true,
+"c": 0,
+"v": 0,
+"listed": 0,
+"reads": [
+[
+0,
+0
+],
+[
+0,
+0
+]
+],
+"why": [],
+"pages": 14,
+"detail": []
+}
+],
+"ok": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoelection.bihar.gov.in/election/Bihar_council_2024/Md%20Khalid%20Anwar.pdf",
+"name": "Mohammad Khalid Anwar",
+"year": 2024,
+"eye": true
+},
+"BR|Narendra Kumar Yadav": {
+"k": "BR|Narendra Kumar Yadav",
+"n": "Narendra Kumar Yadav",
+"ok": true,
+"eye": true,
+"c": 1,
+"v": 0,
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit/4__2026-09-30_03-51-31-614.pdf",
+"year": 2026,
+"tries": [
+{
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit/4__2026-09-30_03-51-31-614.pdf",
+"name": "Narendra Kumar Yadav",
+"ok": true
+}
+]
+},
+"BR|Rajiv Kumar": {
+"k": "BR|Rajiv Kumar",
+"n": "Rajiv Kumar",
+"tries": [
+{
+"u": "https://cdn.s3waas.gov.in/s3f4be00279ee2e0a53eafdaa94a151e2c/uploads/2022/03/2022031652.pdf",
+"name": "Rajiv Kumar",
+"year": 2022,
+"ok": false,
+"c": 1,
+"v": 0,
+"listed": 1,
+"reads": [
+[
+1,
+0
+],
+[
+0,
+1
+]
+],
+"why": [
+"the two reads of pending cases differ: 1 and 0",
+"the two reads of convictions differ: 0 and 1"
+],
+"pages": 25,
+"detail": [
+{
+"fir": "Case No. 323/34",
+"sections": "Section 250/2010"
+}
+]
+},
+{
+"u": "https://cdn.s3waas.gov.in/s3f4be00279ee2e0a53eafdaa94a151e2c/uploads/2022/03/2022031530.pdf",
+"name": "Rajiv Kumar",
+"year": 2022,
+"ok": false,
+"c": 1,
+"v": 0,
+"listed": 2,
+"reads": [
+[
+1,
+0
+],
+[
+1,
 0
 ]
 ],
 "why": [
-"the two reads of pending cases differ: 0 and 2",
-"the summary says 0 cases but the list shows 3"
+"the summary says 1 cases but the list shows 2"
 ],
-"pages": 13,
+"pages": 42,
 "detail": [
 {
-"fir": "FIR No. 247/2020",
-"sections": "142, 149, 341, 188, 269, 353 IPC"
+"fir": "FIR No. 250/2010",
+"sections": "323/34 IPC"
 },
 {
-"fir": "FIR No. 780/2019",
-"sections": "147, 149, 186, 353, 342 IPC"
+"fir": "Case No. 250/2010",
+"sections": "IPC 323/34"
+}
+]
 },
 {
-"fir": "FIR No. 181/2008",
-"sections": "143, 427, 353, 186 IPC"
+"u": "https://cdn.s3waas.gov.in/s3f4be00279ee2e0a53eafdaa94a151e2c/uploads/2022/03/2022031599.pdf",
+"name": "Rajiv Kumar",
+"year": 2022,
+"ok": true,
+"c": 1,
+"v": 0,
+"listed": 1,
+"reads": [
+[
+1,
+0
+],
+[
+1,
+0
+]
+],
+"why": [],
+"pages": 25,
+"detail": [
+{
+"fir": "FIR No. 250/2010, Patarkata Police Station",
+"sections": "Sections 323/34 IPC"
 }
 ]
 }
 ],
+"ok": true,
+"c": 1,
+"v": 0,
+"u": "https://cdn.s3waas.gov.in/s3f4be00279ee2e0a53eafdaa94a151e2c/uploads/2022/03/2022031599.pdf",
+"name": "Rajiv Kumar",
+"year": 2022,
+"eye": true
+},
+"BR|Rajiv Kumar alias Gappu Babu": {
+"k": "BR|Rajiv Kumar alias Gappu Babu",
+"n": "Rajiv Kumar alias Gappu Babu",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://cdn.s3waas.gov.in/s3f387624df552cea2f369918c5e1e12bc/uploads/2022/03/2022031617.pdf",
+"year": 2022,
+"tries": [
+{
+"u": "https://cdn.s3waas.gov.in/s3f387624df552cea2f369918c5e1e12bc/uploads/2022/03/2022031617.pdf",
+"name": "Rajiv Kumar alias Gappu Babu",
+"ok": true
+}
+]
+},
+"BR|Saurabh Kumar": {
+"k": "BR|Saurabh Kumar",
+"n": "Saurabh Kumar",
+"ok": true,
+"eye": true,
+"c": 4,
+"v": 0,
+"u": "https://cdn.s3waas.gov.in/s3c6e19e830859f2cb9f7c8f8cacb8d2a6/uploads/2022/03/2022031739.pdf",
+"year": 2022,
+"tries": [
+{
+"u": "https://cdn.s3waas.gov.in/s3c6e19e830859f2cb9f7c8f8cacb8d2a6/uploads/2022/03/2022031739.pdf",
+"name": "Saurabh Kumar",
+"ok": true
+}
+]
+},
+"UP|Rajbahadur Singh Chandel": {
+"k": "UP|Rajbahadur Singh Chandel",
+"n": "Rajbahadur Singh Chandel",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceouttarpradesh.nic.in/affi/Teacher_2023/Kanpur/RAJ%20BAHADUR%20SINGH.pdf",
+"year": 2023,
+"tries": [
+{
+"u": "https://ceouttarpradesh.nic.in/affi/Teacher_2023/Kanpur/RAJ%20BAHADUR%20SINGH.pdf",
+"name": "Rajbahadur Singh Chandel",
+"ok": true
+}
+]
+},
+"MH|Eknath Khadse": {
+"k": "MH|Eknath Khadse",
+"n": "Eknath Khadse",
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLC/MLC2022/Eknath-Khadse.PDF",
+"why": "no pdf (35)"
+}
+],
 "ok": false
+},
+"MH|Ashok (Bhai) Jagtap": {
+"k": "MH|Ashok (Bhai) Jagtap",
+"n": "Ashok (Bhai) Jagtap",
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLC/MLC2022/Ashok-Jagtap.PDF",
+"why": "no pdf (35)"
+}
+],
+"ok": false
+},
+"MH|Ram Shinde": {
+"k": "MH|Ram Shinde",
+"n": "Ram Shinde",
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitPDFs/MLC/MLC2022/Ramdas-Shinde.PDF",
+"why": "no pdf (35)"
+}
+],
+"ok": false
+},
+"MH|Harshada Deshmukh Jadhav": {
+"k": "MH|Harshada Deshmukh Jadhav",
+"n": "Harshada Deshmukh Jadhav",
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitBYEELECTION/06-10-2026/Graduates%27/Pune%20Division%20Graduates%27/Harshada%20Vinod%20Jadhav_Nationalist%20Congress%20Party%20(SP).pdf",
+"why": "no pdf (35)"
+},
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitBYEELECTION/05-10-2026/Graduates%27/Pune%20Division%20Graduates%27/Harshada%20Vinod%20Jadhav_Nationalist%20Congress%20Party.pdf",
+"why": "no pdf (35)"
+}
+],
+"ok": false
+},
+"MH|Abhijit Govindrao Wanjarri": {
+"k": "MH|Abhijit Govindrao Wanjarri",
+"n": "Abhijit Govindrao Wanjarri",
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/AffidavitBYEELECTION/05-10-2026/Graduates%27/Nagpur%20Division%20Graduates%27/Abhijeet%20Wanjari_Indian%20National%20Congress.pdf",
+"why": "no pdf (35)"
+}
+],
+"ok": false
+},
+"MH|Amarnath Anantrao Rajurkar": {
+"k": "MH|Amarnath Anantrao Rajurkar",
+"n": "Amarnath Anantrao Rajurkar",
+"tries": [
+{
+"u": "https://ceoelection.maharashtra.gov.in/YourWebsiteRootFolder/LC_16Authorities_2026/Nanded/02_Amarnath%20Rajurkar_Bharatiya%20Janta%20Party.pdf",
+"why": "no pdf (35)"
+}
+],
+"ok": false
+},
+"KA|Sankanur S.V.": {
+"k": "KA|Sankanur S.V.",
+"n": "Sankanur S.V.",
+"tries": [
+{
+"u": "https://ceo.karnataka.gov.in/uploads/80121791305343.pdf",
+"why": "no pdf (60)"
+}
+],
+"ok": false
+},
+"AP|A Madhusudan": {
+"k": "AP|A Madhusudan",
+"n": "A Madhusudan",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023_loc/Binnieal/Alampuru_Madhusudan.pdf",
+"year": 2023,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023_loc/Binnieal/Alampuru_Madhusudan.pdf",
+"name": "A Madhusudan",
+"ok": true
+}
+]
+},
+"AP|Alapati Rajendra Prasad": {
+"k": "AP|Alapati Rajendra Prasad",
+"n": "Alapati Rajendra Prasad",
+"ok": true,
+"eye": true,
+"c": 2,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/Alapati%20Rajendra%20Prasad%20(Telugu%20Desam).pdf",
+"year": 2025,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/Alapati%20Rajendra%20Prasad%20(Telugu%20Desam).pdf",
+"name": "Alapati Rajendra Prasad",
+"ok": true
+}
+]
+},
+"AP|Ananta Satya Udaya Bhaskar": {
+"k": "AP|Ananta Satya Udaya Bhaskar",
+"n": "Ananta Satya Udaya Bhaskar",
+"ok": true,
+"eye": true,
+"c": 1,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2014/Bye_Election/By_MLA%27s/1_Ananta%20Satya%20Udaya%20Bhaskar_Affidavit.pdf",
+"year": 2021,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2014/Bye_Election/By_MLA%27s/1_Ananta%20Satya%20Udaya%20Bhaskar_Affidavit.pdf",
+"name": "Ananta Satya Udaya Bhaskar",
+"ok": true
+}
+]
+},
+"AP|B Tirumala Naidu": {
+"k": "AP|B Tirumala Naidu",
+"n": "B Tirumala Naidu",
+"ok": true,
+"eye": true,
+"c": 1,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/Bendula%20Thirumala%20Naidu%20(Telugu%20Desam%20Party).pdf",
+"year": 2025,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/Bendula%20Thirumala%20Naidu%20(Telugu%20Desam%20Party).pdf",
+"name": "B Tirumala Naidu",
+"ok": true
+}
+]
+},
+"AP|Beeda Ravichandra": {
+"k": "AP|Beeda Ravichandra",
+"n": "Beeda Ravichandra",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/Ravichandra%20Beedha%20(Telugu%20Desam%20Party).pdf",
+"year": 2025,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/Ravichandra%20Beedha%20(Telugu%20Desam%20Party).pdf",
+"name": "Beeda Ravichandra",
+"ok": true
+}
+]
+},
+"AP|Bhumireddy Ramgopal Reddy": {
+"k": "AP|Bhumireddy Ramgopal Reddy",
+"n": "Bhumireddy Ramgopal Reddy",
+"ok": true,
+"eye": true,
+"c": 8,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023/Kadapa_Anantapur_Kurnool/BHUMIREDDY_RAMGOPAL_REDDY_G.pdf",
+"year": 2023,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023/Kadapa_Anantapur_Kurnool/BHUMIREDDY_RAMGOPAL_REDDY_G.pdf",
+"name": "Bhumireddy Ramgopal Reddy",
+"ok": true
+}
+]
+},
+"AP|Bommi Isarel": {
+"k": "AP|Bommi Isarel",
+"n": "Bommi Isarel",
+"ok": true,
+"eye": true,
+"c": 3,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023/Bommi%20Israel.pdf",
+"year": 2023,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023/Bommi%20Israel.pdf",
+"name": "Bommi Isarel",
+"ok": true
+}
+]
+},
+"AP|Borra Gopimurthy": {
+"k": "AP|Borra Gopimurthy",
+"n": "Borra Gopimurthy",
+"ok": true,
+"eye": true,
+"c": 1,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Current%20Issues/Borra%20Gopi%20Murthy%20(IND).pdf",
+"year": 2024,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Current%20Issues/Borra%20Gopi%20Murthy%20(IND).pdf",
+"name": "Borra Gopimurthy",
+"ok": true
+}
+]
+},
+"AP|C Ramachandraiah": {
+"k": "AP|C Ramachandraiah",
+"n": "C Ramachandraiah",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/C%20Ramachandraiah%20(TDP).pdf",
+"year": 2024,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/C%20Ramachandraiah%20(TDP).pdf",
+"name": "C Ramachandraiah",
+"ok": true
+}
+]
+},
+"AP|Chandragiri Yesuratnam": {
+"k": "AP|Chandragiri Yesuratnam",
+"n": "Chandragiri Yesuratnam",
+"ok": true,
+"eye": true,
+"c": 5,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023/Chandragiri%20Yesuratnam.pdf",
+"year": 2023,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023/Chandragiri%20Yesuratnam.pdf",
+"name": "Chandragiri Yesuratnam",
+"ok": true
+}
+]
+},
+"AP|Cipai Subramanyam": {
+"k": "AP|Cipai Subramanyam",
+"n": "Cipai Subramanyam",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023_loc/Binnieal/CIPAI_SUBRAMANYAM.pdf",
+"year": 2023,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023_loc/Binnieal/CIPAI_SUBRAMANYAM.pdf",
+"name": "Cipai Subramanyam",
+"ok": true
+}
+]
+},
+"AP|Contractor Isaac Basha": {
+"k": "AP|Contractor Isaac Basha",
+"n": "Contractor Isaac Basha",
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2021_NOV/Contractor%20Isaac%20Basha.pdf",
+"why": "no pdf (60)"
+}
+],
+"ok": false
+},
+"AP|Devasani Chinna Govinda Reddy": {
+"k": "AP|Devasani Chinna Govinda Reddy",
+"n": "Devasani Chinna Govinda Reddy",
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2021_NOV/Chinna%20Govinda%20Reddy%20Devasani.pdf",
+"why": "no pdf (60)"
+}
+],
+"ok": false
+},
+"AP|Duvvada Srinivas": {
+"k": "AP|Duvvada Srinivas",
+"n": "Duvvada Srinivas",
+"ok": true,
+"eye": true,
+"c": 11,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2021/BY%20MLA%27s/By%20Elections/SRINIVAS%20DUVVADA.pdf",
+"year": 2021,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2021/BY%20MLA%27s/By%20Elections/SRINIVAS%20DUVVADA.pdf",
+"name": "Duvvada Srinivas",
+"ok": true
+}
+]
+},
+"AP|Gade Srinivasulu Naidu": {
+"k": "AP|Gade Srinivasulu Naidu",
+"n": "Gade Srinivasulu Naidu",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/Gade%20Srinivasala%20Naidu%20(IND).pdf",
+"year": 2025,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/Gade%20Srinivasala%20Naidu%20(IND).pdf",
+"name": "Gade Srinivasulu Naidu",
+"ok": true
+}
+]
+},
+"AP|Jayamangala Venkata Ramana": {
+"k": "AP|Jayamangala Venkata Ramana",
+"n": "Jayamangala Venkata Ramana",
+"ok": true,
+"eye": true,
+"c": 4,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023/Jayamangala%20Venkata%20Ramana.pdf",
+"year": 2023,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023/Jayamangala%20Venkata%20Ramana.pdf",
+"name": "Jayamangala Venkata Ramana",
+"ok": true
+}
+]
+},
+"AP|Kancharla Srikanth": {
+"k": "AP|Kancharla Srikanth",
+"n": "Kancharla Srikanth",
+"ok": true,
+"eye": true,
+"c": 3,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023/Prakasam_Nellore_Chittoor/Kancharla_Srikanth_Chowdary_G.pdf",
+"year": 2023,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023/Prakasam_Nellore_Chittoor/Kancharla_Srikanth_Chowdary_G.pdf",
+"name": "Kancharla Srikanth",
+"ok": true
+}
+]
+},
+"AP|Kavali Greeshma Prasad": {
+"k": "AP|Kavali Greeshma Prasad",
+"n": "Kavali Greeshma Prasad",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/Kavali%20Greeshma%20Prasad%20(Telugu%20Desam%20Party).pdf",
+"year": 2025,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/Kavali%20Greeshma%20Prasad%20(Telugu%20Desam%20Party).pdf",
+"name": "Kavali Greeshma Prasad",
+"ok": true
+}
+]
+},
+"AP|Kavuru Srinivas": {
+"k": "AP|Kavuru Srinivas",
+"n": "Kavuru Srinivas",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023_loc/Binnieal/KAVURU_SRINIVAS.pdf",
+"year": 2023,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023_loc/Binnieal/KAVURU_SRINIVAS.pdf",
+"name": "Kavuru Srinivas",
+"ok": true
+}
+]
+},
+"AP|Konidela Nagendra Rao": {
+"k": "AP|Konidela Nagendra Rao",
+"n": "Konidela Nagendra Rao",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/Nagendra%20Rao%20Konidela%20(Janasena%20Party).pdf",
+"year": 2025,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/Nagendra%20Rao%20Konidela%20(Janasena%20Party).pdf",
+"name": "Konidela Nagendra Rao",
+"ok": true
+}
+]
+},
+"AP|Kudupudi Suryanarayana Rao": {
+"k": "AP|Kudupudi Suryanarayana Rao",
+"n": "Kudupudi Suryanarayana Rao",
+"ok": true,
+"eye": true,
+"c": 2,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023_loc/Binnieal/KUDUPUDI_SURYANARAYANA_RAO.pdf",
+"year": 2023,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023_loc/Binnieal/KUDUPUDI_SURYANARAYANA_RAO.pdf",
+"name": "Kudupudi Suryanarayana Rao",
+"ok": true
+}
+]
+},
+"AP|M.V. Ramachandra Reddy": {
+"k": "AP|M.V. Ramachandra Reddy",
+"n": "M.V. Ramachandra Reddy",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/MV_Ramachandra_Reddy_T.pdf",
+"year": 2023,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/MV_Ramachandra_Reddy_T.pdf",
+"name": "M.V. Ramachandra Reddy",
+"ok": true
+}
+]
+},
+"AP|Mahammed Ruhulla": {
+"k": "AP|Mahammed Ruhulla",
+"n": "Mahammed Ruhulla",
+"ok": true,
+"eye": true,
+"c": 1,
+"v": 1,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2022/MD%20Ruhulla.pdf",
+"year": 2022,
+"w": "A fine of ₹700 for breaking Covid rules.",
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2022/MD%20Ruhulla.pdf",
+"name": "Mahammed Ruhulla",
+"ok": true
+}
+]
+},
+"AP|Marri Raja Sekhar": {
+"k": "AP|Marri Raja Sekhar",
+"n": "Marri Raja Sekhar",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023/Raja%20Sekhar%20Marri.pdf",
+"year": 2023,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023/Raja%20Sekhar%20Marri.pdf",
+"name": "Marri Raja Sekhar",
+"ok": true
+}
+]
+},
+"AP|Meriga Muralidhar": {
+"k": "AP|Meriga Muralidhar",
+"n": "Meriga Muralidhar",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023_loc/Binnieal/MERIGA_MURALIDHAR.pdf",
+"year": 2023,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023_loc/Binnieal/MERIGA_MURALIDHAR.pdf",
+"name": "Meriga Muralidhar",
+"ok": true
+}
+]
+},
+"AP|Monditoka Aruna Kumar": {
+"k": "AP|Monditoka Aruna Kumar",
+"n": "Monditoka Aruna Kumar",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2014/Bye_Election/By_MLA%27s/Affidavit_Arun%20Kumar%20Monditoka.pdf",
+"year": 2021,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2014/Bye_Election/By_MLA%27s/Affidavit_Arun%20Kumar%20Monditoka.pdf",
+"name": "Monditoka Aruna Kumar",
+"ok": true
+}
+]
+},
+"AP|Murugudu Hanumantha Rao": {
+"k": "AP|Murugudu Hanumantha Rao",
+"n": "Murugudu Hanumantha Rao",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2014/Bye_Election/By_MLA%27s/2.%20MURUGUDU%20HANUMANTH%20RAO%20AFFIDAVIT.pdf",
+"year": 2021,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2014/Bye_Election/By_MLA%27s/2.%20MURUGUDU%20HANUMANTH%20RAO%20AFFIDAVIT.pdf",
+"name": "Murugudu Hanumantha Rao",
+"ok": true
+}
+]
+},
+"AP|Narthu Rama Rao": {
+"k": "AP|Narthu Rama Rao",
+"n": "Narthu Rama Rao",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023_loc/Binnieal/NARTHU_RAMARAO.pdf",
+"year": 2023,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023_loc/Binnieal/NARTHU_RAMARAO.pdf",
+"name": "Narthu Rama Rao",
+"ok": true
+}
+]
+},
+"AP|Palavalasa Vikranth": {
+"k": "AP|Palavalasa Vikranth",
+"n": "Palavalasa Vikranth",
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2021_NOV/Palavalasa%20Vikranth.pdf",
+"why": "no pdf (60)"
+}
+],
+"ok": false
+},
+"AP|Panchumarthi Anuradha": {
+"k": "AP|Panchumarthi Anuradha",
+"n": "Panchumarthi Anuradha",
+"ok": true,
+"eye": true,
+"c": 2,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023/Panchumarthi%20Anuradha.pdf",
+"year": 2023,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023/Panchumarthi%20Anuradha.pdf",
+"name": "Panchumarthi Anuradha",
+"ok": true
+}
+]
+},
+"AP|Penumatsa varaha venkata Suryanarayana Raju": {
+"k": "AP|Penumatsa varaha venkata Suryanarayana Raju",
+"n": "Penumatsa varaha venkata Suryanarayana Raju",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023/Varaha%20Venkata%20Suryanarayana.pdf",
+"year": 2023,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023/Varaha%20Venkata%20Suryanarayana.pdf",
+"name": "Penumatsa varaha venkata Suryanarayana Raju",
+"ok": true
+}
+]
+},
+"AP|Perabathula Rajasekharam": {
+"k": "AP|Perabathula Rajasekharam",
+"n": "Perabathula Rajasekharam",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/Perabathula%20Rajasekharam%20(Telugu%20Desam).pdf",
+"year": 2025,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/Perabathula%20Rajasekharam%20(Telugu%20Desam).pdf",
+"name": "Perabathula Rajasekharam",
+"ok": true
+}
+]
+},
+"AP|Pidugu Hari Prasad": {
+"k": "AP|Pidugu Hari Prasad",
+"n": "Pidugu Hari Prasad",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/Pidugu%20Hari%20Prasad%20(JSP).pdf",
+"year": 2024,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/Pidugu%20Hari%20Prasad%20(JSP).pdf",
+"name": "Pidugu Hari Prasad",
+"ok": true
+}
+]
+},
+"AP|Ponnapureddy Rama Subba Reddy": {
+"k": "AP|Ponnapureddy Rama Subba Reddy",
+"n": "Ponnapureddy Rama Subba Reddy",
+"ok": true,
+"eye": true,
+"c": 1,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023_loc/Binnieal/Rama_Subba_Reddy_Ponnapureddy.pdf",
+"year": 2023,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023_loc/Binnieal/Rama_Subba_Reddy_Ponnapureddy.pdf",
+"name": "Ponnapureddy Rama Subba Reddy",
+"ok": true
+}
+]
+},
+"AP|Pothula Suneetha": {
+"k": "AP|Pothula Suneetha",
+"n": "Pothula Suneetha",
+"ok": true,
+"eye": true,
+"c": 1,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023/Suneetha%20Pothula.pdf",
+"year": 2023,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023/Suneetha%20Pothula.pdf",
+"name": "Pothula Suneetha",
+"ok": true
+}
+]
+},
+"AP|S Mangamma": {
+"k": "AP|S Mangamma",
+"n": "S Mangamma",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023_loc/Binnieal/S_MANGAMMA.pdf",
+"year": 2023,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023_loc/Binnieal/S_MANGAMMA.pdf",
+"name": "S Mangamma",
+"ok": true
+}
+]
+},
+"AP|Somu Veerraju": {
+"k": "AP|Somu Veerraju",
+"n": "Somu Veerraju",
+"ok": true,
+"eye": true,
+"c": 3,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/Somu%20Veerraju%20(Bharatiya%20Janata%20Party).pdf",
+"year": 2025,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/Somu%20Veerraju%20(Bharatiya%20Janata%20Party).pdf",
+"name": "Somu Veerraju",
+"ok": true
+}
+]
+},
+"AP|T Kalpalatha": {
+"k": "AP|T Kalpalatha",
+"n": "T Kalpalatha",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2021_Teachers/Krishna-Guntur/T.%20KALPALATHA.pdf",
+"year": 2021,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2021_Teachers/Krishna-Guntur/T.%20KALPALATHA.pdf",
+"name": "T Kalpalatha",
+"ok": true
+}
+]
+},
+"AP|Talasila Raghuram": {
+"k": "AP|Talasila Raghuram",
+"n": "Talasila Raghuram",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2014/Bye_Election/By_MLA%27s/Affidavit_Talasila%20Raghuram.pdf",
+"year": 2021,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2014/Bye_Election/By_MLA%27s/Affidavit_Talasila%20Raghuram.pdf",
+"name": "Talasila Raghuram",
+"ok": true
+}
+]
+},
+"AP|Tumati Madhava Rao": {
+"k": "AP|Tumati Madhava Rao",
+"n": "Tumati Madhava Rao",
+"ok": true,
+"eye": true,
+"c": 2,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2014/Bye_Election/By_MLA%27s/Tumati_Madhava%20Rao_(Y.S.R.C.P)_Affidavit.pdf",
+"year": 2021,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2014/Bye_Election/By_MLA%27s/Tumati_Madhava%20Rao_(Y.S.R.C.P)_Affidavit.pdf",
+"name": "Tumati Madhava Rao",
+"ok": true
+}
+]
+},
+"AP|Ummareddy Venkateswarlu": {
+"k": "AP|Ummareddy Venkateswarlu",
+"n": "Ummareddy Venkateswarlu",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2014/Bye_Election/By_MLA%27s/1%20-%20DR.%20UMMAREDDY%20VENKATESWARLU%20AFFIDAVIT.pdf",
+"year": 2021,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2014/Bye_Election/By_MLA%27s/1%20-%20DR.%20UMMAREDDY%20VENKATESWARLU%20AFFIDAVIT.pdf",
+"name": "Ummareddy Venkateswarlu",
+"ok": true
+}
+]
+},
+"AP|Vanka Ravindra Nath": {
+"k": "AP|Vanka Ravindra Nath",
+"n": "Vanka Ravindra Nath",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023_loc/Binnieal/VANKA_RAVINDRANADH.pdf",
+"year": 2023,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023_loc/Binnieal/VANKA_RAVINDRANADH.pdf",
+"name": "Vanka Ravindra Nath",
+"ok": true
+}
+]
+},
+"AP|Varudu Kalyani": {
+"k": "AP|Varudu Kalyani",
+"n": "Varudu Kalyani",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2014/Bye_Election/By_MLA%27s/2._Varudu_Kalyani_(Affidavit).pdf",
+"year": 2021,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2014/Bye_Election/By_MLA%27s/2._Varudu_Kalyani_(Affidavit).pdf",
+"name": "Varudu Kalyani",
+"ok": true
+}
+]
+},
+"AP|Vepada Chiranjeevi Rao": {
+"k": "AP|Vepada Chiranjeevi Rao",
+"n": "Vepada Chiranjeevi Rao",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023/Srikakulam_Vizianagaram_Visakhapatanam/VEPADA_CHIRANJEEVI_RAO_G.pdf",
+"year": 2023,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023/Srikakulam_Vizianagaram_Visakhapatanam/VEPADA_CHIRANJEEVI_RAO_G.pdf",
+"name": "Vepada Chiranjeevi Rao",
+"ok": true
+}
+]
+},
+"AP|Yallareddygari Sivarami Reddy": {
+"k": "AP|Yallareddygari Sivarami Reddy",
+"n": "Yallareddygari Sivarami Reddy",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2014/Bye_Election/By_MLA%27s/Y_Sivaramareddy.pdf",
+"year": 2021,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2014/Bye_Election/By_MLA%27s/Y_Sivaramareddy.pdf",
+"name": "Yallareddygari Sivarami Reddy",
+"ok": true
+}
+]
+},
+"AP|Balli Kalyanachakravarthy": {
+"k": "AP|Balli Kalyanachakravarthy",
+"n": "Balli Kalyanachakravarthy",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2021/BY%20MLA%27s/By%20Elections/Balli%20Kalyanachakravarthy.pdf",
+"year": 2021,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2021/BY%20MLA%27s/By%20Elections/Balli%20Kalyanachakravarthy.pdf",
+"name": "Balli Kalyanachakravarthy",
+"ok": true
+}
+]
+},
+"AP|Krishna Raghava Jayendra Bharath": {
+"k": "AP|Krishna Raghava Jayendra Bharath",
+"n": "Krishna Raghava Jayendra Bharath",
+"ok": true,
+"eye": true,
+"c": 1,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2014/Bye_Election/By_MLA%27s/Affidavit_01.pdf",
+"year": null,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2014/Bye_Election/By_MLA%27s/Affidavit_01.pdf",
+"name": "Krishna Raghava Jayendra Bharath",
+"ok": true
+}
+]
+},
+"AP|Indukuri Raghu Raju": {
+"k": "AP|Indukuri Raghu Raju",
+"n": "Indukuri Raghu Raju",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2014/Bye_Election/By_MLA%27s/RaghuRaju_Indukuri_Form-26.pdf",
+"year": null,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2014/Bye_Election/By_MLA%27s/RaghuRaju_Indukuri_Form-26.pdf",
+"name": "Indukuri Raghu Raju",
+"ok": true
+}
+]
+},
+"AP|Chandra Sekhar Reddy Parvatha Reddy": {
+"k": "AP|Chandra Sekhar Reddy Parvatha Reddy",
+"n": "Chandra Sekhar Reddy Parvatha Reddy",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023_Teachers/Prakasam_Nellore_Chittoor/PARVATHAREDDY_CHANDRA_SEKHAR_REDDY_T.pdf",
+"year": 2023,
+"tries": [
+{
+"u": "https://ceoandhra.nic.in/CEOAP_NEW/ceo/Council_Application_new/council/Affidavits/2023_Teachers/Prakasam_Nellore_Chittoor/PARVATHAREDDY_CHANDRA_SEKHAR_REDDY_T.pdf",
+"name": "Chandra Sekhar Reddy Parvatha Reddy",
+"ok": true
+}
+]
+},
+"BR|Anil Kumar Jha": {
+"k": "BR|Anil Kumar Jha",
+"n": "Anil Kumar Jha",
+"ok": true,
+"eye": true,
+"c": 3,
+"v": 0,
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit/3__2026-10-01_07-21-17-288.pdf",
+"year": 2026,
+"tries": [
+{
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit/3__2026-10-01_07-21-17-288.pdf",
+"name": "Anil Kumar Jha",
+"ok": true
+}
+]
+},
+"UP|Babu Lal Tiwari": {
+"k": "UP|Babu Lal Tiwari",
+"n": "Babu Lal Tiwari",
+"ok": true,
+"eye": true,
+"c": 1,
+"v": 0,
+"u": "https://ceouttarpradesh.nic.in/affi/Teacher_2023/Allahabad-Jhansi/BABU%20LAL.pdf",
+"year": 2023,
+"tries": [
+{
+"u": "https://ceouttarpradesh.nic.in/affi/Teacher_2023/Allahabad-Jhansi/BABU%20LAL.pdf",
+"name": "Babu Lal Tiwari",
+"ok": true
+}
+]
+},
+"BR|Reena Devi": {
+"k": "BR|Reena Devi",
+"n": "Reena Devi",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://cdn.s3waas.gov.in/s3f85454e8279be180185cac7d243c5eb3/uploads/2022/03/2022031634.pdf",
+"year": 2022,
+"tries": [
+{
+"u": "https://cdn.s3waas.gov.in/s3f85454e8279be180185cac7d243c5eb3/uploads/2022/03/2022031634.pdf",
+"name": "Reena Devi",
+"ok": true
+}
+]
+},
+"BR|Sunil Choudhary": {
+"k": "BR|Sunil Choudhary",
+"n": "Sunil Choudhary",
+"ok": true,
+"eye": true,
+"c": 3,
+"v": 0,
+"u": "https://cdn.s3waas.gov.in/s3beed13602b9b0e6ecb5b568ff5058f07/uploads/2022/03/2022031649.pdf",
+"year": 2022,
+"tries": [
+{
+"u": "https://cdn.s3waas.gov.in/s3beed13602b9b0e6ecb5b568ff5058f07/uploads/2022/03/2022031649.pdf",
+"name": "Sunil Choudhary",
+"ok": true
+}
+]
+},
+"UP|Kanti Singh": {
+"k": "UP|Kanti Singh",
+"n": "Kanti Singh",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceouttarpradesh.nic.in/affi/Graduate_2026/Lucknow/4-%20Kanti%20Singh-Graduate%20Namankan%2006%20oct%2026.pdf",
+"year": 2026,
+"tries": [
+{
+"u": "https://ceouttarpradesh.nic.in/affi/Graduate_2026/Lucknow/4-%20Kanti%20Singh-Graduate%20Namankan%2006%20oct%2026.pdf",
+"name": "Kanti Singh",
+"ok": true
+}
+]
+},
+"UP|Arun Pathak": {
+"k": "UP|Arun Pathak",
+"n": "Arun Pathak",
+"ok": true,
+"eye": true,
+"c": 0,
+"v": 0,
+"u": "https://ceouttarpradesh.nic.in/affi/Graduate_2023/Kanpur/ARUN%20PATHAK.pdf",
+"year": 2023,
+"tries": [
+{
+"u": "https://ceouttarpradesh.nic.in/affi/Graduate_2023/Kanpur/ARUN%20PATHAK.pdf",
+"name": "Arun Pathak",
+"ok": true
+}
+]
+},
+"BR|Sanjeev Kumar": {
+"k": "BR|Sanjeev Kumar",
+"n": "Sanjeev Kumar",
+"ok": false,
+"eye": true,
+"tries": [
+{
+"u": "https://ele.bihar.gov.in/mlc-nomination/NOMONATION/LACAffitdivit/5__2026-10-06_06-24-30-897.pdf",
+"name": "Sanjeev Kumar",
+"s": 1,
+"why": [
+"the name on the paper matches, the seat and party do not"
+]
+}
+]
 }
 }

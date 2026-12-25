@@ -16,6 +16,7 @@ Runs on the GX10 every morning at 7:10, India time. It reads official sources, c
 | --- | --- |
 | `daily.py`, `eci.py`, `build_here.py` | Read the sources and build the data |
 | `affidavit.py` | Reads a scanned affidavit with the GX10's own model |
+| `second.py` | When the two reads of a summary page differ, asks Groq's image model to read that page twice. One key, in `keys/groq` on the GX10 only |
 | `sworn.json` | Figures read from affidavits and checked against the page by eye |
 | `gx10/` | The runner and its timer |
 
