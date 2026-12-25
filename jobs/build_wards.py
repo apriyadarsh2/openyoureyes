@@ -12,7 +12,7 @@ def towns(d):
     for f in sorted(os.listdir(d)):
         if not f.endswith('.json'): continue
         s=f[:-5]; x=J(f'{d}/{f}')
-        if len(x['w'])<50: continue
+        if len(x['w'])<15: continue
         x=x; g=collections.OrderedDict(); n=0
         fa,ft=FIX.get(s,({},{})); home=collections.defaultdict(collections.Counter); [home[ft.get(t,t)].update([fa.get(a,a)]) for a,t,*_ in x['w']]
         for a,t,w,nm,p in x['w']:

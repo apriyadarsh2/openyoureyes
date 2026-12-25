@@ -29,9 +29,24 @@ def tree(c,s):
             if q is None: return None
             out+=[(d['zpCode'],d['zpName'],x['bpName'],g['gpCode'],g['gpName']) for g in q if g.get('gperCount')]
         return out
-    with Pool(3) as e: R=list(e.map(dist,[d for d in z if d.get('gperCount')]))
-    for r in R: o+=r or []
-    if None not in R: json.dump(o,open(f,'w'),ensure_ascii=False)
+    part=f'{D}/tree/{s}.part'; done={}                       # one district a line, so that a slow answer never loses the rest
+    if os.path.exists(part) and time.time()-os.path.getmtime(part)<20*86400:
+        for l in open(part,encoding='utf8'):
+            try: k,v=json.loads(l); done[k]=v
+            except Exception: pass
+    W=[d for d in z if d.get('gperCount')]
+    with open(part,'a',encoding='utf8') as p:
+        def keep(d):
+            if d['zpCode'] in done: return
+            r=dist(d)
+            if r is not None:
+                with L: done[d['zpCode']]=r; p.write(json.dumps([d['zpCode'],r],ensure_ascii=False)+'\n'); p.flush()
+        for _ in range(3):
+            with Pool(3) as e: list(e.map(keep,W))
+            if all(d['zpCode'] in done for d in W): break
+    o=[tuple(x) for d in W for x in done.get(d['zpCode'],[])]
+    if W and all(d['zpCode'] in done for d in W): json.dump(o,open(f,'w'),ensure_ascii=False)
+    else: print(s,'districts still missing',sum(d['zpCode'] not in done for d in W),flush=True)
     return o
 def state(c,s):
     t=tree(c,s); f=f'{D}/raw/{s}.jsonl'; have=set()
