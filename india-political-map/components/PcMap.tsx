@@ -7,9 +7,9 @@ type P = Record<string, [string, string, string, Record<string, V>]>;
 type L = { parties: [string, string, string | null][]; states: string[] };
 const MODES = [["party", "Party"], ["cases", "Declared cases"], ["tot", "Declared assets"]] as const;
 type Mode = (typeof MODES)[number][0];
-const CASE = [[0, "None", "#ececec"], [1, "1", "#bdbdbd"], [2, "2 to 4", "#8a8a8a"], [5, "5 to 9", "#4d4d4d"], [10, "10 or more", "#000000"]] as const;
-const TOT = [[0, "Under ₹1 crore", "#ececec"], [1e7, "₹1 to 5 crore", "#bdbdbd"], [5e7, "₹5 to 20 crore", "#8a8a8a"], [2e8, "₹20 to 100 crore", "#4d4d4d"], [1e9, "Over ₹100 crore", "#000000"]] as const;
-const step = (s: readonly (readonly [number, string, string])[], v: number | null) => (v === null || v === undefined ? "#fff" : [...s].reverse().find((x) => v >= x[0])![2]);
+const CASE = [[0, "None", "#2b2b2b"], [1, "1", "#5a2226"], [2, "2 to 4", "#8f1d24"], [5, "5 to 9", "#c9202b"], [10, "10 or more", "#ff6b70"]] as const;
+const TOT = [[0, "Under ₹1 crore", "#2b2b2b"], [1e7, "₹1 to 5 crore", "#5a2226"], [5e7, "₹5 to 20 crore", "#8f1d24"], [2e8, "₹20 to 100 crore", "#c9202b"], [1e9, "Over ₹100 crore", "#ff6b70"]] as const;
+const step = (s: readonly (readonly [number, string, string])[], v: number | null) => (v === null || v === undefined ? "#161616" : [...s].reverse().find((x) => v >= x[0])![2]);
 const money = (v: number | null) => (v === null || v === undefined ? "assets not available" : v >= 1e7 ? `₹${(v / 1e7).toFixed(2)} crore` : `₹${(v / 1e5).toFixed(2)} lakh`);
 
 export default function PcMap({ state, start = "party", fixedYear }: { state?: string; start?: Mode; fixedYear?: string }) {
@@ -31,8 +31,8 @@ export default function PcMap({ state, start = "party", fixedYear }: { state?: s
   }, [d, ids, state]);
   const fill = (i: string) => {
     const v = d!.p[i][3][yr];
-    if (!v) return "#fff";
-    return mode === "party" ? d!.l.parties[v[0]]?.[2] ?? "#8a8a8a" : mode === "cases" ? step(CASE, v[1]) : step(TOT, v[3]);
+    if (!v) return "#161616";
+    return mode === "party" ? d!.l.parties[v[0]]?.[2] ?? "#8f1d24" : mode === "cases" ? step(CASE, v[1]) : step(TOT, v[3]);
   };
   const legend = useMemo(() => {
     if (!d || mode !== "party") return [];
@@ -49,7 +49,7 @@ export default function PcMap({ state, start = "party", fixedYear }: { state?: s
         {!fixedYear && <div className="seg" role="group" aria-label="Election year">{["2009", "2014", "2019", "2024"].map((y) => <button key={y} aria-pressed={yr === y} onClick={() => setYr(y)}>{y}</button>)}</div>}
       </div>
       <div className="legend" style={{ minHeight: 54 }}>
-        {mode === "party" ? <>{legend.slice(0, 8).map(([p, n]) => <span key={p} className="chip" style={{ "--c": d!.l.parties[p][2] ?? "#8a8a8a" } as React.CSSProperties}>{d!.l.parties[p][0]} {n}</span>)}{legend.length > 8 && <span className="soft">and {legend.length - 8} more</span>}</>
+        {mode === "party" ? <>{legend.slice(0, 8).map(([p, n]) => <span key={p} className="chip" style={{ "--c": d!.l.parties[p][2] ?? "#8f1d24" } as React.CSSProperties}>{d!.l.parties[p][0]} {n}</span>)}{legend.length > 8 && <span className="soft">and {legend.length - 8} more</span>}</>
           : (mode === "cases" ? CASE : TOT).map((x) => <span key={x[1]} className="chip" style={{ "--c": x[2] } as React.CSSProperties}>{x[1]}</span>)}
       </div>
       <svg viewBox={view} style={{ marginTop: 16, aspectRatio: state ? undefined : "640/720" }} role="img" aria-label={`Map of ${state ?? "India"} by Lok Sabha constituency, ${yr}`} onPointerLeave={() => setTip(null)}>
@@ -58,7 +58,7 @@ export default function PcMap({ state, start = "party", fixedYear }: { state?: s
             <path data-p d={d.m.pc[i]} fill={fill(i)} style={{ strokeWidth: 0.5 * sw }} onPointerMove={(e) => setTip({ x: e.clientX, y: e.clientY, id: i })} />
           </a>
         ))}
-        {d && !state && Object.entries(d.m.st).map(([k, p]) => <path key={k} d={p} style={{ fill: "none", stroke: "#000", strokeWidth: 0.7, pointerEvents: "none" }} />)}
+        {d && !state && Object.entries(d.m.st).map(([k, p]) => <path key={k} d={p} style={{ fill: "none", stroke: "#fff", strokeWidth: 0.7, pointerEvents: "none" }} />)}
       </svg>
       {t && <div className="tip" style={{ left: Math.min(tip!.x + 16, innerWidth - 290), top: Math.min(tip!.y + 18, innerHeight - 110) }}>
         <b>{t[0]}, {yr}</b>{tv ? <>{tv[4]}, {d!.l.parties[tv[0]][0]}<br />{tv[1] === null || tv[1] === undefined ? "cases not available" : `${tv[1]} declared ${tv[1] === 1 ? "case" : "cases"}`}, {money(tv[3])}</> : "No record"}

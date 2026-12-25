@@ -11,8 +11,8 @@ export default function Page() {
       <Head t="Watchdogs"><p className="lead">Three ways to hold a government to account: ask it a question, complain to an ombudsman, or read its auditor.</p></Head>
       <section className="sec split" style={{ borderTop: "1px solid var(--ink)" }}>
         <div><h2>Right to information</h2><p className="lead">Central offices turned down {num(r.at(-1)![2])} of {num(r.at(-1)![1])} requests in 2023-24, or {((r.at(-1)![2] / r.at(-1)![1]) * 100).toFixed(1)}%. In 2006-07 it was {((r[0][2] / r[0][1]) * 100).toFixed(1)}%.</p></div>
-        <div><h3>Requests received, lakh</h3><Lines h={280} dec={2} label="RTI requests received" xs={xs} series={[{ name: "Received", c: "#0b0b0b", v: r.map((x) => x[1] / 1e5) }]} />
-          <h3 style={{ marginTop: 40 }}>Share turned down</h3><Lines h={240} unit="%" label="Share of RTI requests rejected" xs={xs} series={[{ name: "Rejected", c: "#0b0b0b", v: r.map((x) => (x[2] / x[1]) * 100) }]} />
+        <div><h3>Requests received, lakh</h3><Lines h={280} dec={2} label="RTI requests received" xs={xs} series={[{ name: "Received", c: "#f2f2f2", v: r.map((x) => x[1] / 1e5) }]} />
+          <h3 style={{ marginTop: 40 }}>Share turned down</h3><Lines h={240} unit="%" label="Share of RTI requests rejected" xs={xs} series={[{ name: "Rejected", c: "#f2f2f2", v: r.map((x) => (x[2] / x[1]) * 100) }]} />
           <Src>Central Information Commission, Annual Report 2023-24, Table 2.3.</Src></div>
       </section>
       <section className="sec split">

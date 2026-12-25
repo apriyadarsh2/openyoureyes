@@ -10,16 +10,16 @@ import { Chip, Src } from "@/components/ui";
 import { colour, money } from "@/lib/data";
 import { cr } from "@/lib/fmt";
 import { chargeList, chargeSets, marks, partyHouses } from "@/lib/props";
-import { CAND24, accused, convicted, promises } from "@/lib/record";
+import { CAND24, accused, promises } from "@/lib/record";
 
 export default function Home() {
   const n = (s: string[]) => promises.filter((p) => s.includes(p.st)).length, kept = n(["kept"]), broken = n(["broken"]), rest = promises.length - kept - broken;
   const pick = ["Piped water to every household by 2024", "₹2,500 a month for women", "Electricity for every household in five years", "A $5 trillion economy by 2025", "A legal right to 100 days of paid work", "Remove Article 370"];
   const lead = pick.map((t) => promises.find((p) => p.t === t)!);
-  const cleared = convicted.filter((c) => c.k === "cleared" || c.k === "stayed").length, bonds = money.bondsParty, riot = accused.mpsT[4] as unknown as Record<string, number>;
+  const bonds = money.bondsParty, riot = accused.mpsT[4] as unknown as Record<string, number>;
   return (
     <>
-      <EyeHero><h1>We voted blind.</h1><p>See what every candidate swore about themselves, before you vote again.</p><a className="btn" href="/compare/">Check my candidates</a></EyeHero>
+      <EyeHero><h1>We voted blind.</h1><p>See what every candidate swore about themselves, before you vote again.</p><a className="btn" href="/here/">Who runs my area?</a></EyeHero>
 
       <section className="sec">
         <h2 className="shout" style={{ maxWidth: "none" }}>251 of your 543 MPs stood accused of crimes.</h2>
@@ -30,7 +30,7 @@ export default function Home() {
 
       <section className="sec black">
         <h2 className="shout">Five states vote next.</h2>
-        <p className="lead">Look at who you have now, and who is asking to replace them.</p>
+        <p className="lead">Look at who you have now, before you choose again.</p>
         <NextStates />
         <p style={{ marginTop: 32 }}><a className="btn" href="/next/">Find my assembly seat</a></p>
         <Src>ADR, sitting MLAs, December 2026. Elections are expected in February and March 2027. Dates are not announced yet.</Src>
@@ -48,7 +48,7 @@ export default function Home() {
 
       <section className="sec">
         <h2 className="shout">Which parties send them?</h2>
-        <p className="lead">Black is accused. Red is accused of something serious, such as murder, rape, kidnapping or corruption.</p>
+        <p className="lead">Grey is accused. Red is accused of something serious, such as murder, rape, kidnapping or corruption.</p>
         <PartyBars houses={partyHouses} />
         <p style={{ marginTop: 32 }}><a className="btn" href="/accused/">See it by seat, MP, MLA and MLC</a></p>
       </section>
@@ -91,13 +91,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sec black split">
-        <div>
-          <h2 className="shout">Accused is not convicted.</h2>
-          <p className="lead">This record is only worth something if it is fair. We checked {convicted.length} MPs and MLAs who lost a seat after a conviction since 2013. For {cleared} of them, a court later cleared them or paused the conviction.</p>
-          <p style={{ marginTop: 28 }}><a className="btn" href="/accused/#convicted">See all {convicted.length}, and what happened next</a></p>
-        </div>
-        <ul className="fate" aria-hidden>{[...convicted].sort((a, b) => +(b.k === "cleared" || b.k === "stayed") - +(a.k === "cleared" || a.k === "stayed")).map((c) => <li key={c.n} className={c.k === "cleared" || c.k === "stayed" ? "off" : ""}>{c.n}</li>)}</ul>
+      <section className="sec black">
+        <h2 className="shout">Accused is not convicted.</h2>
+        <p className="lead">This record is only worth something if it is fair. A declared case is an accusation. In 2024, 27 seats went to someone who declared a conviction. In 19 of them it was only a fine or a warning. Every report card shows which.</p>
+        <p style={{ marginTop: 28 }}><a className="btn" href="/accused/">See who is accused of what</a></p>
       </section>
 
       <section className="sec red-sec ask">

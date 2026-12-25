@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Lines from "@/components/Lines";
 import { Bars, Chip, Head, Src } from "@/components/ui";
-import { colour, conById, elections, manifestos, money, parties, pcHref, people } from "@/lib/data";
+import { colour, conById, elections as every, manifestos, money, parties, pcHref, people } from "@/lib/data";
 import { cr, inr, num, plural } from "@/lib/fmt";
+const elections = every.filter((e) => e.party.length);     // 1991 is left out: no official party totals yet
 type P = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 const list = parties.filter((p) => p.k !== "IND" && p.k !== "OTH");
@@ -19,14 +20,14 @@ export default async function Page({ params }: P) {
   const a = Math.max(0, (span[0] ?? 0) - 1), b = Math.min(elections.length, (span.at(-1) ?? 0) + 2);
   return (
     <>
-      <Head t={p.n}><p className="lead"><Chip k={p.k} link={false} /> has won {plural(won, "Lok Sabha seat")} since 1951, {seats.at(-1) ? `${seats.at(-1)} of them in 2024` : `the last in ${elections[span.at(-1) ?? 0].y}`}.</p></Head>
+      <Head t={p.n}><p className="lead"><Chip k={p.k} link={false} /> has won {plural(won, "Lok Sabha seat")} since 1951, not counting 1991, {seats.at(-1) ? `${seats.at(-1)} of them in 2024` : `the last in ${elections[span.at(-1) ?? 0].y}`}.</p></Head>
       {won > 0 && <section className="w" style={{ paddingBottom: 72 }}><h3>Lok Sabha seats won at each election</h3>
         {b - a > 3 ? <div style={{ marginTop: 16 }}><Lines dec={0} label={`Lok Sabha seats won by ${p.n}`} xs={elections.slice(a, b).map((e) => e.y)} series={[{ name: "Seats", c: colour(p.k), v: seats.slice(a, b), w: 3 }]} /></div>
           : <Bars lab={70} rows={span.map((i) => ({ t: elections[i].y, v: seats[i], d: seats[i], c: colour(p.k) }))} max={Math.max(10, ...seats)} />}
         <Src>Election Commission of India 1951 to 2004, ADR 2009 to 2024.</Src></section>}
       {(fin.length > 0 || bond) && <section className="sec"><h2>Money</h2>
         {bond && <p className="lead">Cashed {num(bond[1])} electoral bonds worth {cr(bond[2])} between April 2019 and January 2024.</p>}
-        {fin.length > 1 && <><h3 style={{ marginTop: 36 }}>Declared income and spending, ₹ crore</h3><div style={{ marginTop: 16 }}><Lines dec={0} label={`Income and spending of ${p.n}`} xs={fin.map((f) => f.y.slice(2))} series={[{ name: "Income", c: colour(p.k), v: fin.map((f) => f.i) }, { name: "Spending", c: "#6b6b6b", v: fin.map((f) => f.e) }]} /></div></>}
+        {fin.length > 1 && <><h3 style={{ marginTop: 36 }}>Declared income and spending, ₹ crore</h3><div style={{ marginTop: 16 }}><Lines dec={0} label={`Income and spending of ${p.n}`} xs={fin.map((f) => f.y.slice(2))} series={[{ name: "Income", c: colour(p.k), v: fin.map((f) => f.i) }, { name: "Spending", c: "#a0a0a0", v: fin.map((f) => f.e) }]} /></div></>}
         <Src>{fin.length ? "ADR analysis of audited accounts of national parties. " : ""}{bond ? "ADR table of bonds encashed, from Election Commission data." : ""}{fin.length && fin.at(-1)!.y !== "2024-25" ? " The series stops when the party is no longer in ADR's report on national parties." : ""}</Src></section>}
       {cs.length > 0 && <section className="sec"><h2>Winners who declared a case</h2><Bars lab={70} max={100} rows={cs.map((x) => ({ t: x.y, v: (x.c / x.n) * 100, d: `${x.c} of ${x.n}` }))} /><Src>ADR reports on Lok Sabha winners. For 2009 the affidavit file covers 520 of 543 winners. A declared case is not a conviction.</Src></section>}
       {docs.length > 0 && <section className="sec"><h2>Manifestos read</h2><p className="lead">{docs.map((d) => `${d[1]} (${num(d[2])} words)`).join(", ")}. <a href="/promises/">Compare what they talk about</a>.</p></section>}
