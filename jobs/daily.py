@@ -69,6 +69,8 @@ def filings():
 LINK={}
 # ---------- News: the last check before a count goes live ----------
 NEWS=D+'here/news.json'; DOWN=[]
+def shown(p,L):
+    for n in tell(p['key'],L): act.append(f"**{p['n']}, {p['seat']}:** {news.WORD[n['e']]} on {n['d']}, reported by {' and '.join(s[0] for s in n['src'])}. Shown beside the sworn count.")
 def told():
     if not os.path.exists(NEWS): return dict(asof=TODAY,p={})
     return J(NEWS)
@@ -78,7 +80,7 @@ def tell(key,notes):
     more=[n for n in notes if not any(n['e']==e and abs((news.day(n['d'])-news.day(d)).days)<=2 for e,d in had)]
     if more: o['p'][key]=sorted(L+more,key=lambda x:x['d'],reverse=True); o['asof']=TODAY; save(NEWS,o)
     return more
-def cleared(p):
+def cleared(p,live=False):
     """-> True if this person's count may go live. False: it waits, for tomorrow or for a person's decision"""
     S=state.setdefault('news',{}); A=S.setdefault('ask',{})
     if DOWN: return False
@@ -86,12 +88,13 @@ def cleared(p):
     except news.Wait as e: DOWN.append(str(e)); err.append(f'News check: {e}. New case counts wait until it works again.'); return False
     S.setdefault('seen',{})[p['key']]=TODAY; A.pop(p['key'],None)
     if r=='ask':
+        if live: shown(p,x['notes'])       # what two newsrooms agree on does not wait for the doubtful one
         if not x['drop']:
             A[p['key']]=dict(id=x['id'],quote=x['quote'],line=news.line(p,x))
             if x['id'] not in S.setdefault('told',[]): S['told'].append(x['id']); act.append('**Needs your decision.** '+news.line(p,x)[2:].replace(':**',':',1))
         return False
     if r=='note':
-        for n in tell(p['key'],x): act.append(f"**{p['n']}, {p['seat']}:** {news.WORD[n['e']]} on {n['d']}, reported by {' and '.join(s[0] for s in n['src'])}. Shown beside the sworn count.")
+        shown(p,x)
     return True
 def sworn():
     """Reads the affidavits of people who have filed, with the GX10's model. Saves a figure only if affidavit.py is sure. Big parties first. Stops after OYE_MINUTES."""
@@ -217,7 +220,7 @@ def newsround():
     if gone and len(gone)<=max(5,len(o['p'])//5): [o['p'].pop(x) for x in gone]; o['asof']=TODAY; save(NEWS,o)      # the seat has a new member: the old one's notes go with them
     for c,p in sorted(P,key=lambda x:(seen.get(x[1]['key'],'')>'' and x[0]==0,seen.get(x[1]['key'],''),-x[0])):
         if time.time()>end or DOWN: break
-        cleared(p); k+=1
+        cleared(p,True); k+=1
     info.append(f"News: {k} people checked today, {sum(x in seen for x in keys)} of {len(keys)} at least once, {len(told()['p'])} carry a note, {len(state['news'].get('ask',{}))} wait for a decision.")
 # ---------- 3. New ADR reports ----------
 def reports():
