@@ -1,0 +1,33 @@
+{
+ "afzal-ansari-ghazipur": {
+  "k": "cleared",
+  "head": "Set aside",
+  "tip": "declared a conviction that was later set aside",
+  "out": "The High Court in Allahabad set his 2023 conviction aside on 29 July 2024.",
+  "url": "https://www2.allahabadhighcourt.in/files_ilr/english/splitted/135295%202023_29-07-2024_english.pdf",
+  "src": "High Court judgment",
+  "gone": ["murder", "att"],
+  "done": [2],
+  "doneOut": "The trial court acquitted him on 3 July 2019. An appeal against the acquittal was waiting in the Delhi High Court in July 2024."
+ },
+ "rahul-gandhi-wayanad": {
+  "k": "stayed",
+  "head": "Paused by court",
+  "tip": "declared a conviction that the Supreme Court has paused",
+  "out": "The Supreme Court paused his 2023 conviction on 4 August 2023. His appeal was waiting when he swore this.",
+  "url": "https://indiankanoon.org/doc/184578107/",
+  "src": "Supreme Court order"
+ },
+ "bhumare-sandipanrao-asaram-aurangabad": {
+  "k": "held",
+  "head": "Prison term, on hold",
+  "tip": "declared a prison term that is on hold",
+  "out": "One year, in 2016. His affidavit says a High Court stay from June 2016 is in force and his appeal is waiting."
+ },
+ "kamlesh-paswan-bansgaon": {
+  "k": "appeal",
+  "head": "Prison terms, under appeal",
+  "tip": "declared two prison terms, both under appeal",
+  "out": "One and a half years in 2022, which the High Court put on hold in April 2023. One year in 2021, with an appeal filed. As sworn in 2024."
+ }
+}

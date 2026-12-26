@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
+import { courtOf, stands } from "@/lib/court";
 import type { Top } from "@/lib/record";
 type S = { id: number; n: string; s: string; h: string; a: number; c: number; x: number; v: number; t: number };
 export default function MostTable({ mps, seats, offence }: { mps: Top[]; seats: S[]; offence: Record<string, string> }) {
@@ -16,7 +17,7 @@ export default function MostTable({ mps, seats, offence }: { mps: Top[]; seats: 
     </div>
     <p className="soft small" style={{ marginTop: 18 }} aria-live="polite">{len} {m === "mp" ? "MPs with declared cases, most cases first" : "constituencies, most accused candidates first"}</p>
     <div className="tw" style={{ marginTop: 6 }}>{m === "mp"
-      ? <table><thead><tr><th>MP</th><th>Seat</th><th className="n">Cases</th><th>Accused of</th></tr></thead><tbody>{A.slice(0, n).map((r) => <tr key={r[0] + r[3]}><td><a href={`/politicians/${r[0]}/`}><b>{r[1]}</b></a><br /><span className="soft">{r[2]}</span></td><td>{r[3]}, <span className="soft">{r[4]}</span></td><td className="n"><b className="red">{r[5]}</b></td><td>{r[8].map((k) => offence[k]).join(", ") || <span className="soft">Other offences</span>}{r[7] ? <b className={`tag${r[9] ? " red" : ""}`}>{r[9] ? "Prison term declared" : "Fined or warned"}</b> : null}</td></tr>)}</tbody></table>
+      ? <table><thead><tr><th>MP</th><th>Seat</th><th className="n">Cases</th><th>Accused of</th></tr></thead><tbody>{A.slice(0, n).map((r) => <tr key={r[0] + r[3]}><td><a href={`/politicians/${r[0]}/`}><b>{r[1]}</b></a><br /><span className="soft">{r[2]}</span></td><td>{r[3]}, <span className="soft">{r[4]}</span></td><td className="n"><b className="red">{r[5]}</b></td><td>{r[8].map((k) => offence[k]).join(", ") || <span className="soft">Other offences</span>}{r[7] ? (() => { const c = courtOf(r[0]); return <b className={`tag${(c ? stands(c) : r[9]) ? " red" : ""}`} style={{ whiteSpace: "normal" }}>{c ? (c.k === "cleared" ? "Conviction set aside" : c.k === "stayed" ? "Conviction paused by court" : c.head) : r[9] ? "Prison term declared" : "Fined or warned"}</b>; })() : null}</td></tr>)}</tbody></table>
       : <table><thead><tr><th>Constituency</th><th className="n">Stood</th><th className="n">Accused</th><th className="n">Serious</th><th className="n">Declared a conviction</th><th><span className="sr">Compare</span></th></tr></thead><tbody>{B.slice(0, n).map((r) => <tr key={r.id}><td><a href={r.h}><b>{r.n}</b></a>, <span className="soft">{r.s}</span></td><td className="n">{r.a}</td><td className="n"><b className="red">{r.c}</b></td><td className="n">{r.x}</td><td className="n">{r.v}</td><td className="n"><a href={`/compare/?seat=${r.id}`}>Compare them</a></td></tr>)}</tbody></table>}</div>
     {!len && <p style={{ marginTop: 18 }}>No MP matches both filters.</p>}
     {len > n && <button className="link" onClick={() => setN(n + 50)}>Show more</button>}

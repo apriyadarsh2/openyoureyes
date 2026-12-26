@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { courtOf, open } from "@/lib/court";
 import type { MlaState } from "@/lib/mla";
 import Ward from "@/components/Ward";
 type Per = { n?: string; p?: string; id?: string; c?: number; s?: number; v?: number; t?: number; off?: string[]; vac?: string; u?: string; y?: number; k?: string };
@@ -102,8 +103,8 @@ export default function Here({ states, offence, parties }: { states: MlaState[];
         <div className={x.c ? "red" : ""}><dt>Criminal cases</dt><dd>{x.c}</dd></div>{x.s !== undefined && <div className={x.s ? "red" : ""}><dt>Serious charges</dt><dd>{x.s}</dd></div>}{x.t !== undefined && <div><dt>Declared wealth</dt><dd>{money(x.t)}</dd></div>}</dl>}
       {x.k && <p className="off">{x.k}.</p>}
       {x.u && <p className="more"><a href={x.u}>Sworn in {x.y}. See the affidavit</a></p>}
-      {!!x.off?.length && <p className="off">Accused of: {x.off.map((k) => offence[k]).join(", ")}.</p>}
-      {!!x.v && <p className="off"><b>{x.v === 1 ? "Declared a conviction." : `Declared ${x.v} convictions.`}</b> The report card gives the punishment. Many are small fines.</p>}
+      {!!x.off && open(x.id, x.off).length > 0 && <p className="off">Accused of: {open(x.id, x.off).map((k) => offence[k]).join(", ")}.</p>}
+      {!!x.v && courtOf(x.id) ? <p className="off"><b>Conviction: {courtOf(x.id)!.head.toLowerCase()}.</b> {courtOf(x.id)!.out}</p> : !!x.v && <p className="off"><b>{x.v === 1 ? "Declared a conviction." : `Declared ${x.v} convictions.`}</b> The report card gives the punishment. Many are small fines.</p>}
       {href && <p className="more"><a href={href}>Full report card</a></p>}
     </article>);
   const all: Per[] = [...(mla ? [rec(mla)] : []), ...mlcT, ...mine, ...(mp && !mp.vac ? [mp] : []), ...rs, ...(cmRow ? [rec(cmRow)] : []), ...(nat ? [nat.pm] : [])], uniq = [...new Map(all.map((x) => [x.n, x])).values()], known = uniq.filter((x) => x.c !== undefined), accused = known.filter((x) => x.c);

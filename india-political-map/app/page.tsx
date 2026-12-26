@@ -23,7 +23,7 @@ export default function Home() {
 
       <section className="sec">
         <h2 className="shout" style={{ maxWidth: "none" }}>251 of your 543 MPs stood accused of crimes.</h2>
-        <p className="lead">Every scratch on this wall is one person elected to the Lok Sabha in 2024. Touch one to see who it is. Accused does not mean guilty: 27 seats went to someone who declared a conviction. Most of those were small fines, often for protests. Seven people had been given prison terms.</p>
+        <p className="lead">Every scratch on this wall is one person elected to the Lok Sabha in 2024. Touch one to see who it is. Accused does not mean guilty: 27 seats went to someone who declared a conviction. Most of those were small fines, often for protests. Seven people had been given prison terms. Courts have since set one aside, and put three others on hold in full or in part.</p>
         <Tally marks={marks} totals={[543, 251, 170, 27]} />
         <Src>ADR, winning candidates, Lok Sabha 2024, from their own sworn affidavits. Two seats were won by the same person.</Src>
       </section>

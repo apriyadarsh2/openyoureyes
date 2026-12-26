@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { courtOf } from "@/lib/court";
 /** 543 MPs scratched on a wall in fives, like days in a cell. Each stroke is one person. */
 export type Mark = [string, string, string, string, number, number, number]; // id, name, party, seat, cases, serious, convicted
 const STEP = [["all", "Elected"], ["c", "Declared criminal cases"], ["s", "Declared serious cases"], ["v", "Declared a conviction"]] as const;
@@ -23,7 +24,7 @@ export default function Tally({ marks, totals }: { marks: Mark[]; totals: number
           </svg>
         ))}
       </div>
-      {tip && <div className="tip" style={{ left: Math.min(tip.x + 16, innerWidth - 280), top: tip.y + 18 }}><b>{tip.k[1]}</b>{tip.k[2]}, {tip.k[3]}<br />{tip.k[4] ? `${tip.k[4]} declared ${tip.k[4] === 1 ? "case" : "cases"}${tip.k[5] ? `, serious charges` : ""}${tip.k[6] ? tip.k[6] === 2 ? ", and declared a prison term" : ", and was fined or warned in at least one" : ""}` : "No declared cases"}</div>}
+      {tip && <div className="tip" style={{ left: Math.min(tip.x + 16, innerWidth - 280), top: tip.y + 18 }}><b>{tip.k[1]}</b>{tip.k[2]}, {tip.k[3]}<br />{tip.k[4] ? `${tip.k[4]} declared ${tip.k[4] === 1 ? "case" : "cases"}${tip.k[5] ? `, serious charges` : ""}${tip.k[6] ? courtOf(tip.k[0]) ? `, and ${courtOf(tip.k[0])!.tip}` : tip.k[6] === 2 ? ", and declared a prison term" : ", and was fined or warned in at least one" : ""}` : "No declared cases"}</div>}
     </div>
   );
 }

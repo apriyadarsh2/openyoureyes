@@ -12,6 +12,14 @@ def one(f):
     for w in ('undefined','NaN','[object','null '):
         if w in txt: bad.append(('text',w))
     return (os.path.relpath(f,O),bad,t.count('<h1'))
+def courts():   # an overturned or paused conviction must never be shown as a live prison term
+    D=os.path.join(O,'..','data'); C=json.load(open(D+'/court.json',encoding='utf8')); A=json.load(open(D+'/accused.json',encoding='utf8')); F=json.load(open(D+'/mpcases.json',encoding='utf8')); bad=[k for k,v in A['prison'].items() if not v.strip()]
+    for i,c in C.items():
+        f=F[i]['2024']; t=re.sub(r'<script.*?</script>','',open(f'{O}/politicians/{i}/index.html',encoding='utf8').read(),flags=re.S); a=re.search(r'Convicted\?</dt><dd>([^<]*)',t)
+        if c['k'] not in ('cleared','stayed','held','appeal') or not c['out'] or not f['conv'] or not a or a[1]!=c['head']: bad.append(i)
+        if c['k'] in ('cleared','stayed') and (not c.get('url','').startswith('https://') or '<dd>Prison term' in t): bad.append(i)
+        if bool(c.get('done'))!=bool(c.get('doneOut')) or any(k>=len(f['pend']) for k in c.get('done',[])): bad.append(i)
+    print('court updates',len(C),'bad',bad); return bad
 if __name__=='__main__':
     F=[os.path.join(d,x) for d,_,fs in os.walk(O) for x in fs if x.endswith('.html')]
     with P(6) as e: R=list(e.map(one,F,chunksize=40))
@@ -26,4 +34,4 @@ if __name__=='__main__':
     for f in n:
         d=json.load(open(f'{O}/data/c/{f}'))
         for y,L in d.items(): tot[y]+=len(L); win[y]+=sum(c[10] for c in L); dup+=any((c[6] or 0) and not c[4] for c in L)
-    print('candidates',tot,'winners',win,'convicted without a case',dup); sys.exit(bool(b or h or len(n)!=543 or set(win.values())!={543} or dup))
+    print('candidates',tot,'winners',win,'convicted without a case',dup); sys.exit(bool(courts() or b or h or len(n)!=543 or set(win.values())!={543} or dup))
