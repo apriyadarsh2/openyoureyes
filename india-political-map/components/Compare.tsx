@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { courtOf, open, stands, type Court } from "@/lib/court";
+import Since from "@/components/Since";
+import { mpKey } from "@/lib/news";
 import SeatPicker, { loadSeats, type Seat } from "@/components/SeatPicker";
 type C = [string, string, number | null, string | null, number | null, number | null, number | null, number | null, number | null, string[], number, string | null, number | null, number];
 type F = Record<string, C[]>;
@@ -60,6 +62,7 @@ export default function Compare({ seat, offence, parties, embedded = false }: { 
                 <div><dt>Age</dt><dd className="sm">{c[2] ?? "Not in our source"}</dd></div>
                 {y !== "2024" && <div><dt>Education</dt><dd className="sm">{c[3] ?? "Not in our source"}</dd></div>}
               </dl>
+              {y === "2024" && c[11] && <Since small k={mpKey(c[11])} />}
               {c[11] && <a className="more" href={`/politicians/${c[11]}/`}>Full report card</a>}
             </article>))}
           {cards.length < 2 && <p className="empty">Pick someone from the list below to compare.</p>}

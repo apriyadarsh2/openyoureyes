@@ -1,7 +1,27 @@
 """Last check before publishing: every changed data file must parse, keep its shape and not lose people. Exit 1 stops the release."""
-import json,re,subprocess,sys
+import datetime,json,re,subprocess,sys,urllib.parse
 R=sys.argv[1] if len(sys.argv)>1 else '.'; g=lambda *a:subprocess.run(['git','-C',R,*a],capture_output=True,text=True); bad=[]
+def fresh(p,new,old):
+    """a case count that was not live before must carry the day its news check was done"""
+    if '/filed/' in p:
+        was={(s,r[0],r[1]):r[3] for s,L in old['rows'].items() for r in L if len(r)>3}
+        for s,L in new['rows'].items():
+            for r in L:
+                if len(r)>3 and {k:v for k,v in was.get((s,r[0],r[1]),{}).items() if k!='nc'}!={k:v for k,v in r[3].items() if k!='nc'}: assert r[3].get('nc'),r[0]+': a new count without a news check'
+    if '/here/states' in p:
+        for s,d in new['st'].items():
+            was={m['n']:(m.get('c'),m.get('v')) for m in old['st'].get(s,{}).get('mlc',[])}
+            for m in d.get('mlc',[]): assert 'c' not in m or was.get(m['n'])==(m['c'],m.get('v')) or m.get('nc'),m['n']+': a new count without a news check'
 def shape(p,o):
+    if '/here/news' in p:
+        for k,L in o['p'].items():
+            assert L and k.split('|')[0] in ('mp','rs','mla','mlc','f'),k
+            for n in L:
+                assert set(n)<={'e','d','src','on','by'} and datetime.date(2004,1,1)<=datetime.date.fromisoformat(n['d'])<=datetime.date.today(),k+': a bad date'
+                assert all(len(s)==2 and s[1].startswith('http') for s in n['src']) and n['src'],k+': a result without a source'
+                if n.get('by')!='person': assert n['e'] in ('acquitted','discharged','quashed','withdrawn','set_aside','stayed') and len({s[0] for s in n['src']})>1,k+': needs two newsrooms, or a person'
+                else: assert n['e'] in ('acquitted','discharged','quashed','withdrawn','set_aside','stayed','convicted'),k
+        return None
     if '/here/national' in p:
         assert len(o['mp'])==543 and 200<=sum(map(len,o['rs'].values()))<=250 and o['pm']['n']; [x.get('vac') or x['n'] for x in o['mp'].values()]
         for x in o['mp'].values(): assert ('c' in x)==('id' in x),x['seat']          # figures only with a linked record
@@ -20,13 +40,14 @@ def shape(p,o):
     if '/data/w/' in p and 'map' not in p: assert o['u'].startswith('http') and all(len(r)==3 for _,T in o['t'] for _,L in T for r in L); return sum(len(L) for _,T in o['t'] for _,L in T)
     if '/data/v/' in p and p.endswith('/index.json'): return sum(r[2] for r in o)
     if '/data/v/' in p: assert not re.search(r'[6-9]\d{9}',json.dumps(o)),'a phone number'; return sum(len(m) for _,G in o['b'] for _,m in G)
-    if '/filed/' in p: assert all(len(r)==3 or (len(r)==4 and set(r[3])<={'c','v'} and all(isinstance(z,int) and z>=0 for z in r[3].values()) and r[3]['c']<400) for L in o['rows'].values() for r in L); return sum(map(len,o['rows'].values()))
+    if '/filed/' in p: assert all(len(r)==3 or (len(r)==4 and set(r[3])<={'c','v','nc'} and all(isinstance(z,int) and z>=0 for k,z in r[3].items() if k!='nc') and r[3]['c']<400) for L in o['rows'].values() for r in L); return sum(map(len,o['rows'].values()))
     if '/m/' in p: return len(o['seats'])
     return None
 if __name__=='__main__':
   for p in g('diff','--cached','--name-only').stdout.split():
       try:
-          n=shape(p,json.load(open(f'{R}/{p}',encoding='utf8'))); q=g('show','HEAD:'+p)
+          o=json.load(open(f'{R}/{p}',encoding='utf8')); n=shape(p,o); q=g('show','HEAD:'+p)
+          fresh(p,o,json.loads(q.stdout) if q.returncode==0 else {'rows':{},'st':{}})
           if n is not None and q.returncode==0:
               m=shape(p,json.loads(q.stdout))
               if n<m*.9: bad.append(f'{p}: {m} people before, {n} now')

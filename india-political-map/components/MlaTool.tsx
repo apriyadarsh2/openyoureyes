@@ -1,10 +1,12 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
+import Since from "@/components/Since";
 import type { MlaState } from "@/lib/mla";
+import { filedKey, mlaKey } from "@/lib/news";
 type Link = { ls: string; c: number; s: number; v: number; t: number; off: string[]; won: number; id: string | null; a: number | null };
 type Row = [string, string, string, string, string, number | null, string, number, number, number, number, string | null, string[], [string, string] | 0 | null, string | null, number, number | null, number];
 type Ann = [string, string, string, number, Link | null];
-type Filed = { asof: string; rows: Record<string, [string, string, string, { c: number; v: number; t?: number }?][]> };
+type Filed = { asof: string; rows: Record<string, [string, string, string, { c: number; v: number; t?: number; nc?: string }?][]> };
 type File = { st: string; seats: Row[]; vac: [string, string, string, string, string][]; ann: Record<string, Ann[]>; src: Record<string, [string, string]> };
 const money = (v: number) => (v >= 1e7 ? `₹${(v / 1e7).toLocaleString("en-IN", { maximumFractionDigits: v >= 1e9 ? 0 : 1 })} crore` : v >= 1e5 ? `₹${(v / 1e5).toLocaleString("en-IN", { maximumFractionDigits: 1 })} lakh` : v ? `₹${v.toLocaleString("en-IN")}` : "Nothing");
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]/g, "");
@@ -57,6 +59,7 @@ export default function MlaTool({ states, offence, parties, path }: { states: Ml
               <div><dt>Debts declared</dt><dd className="sm">{row[8] ? money(row[8]) : "None"}</dd></div>
               <div><dt>Age and education</dt><dd className="sm">{row[5] ?? "Age not given"}{row[11] ? `, ${row[11]}` : ""}</dd></div>
             </dl>
+            <Since small k={mlaKey(st, row[0], row[3])} />
             <p className="src">Sworn when elected in {row[17]}{row[14] ? " (by-election)" : ""}. ADR 2026, page {row[15]}{row[16] ? `; ADR 2022, page ${row[16]}` : ""}.</p>
           </article>}
           {other.map((a) => <article key={a[0]} className="card" style={{ "--c": pc(a[1]) } as React.CSSProperties}>
@@ -70,8 +73,8 @@ export default function MlaTool({ states, offence, parties, path }: { states: Ml
               : <div className="nosworn"><b>Nothing on record yet.</b><p>We found no earlier affidavit we could safely tie to this person. They must swear one when they file their papers. Ask them now.</p></div>}
           </article>)}
         </div>
-        {filed?.rows[id]?.length ? <><h3 style={{ marginTop: 36 }}>They have filed their papers</h3><p className="small soft" style={{ marginTop: 6 }}>From the Election Commission, {filed.asof}. Cases are read from each sworn affidavit by machine, and shown only when two readings and the list of cases agree. You can <a href="https://affidavit.eci.gov.in/">read the affidavit itself</a>.</p>
-          <div className="tw" style={{ marginTop: 10 }}><table><thead><tr><th>Name</th><th>Party</th><th>Status</th><th className="n">Cases</th></tr></thead><tbody>{filed.rows[id].map((r, i) => <tr key={i}><td><b>{r[0]}</b></td><td><span className="chip" style={{ "--c": pc(r[1]), whiteSpace: "normal" } as React.CSSProperties}>{pn(r[1])}</span></td><td>{r[2]}</td>{r[3] ? <><td className={`n${r[3].c ? " red" : ""}`}><b>{r[3].c}</b>{r[3].v ? <><br /><span className="small">{r[3].v} convicted</span></> : null}</td></> : <td className="n soft">Not read yet</td>}</tr>)}</tbody></table></div></> : null}
+        {filed?.rows[id]?.length ? <><h3 style={{ marginTop: 36 }}>They have filed their papers</h3><p className="small soft" style={{ marginTop: 6 }}>From the Election Commission, {filed.asof}. Cases are read from each sworn affidavit by machine, and shown only when two readings and the list of cases agree. Each count is checked against the latest news before it goes live. You can <a href="https://affidavit.eci.gov.in/">read the affidavit itself</a>.</p>
+          <div className="tw" style={{ marginTop: 10 }}><table><thead><tr><th>Name</th><th>Party</th><th>Status</th><th className="n">Cases</th></tr></thead><tbody>{filed.rows[id].map((r, i) => <tr key={i}><td><b>{r[0]}</b><Since small k={filedKey(st, id, r[0], r[1])} /></td><td><span className="chip" style={{ "--c": pc(r[1]), whiteSpace: "normal" } as React.CSSProperties}>{pn(r[1])}</span></td><td>{r[2]}</td>{r[3] ? <><td className={`n${r[3].c ? " red" : ""}`}><b>{r[3].c}</b>{r[3].v ? <><br /><span className="small">{r[3].v} convicted</span></> : null}</td></> : <td className="n soft">Not read yet</td>}</tr>)}</tbody></table></div></> : null}
         {!ann.length && !filed?.rows[id]?.length && S?.next && <p className="soft" style={{ marginTop: 16 }}>No party list we could read names a candidate here yet.</p>}
         {ann.length > 0 && <p className="src">Announced names: <a href={d.src[ann[0][2]][1]}>{d.src[ann[0][2]][0]}</a>. Parties can still change them.{filed && !Object.keys(filed.rows).length ? " Nobody has filed nomination papers." : ""}</p>}
       </>}</div>

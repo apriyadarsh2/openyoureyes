@@ -67,14 +67,62 @@ def held(**m):
     try: GU.shape('/here/states.json',o); return False
     except AssertionError: return True
 ok('the guard accepts a count with its paper',not held(c=2,u='https://x/a.pdf')); ok('the guard stops a count without a paper',held(c=2) and held(c=2,u='')); ok('the guard stops a member with neither',held()); ok('the guard stops wealth',held(c=1,u='https://x',t=5))
+def stops(f,*a):
+    try: f(*a); return False
+    except (AssertionError,ValueError): return True
+fr=lambda x:{'rows':{'s':[['N','P','Accepted']+([x] if x else [])]}}; day_=datetime.date.today().isoformat(); nt=lambda **k:{'p':{'mp|x':[dict(e='acquitted',d='2026-12-10',src=[['a.in','https://a.in'],['b.in','https://b.in']],on=day_)|k]}}
+ok('the guard stops a new count without a news check',stops(GU.fresh,'/filed/x',fr({'c':1,'v':0}),fr(None)) and not stops(GU.fresh,'/filed/x',fr({'c':1,'v':0,'nc':day_}),fr(None)) and not stops(GU.fresh,'/filed/x',fr({'c':1,'v':0}),fr({'c':1,'v':0})))
+ok('the guard stops a changed count without a news check',stops(GU.fresh,'/filed/x',fr({'c':2,'v':0}),fr({'c':1,'v':0})))
+ok('the guard stops a reported conviction no person approved',stops(GU.shape,'/here/news',nt(e='convicted')) and not stops(GU.shape,'/here/news',nt(e='convicted',by='person'))); ok('the guard stops a result from one newsroom',stops(GU.shape,'/here/news',nt(src=[['a.in','https://a.in']])) and not stops(GU.shape,'/here/news',nt())); ok('the guard stops a date in the future',stops(GU.shape,'/here/news',nt(d='2099-01-01')))
 # the job may never touch cases, convictions or money
 # affidavits of people who filed
 d.OUT=T+'/out'; d.eci.Portal=type('A',(),{'affidavit':lambda s,u,p:True}); d.LINK.clear(); d.LINK[('punjab','dhuri','Bhagwant Mann','AAP')]='u'; reset()
 file(R,2); d.LINK[('punjab','dhuri','Bhagwant Mann','AAP')]='u'; d.eci.Portal=type('A',(),{'affidavit':lambda s,u,p:True})
+NW=[('clear',[])]; d.news.check=lambda p:NW[0]; day=datetime.date.today().isoformat()       # the search and the model are faked: each case below says what the news holds
 d.affidavit.read=lambda p,**k:dict(ok=False,name='Bhagwant Mann'); reset(); d.sworn(); ok('an unclear affidavit adds nothing',len(read('filed/punjab.json')['rows']['dhuri'][0])==3)
 d.affidavit.read=lambda p,**k:dict(ok=True,name='Some Body Else',cases=9,convicted=0,assets=1); reset(); d.sworn(); ok('an affidavit in another name adds nothing',len(read('filed/punjab.json')['rows']['dhuri'][0])==3)
-d.state['tried']={}; d.affidavit.read=lambda p,**k:dict(ok=True,name='Bhagwant Mann',cases=2,convicted=0,assets=5); reset(); d.sworn(); ok('a clear affidavit is saved, and never its wealth',read('filed/punjab.json')['rows']['dhuri'][0][3]=={'c':2,'v':0})
-file(R,2); ok('figures already read are kept the next day',read('filed/punjab.json')['rows']['dhuri'][0][3]=={'c':2,'v':0})
+d.state['tried']={}; d.affidavit.read=lambda p,**k:dict(ok=True,name='Bhagwant Mann',cases=2,convicted=0,assets=5); reset(); d.sworn(); ok('a clear affidavit is saved, and never its wealth',read('filed/punjab.json')['rows']['dhuri'][0][3]=={'c':2,'v':0,'nc':day})
+file(R,2); ok('figures already read are kept the next day',read('filed/punjab.json')['rows']['dhuri'][0][3]=={'c':2,'v':0,'nc':day})
+# the news check
+import news as N
+row=lambda:read('filed/punjab.json')['rows']['dhuri'][0]; note=dict(e='acquitted',d=day,src=[['a.in','https://a.in/1'],['b.in','https://b.in/1']],on=day); KEY='f|punjab|dhuri|Bhagwant Mann|AAP'
+def again_(*res):
+    """a new affidavit with two cases, and what the news check says on each day"""
+    json.dump({'asof':'','rows':{}},open(T+'/public/data/filed/punjab.json','w')); [d.state.pop(k,None) for k in ('tried','held','news')]; o=[]; n=[0]
+    def rd(p,**k): n[0]+=1; return dict(ok=True,name='Bhagwant Mann',cases=2,convicted=0)
+    d.affidavit.read=rd
+    for x in res:
+        file(R,2); d.LINK[('punjab','dhuri','Bhagwant Mann','AAP')]='u'; d.eci.Portal=type('A',(),{'affidavit':lambda s,u,p:True}); reset(); d.DOWN.clear(); NW[0]=x; d.news.check=(lambda p:NW[0]) if x!='down' else (lambda p:(_ for _ in ()).throw(N.Wait('no answer'))); d.sworn(); o.append((len(row())>3,list(d.act),list(d.err)))
+    return o,n[0]
+ask=('ask',dict(id='abc123',why='a reported conviction',quote='q',drop=False,e='convicted',d=day,src=[['a.in','https://a.in/1']],on=day))
+o,n=again_(('clear',[])); ok('no news: the count goes live with the day of the check',o[0][0] and row()[3]['nc']==day)
+o,n=again_('down',('clear',[])); ok('search or model down: the count waits and the owner is told',not o[0][0] and o[0][2]); ok('it goes live the next day, without reading the paper again',o[1][0] and n==1)
+o,n=again_(ask,ask,('clear',[])); ok('a reported conviction holds the count and asks once',not o[0][0] and any('decision' in a for a in o[0][1]) and not any('decision' in a for a in o[1][1])); ok('after the decision it goes live',o[2][0] and n==1)
+o,n=again_(('note',[note])); ok('an acquittal goes beside the count, which stays as sworn',o[0][0] and row()[3]['c']==2 and read('here/news.json')['p'][KEY]==[note])
+d.tell(KEY,[note|{'d':(datetime.date.today()-datetime.timedelta(days=1)).isoformat()}]); ok('the same result a day apart is not listed twice',len(read('here/news.json')['p'][KEY])==1)
+P=N.person('k','Rajesh Ranjan Alias Pappu Yadav','Purnia','Bihar',sworn='2024-06-01'); F=lambda u,**k:dict(e='acquitted',d='2026-12-10',sure=True,u=u,x=u*9,q='q')|k; G=lambda *f,say={}:N.decide(P,list(f),say)
+A,B=F('https://www.x.in/1',x='one two three four five six seven eight nine ten'),F('https://y.in/1',x='totally other words are used in this second report by them')
+ok('two newsrooms, one result: a note',G(A,B)[0]=='note' and len(G(A,B)[1])==1 and len(G(A,B)[1][0]['src'])==2); ok('one newsroom is not enough',G(A)[0]=='ask' and G(A,F('https://hindi.x.in/2',x='different text on another page of theirs entirely here'))[0]=='ask'); ok('the same agency text twice is one report',G(A,B|{'x':A['x']})[0]=='ask')
+ok('an unsure reading never becomes a note',G(A,B|{'sure':False})[0]=='ask'); ok('a conviction always goes to a person',G(A|{'e':'convicted'},B|{'e':'convicted'})[0]=='ask'); ok('a result from before the affidavit is not called new',G(A|{'d':'2024-05-01'},B|{'d':'2024-05-01'})[0]=='ask')
+ok('two acquittals a week apart stay two',len(G(A,B,A|{'d':'2026-12-18'},B|{'d':'2026-12-18'})[1])==2); i=G(A)[1]['id']; ok('a person’s decision is followed',G(A,say={i:'count'})[0]=='clear' and G(A,say={i:'note'})[1][0]['by']=='person' and G(A,say={i:'drop'})[1]['drop'])
+ok('names match across Hindi and English',N.named('धनबाद सांसद ढुल्लू महतो बरी','Dulu Mahato') and N.named('सांसद पप्पू यादव को राहत','Rajesh Ranjan Alias Pappu Yadav') and N.named('Dhullu Mahto acquitted','Dulu Mahato')); ok('another person’s name does not match',not N.named('Virendra Singh Rana acquitted','Rakesh Singh Rana') and not N.named('आनंद मोहन बरी','Rajesh Ranjan Alias Pappu Yadav'))
+ok('the seat must stand near the name',N.placed('Purnia MP Pappu Yadav was acquitted','Pappu Yadav','Purnia') and not N.placed('Pappu Yadav of Ghaziabad was acquitted '+'word '*80+'Purnia','Pappu Yadav','Purnia'))
+rep=dict(text='A court in Patna on Thursday acquitted Purnia MP Pappu Yadav in a 1995 case for lack of evidence.',d='2026-12-10',u='https://x.in/1'); yes_=dict(same_person=True,event='acquitted',date='2026-12-10',quote='A court in Patna on Thursday acquitted Purnia MP Pappu Yadav in a 1995 case'); ask0=N.V.ask
+def jd(*z): z=list(z); N.V.ask=lambda im,q,n=0:z.pop(0); return N.judge(rep,P)
+ok('two equal readings with a copied sentence are sure',jd(yes_,yes_)['sure']); ok('a sentence the report does not contain is not',not jd(yes_,yes_|{'quote':'The court found him guilty on every count today'})['sure']); ok('readings that differ are not',not jd(yes_,yes_|{'event':'convicted'})['sure'] and not jd(yes_,yes_|{'event':'none'})['sure']); ok('bail or a hearing is nothing',jd(yes_|{'event':'none'},yes_|{'event':'none'}) is None)
+def dead(*z):
+    try: jd(*z); return False
+    except N.Wait: return True
+ok('a model that answers nothing means wait, not clear',dead({},{})); N.V.ask=ask0
+def empty():
+    e,N.ENGINES=N.ENGINES,[lambda q:[]]; N._C.clear()
+    try: N.awake(); return False
+    except N.Wait: return True
+    finally: N.ENGINES=e
+ok('a search that finds nothing at all means wait, not clear',empty())
+# council members: new counts only
+old_={'st':{'bihar':{'mlc':[dict(n='A Old',c=1,u='u'),dict(n='B New',np='x')]}}}; new_={'st':{'bihar':{'mlc':[dict(n='A Old',c=1,u='u'),dict(n='B New',c=3,u='u')]}}}; d.DOWN.clear(); d.news.check=lambda p:ask; d.councils(old_,new_); m1,m2=new_['st']['bihar']['mlc']
+ok('a council count already live stays',m1['c']==1); ok('a new council count is held when the news needs a person','c' not in m2 and 'latest news' in m2['np'])
 a=json.load(open(src+'/public/data/m/punjab.json'))['seats']; ok('MLA records are untouched',a==read('m/punjab.json')['seats'])
 import importlib; E=importlib.reload(eci)
 class Q(E.Portal):

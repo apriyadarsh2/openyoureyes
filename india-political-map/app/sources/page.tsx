@@ -6,7 +6,8 @@ const S: [string, string, string, string][] = [
   ["Turnout, 1951 to 2024", "ECI Atlas 2024", "https://www.eci.gov.in/EBooks/atlas-2024/files/basic-html/page90.html", ""],
   ["Winners, cases and assets, 2009 to 2024", "ADR reports on Lok Sabha winners, and candidate affidavit data for 2004 to 2019", "https://adrindia.org", "Counts of MPs with cases, serious cases and assets above ₹1 crore match ADR's printed totals for 2014, 2019 and 2024."],
   ["All 2024 candidates and every declared case", "ADR, Lok Sabha 2024, Annexures 1 and 2 (2,330 pages)", "https://adrindia.org", "8,337 candidates, 1,643 with cases and 98 with convictions, the same as ADR printed. For MPs, murder, attempt to murder, crimes against women, kidnapping and hate speech all match ADR’s lists."],
-  ["Convictions set aside or put on hold", "Court records, and the MPs’ own 2024 affidavits", "https://indiankanoon.org/doc/184578107/", "Seven MPs declared a prison term in 2024. Four carry a note on their report card. Later results for the other three are not confirmed. News reports are not used."],
+  ["Convictions set aside or put on hold", "Court records, and the MPs’ own 2024 affidavits", "https://indiankanoon.org/doc/184578107/", "Seven MPs declared a prison term in 2024. Four carry a note on their report card. Later results for the other three are not confirmed by a court record."],
+  ["Court results reported since", "News reports, linked beside each result", "/sources/", "Shown only when two separate newsrooms report the same result, or a person has checked it. The sworn count is never changed. Every new count gets this check before it goes live, and older counts are checked in turn."],
   ["Candidates in 2009, 2014 and 2019", "Affidavit file for 2004 to 2019, and ADR Annexure II for 2019", "https://adrindia.org", "All 543 winners matched by party or declared assets, because namesakes often stand in the same seat."],
   ["All 4,084 sitting MLAs", "ADR, sitting MLAs, December 2026, and winners reports for the five states voting next, 2022", "https://adrindia.org/content/Analysis-of-Sitting-MLAs-from-28-State-Assemblies-and-3-Union-Territories-of-India-2026", "All 31 state totals match ADR. All 50 MLAs on its murder list and 227 on its attempt to murder list were joined by seat, name and case count."],
   ["Who represents you today", "Parliament’s member lists; NeVA, the legislatures’ own portal; and state government sites", "https://sansad.in/ls/members", "All 543 Lok Sabha seats matched. An MP elected after 2024 is never given the previous MP’s record. 28 of 31 Chief Ministers are named by a state government site or a second official page. Andhra Pradesh, Rajasthan and Jammu and Kashmir are named by their legislature’s site alone."],
@@ -35,7 +36,7 @@ const S: [string, string, string, string][] = [
 ];
 const G = [
   "Party totals and winner names for the main 1991 election are missing, because we hold no official file for it. By-elections are missing too.",
-  "Cases are shown as sworn at each election. We do not follow every case through the courts, so some have ended since, and a few of those ended in an acquittal.",
+  "Cases are shown as sworn at each election. Results reported since then are added beside them when two newsrooms agree, but we cannot follow every case, so some that have ended are not marked.",
   "Politicians who lost a seat after a conviction are not listed. Our list rested on news reports, so we removed it until each court order is found.",
   "ADR is a citizens’ group, not a government body. It copies its figures from the affidavits candidates file with the Election Commission.",
   "National constituency borders come from volunteers at DataMeet, because we found no open government file.",

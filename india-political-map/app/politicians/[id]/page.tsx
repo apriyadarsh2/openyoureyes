@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Lines from "@/components/Lines";
+import Since from "@/components/Since";
 import { Chip } from "@/components/ui";
 import { SRC, conById, pcHref, people, personById, type Term } from "@/lib/data";
 import { courtOf, open, stands, type Court } from "@/lib/court";
 import { OFFENCE, accused, caseFiles, type CaseFile } from "@/lib/record";
 import { cr, inr } from "@/lib/fmt";
+import { mpKey } from "@/lib/news";
 type P = { params: Promise<{ id: string }> };
 export const dynamicParams = false;
 export const generateStaticParams = () => people.map((p) => ({ id: p.id }));
@@ -54,6 +56,7 @@ export default async function Page({ params }: P) {
         <h1>{p.n}</h1>
         <p className="lead"><Chip k={t.p} long /> <span>{t.y === 2024 ? "Elected in 2024" : `Last elected in ${t.y}`} from {p.e.filter((x) => x.y === t.y).map((x, i) => { const k = conById.get(x.pc)!; return <span key={k.id}>{i ? " and " : ""}<a href={pcHref(k)}>{k.n}, {k.s}</a></span>; })}</span>{t.age ? <span>Age {t.age} then</span> : null}<span>{n === 1 ? "One win" : `${n} wins`} since 2009</span></p>
         <Answers t={t} f={f} after={t.y === 2024 ? courtOf(p.id) : undefined} jail={accused.prison[p.id]} />
+        {t.y === 2024 && <Since k={mpKey(p.id)} />}
         <p style={{ marginTop: 32 }}><a className="btn" href={`/compare/?seat=${c.id}&year=${t.y}`}>Compare with everyone who stood in {c.n}</a></p>
         <p className="src">Source: {SRC[t.src]}{t.pg ? `, assets on page ${t.pg}` : ""}{t.cpg ? `, cases on page ${t.cpg}` : ""}.{t.perf ? ` ADR, performance of MPs, page ${t.perf.pg}.` : ""} Sworn by the candidate. An accusation is not a conviction.</p>
       </header>

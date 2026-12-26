@@ -1,10 +1,11 @@
 """Daily check. It publishes by itself, through gx10/run.sh, only what passes every check.
   python3 daily.py [--site DIR] [--state FILE] [--out DIR] [--skip-live]
-Reads official sources only: the ECI affidavit portal, Parliament's member lists, the Telangana government, plus ADR's list of reports and the live site.
+Figures come from official sources only: the ECI affidavit portal, Parliament's member lists and state governments. ADR's list of reports is watched too.
+Every new case count is checked against the latest news (news.py) before it goes live, and older counts are checked again in turn.
 Writes: data/filed/*.json, data/here/*.json, the state file and the report.
-It never writes a criminal case, a conviction or an amount of money. Those come from affidavits, through affidavit.py or pipeline/."""
+It never writes an amount of money, and news never changes a number. Counts come from affidavits, through affidavit.py, mlc.py or pipeline/."""
 import json,re,os,sys,html,time,difflib,datetime,urllib.request as U,urllib.error
-sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import eci,affidavit,second
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import eci,affidavit,second,news
 H=os.path.dirname(os.path.abspath(__file__)); A=sys.argv; SITE=A[A.index('--site')+1] if '--site' in A else os.path.join(H,'..','india-political-map'); D=SITE+'/public/data/'; STATE=A[A.index('--state')+1] if '--state' in A else H+'/state.json'; OUT=A[A.index('--out')+1] if '--out' in A else H+'/out'
 ST={'punjab':('Punjab','S19'),'uttar-pradesh':('Uttar Pradesh','S24'),'uttarakhand':('Uttarakhand','S28'),'goa':('Goa','S05'),'manipur':('Manipur','S14')}
 LIVE='https://openyoureyes.in'; TODAY=datetime.date.today().isoformat(); J=lambda p:json.load(open(p,encoding='utf8'))
@@ -66,14 +67,46 @@ def filings():
             a={(s,x[0],x[1]) for s,L in old['rows'].items() for x in L}; b={(s,x[0],x[1]) for s,L in out.items() for x in L}
             if out!=old['rows']: act.append(f'**{name}:** {len(b)} people have filed for {len(out)} seats ({len(b-a)} new, {len(a-b)} gone, statuses updated).'); save(D+f'filed/{slug}.json',dict(asof=TODAY,rows=out))
 LINK={}
+# ---------- News: the last check before a count goes live ----------
+NEWS=D+'here/news.json'; DOWN=[]
+def told():
+    if not os.path.exists(NEWS): return dict(asof=TODAY,p={})
+    return J(NEWS)
+def tell(key,notes):
+    """puts reported results beside a person's count. The number itself is never touched"""
+    o=told(); L=o['p'].get(key,[]); had={(x['e'],x['d']) for x in L}
+    more=[n for n in notes if not any(n['e']==e and abs((news.day(n['d'])-news.day(d)).days)<=2 for e,d in had)]
+    if more: o['p'][key]=sorted(L+more,key=lambda x:x['d'],reverse=True); o['asof']=TODAY; save(NEWS,o)
+    return more
+def cleared(p):
+    """-> True if this person's count may go live. False: it waits, for tomorrow or for a person's decision"""
+    S=state.setdefault('news',{}); A=S.setdefault('ask',{})
+    if DOWN: return False
+    try: r,x=news.check(p)
+    except news.Wait as e: DOWN.append(str(e)); err.append(f'News check: {e}. New case counts wait until it works again.'); return False
+    S.setdefault('seen',{})[p['key']]=TODAY; A.pop(p['key'],None)
+    if r=='ask':
+        if not x['drop']:
+            A[p['key']]=dict(id=x['id'],quote=x['quote'],line=news.line(p,x))
+            if x['id'] not in S.setdefault('told',[]): S['told'].append(x['id']); act.append('**Needs your decision.** '+news.line(p,x)[2:].replace(':**',':',1))
+        return False
+    if r=='note':
+        for n in tell(p['key'],x): act.append(f"**{p['n']}, {p['seat']}:** {news.WORD[n['e']]} on {n['d']}, reported by {' and '.join(s[0] for s in n['src'])}. Shown beside the sworn count.")
+    return True
 def sworn():
     """Reads the affidavits of people who have filed, with the GX10's model. Saves a figure only if affidavit.py is sure. Big parties first. Stops after OYE_MINUTES."""
-    end=time.time()+60*int(os.environ.get('OYE_MINUTES','300')); tried=state.setdefault('tried',{}); good=no=0; port=eci.Portal(); T={}
+    end=time.time()+60*int(os.environ.get('OYE_MINUTES','300')); tried=state.setdefault('tried',{}); held=state.setdefault('held',{}); good=no=0; port=eci.Portal(); T={}
     big={k:i for i,k in enumerate(('BJP','INC','SP','BSP','AAP','SAD','TMC','NPP','UKD','RLD'))}
     for key in sorted((k for k,u in LINK.items() if u),key=lambda k:(big.get(k[3],50),k)):
         slug,i,n,pa=key; f=T.setdefault(slug,J(D+f'filed/{slug}.json')); x=next((x for x in f['rows'].get(i,[]) if x[0]==n and x[1]==pa),None); tag='|'.join(key)
-        if not x or len(x)>3 or x[2].lower() in('rejected','withdrawn') or tried.get(tag,0)>=2: continue
+        if not x or len(x)>3 or x[2].lower() in('rejected','withdrawn') or (tried.get(tag,0)>=2 and tag not in held): continue
         if time.time()>end: info.append('Affidavits: stopped at the time limit, the rest continue tomorrow.'); break
+        who=news.person('f|'+tag,n,next((s[1] for s in J(D+f'm/{slug}.json')['seats'] if s[0]==i),i.replace('-',' ')),ST[slug][0],sworn=(datetime.date.today()-datetime.timedelta(days=60)).isoformat())
+        def live_(fig):
+            nonlocal good
+            if cleared(who): x.append(fig|{'nc':TODAY}); held.pop(tag,None); good+=1; save(D+f'filed/{slug}.json',f)
+            else: held[tag]=fig
+        if tag in held: live_(held[tag]); continue             # already read off the paper, waiting on the news check
         pdf=OUT+'/a.pdf'; os.makedirs(OUT,exist_ok=True)
         try:
             if not port.affidavit(LINK[key],pdf): continue
@@ -82,11 +115,11 @@ def sworn():
             tried[tag]=tried.get(tag,0)+1
         except Exception as e: err.append(f'Affidavit of {n}: {type(e).__name__}: {str(e)[:120]}'); 
         else:
-            if r['ok'] and strong(r.get('name') or '',n): x.append({k:v for k,v in dict(c=r['cases'],v=r['convicted']).items()   # not wealth: in trials the machine's totals did not match ADR's
-                    if v is not None}); good+=1; save(D+f'filed/{slug}.json',f)
+            if r['ok'] and strong(r.get('name') or '',n): live_({k:v for k,v in dict(c=r['cases'],v=r['convicted']).items() if v is not None})   # not wealth: in trials the machine's totals did not match ADR's
             else: no+=1
         if len(err)>12: break
-    if good or no: act.append(f'**Affidavits read:** {good} added to the site, {no} not clear enough to use.')
+    if good or no: act.append(f'**Affidavits read:** {good} added to the site after the news check, {no} not clear enough to use.')
+    if held: act.append(f'**Waiting on the news check:** {len(held)} case counts are read but not live.')
 # ---------- 2. Who sits in Parliament and in Telangana's council today ----------
 def members():
     """Fetches the official lists, rebuilds the "my area" data and says who changed. build_here.py refuses to write if a seat does not match."""
@@ -114,12 +147,23 @@ def members():
     if ch: act.append('**Members changed:**\n  - '+'\n  - '.join(ch[:40]))
     info.append(f"Members: {len(n['mp'])} Lok Sabha seats, {sum(map(len,n['rs'].values()))} Rajya Sabha members, from official lists.")
 # ---------- 2b. Chief Ministers and state councils ----------
+def councils(old,n):
+    """a council member's count that is new or different goes live only after the news check"""
+    for s,d in n['st'].items():
+        was={m['n']:m for m in old['st'].get(s,{}).get('mlc',[])}; name=next((x['st'] for x in J(SITE+'/data/mlastates.json') if x['slug']==s),s)
+        for m in d.get('mlc',[]):
+            w=was.get(m['n'],{})
+            if 'c' not in m: continue
+            if (w.get('c'),w.get('v'))==(m['c'],m.get('v')): m.update({'nc':w['nc']} if 'nc' in w else {}); continue
+            if cleared(news.person(f"mlc|{s}|{m['n']}",m['n'],m.get('a') or name,name,y=m.get('y') or 2020)): m['nc']=TODAY
+            else: [m.pop(k,None) for k in ('c','v','w','y')]; m['np']='We have read the sworn paper and are checking it against the latest news.'
 def states():
     import subprocess
     p=D+'here/states.json'; old=J(p) if os.path.exists(p) else None
     r=subprocess.run([sys.executable,H+'/states.py','--site',SITE,'--cache',os.environ.get('OYE_CACHE',H+'/cache/states')],capture_output=True,text=True,timeout=900)
     if r.returncode: raise RuntimeError('states.py stopped: '+(r.stderr.strip().split('\n') or [''])[-1])
     n=J(p); ch=[]
+    if old: councils(old,n); n=old if n['st']==old['st'] else n; save(p,n)
     for s,d in n['st'].items():
         o=(old or {'st':{}})['st'].get(s,{}); a,b=(o.get('cm') or {}).get('n'),(d.get('cm') or {}).get('n')
         if old and a!=b: ch.append(f"{s}: the Chief Minister was {a}, now {b}")
@@ -146,6 +190,35 @@ def villages():
     if nt: act.append('**Town members added:** '+', '.join(f"{s} ({n[s]['n']:,})" for s in nt))
     if new: act.append('**Village members added:** '+', '.join(f"{s} ({n[s]['v']:,})" for s in new))
     info.append(f"Wards: {sum(x.get('n',0) for x in n.values()):,} town members in {sum('n' in x for x in n.values())} states, {sum(x.get('v',0) for x in n.values()):,} village members in {sum('v' in x for x in n.values())} states.")
+# ---------- 2d. The news about everyone whose count is already live ----------
+def everyone():
+    """key, name, seat, state, cases, and when it was sworn"""
+    N=J(D+'here/national.json'); o=[]; SN_={re.sub('[^a-z]','',z['st'].lower()):z['st'] for z in J(SITE+'/data/mlastates.json')}; q=SITE+'/data/court.json'; court=J(q) if os.path.exists(q) else {}
+    for x in N['mp'].values():
+        if x.get('id') and x.get('c') is not None: o.append((x['c'],news.person('mp|'+x['id'],x['n'],x['seat'],x['st'],sworn=news.LS)|({'skip':('set_aside','stayed')} if x['id'] in court else {})))      # court.json already shows that ruling, from the court itself
+    for s,L in N['rs'].items():
+        for x in L:
+            if x.get('c') is not None: o.append((x['c'],news.person('rs|'+x['n'],x['n'],SN_.get(s,s.title()),SN_.get(s,s.title()),y=x.get('y') or datetime.date.today().year-1)))
+    for fn in sorted(os.listdir(D+'m')):
+        f=J(D+'m/'+fn); [o.append((r[9],news.person(f'mla|{fn[:-5]}|{r[0]}|{r[3]}',r[3],r[1],f['st'],y=r[17]))) for r in f['seats']]
+    for s,d in (J(D+'here/states.json') if os.path.exists(D+'here/states.json') else {'st':{}})['st'].items():
+        for m in d.get('mlc',[]):
+            if 'c' in m: o.append((m['c'],news.person(f"mlc|{s}|{m['n']}",m['n'],m.get('a') or s.replace('-',' ').title(),s.replace('-',' ').title(),y=m.get('y') or 2020)))
+    for slug,(name,_) in ST.items():
+        p=D+f'filed/{slug}.json'; seat={r[0]:r[1] for r in J(D+f'm/{slug}.json')['seats']}
+        for i,L in (J(p)['rows'] if os.path.exists(p) else {}).items():
+            for x in L:
+                if len(x)>3: o.append((x[3]['c'],news.person(f'f|{slug}|{i}|{x[0]}|{x[1]}',x[0],seat.get(i,i.replace('-',' ')),name,sworn=x[3].get('nc') or TODAY)))
+    return o
+def newsround():
+    """as many people as fit in OYE_NEWS_MINUTES: those with cases first, longest unchecked first"""
+    end=time.time()+60*int(os.environ.get('OYE_NEWS_MINUTES','60')); seen=state.setdefault('news',{}).setdefault('seen',{}); P=everyone(); keys={p['key'] for _,p in P}; k=0
+    o=told(); gone=[x for x in o['p'] if x not in keys and not x.startswith('mp|')]
+    if gone and len(gone)<=max(5,len(o['p'])//5): [o['p'].pop(x) for x in gone]; o['asof']=TODAY; save(NEWS,o)      # the seat has a new member: the old one's notes go with them
+    for c,p in sorted(P,key=lambda x:(seen.get(x[1]['key'],'')>'' and x[0]==0,seen.get(x[1]['key'],''),-x[0])):
+        if time.time()>end or DOWN: break
+        cleared(p); k+=1
+    info.append(f"News: {k} people checked today, {sum(x in seen for x in keys)} of {len(keys)} at least once, {len(told()['p'])} carry a note, {len(state['news'].get('ask',{}))} wait for a decision.")
 # ---------- 3. New ADR reports ----------
 def reports():
     seen=set(state.get('adr',[])); now={}
@@ -165,7 +238,7 @@ def run(n,f):
     try: f()
     except Exception as e: err.append(f'{n} failed: {type(e).__name__}: {str(e)[:300]}')
 if __name__=='__main__':
-    run('ECI portal',filings); run('Affidavits',sworn); run('Members',members); run('States',states); run('Villages',villages); run('ADR reports',reports)
+    run('ECI portal',filings); run('Affidavits',sworn); run('Members',members); run('States',states); run('Villages',villages); run('News',newsround); run('ADR reports',reports)
     if '--skip-live' not in A: run('Live site',live)
     json.dump(state,open(STATE,'w'),ensure_ascii=False,indent=0); os.makedirs(OUT,exist_ok=True)
     R=[f'# Daily check, {TODAY}','']+(['## New today','']+[f'- {x}' for x in act]+[''] if act else ['Nothing new today.',''])+(['## Problems','']+[f'- {x}' for x in err]+[''] if err else [])+['## Checked','']+[f'- {x}' for x in info]
