@@ -19,7 +19,7 @@ export default function Home() {
   const bonds = money.bondsParty, riot = accused.mpsT[4] as unknown as Record<string, number>;
   return (
     <>
-      <EyeHero><h1>We voted blind.</h1><p>See what every candidate swore about themselves, before you vote again.</p><a className="btn" href="/here/">Who runs my area?</a></EyeHero>
+      <EyeHero><h1>We voted blind.</h1><p>See what candidates swore about themselves, before you vote again.</p><a className="btn" href="/here/">Who runs my area?</a></EyeHero>
 
       <section className="sec">
         <h2 className="shout" style={{ maxWidth: "none" }}>251 of your 543 MPs stood accused of crimes.</h2>
@@ -55,9 +55,9 @@ export default function Home() {
 
       <section className="sec black">
         <h2 className="shout">What are they accused of?</h2>
-        <p className="lead">{riot.riot} MPs face rioting charges. {riot.att} face attempt to murder. {riot.corr} face charges under the corruption law.</p>
+        <p className="lead">{riot.riot} MPs declared a case that lists rioting. {riot.att} declared one for attempt to murder, and {riot.corr} one under the corruption law.</p>
         <Charges offences={chargeList} sets={chargeSets} />
-        <Src>Our count of people with at least one such charge, from the cases listed in ADR’s 2024 annexures. For MPs, our totals for murder, attempt to murder, crimes against women, kidnapping and hate speech match the ones ADR printed. <a href="/accused/#sections">Which sections of law we counted</a>.</Src>
+        <Src>Our count of people with at least one such case, from ADR’s 2024 annexures. These are the cases sworn in 2024. One of the four murder cases had already ended in an acquittal, which is under appeal. For MPs, our totals for murder, attempt to murder, crimes against women, kidnapping and hate speech match the ones ADR printed. <a href="/accused/#sections">Which sections of law we counted</a>.</Src>
       </section>
 
       <section className="sec">

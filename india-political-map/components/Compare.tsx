@@ -71,7 +71,7 @@ export default function Compare({ seat, offence, parties, embedded = false }: { 
           <tbody>{shown.map((c, i) => <tr key={i} className={sel.includes(i) ? "on" : ""}><td><input type="checkbox" id={`c${i}`} checked={sel.includes(i)} onChange={() => tog(i)} aria-label={`Compare ${c[0]}`} /></td><td><label htmlFor={`c${i}`}>{c[0]}</label>{c[10] ? <b className="tag">Won</b> : null}{c[6] ? <b className={`tag${(ct(c) ? stands(ct(c)!) : !c[13]) ? " red" : ""}`}>{ct(c) ? (ct(c)!.k === "cleared" ? "Conviction set aside" : ct(c)!.k === "stayed" ? "Conviction paused" : ct(c)!.head) : c[13] ? "Fined" : "Declared a conviction"}</b> : null}</td><td><span className="chip" style={{ "--c": pc(c[1]), whiteSpace: "normal" } as React.CSSProperties}>{pn(c[1])}</span></td><td className={`n${c[4] ? " red" : ""}`}><b>{c[4] ?? "Not known"}</b></td><td className="n">{money(c[7])}</td></tr>)}</tbody>
         </table></div>
         {list.length > shown.length && <button className="link" onClick={() => setAll(true)}>Show all {list.length} candidates</button>}
-        <p className="src">Source: {SRC[y]}. Everything here was sworn by the candidates themselves. Winner first, then by assets. Votes per candidate are not in these files. A declared case is an accusation, not a conviction. Some candidates share a name with a bigger one, so check the party.</p>
+        <p className="src">Source: {SRC[y]}. These figures come from the candidates’ own affidavits at that election. Winner first, then by assets. Votes per candidate are not in these files. A declared case is an accusation, not a conviction, and it may have ended since. Some candidates share a name with a bigger one, so check the party.</p>
       </>}
     </div>
   );

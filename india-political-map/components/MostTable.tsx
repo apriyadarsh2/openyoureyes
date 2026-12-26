@@ -13,7 +13,7 @@ export default function MostTable({ mps, seats, offence }: { mps: Top[]; seats: 
     <div className="ctrls">
       <div className="seg" role="group" aria-label="List">{([["mp", "MPs"], ["seat", "Constituencies"]] as const).map(([k, t]) => <button key={k} aria-pressed={m === k} onClick={() => { setM(k); setN(15); }}>{t}</button>)}</div>
       <select className="in" aria-label="State" value={st} onChange={(e) => { setSt(e.target.value); setN(15); }}><option value="">All states</option>{states.map((s) => <option key={s}>{s}</option>)}</select>
-      {m === "mp" && <select className="in" aria-label="Charge" value={of} onChange={(e) => { setOf(e.target.value); setN(15); }}><option value="">Any charge</option><option value="conv">Any conviction</option><option value="jail">Prison term</option>{Object.entries(offence).map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select>}
+      {m === "mp" && <select className="in" aria-label="Type of case" value={of} onChange={(e) => { setOf(e.target.value); setN(15); }}><option value="">Any type</option><option value="conv">Any conviction</option><option value="jail">Prison term</option>{Object.entries(offence).map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select>}
     </div>
     <p className="soft small" style={{ marginTop: 18 }} aria-live="polite">{len} {m === "mp" ? "MPs with declared cases, most cases first" : "constituencies, most accused candidates first"}</p>
     <div className="tw" style={{ marginTop: 6 }}>{m === "mp"

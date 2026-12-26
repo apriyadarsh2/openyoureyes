@@ -19,7 +19,7 @@ function Answers({ t, f, after, jail }: { t: Term; f?: CaseFile; after?: Court; 
   if (t.na) return <p className="note">ADR could not analyse this affidavit, so cases and assets are not available for {t.y}.</p>;
   return (
     <dl className="answers">
-      <div className={t.cases ? "bad" : ""}><dt>Accused of a crime?</dt><dd>{t.cases === undefined ? "Not in our source" : t.cases ? `Yes, ${last(t.cases)}` : "None declared"}</dd></div>
+      <div className={t.cases ? "bad" : ""}><dt>Accused of a crime?</dt><dd>{t.cases === undefined ? "Not in our source" : t.cases ? `Yes, ${last(t.cases)}` : "None declared"}{t.cases !== undefined && <small>As sworn in {t.y}</small>}</dd></div>
       <div className={t.ser ? "bad" : ""}><dt>Anything serious?</dt><dd>{t.ser === undefined ? (t.cases === 0 ? "No" : "Not in our source") : t.ser ? `Yes, ${t.ser} ${t.ser === 1 ? "charge" : "charges"}` : "No"}</dd></div>
       {(f || (t.y === 2024 && !t.cases)) && <div className={v && (court ? stands(court) : jail) ? "bad" : ""}><dt>Convicted?</dt><dd>{court ? court.head : v ? (jail ? "Prison term" : v === 1 ? "Fined or warned" : `Fined ${v} times`) : "None declared"}{v > 0 && <small>{court ? <>{court.out}{court.url && <> <a href={court.url}>{court.src}</a></>}</> : jail ? `${jail} As sworn in 2024.` : "No prison term. As sworn in 2024."}</small>}</dd></div>}
       <div><dt>How rich?</dt><dd>{inr(t.tot)}{t.li ? <small>Owes {inr(t.li)}</small> : null}</dd></div>
@@ -34,7 +34,7 @@ function Cases({ f, id }: { f: CaseFile; id: string }) {
   const court = courtOf(id), known = open(id, f.off).map((k) => OFFENCE[k]), over = f.pend.filter((_, i) => court?.done?.includes(i)), pend = f.pend.filter((_, i) => !court?.done?.includes(i));
   const row = (s: string, o: string, c: string) => <>{s && <>IPC {s}</>}{s && o ? "; " : ""}{o}{c && <span className="soft"> {c}</span>}</>;
   return (
-    <section className="sec"><h2>The charge sheet</h2>
+    <section className="sec"><h2>Cases declared in 2024</h2>
       {known.length > 0 && <p className="lead">Accused of: {known.join(", ").toLowerCase()}.</p>}
       {f.conv.length > 0 && <><h3 style={{ marginTop: 32 }}>{court?.k === "cleared" ? "Conviction, set aside" : court?.k === "stayed" ? "Conviction, paused by court" : "Convicted"}</h3>{court && <p>{court.out}{court.url && <> <a href={court.url}>{court.src}</a>.</>}</p>}<ol className={`sheet${!court || stands(court) ? " red" : ""}`}>{f.conv.map((c, i) => <li key={i}>{row(c[0], c[1], c[2])}{c[3] && <p>Punishment: {c[3]}</p>}<p className="soft">{c[4] && `Ordered ${c[4]}. `}{c[6] ? `Appeal: ${c[6]}` : c[5] ? "Appeal filed." : "No appeal listed."}</p></li>)}</ol></>}
       {over.length > 0 && <><h3 style={{ marginTop: 32 }}>Acquitted</h3><p>{court!.doneOut}{court!.url && <> <a href={court!.url}>{court!.src}</a>.</>}</p><ol className="sheet">{over.map((c, i) => <li key={i}>{row(c[0], c[1], c[2])}</li>)}</ol></>}

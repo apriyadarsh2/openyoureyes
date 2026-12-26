@@ -8,7 +8,7 @@ export default function Charges({ offences, sets }: { offences: [string, string]
     <div className="charges">
       <div className="ctrls"><div className="seg" role="group" aria-label="Who">{sets.map((x) => <button key={x.id} aria-pressed={x.id === s} onClick={() => setS(x.id)}>{x.t}</button>)}</div></div>
       <div className="tw"><table className="grid">
-        <thead><tr><th scope="col">People charged</th>{offences.map(([k, n]) => <th key={k} scope="col" className="n" aria-sort={k === o ? "descending" : undefined}><button onClick={() => setO(k)}>{n}</button></th>)}</tr></thead>
+        <thead><tr><th scope="col">People who declared a case</th>{offences.map(([k, n]) => <th key={k} scope="col" className="n" aria-sort={k === o ? "descending" : undefined}><button onClick={() => setO(k)}>{n}</button></th>)}</tr></thead>
         <tbody>
           <tr className="sum"><th scope="row">All parties<small>{S.n.toLocaleString("en-IN")} {S.who}</small></th>{offences.map(([k]) => <td key={k} className="n">{S.total[k]}</td>)}</tr>
           {rows.map((r) => <tr key={r.k}><th scope="row">{r.href ? <a href={r.href}>{r.n}</a> : r.n}<small>{r.a} {S.who}</small></th>{offences.map(([k]) => { const v = r.o[k], h = v / mx[k]; return <td key={k} className="n" style={v ? { background: `color-mix(in srgb, var(--red) ${Math.round(14 + h * 86)}%, var(--paper))`, color: h > 0.42 ? "#fff" : "var(--ink)" } : undefined}>{v || <span className="soft">0</span>}</td>; })}</tr>)}

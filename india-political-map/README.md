@@ -35,6 +35,8 @@ Order: `parse_ge`, `mps`, `mps2`, `build2`, `build3`, `geo.mjs`, `tidy`.
 
 - Every number names its source. Checks and known gaps are listed on `/sources/`.
 - "Declared case", never "criminal". A declared case is not a conviction.
+- A conviction that a court has set aside, paused or put on hold goes in `data/court.json`, from the court record or the sworn affidavit. `scripts/check.py` fails if its label goes missing.
+- Case counts say which year they were sworn in. Say "declared a case", not "faces charges".
 - No scores. Lists may be sorted by plain counts.
 - A person approves anything that puts a name next to a crime.
 - TCPD data is not used, because of its licence.

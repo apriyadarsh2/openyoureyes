@@ -100,7 +100,7 @@ export default function Here({ states, offence, parties }: { states: MlaState[];
     <article key={x.n} className={`pol${x.c ? " bad" : ""}`} style={{ "--c": pc(x.p) } as React.CSSProperties}>
       <div className="who"><h3>{href ? <a href={href}>{x.n}</a> : x.n}</h3><p><span className="chip">{pn(x.p)}</span>{sub && <span className="soft"> {sub}</span>}</p></div>
       {x.c === undefined ? <p className="none">We hold no sworn record for this person yet.</p> : <dl>
-        <div className={x.c ? "red" : ""}><dt>Criminal cases</dt><dd>{x.c}</dd></div>{x.s !== undefined && <div className={x.s ? "red" : ""}><dt>Serious charges</dt><dd>{x.s}</dd></div>}{x.t !== undefined && <div><dt>Declared wealth</dt><dd>{money(x.t)}</dd></div>}</dl>}
+        <div className={x.c ? "red" : ""}><dt>Criminal cases declared</dt><dd>{x.c}</dd></div>{x.s !== undefined && <div className={x.s ? "red" : ""}><dt>Serious charges</dt><dd>{x.s}</dd></div>}{x.t !== undefined && <div><dt>Declared wealth</dt><dd>{money(x.t)}</dd></div>}</dl>}
       {x.k && <p className="off">{x.k}.</p>}
       {x.u && <p className="more"><a href={x.u}>Sworn in {x.y}. See the affidavit</a></p>}
       {!!x.off && open(x.id, x.off).length > 0 && <p className="off">Accused of: {open(x.id, x.off).map((k) => offence[k]).join(", ")}.</p>}
