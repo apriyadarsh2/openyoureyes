@@ -19,7 +19,7 @@ export default function Home() {
   const lead = pick.map((t) => promises.find((p) => p.t === t)!);
   const bonds = money.bondsParty, riot = accused.mpsT[4] as unknown as Record<string, number>;
   return (
-    <div className="home">
+    <>
       <FilmLd />
       <EyeHero><h1>We voted blind.</h1><p>See what candidates swore about themselves, before you vote again.</p><a className="btn" href="/here/">Who runs my area?</a></EyeHero>
 
@@ -105,6 +105,6 @@ export default function Home() {
       </section>
 
       <Film />
-    </div>
+    </>
   );
 }

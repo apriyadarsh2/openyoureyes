@@ -18,7 +18,7 @@ export default function Page() {
       <div className="w" style={{ paddingBottom: 80, paddingTop: 28 }}>
         <div className="tw" style={{ marginTop: 0 }}><table style={{ minWidth: 1040 }}>
           <thead><tr><th>Manifesto</th><th className="n">Words</th>{terms.map(([t]) => <th key={t} style={{ textAlign: "center", paddingInline: 4 }}>{t}</th>)}</tr></thead>
-          <tbody>{docs.map((d) => <tr key={d[0] + d[1]}><td style={{ whiteSpace: "nowrap" }}><Chip k={d[0]} /> {d[1]}</td><td className="n">{num(d[2])}</td>{terms.map(([t], i) => { const r = rate(d, i), a = Math.min(1, r / mx), v = Math.round(255 - a * 235); return <td key={t} title={`${t}: used ${d[3][i]} times`} style={{ textAlign: "center", padding: "10px 4px", border: "1px solid #fff", background: `rgb(${v},${v},${v})`, color: v < 140 ? "#fff" : "#000" }}>{r.toFixed(1)}</td>; })}</tr>)}</tbody>
+          <tbody>{docs.map((d) => <tr key={d[0] + d[1]}><td style={{ whiteSpace: "nowrap" }}><Chip k={d[0]} /> {d[1]}</td><td className="n">{num(d[2])}</td>{terms.map(([t], i) => { const r = rate(d, i), a = Math.min(1, r / mx), v = Math.round(255 - a * 235); return <td key={t} title={`${t}: used ${d[3][i]} times`} style={{ textAlign: "center", padding: "10px 4px", border: "1px solid #fff", background: `rgb(${v},${v},${v})`, color: v < 118 ? "#fff" : "#000" }}>{r.toFixed(1)}</td>; })}</tr>)}</tbody>
         </table></div>
         <Src>English manifestos in the source folder. Counting words shows attention, not whether a promise is good or was kept. Scanned files with no readable text, including BJP 2009, are not counted.</Src>
         <h2 style={{ marginTop: 72 }}>Words counted</h2>

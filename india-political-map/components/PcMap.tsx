@@ -52,7 +52,7 @@ export default function PcMap({ state, start = "party", fixedYear }: { state?: s
         {mode === "party" ? <>{legend.slice(0, 8).map(([p, n]) => <span key={p} className="chip" style={{ "--c": d!.l.parties[p][2] ?? "#8f1d24" } as React.CSSProperties}>{d!.l.parties[p][0]} {n}</span>)}{legend.length > 8 && <span className="soft">and {legend.length - 8} more</span>}</>
           : (mode === "cases" ? CASE : TOT).map((x) => <span key={x[1]} className="chip" style={{ "--c": x[2] } as React.CSSProperties}>{x[1]}</span>)}
       </div>
-      <svg viewBox={view} style={{ marginTop: 16, aspectRatio: state ? undefined : "640/720" }} role="img" aria-label={`Map of ${state ?? "India"} by Lok Sabha constituency, ${yr}`} onPointerLeave={() => setTip(null)}>
+      <svg viewBox={view} style={{ marginTop: 16, aspectRatio: state ? undefined : "640/720" }} role="group" aria-label={`Map of ${state ?? "India"} by Lok Sabha constituency, ${yr}`} onPointerLeave={() => setTip(null)}>
         {d && ids.map((i) => (
           <a key={i} href={`/constituencies/${d.p[i][2]}/`} aria-label={d.p[i][0]} tabIndex={state ? 0 : -1}>
             <path data-p d={d.m.pc[i]} fill={fill(i)} style={{ strokeWidth: 0.5 * sw }} onPointerMove={(e) => setTip({ x: e.clientX, y: e.clientY, id: i })} />

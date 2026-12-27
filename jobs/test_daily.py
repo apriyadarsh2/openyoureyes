@@ -2,7 +2,8 @@
 import sys,os,json,shutil,tempfile,datetime
 H=os.path.dirname(os.path.abspath(__file__)); src=sys.argv[sys.argv.index('--site')+1] if '--site' in sys.argv else H+'/../india-political-map'
 T=tempfile.mkdtemp(); shutil.copytree(src+'/public/data/m',T+'/public/data/m'); shutil.copytree(src+'/public/data/filed',T+'/public/data/filed'); shutil.copy(src+'/public/data/lookup.json',T+'/public/data/'); os.makedirs(T+'/data'); shutil.copy(src+'/data/mlastates.json',T+'/data/')
-os.makedirs(T+'/public/data/here'); sys.argv=['x','--site',T]; sys.path.insert(0,H); import daily as d,eci
+os.makedirs(T+'/public/data/here'); os.environ.update(OYE_APPROVALS=T+'/approvals.json',OYE_EVIDENCE=T+'/evidence.jsonl',OYE_ELECTION=T+'/election.json')      # never the real decisions
+sys.argv=['x','--site',T]; sys.path.insert(0,H); import daily as d,eci
 ok=lambda n,c:(print('ok  ' if c else 'FAIL',n),BAD.append(n) if not c else None); BAD=[]
 read=lambda p:json.load(open(T+'/public/data/'+p)); reset=lambda:(d.act.clear(),d.info.clear(),d.err.clear())
 # names
@@ -31,12 +32,12 @@ def aff(r1,r2,n):
 g=dict(pending_text=3,convicted_text=0,movable=[100],immovable=[50])
 ok('two equal reads that match the list are accepted',aff(g,g,3)['ok'] and aff(g,g,3)['assets']==150); ok('two reads that differ are refused',not aff(g,g|{'pending_text':'8'},3)['ok']); ok('a total that does not match the list is refused',not aff(g,g,2)['ok']); ok('an unreadable figure is refused',not aff(g|{'pending_text':None},g|{'pending_text':None},3)['ok']); ok('no summary page, no figures',(lambda:(setattr(V,'ask',lambda *a:{}),not V.read('x')['ok'])[1])()); ok('assets are left out when the reads differ',aff(g,g|{'movable':[10]},3)['assets'] is None)
 # filings
-class P:
+class PC:
     def __init__(s,rows,total,el): s.r,s.t,s.e=rows,total,el; s.links={}
     def home(s): return s
     def elections(s): return s.e
     def all(s,k,c,n): return s.r,s.t
-def file(rows,total,el={'40-AC-GENERAL-3-70':'General Election JAN-MAR-2027'}): reset(); d.state['elections']=['1']; d.eci.Portal=lambda:P(rows,total,el); d.filings()
+def file(rows,total,el={'40-AC-GENERAL-3-70':'General Election JAN-MAR-2027'}): reset(); d.state['elections']=['1']; d.eci.Portal=lambda:PC(rows,total,el); d.filings()
 R=[('DHURI','BHAGWANT MANN','Aam Aadmi Party','Accepted','Punjab'),('JALANDHAR CANTT','A B C','Independent','Applied','Punjab')]
 file(R,3); ok('an incomplete read is not saved',d.err and not read('filed/punjab.json')['rows'])
 file(R,2); q=read('filed/punjab.json')['rows']; ok('filings are saved by seat',q.get('dhuri')==[['Bhagwant Mann','AAP','Accepted']] and len(q)==2); ok('a new election is announced',any('New election' in a for a in d.act))
@@ -71,18 +72,19 @@ def stops(f,*a):
     try: f(*a); return False
     except (AssertionError,ValueError): return True
 fr=lambda x:{'rows':{'s':[['N','P','Accepted']+([x] if x else [])]}}; day_=datetime.date.today().isoformat(); nt=lambda **k:{'p':{'mp|x':[dict(e='acquitted',d='2026-12-10',src=[['a.in','https://a.in'],['b.in','https://b.in']],on=day_)|k]}}
-ok('the guard stops a new count without a news check',stops(GU.fresh,'/filed/x',fr({'c':1,'v':0}),fr(None)) and not stops(GU.fresh,'/filed/x',fr({'c':1,'v':0,'nc':day_}),fr(None)) and not stops(GU.fresh,'/filed/x',fr({'c':1,'v':0}),fr({'c':1,'v':0})))
+ok('the guard stops a new count without a news check',stops(GU.fresh,'/filed/x',fr({'c':1,'v':0}),fr(None)) and not stops(GU.fresh,'/filed/x',fr({'c':1,'v':0,'nc':day_,'ok':day_}),fr(None)) and not stops(GU.fresh,'/filed/x',fr({'c':1,'v':0}),fr({'c':1,'v':0})))
 ok('the guard stops a changed count without a news check',stops(GU.fresh,'/filed/x',fr({'c':2,'v':0}),fr({'c':1,'v':0})))
 ok('the guard stops a reported conviction no person approved',stops(GU.shape,'/here/news',nt(e='convicted')) and not stops(GU.shape,'/here/news',nt(e='convicted',by='person'))); ok('the guard stops a result from one newsroom',stops(GU.shape,'/here/news',nt(src=[['a.in','https://a.in']])) and not stops(GU.shape,'/here/news',nt())); ok('the guard stops a date in the future',stops(GU.shape,'/here/news',nt(d='2099-01-01')))
 # the job may never touch cases, convictions or money
 # affidavits of people who filed
 d.OUT=T+'/out'; d.eci.Portal=type('A',(),{'affidavit':lambda s,u,p:True}); d.LINK.clear(); d.LINK[('punjab','dhuri','Bhagwant Mann','AAP')]='u'; reset()
 file(R,2); d.LINK[('punjab','dhuri','Bhagwant Mann','AAP')]='u'; d.eci.Portal=type('A',(),{'affidavit':lambda s,u,p:True})
+ASK=d.approve.ask; d.approve.ask=lambda *a:datetime.date.today().isoformat()      # approved, until the approval tests below
 NW=[('clear',[])]; d.news.check=lambda p:NW[0]; day=datetime.date.today().isoformat()       # the search and the model are faked: each case below says what the news holds
 d.affidavit.read=lambda p,**k:dict(ok=False,name='Bhagwant Mann'); reset(); d.sworn(); ok('an unclear affidavit adds nothing',len(read('filed/punjab.json')['rows']['dhuri'][0])==3)
 d.affidavit.read=lambda p,**k:dict(ok=True,name='Some Body Else',cases=9,convicted=0,assets=1); reset(); d.sworn(); ok('an affidavit in another name adds nothing',len(read('filed/punjab.json')['rows']['dhuri'][0])==3)
-d.state['tried']={}; d.affidavit.read=lambda p,**k:dict(ok=True,name='Bhagwant Mann',cases=2,convicted=0,assets=5); reset(); d.sworn(); ok('a clear affidavit is saved, and never its wealth',read('filed/punjab.json')['rows']['dhuri'][0][3]=={'c':2,'v':0,'nc':day})
-file(R,2); ok('figures already read are kept the next day',read('filed/punjab.json')['rows']['dhuri'][0][3]=={'c':2,'v':0,'nc':day})
+d.state['tried']={}; d.affidavit.read=lambda p,**k:dict(ok=True,name='Bhagwant Mann',cases=2,convicted=0,assets=5); reset(); d.sworn(); ok('a clear affidavit is saved, and never its wealth',read('filed/punjab.json')['rows']['dhuri'][0][3]=={'c':2,'v':0,'nc':day,'ok':day})
+file(R,2); ok('figures already read are kept the next day',read('filed/punjab.json')['rows']['dhuri'][0][3]=={'c':2,'v':0,'nc':day,'ok':day})
 # the news check
 import news as N
 row=lambda:read('filed/punjab.json')['rows']['dhuri'][0]; note=dict(e='acquitted',d=day,src=[['a.in','https://a.in/1'],['b.in','https://b.in/1']],on=day); KEY='f|punjab|dhuri|Bhagwant Mann|AAP'
@@ -132,7 +134,7 @@ e_,N.ENGINES=N.ENGINES,[paper]; N._C.clear(); N.V.ask=lambda im,q,n=0:dict(names
 N.V.ask=lambda im,q,n=0:dict(names=['राहुल गांधी',7,None],seat='मुंबई'); ok('a wrong name or seat from the model is not searched for',N.hindi(DM,'Dulu Mahato')==([],'')); N.V.ask=lambda im,q,n=0:dict(names='x'); ok('a broken answer does no harm',N.hindi(DM,'Dulu Mahato')==([],'')); N.ENGINES=e_; N._C.clear(); N.V.ask=ask0
 # council members: new counts only
 old_={'st':{'bihar':{'mlc':[dict(n='A Old',c=1,u='u'),dict(n='B New',np='x')]}}}; new_={'st':{'bihar':{'mlc':[dict(n='A Old',c=1,u='u'),dict(n='B New',c=3,u='u')]}}}; d.DOWN.clear(); d.news.check=lambda p:ask; d.councils(old_,new_); m1,m2=new_['st']['bihar']['mlc']
-ok('a council count already live stays',m1['c']==1); ok('a new council count is held when the news needs a person','c' not in m2 and 'latest news' in m2['np'])
+ok('a council count already live stays',m1['c']==1); ok('a new council count is held when the news needs a person','c' not in m2 and 'still checking' in m2['np'])
 a=json.load(open(src+'/public/data/m/punjab.json'))['seats']; ok('MLA records are untouched',a==read('m/punjab.json')['seats'])
 import importlib; E=importlib.reload(eci)
 class Q(E.Portal):
@@ -174,6 +176,36 @@ ok('words on the paper become the right number',[AV.said(x) for x in ('NIL','ए
 ok('words not understood are never taken as zero',[AV.said(x) for x in (None,'','see annexure','3 (Four)','12770','शपथ',True)]==[None]*7)
 q={'none_declared':True,'cases':[]}
 ok('both models must agree before a figure is used',paper(z,z,q,lambda *a:[(0,0),(0,0)])['ok'] and not paper(z,z,q,lambda *a:[(1,0),(1,0)])['ok'] and not paper(z,z,q,lambda *a:None)['ok'])
+# a person approves every new count above zero
+A_=d.approve; A_.ask=ASK; EV=lambda:[json.loads(l) for l in open(A_.LOG,encoding='utf8')] if os.path.exists(A_.LOG) else []; WP=N.person('f|punjab|dhuri|Z Y|AAP','Z Y','Dhuri','Punjab',sworn='2024-06-01'); d.news.check=lambda p:('clear',[]); d.DOWN.clear(); d.state.pop('approve',None); d.state['news']={}
+z_=dict(c=0,v=0); ok('a zero goes live without a person',d.cleared(WP,fig=z_) and 'ok' not in z_)
+q_=dict(c=2,v=0); ok('a new count above zero waits for a person',d.cleared(WP,fig=q_,paper='https://p/1') is False and d.state['approve'][WP['key']]['paper']=='https://p/1'); ok('a conviction with no pending case waits too',d.cleared(WP,fig=dict(c=0,v=1)) is False); d.cleared(WP,fig=dict(c=2,v=0),paper='https://p/1')
+json.dump(d.state,open(T+'/ap.json','w')); acli=lambda *a:subprocess.run([sys.executable,d.H+'/approve.py',*a],capture_output=True,text=True,env=dict(os.environ,OYE_STATE=T+'/ap.json')); I_=d.state['approve'][WP['key']]['id']
+ok('the list names the person, the count and the paper',all(w in acli('list').stdout for w in (I_,'Z Y','2 cases','https://p/1'))); r_=acli('yes','nope'); ok('a wrong approval ID is refused and saves nothing',r_.returncode!=0 and not A_.said()['ids'])
+ok('one wrong ID stops the whole command',acli('yes',I_,'nope').returncode!=0 and not A_.said()['ids']); ok('a right ID is saved',acli('yes',I_).returncode==0 and A_.said()['ids'][I_]['d']=='yes' and 'Nothing is waiting' in acli('list').stdout)
+q_=dict(c=2,v=0); ok('after approval the count goes live, with the day',d.cleared(WP,fig=q_) and q_['ok']==day); ok('approval holds for that exact count only',d.cleared(WP,fig=dict(c=3,v=0)) is False and d.cleared(WP,fig=dict(c=2,v=1)) is False)
+I3=A_.ident(WP['key'],3,0); d.cleared(WP,fig=dict(c=3,v=0)); json.dump(d.state,open(T+'/ap.json','w')); acli('no',I3); ok('a refused count stays off the site',d.cleared(WP,fig=dict(c=3,v=0)) is False and WP['key'] not in [k for k,x in d.state['approve'].items() if x['id']==I3 and x['id'] not in A_.said()['ids']])
+note_=dict(e='acquitted',d=day,src=[['a.in','https://a.in/1'],['b.in','https://b.in/1']],on=day); W2=N.person('f|punjab|dhuri|Q R|INC','Q R','Dhuri','Punjab',sworn='2024-06-01'); d.news.check=lambda p:('note',[note_]); d.cleared(W2,fig=dict(c=1,v=0)); ok('no court result is shown for a count nobody has approved',W2['key'] not in (json.load(open(d.NEWS))['p'] if os.path.exists(d.NEWS) else {}))
+d.state['approve']={k:dict(id=f'id{k}',n=k,seat='S',st=s,c=1,v=v,was=None,paper='u',since=day,seen=day) for k,s,v in (('p1','Punjab',0),('p2','Punjab',1),('g1','Goa',0))}; json.dump(d.state,open(T+'/ap.json','w')); acli('yes-all','punjab'); D_=A_.said()['ids']; ok('approving a whole state leaves out convictions and other states','idp1' in D_ and 'idp2' not in D_ and 'idg1' not in D_)
+d.act.clear(); d.approvals(); ok('Telegram gets one line with the number, not the names',any('2 new case counts, 1 with a conviction' in a for a in d.act) and not any('p2' in a for a in d.act)); d.state['approve']['g1']['seen']='2020-01-01'; A_.tidy(d.state); ok('a paper that was withdrawn leaves the list','g1' not in d.state['approve'])
+ok('every step is on record',{'waiting','approved','refused','published'}<={e['what'] for e in EV()} and all(e['at'] for e in EV()) and any(e['what']=='published' and e['c']==2 and e['approved']==day for e in EV()))
+ok('the guard stops a new count that no person approved',stops(GU.fresh,'/filed/x',fr({'c':1,'v':0,'nc':day_}),fr(None)) and not stops(GU.fresh,'/filed/x',fr({'c':0,'v':0,'nc':day_}),fr(None)) and stops(GU.fresh,'/filed/x',fr({'c':0,'v':1,'nc':day_}),fr(None)))
+cl=lambda **m:{'st':{'bihar':{'mlc':[dict(n='X',**m)]}}}; ok('the same for council members',stops(GU.fresh,'/here/states.json',cl(c=1,nc=day_),cl(np='x')) and not stops(GU.fresh,'/here/states.json',cl(c=1,nc=day_,ok=day_),cl(np='x')) and not stops(GU.fresh,'/here/states.json',cl(c=1),cl(c=1)))
+ok('a paused or cancelled conviction goes to a person, even with two newsrooms',G(A|{'e':'stayed'},B|{'e':'stayed'})[0]=='ask' and G(A|{'e':'set_aside'},B|{'e':'set_aside'})[0]=='ask' and stops(GU.shape,'/here/news',nt(e='set_aside')) and not stops(GU.shape,'/here/news',nt(e='set_aside',by='person')))
+d.news.check=lambda p:('clear',[]); new_={'st':{'bihar':{'mlc':[dict(n='B New',c=3,u='https://p/9')]}}}; old_={'st':{'bihar':{'mlc':[dict(n='B New',np='x')]}}}; d.councils(old_,new_); m2=new_['st']['bihar']['mlc'][0]; ok('a council count waits, and the site does not hint at what it is','c' not in m2 and m2['np']=='We have read the sworn paper and are still checking it.')
+# the dates on the report cards
+d.state['news']={'seen':{'mp|a':'2026-12-01','mla|x':'2026-12-01'}}; d.dates(); C1=json.load(open(T+'/public/data/here/checked.json')); acli('reviewed','mp|a'); d.dates(); C2=json.load(open(T+'/public/data/here/checked.json')); ok('report cards get the day of the news check and of a review',C1['p']=={'mp|a':{'news':'2026-12-01'}} and C2['p']['mp|a']['person']==day); d.state['news']['seen']['mp|a']='2026-12-02'; d.dates(); ok('a new date alone is published weekly, not daily',json.load(open(T+'/public/data/here/checked.json'))==C2); ok('a bad review key is refused',acli('reviewed','rahul').returncode!=0)
+ok('the guard reads the dates file',not stops(GU.shape,'/here/checked',C2) and stops(GU.shape,'/here/checked',{'p':{'mp|a':{'news':'2099-01-01'}}}))
+# election pauses
+E_=d.election; ecli=lambda *a:subprocess.run([sys.executable,d.H+'/election.py',*a],capture_output=True,text=True,env=dict(os.environ,OYE_SITE=T)); IST=E_.IST; t_=lambda s:datetime.datetime.fromisoformat(s).replace(tzinfo=IST)
+ok('no pause is set by default',E_.blocked('punjab','dhuri','counts')=='' and 'No election pause' in ecli('list').stdout); ok('a pause covers 48 hours before voting ends',ecli('add','punjab','--end','2027-02-14 18:00').returncode==0 and E_.load()['windows'][0]['start']=='2027-02-12 18:00')
+ok('it starts and ends on time, in India time',not E_.blocked('punjab','dhuri','counts',t_('2027-02-12T17:59')) and E_.blocked('punjab','dhuri','counts',t_('2027-02-12T18:00')) and not E_.blocked('punjab','dhuri','counts',t_('2027-02-14T18:01')) and E_.blocked('punjab','dhuri','counts',datetime.datetime(2027,2,14,12,0,tzinfo=datetime.timezone.utc))); ok('other states are not touched',not E_.blocked('goa','panaji','counts',t_('2027-02-13T10:00')))
+ok('an unknown state, seat or date is refused',all(ecli(*a).returncode!=0 for a in (('add','atlantis','--end','2027-02-14 18:00'),('add','punjab','--end','soon'),('add','punjab','--end','2027-02-14'),('add','punjab','--end','2027-02-14 18:00','--seats','atlantis'),('add','punjab','--end','2027-02-14 18:00','--stop','all'))) and len(E_.load()['windows'])==1)
+ecli('remove','1'); n_=datetime.datetime.now(IST); end_=(n_+datetime.timedelta(hours=3)).strftime('%Y-%m-%d %H:%M'); ecli('add','punjab','--end',end_,'--phase','2','--seats','dhuri'); d.HELD.clear()
+ok('during a pause nothing about that seat goes out, approved or not',d.cleared(WP,fig=dict(c=2,v=0)) is False and d.cleared(WP,True) is False and sum(d.HELD.values())==2); O2=N.person('f|punjab|amargarh|A B|INC','A B','Amargarh','Punjab',sworn='2024-06-01'); ok('a seat in another phase goes on',d.cleared(O2,fig=dict(c=0,v=0))); ok('if the seat is not known, the pause counts',bool(E_.person(N.person('rs|X','X','Punjab','Punjab',sworn='2024-06-01'),'results')))
+json.dump({'asof':'','rows':{'dhuri':[['Old Name','INC','Applied']]}},open(T+'/public/data/filed/punjab.json','w')); file(R,2); f_=read('filed/punjab.json')['rows']; ok('the list of a paused seat stays as it was, others move on',f_['dhuri']==[['Old Name','INC','Applied']] and len(f_)==2); ok('the guard holds a paused seat too',stops(GU.fresh,'/filed/punjab.json',{'rows':{'dhuri':[['N','P','Applied']]}},{'rows':{}}) and not stops(GU.fresh,'/filed/punjab.json',{'rows':{'amargarh':[['N','P','Applied']]}},{'rows':{}}))
+ecli('remove','1'); ok('after the pause it goes out',d.cleared(WP,fig=dict(c=2,v=0))); ecli('pause','court order'); ok('the emergency stop holds everything',bool(E_.blocked('goa','x','lists')) and ecli('list').stdout.startswith('ALL PUBLISHING IS PAUSED')); ecli('resume'); ok('and can be lifted',not E_.blocked('goa','x','lists')); ok('each change to a pause is on record',{'election pause added','election pause removed','all publishing paused','publishing resumed'}<={e['what'] for e in EV()})
+A_.ask=lambda *a:day; d.HELD.clear(); d.state.pop('approve',None)
 # the owner's decisions
 OK_=T+'/ok.json'; ST_=T+'/st.json'; N.OKF=OK_; say_=lambda o:json.dump(o,open(OK_,'w')); q1=dict(id='q1',why='only one newsroom could be confirmed',quote='He was acquitted.',drop=False,e='acquitted',d='2025-05-05',src=[['a.in','https://a.in/1']],on=day,notes=[])
 nf=lambda k:json.load(open(d.NEWS))['p'].get(k,[]) if os.path.exists(d.NEWS) else []

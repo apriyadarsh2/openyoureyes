@@ -59,7 +59,7 @@ export default async function Page({ params }: P) {
       <header className="rc">
         <p className="rc-k">Report card</p>
         <h1>{p.n}</h1>
-        <p className="lead"><Chip k={t.p} long /> <span>{t.y === 2024 ? "Elected in 2024" : `Last elected in ${t.y}`} from {p.e.filter((x) => x.y === t.y).map((x, i) => { const k = conById.get(x.pc)!; return <span key={k.id}>{i ? " and " : ""}<a href={pcHref(k)}>{k.n}, {k.s}</a></span>; })}</span>{t.age ? <span>Age {t.age} then</span> : null}<span>{n === 1 ? "One win" : `${n} wins`} since 2009</span></p>
+        <p className="lead"><Chip k={t.p} long /> <span>{t.y === 2024 ? "Elected in 2024" : `Last elected in ${t.y}`} from {p.e.filter((x) => x.y === t.y).map((x, i) => { const k = conById.get(x.pc)!; return <span key={k.id}>{i ? " and " : ""}<a href={pcHref(k)}>{k.n}, {k.s}</a></span>; })}</span>{t.age ? <span>Age {t.age} then</span> : null}<span>Won in {n === 1 ? "one election" : `${n} elections`} since 2009</span></p>
         <Notice y={t.y} k={mpKey(p.id)} />
         <Answers t={t} f={f} after={t.y === 2024 ? courtOf(p.id) : undefined} jail={accused.prison[p.id]} />
         {t.y === 2024 && <Since k={mpKey(p.id)} />}
