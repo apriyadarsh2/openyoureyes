@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import StateTable from "@/components/StateTable";
 import { Head, Src } from "@/components/ui";
 import { states } from "@/lib/data";
-export const metadata: Metadata = { title: "States" };
+export const metadata: Metadata = { title: "States", description: "Compare India’s states and union territories side by side, then open one for its elections, budget, crime and housing record." };
 export default function Page() {
   return (
     <>

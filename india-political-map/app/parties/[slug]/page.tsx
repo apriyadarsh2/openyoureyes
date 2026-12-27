@@ -8,7 +8,7 @@ type P = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 const list = parties.filter((p) => p.k !== "IND" && p.k !== "OTH");
 export const generateStaticParams = () => list.map((p) => ({ slug: p.slug }));
-export async function generateMetadata({ params }: P): Promise<Metadata> { const s = (await params).slug; return { title: list.find((p) => p.slug === s)!.n }; }
+export async function generateMetadata({ params }: P): Promise<Metadata> { const s = (await params).slug; const n = list.find((p) => p.slug === s)!.n; return { title: n, description: `${n}: the Lok Sabha seats it has won since 1951, election by election, with sources.` }; }
 export default async function Page({ params }: P) {
   const slug = (await params).slug, p = list.find((x) => x.slug === slug)!;
   const seats = elections.map((e) => e.party.find(([k]) => k === p.k)?.[1] ?? 0), won = seats.reduce((a, b) => a + b, 0);

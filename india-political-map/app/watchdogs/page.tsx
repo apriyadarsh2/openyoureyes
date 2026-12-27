@@ -3,7 +3,7 @@ import Lines from "@/components/Lines";
 import { Bars, Head, Src } from "@/components/ui";
 import { cag, india, states } from "@/lib/data";
 import { num } from "@/lib/fmt";
-export const metadata: Metadata = { title: "Watchdogs: RTI, Lokayukta and CAG" };
+export const metadata: Metadata = { title: "Watchdogs: RTI, Lokayukta and CAG", description: "How often RTI requests are turned down, how many complaints wait at an ombudsman, and the CAG audit reports on file for each state." };
 export default function Page() {
   const r = india.rti, xs = r.map((x) => `${String(x[0]).slice(2)}-${String(x[0] + 1).slice(2)}`), by = Object.entries(cag.by).sort((a, b) => b[1][0] - a[1][0]);
   return (

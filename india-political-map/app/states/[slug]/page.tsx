@@ -7,7 +7,7 @@ import { cr, inr, num, plural } from "@/lib/fmt";
 type P = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 export const generateStaticParams = () => states.map((s) => ({ slug: s.slug }));
-export async function generateMetadata({ params }: P): Promise<Metadata> { const g = (await params).slug; return { title: states.find((s) => s.slug === g)!.n }; }
+export async function generateMetadata({ params }: P): Promise<Metadata> { const g = (await params).slug; const n = states.find((s) => s.slug === g)!.n; return { title: n, description: `${n}: its Lok Sabha seats and who holds them, what they declared, and the state’s public record, with sources.` }; }
 const CR: Record<string, string> = { MURDER: "Murder", RAPE: "Rape", "KIDNAPPING & ABDUCTION": "Kidnapping and abduction", RIOTS: "Riots", THEFT: "Theft", "DOWRY DEATHS": "Dowry deaths", "CRUELTY BY HUSBAND OR HIS RELATIVES": "Cruelty by husband or relatives", CHEATING: "Cheating", "TOTAL IPC CRIMES": "All IPC crimes" };
 const fy = (y: number) => `${String(y).slice(2)}-${String(y + 1).slice(2)}`;
 export default async function Page({ params }: P) {

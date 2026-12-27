@@ -1,6 +1,6 @@
 """Daily check. It publishes by itself, through gx10/run.sh, only what passes every check.
   python3 daily.py [--site DIR] [--state FILE] [--out DIR] [--skip-live]
-Figures come from official sources only: the ECI affidavit portal, Parliament's member lists and state governments. ADR's list of reports is watched too.
+Figures come from official sources only: the ECI affidavit portal, Parliament's member lists and state governments. ADR's list of reports is read only with OYE_ADR=1: its terms ask for written consent first.
 Every new case count is checked against the latest news (news.py) before it goes live, and older counts are checked again in turn.
 A person approves every new count above zero (approve.py). Nothing goes out for a seat that is in its election pause (election.py).
 Writes: data/filed/*.json, data/here/*.json, the state file and the report.
@@ -274,6 +274,7 @@ def approvals():
     for w,k in HELD.items(): info.append(f'{k} held, {w}.')
 # ---------- 3. New ADR reports ----------
 def reports():
+    if os.environ.get('OYE_ADR')!='1': info.append('ADR: not read. Its terms ask for written consent before automatic collection. With consent, set OYE_ADR=1.'); return
     seen=set(state.get('adr',[])); now={}
     for p in ('combined-reports','punjab','uttar-pradesh','uttarakhand','goa','manipur'):
         t=get('https://adrindia.org/'+p); L=re.findall(r'href="(/content/[^"#?]+)"[^>]*>\s*([^<]{12,300})<',t)

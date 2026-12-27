@@ -3,7 +3,7 @@ import PcMap from "@/components/PcMap";
 import Search from "@/components/Search";
 import { Head } from "@/components/ui";
 import { cons, pcHref, states } from "@/lib/data";
-export const metadata: Metadata = { title: "Constituencies" };
+export const metadata: Metadata = { title: "Constituencies", description: "Find any of the 543 Lok Sabha constituencies and see who has won it, with what each winner declared." };
 export default function Page() {
   return (
     <>
