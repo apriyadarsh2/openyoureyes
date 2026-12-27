@@ -23,7 +23,7 @@ test("the real data passes, and one changed figure stops the release", () => {
     ["data/people.json", (o) => { term(o, "v-k-sreekandan-palakkad").cases = 6; }, /comparison says 5/],
     ["data/people.json", (o) => { delete term(o, "v-k-sreekandan-palakkad").cases; }, /Unknown must not look like zero/],
     ["public/data/here/national.json", (o) => { o.mp["3219"].v = 0; }, /My area/],
-    ["data/count-gaps.json", (o) => { delete o.p["adv-adoor-prakash-attingal"]; }, /count-gaps/],
+    ["data/mpcases.json", (o) => { o["raju-bista-darjeeling"]["2024"].pend.pop(); }, /count-gaps/],
     ["data/custody.json", (o) => { delete o["v-k-sreekandan-palakkad"]; }, /A person must decide/],
     ["public/data/w/goa.json", (o) => { o.t[0][1][0][1][0][1] += " 9812345678"; }, /phone number/],
   ]) { const r = change(f, fn); assert.equal(r.status, 1, f); assert.match(r.stderr, say); }

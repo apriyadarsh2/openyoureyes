@@ -15,7 +15,7 @@ export default function Page() {
 
     <section className="w" style={{ paddingBottom: 72 }}>
       <div className="years">{WINNERS.map(([y, n, c, s]) => <a key={y} href={`/elections/${y}/`}><b>{y}</b><span className="col" aria-hidden><i style={{ height: `${(c / n) * 100}%` }} /><i className="s" style={{ height: `${(s / n) * 100}%` }} /></span><span><strong>{c}</strong> declared cases<br /><em>{s} serious</em><small>of {n} winners checked</small></span></a>)}</div>
-      <Src>ADR, Lok Sabha winners 2009 to 2024. In 2024, {CAND24.v} of all {CAND24.n.toLocaleString("en-IN")} candidates declared a conviction, and 27 of the 543 seats went to one of them. In 8 of those seats it was a prison term. In 16 the affidavit lists only fines or a warning, and in two it lists fines with custody until the court rose for the day. For one, Attingal, we do not hold the punishment. Where a court has since set a conviction aside or put it on hold, the report card says so.</Src>
+      <Src>ADR, Lok Sabha winners 2009 to 2024. In 2024, {CAND24.v} of all {CAND24.n.toLocaleString("en-IN")} candidates declared a conviction, and 27 of the 543 seats went to one of them. In 8 of those seats it was a prison term. In 17 the affidavit lists only fines or a warning, and in two it lists fines with custody until the court rose for the day. Where a court has since set a conviction aside or put it on hold, the report card says so.</Src>
     </section>
 
     <section className="sec" id="party"><h2>By party</h2><PartyBars houses={partyHouses} more={14} /></section>

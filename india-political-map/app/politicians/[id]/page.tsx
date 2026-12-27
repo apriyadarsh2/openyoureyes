@@ -4,7 +4,7 @@ import Since from "@/components/Since";
 import { Chip } from "@/components/ui";
 import { SRC, SRC_URL, conById, pcHref, people, personById, type Term } from "@/lib/data";
 import { courtOf, custodyOf, open, stands, type Court, type Custody } from "@/lib/court";
-import { OFFENCE, accused, caseFiles, declaredConv, type CaseFile } from "@/lib/record";
+import { OFFENCE, accused, READ_AT, caseFiles, declaredConv, readOf, type CaseFile } from "@/lib/record";
 import { cr, inr } from "@/lib/fmt";
 import { mpKey } from "@/lib/news";
 import Notice from "@/components/Notice";
@@ -43,17 +43,18 @@ function Answers({ t, f, after, jail, held, adr = 0 }: { t: Term; f?: CaseFile; 
 /** ADR's total and the rows we hold do not always match. Say so, and never let the shorter list look complete. data/count-gaps.json lists every such person. */
 const Gap = ({ total, rows }: { total: number; rows: number }) => <p className="note"><b>This list is not complete.</b> ADR counts {last(total)} in this affidavit. The table in its report gave us {rows}. {total - rows === 1 ? "One is" : `${total - rows} are`} missing here. One row can stand for several cases, or our copy may have missed some. We have still to check it against the affidavit.</p>;
 function Cases({ f, id, total }: { f: CaseFile; id: string; total: number }) {
-  const rows = f.pend.length + f.conv.length, court = courtOf(id), known = open(id, f.off).map((k) => OFFENCE[k]), over = f.pend.filter((_, i) => court?.done?.includes(i)), pend = f.pend.filter((_, i) => !court?.done?.includes(i));
+  const rows = f.pend.length + f.conv.length, read = readOf(id), court = courtOf(id), known = open(id, f.off).map((k) => OFFENCE[k]), over = f.pend.filter((_, i) => court?.done?.includes(i)), pend = f.pend.filter((_, i) => !court?.done?.includes(i));
   const row = (s: string, o: string, c: string) => <>{s && <>IPC {s}</>}{s && o ? "; " : ""}{o}{c && <span className="soft"> {c}</span>}</>;
   return (
     <section className="sec"><h2>Cases declared in 2024</h2>
       {rows < total && <Gap total={total} rows={rows} />}
+      {read?.note && <p className="note">{read.note}</p>}
       {known.length > 0 && <p className="lead">Types of case declared: {known.join(", ").toLowerCase()}.</p>}
       {f.conv.length > 0 && <><h3 style={{ marginTop: 32 }}>{court?.k === "cleared" ? "Conviction, set aside" : court?.k === "stayed" ? "Conviction, paused by court" : "Convicted"}</h3>{court && <p>{court.out}{court.url && <> <a href={court.url}>{court.src}</a>.</>}</p>}<ol className={`sheet${!court || stands(court) ? " red" : ""}`}>{f.conv.map((c, i) => <li key={i}>{row(c[0], c[1], c[2])}{c[3] && <p>Punishment: {c[3]}</p>}<p className="soft">{c[4] && `Ordered ${c[4]}. `}{c[6] ? `Appeal: ${c[6]}` : c[5] ? "Appeal filed." : "No appeal listed."}</p></li>)}</ol></>}
       {over.length > 0 && <><h3 style={{ marginTop: 32 }}>Acquitted</h3><p>{court!.doneOut}{court!.url && <> <a href={court!.url}>{court!.src}</a>.</>}</p><ol className="sheet">{over.map((c, i) => <li key={i}>{row(c[0], c[1], c[2])}</li>)}</ol></>}
       {pend.length > 0 && <><h3 style={{ marginTop: 32 }}>Waiting for a verdict when sworn in 2024</h3><ol className="sheet">{pend.slice(0, 12).map((c, i) => <li key={i}>{row(c[0], c[1], c[2])}{c[3] ? <b className="tag">Charges framed</b> : null}</li>)}</ol>
         {pend.length > 12 && <details className="moreCases"><summary>Show {pend.length - 12} more</summary><ol className="sheet" start={13}>{pend.slice(12).map((c, i) => <li key={i}>{row(c[0], c[1], c[2])}{c[3] ? <b className="tag">Charges framed</b> : null}</li>)}</ol></details>}</>}
-      <p className="src">Source: ADR, Lok Sabha 2024, Annexure 2, from page {f.pg}. Copied from the candidate’s own affidavit, filed in 2024. Cases may have ended since. IPC numbers are sections of the Indian Penal Code.</p>
+      <p className="src">Source: {read && read.added >= total ? <>the affidavit itself, on the <a href={READ_AT}>Election Commission’s portal</a>.</> : <>ADR, Lok Sabha 2024, Annexure 2, from page {f.pg}.{read && <> {read.added === 1 ? "One case was" : `${read.added} cases were`} missing there and added from the affidavit itself, on the <a href={READ_AT}>Election Commission’s portal</a>.</>}</>} Copied from the candidate’s own affidavit, filed in 2024. Cases may have ended since. IPC numbers are sections of the Indian Penal Code.</p>
     </section>
   );
 }

@@ -1,0 +1,78 @@
+{
+ "why": "MPs whose 2024 list of cases was completed from the affidavit itself, on the Election Commission’s portal. sha: the first 16 characters of the SHA-256 of each filed copy that was read. added: how many rows were missing before.",
+ "url": "https://affidavit.eci.gov.in",
+ "on": "2026-12-27",
+ "p": {
+  "adv-adoor-prakash-attingal": {
+   "added": 13,
+   "sha": [
+    "4290e968ed8178ab",
+    "81a95079a4fcfd18",
+    "779675e2aacccefd"
+   ],
+   "note": "The affidavit lists 11 cases as pending. For one of them it also says that the court acquitted on 23 November 2022. Without that case there are 10, and with the three convictions that makes ADR’s total of 13. ADR counts no serious case here, although two of the pending cases are under the Prevention of Corruption Act."
+  },
+  "khagen-murmu-maldaha-uttar": {
+   "added": 4,
+   "sha": [
+    "01e22c0c6ca39976"
+   ]
+  },
+  "khan-saumitra-bishnupur": {
+   "added": 1,
+   "sha": [
+    "7104cfa88ef4de5c"
+   ]
+  },
+  "nalin-soren-dumka": {
+   "added": 1,
+   "sha": [
+    "76e31146eea51f1a",
+    "93628dfa8fe5d4b4",
+    "57516b7e04f3495b",
+    "fe9631d23589a029"
+   ]
+  },
+  "patel-umeshbhai-babubhai-daman-and-diu": {
+   "added": 3,
+   "sha": [
+    "f206591f0e618f0d",
+    "0e8711dd5614440c"
+   ]
+  },
+  "rajesh-ranjan-alias-pappu-yadav-purnia": {
+   "added": 4,
+   "sha": [
+    "0661404c271d3ae6",
+    "573d6fd2a26a72e5"
+   ],
+   "note": "The affidavit numbers its pending cases from 1 to 41. Both convictions are on that list too. One of them seems to be there twice, with the year written in two ways, so it also appears among the pending cases below. Three other police cases are listed twice. The number of separate cases is therefore lower than 41."
+  },
+  "raju-bista-darjeeling": {
+   "added": 1,
+   "sha": [
+    "10cb5e24cb9cd461",
+    "a50c7dbcf988f3c1"
+   ],
+   "note": "The affidavit names a third case and says that the High Court cancelled it on 22 August 2023. It is not in the total."
+  },
+  "rambhual-nishad-sultanpur": {
+   "added": 2,
+   "sha": [
+    "4229ee20160e8a4e",
+    "5ac89a5a7a6575ef",
+    "8b87444d2dc483bd",
+    "13e536e7ae69e806"
+   ]
+  },
+  "surendra-prasad-yadav-jahanabad": {
+   "added": 5,
+   "sha": [
+    "06b569b40d1ec3d1",
+    "cbd3b274bae92b27",
+    "19c6d477d821fe52",
+    "db8ed1a639bc7d45"
+   ]
+  }
+ }
+}

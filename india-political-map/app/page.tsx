@@ -92,7 +92,7 @@ export default function Home() {
 
       <section className="sec black">
         <h2 className="shout">A pending case is not a conviction.</h2>
-        <p className="lead">This record is only worth something if it is fair. In 2024, 27 seats went to someone who declared a conviction. In 16 of them the affidavit lists only fines or a warning, and in two it lists fines with custody until the court rose for the day. In eight it was a prison term. For one we do not hold the punishment. Every report card shows which.</p>
+        <p className="lead">This record is only worth something if it is fair. In 2024, 27 seats went to someone who declared a conviction. In 17 of them the affidavit lists only fines or a warning, and in two it lists fines with custody until the court rose for the day. In eight it was a prison term. Every report card shows which.</p>
         <p style={{ marginTop: 28 }}><a className="btn" href="/accused/">Read the declared cases</a></p>
       </section>
 
