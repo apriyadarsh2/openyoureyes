@@ -185,6 +185,10 @@ def villages():
     if not os.path.isdir(V+'/raw') or not os.path.exists(p): return
     old=J(p); r=subprocess.run([sys.executable,H+'/build_wards.py','--site',SITE,'--villages',V]+(['--towns',TW] if os.path.isdir(TW) else []),capture_output=True,text=True,timeout=1500)
     if r.returncode: raise RuntimeError('build_wards.py stopped: '+(r.stderr.strip().split('\n') or [''])[-1])
+    held=dict(l[5:].split('|',1) for l in r.stdout.split('\n') if l.startswith('HELD ')); was=state.get('villages_held',{})
+    for s,w in held.items():
+        if was.get(s)!=w: act.append(f'**Village list held back, {s}:** {w}. Look at it before it goes live: jobs/README.md, "Village lists".')
+    state['villages_held']=held
     n=J(p); new=[s for s in n if n[s].get('v') and not old.get(s,{}).get('v')]
     nt=[s for s in n if n[s].get('n') and not old.get(s,{}).get('n')]
     if nt: act.append('**Town members added:** '+', '.join(f"{s} ({n[s]['n']:,})" for s in nt))

@@ -72,6 +72,6 @@ export default function Ward({ slug, state, at, pn, pc }: { slug: string; state:
     </ul>}
     {k === "t" && T && <p className="small soft">Elected {T.y}, from this <a href={T.u}>official list</a>. {PART[slug] ?? "Is your town missing? It votes in a different year and is not loaded."} By-elections since then may be missing too. We hold no sworn records for ward members yet.</p>}
     {k === "v" && !me.n && NONE[slug] && <p className="small soft">Towns are not loaded. {NONE[slug]}</p>}
-    {k === "v" && <p className="small soft">From <a href={EG}>eGramSwaraj</a>, the government’s own panchayat system. It prints no election date, so a recent change may be missing. Village members are elected without party labels in most states. We hold no sworn records for them.</p>}
+    {k === "v" && <p className="small soft">From <a href={EG}>eGramSwaraj</a>, the government’s own panchayat system. It prints no election date, so a recent change may be missing. Entries that are not a person’s name are left out. {slug === "gujarat" && "In Gujarat the portal gives most ward members an official’s title, Talati or Vahivatdar. We show their ward and leave the title out. A name listed for several wards, or as the only one, is not shown: it may be an official. "}Village members are elected without party labels in most states. We hold no sworn records for them.</p>}
   </div>);
 }

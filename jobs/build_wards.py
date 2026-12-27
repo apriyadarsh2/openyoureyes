@@ -2,6 +2,8 @@
 w/index.json  {state:{y,u,n,vn}}   w/<state>.json  {y,u,t:[[district,[[town,[[ward,name,party],..]],..]],..]}
 v/<state>/index.json [[code,district,members]..]   v/<state>/<code>.json  {b:[[block,[[panchayat,[[name,post,ward],..]],..]],..]}"""
 import json,os,re,sys,collections,shutil,datetime
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import village_clean as VC
+SEEN={'gujarat','assam'}     # a person has looked at these: the portal's odd titles and filler are dealt with in village_clean.py
 A=sys.argv; opt=lambda k:A[A.index(k)+1] if k in A else None; S=opt('--site')+'/public/data/'; J=lambda p:json.load(open(p,encoding='utf8')); W=lambda p,o:(os.makedirs(os.path.dirname(p),exist_ok=True),open(p,'w',encoding='utf8').write(json.dumps(o,ensure_ascii=False,separators=(',',':'))))
 IX=S+'w/index.json'; idx=J(IX) if os.path.exists(IX) else {}
 P={'aamaadmiparty':'AAP','bharatiyajanataparty':'BJP','indiannationalcongress':'INC','bijujanatadal':'BJD','independent':'IND','communistpartyofindiamarxist':'CPI(M)','cpim':'CPI(M)','भारतीय जनता पार्टी':'BJP','भारतीय राष्ट्रीय कांग्रेस':'INC','इण्डियन नेशनल कांग्रेस':'INC','इंडियन नेशनल कांग्रेस':'INC','निर्दलीय':'IND','समाजवादी पार्टी':'SP','बहुजन समाज पार्टी':'BSP','आम आदमी पार्टी':'AAP','राष्ट्रीय लोक दल':'RLD','bharatiyajantaparty':'BJP'}
@@ -24,7 +26,7 @@ def villages(d):
     for f in sorted(os.listdir(d+'/raw')):
         s=f[:-6]; tf=f'{d}/tree/{s}.json'
         if not os.path.exists(tf): continue
-        want={g[3] for g in J(tf)}; D={}; got=set(); n=0
+        want={g[3] for g in J(tf)}; D={}; got=set(); n=0; T=collections.Counter(); posts=collections.Counter()
         for l in open(f'{d}/raw/{f}',encoding='utf8'):
             try: r=json.loads(l)
             except Exception: continue
@@ -32,8 +34,12 @@ def villages(d):
             got.add(r['g']); 
             if not r['m']: continue
             r['m']=[q for q in r['m'] if len(q[0])>2 and not re.search(r'(?i)vacan|not elected|yet to|\d{4}',q[0])]
-            M=[[a.title() if a.isupper() else a,b,'' if c.lower() in('nil','na','null') else c] for a,b,c in r['m']]; D.setdefault((r['d'],r['dn'].strip()),{}).setdefault(r['b'].strip(),[]).append([r['n'].strip(),M]); n+=len(M)
+            M=[[a.title() if a.isupper() else a,b,'' if c.lower() in('nil','na','null') else c] for a,b,c in r['m']]; posts.update(q[1] for q in M); M=VC.clean(M,r['n'],T)
+            if not M: continue
+            D.setdefault((r['d'],r['dn'].strip()),{}).setdefault(r['b'].strip(),[]).append([r['n'].strip(),M]); n+=len(M)
         if len(got&want)<.97*len(want): print('villages',s,f'{len(got&want)} of {len(want)}, waiting'); continue     # a state goes live only when it is complete
+        why=VC.doubt(posts,T)
+        if why and s not in SEEN: print(f'HELD {s}|{why}'); continue      # it waits for a person
         if idx.get(s,{}).get('v')==n and os.path.exists(f'{S}v/{s}/index.json'): continue
         shutil.rmtree(f'{S}v/{s}',ignore_errors=True)
         for (c,_),B in D.items(): W(f'{S}v/{s}/{c}.json',dict(b=[[b,sorted(v)] for b,v in sorted(B.items())]))

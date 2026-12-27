@@ -47,4 +47,8 @@ The number is what the person swore. News never changes it. Counts already live 
 ## Wards, villages and council papers (since 26 December 2026)
 - `towns.py` reads town ward members from each State Election Commission. `scanlist.py` reads a scanned list twice and keeps rows where both reads agree.
 - `villages.py` collects village members from eGramSwaraj, three requests at a time, and can be stopped and resumed. `build_wards.py` turns both into `data/w` and `data/v`; a state's villages appear only when every panchayat has been read.
+
+### Village lists
+Panchayats type these lists in themselves, so `village_clean.py` leaves out filler ("abcd", "ward member"), officials, members marked as dead, and one name entered for four or more wards. In Gujarat most ward members carry an official's title; the title is dropped and the ward is shown.
+A new state is **held back**, and Telegram tells you once, when over 20% of its posts do not look elected or over 10% of its names are filler. Look at the list, teach `village_clean.py` what is needed, then add the state to `SEEN` in `build_wards.py`.
 - `mlc.py` reads council members' affidavits listed in `mlc_jobs.json`. A count is used only if two reads agree, the list of cases matches, and the member's own name is on the paper. `council.json` holds the Karnataka and Maharashtra members. Put a key in `mlc_hold.json` to withhold a reading found wrong by eye.
