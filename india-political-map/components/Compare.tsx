@@ -47,7 +47,7 @@ export default function Compare({ seat, offence, parties, embedded = false }: { 
           {!embedded && s && <h2><a href={`/constituencies/${s[4]}/`}>{s[1]}</a><small>{s[2]}{s[3] === "GEN" ? "" : `, reserved (${s[3]})`}</small></h2>}
           <div className="seg" role="group" aria-label="Election">{YRS.filter((k) => d[k]?.length).map((k) => <button key={k} aria-pressed={k === y} onClick={() => setY(k)}>{k}</button>)}</div>
         </div>
-        <p className="cmp-sum"><b>{list.length}</b> people stood in {y}. <b className={acc ? "red" : ""}>{acc}</b> declared criminal cases against themselves.</p>
+        <p className="cmp-sum"><b>{list.length}</b> people stood in {y}. <b className={acc ? "red" : ""}>{acc}</b> declared criminal cases in their affidavits.</p>
         <div className="cards" style={{ "--n": cards.length } as React.CSSProperties}>
           {cards.map(([i, c]) => (
             <article key={i} className={`card${c[10] ? " won" : ""}`} style={{ "--c": pc(c[1]) } as React.CSSProperties}>
@@ -56,9 +56,9 @@ export default function Compare({ seat, offence, parties, embedded = false }: { 
                 <div className={c[4] ? "bad" : ""}><dt>Criminal cases declared</dt><dd>{c[4] ?? "Not in our source"}</dd></div>
                 <div className={c[5] ? "bad" : ""}><dt>Serious charges or cases</dt><dd>{c[5] === null ? (c[4] ? "Not in our source" : c[4] === 0 ? 0 : "Not in our source") : c[5] ? "Yes" : "None"}</dd></div>
                 {y === "2024" && <div className={(ct(c) ? stands(ct(c)!) : c[6] && !c[13]) ? "bad" : ""}><dt>Conviction declared</dt><dd>{ct(c) ? <>{ct(c)!.head}<small style={{ display: "block", fontSize: 15, fontWeight: 400, lineHeight: 1.35, marginTop: 6 }}>{ct(c)!.out}</small></> : c[6] ? c[13] ? `Fined, ${c[6]} ${c[6] === 1 ? "case" : "cases"}` : `Yes, ${c[6]} ${c[6] === 1 ? "case" : "cases"}` : "No"}</dd></div>}
-                <div><dt>Accused of</dt><dd className="sm">{offs(c).length ? offs(c).map((k) => offence[k]).join(", ") : c[4] ? (y === "2024" || y === "2019" ? "Other offences" : "Not in our source") : "Nothing declared"}</dd></div>
+                <div><dt>Types of case declared</dt><dd className="sm">{offs(c).length ? offs(c).map((k) => offence[k]).join(", ") : c[4] ? (y === "2024" || y === "2019" ? "Other offences" : "Not in our source") : "Nothing declared"}</dd></div>
                 <div><dt>Assets declared</dt><dd>{money(c[7])}{c[7] !== null && <i className="bar" style={{ width: `${Math.max(1, (c[7] / mxA) * 100)}%` }} />}</dd></div>
-                {c[8] !== null && <div><dt>Debts declared</dt><dd className="sm">{c[8] ? money(c[8]) : "None"}</dd></div>}
+                {c[8] !== null && <div><dt>Liabilities declared</dt><dd className="sm">{c[8] ? money(c[8]) : "None"}</dd></div>}
                 <div><dt>Age</dt><dd className="sm">{c[2] ?? "Not in our source"}</dd></div>
                 {y !== "2024" && <div><dt>Education</dt><dd className="sm">{c[3] ?? "Not in our source"}</dd></div>}
               </dl>

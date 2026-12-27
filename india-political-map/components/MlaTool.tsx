@@ -3,13 +3,13 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Since from "@/components/Since";
 import type { MlaState } from "@/lib/mla";
 import { filedKey, mlaKey } from "@/lib/news";
+import { hits } from "@/lib/find";
 type Link = { ls: string; c: number; s: number; v: number; t: number; off: string[]; won: number; id: string | null; a: number | null };
 type Row = [string, string, string, string, string, number | null, string, number, number, number, number, string | null, string[], [string, string] | 0 | null, string | null, number, number | null, number];
 type Ann = [string, string, string, number, Link | null];
-type Filed = { asof: string; rows: Record<string, [string, string, string, { c: number; v: number; t?: number; nc?: string }?][]> };
+type Filed = { asof: string; rows: Record<string, [string, string, string, { c: number; v: number; t?: number; nc?: string; ok?: string }?][]> };
 type File = { st: string; seats: Row[]; vac: [string, string, string, string, string][]; ann: Record<string, Ann[]>; src: Record<string, [string, string]> };
 const money = (v: number) => (v >= 1e7 ? `₹${(v / 1e7).toLocaleString("en-IN", { maximumFractionDigits: v >= 1e9 ? 0 : 1 })} crore` : v >= 1e5 ? `₹${(v / 1e5).toLocaleString("en-IN", { maximumFractionDigits: 1 })} lakh` : v ? `₹${v.toLocaleString("en-IN")}` : "Nothing");
-const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]/g, "");
 
 export default function MlaTool({ states, offence, parties, path }: { states: MlaState[]; offence: Record<string, string>; parties: Record<string, [string, string]>; path: string }) {
   const [st, setSt] = useState(""), [id, setId] = useState(""), [d, setD] = useState<File | null>(null), [q, setQ] = useState(""), [by, setBy] = useState<"c" | "t" | "n">("c"), [n, setN] = useState(25), [err, setErr] = useState(false), [filed, setFiled] = useState<Filed | null>(null);
@@ -30,7 +30,7 @@ export default function MlaTool({ states, offence, parties, path }: { states: Ml
   const pick = (i: string) => { jump.current = true; setId(i); setQ(""); url(st, i); };
   const S = states.find((x) => x.slug === st), pn = (k: string) => (k === "IND" ? "Independent" : parties[k]?.[0] ?? k), pc = (k: string) => parties[k]?.[1] ?? "#8a8a8a";
   const names = useMemo(() => (d ? [...d.seats.map((r) => ({ i: r[0], s: r[1], r: r[2] })), ...d.vac.map((v) => ({ i: v[0], s: v[1], r: "" }))].sort((a, b) => a.s.localeCompare(b.s)) : []), [d]);
-  const list = useMemo(() => { if (!d) return []; const k = norm(q).trim(); const r = d.seats.filter((x) => !k || norm(x[1]).includes(k) || norm(x[3]).includes(k) || (d.ann[x[0]] ?? []).some((a) => norm(a[0]).includes(k))); return r.sort((a, b) => (by === "n" ? a[1].localeCompare(b[1]) : by === "t" ? b[7] - a[7] : b[9] - a[9] || b[10] - a[10])); }, [d, q, by]);
+  const list = useMemo(() => { if (!d) return []; const r = d.seats.filter((x) => hits(q, x[1], x[3]) || (d.ann[x[0]] ?? []).some((a) => hits(q, a[0]))); return r.sort((a, b) => (by === "n" ? a[1].localeCompare(b[1]) : by === "t" ? b[7] - a[7] : b[9] - a[9] || b[10] - a[10])); }, [d, q, by]);
   const row = d?.seats.find((r) => r[0] === id), vac = d?.vac.find((v) => v[0] === id), ann = d?.ann[id] ?? [], other = ann.filter((a) => !a[3]);
   const of = (r: Row) => { const t = r[12].map((k) => offence[k]).join(", "); return !r[9] ? "Nothing declared" : r[13] !== null ? t || "Other offences" : t ? `${t}, and maybe more` : "Not named in our source"; };
   return (
@@ -52,11 +52,11 @@ export default function MlaTool({ states, offence, parties, path }: { states: Ml
             <header><span className="pty">{pn(row[4])}</span><h3>{row[3]}</h3><b className="stamp">Your MLA</b>{ann.some((a) => a[3]) && <b className="stamp red">Standing again</b>}</header>
             <dl>
               <div className={row[9] ? "bad" : ""}><dt>Criminal cases declared</dt><dd>{row[9]}</dd></div>
-              <div className={row[10] ? "bad" : ""}><dt>Serious charges</dt><dd>{row[10] || "None"}</dd></div>
+              <div className={row[10] ? "bad" : ""}><dt>Serious charges, ADR classification</dt><dd>{row[10] || "None"}</dd></div>
               {Array.isArray(row[13]) && <div className={row[13][0] === "aside" ? "" : "bad"}><dt>Conviction declared</dt><dd className="sm">{row[13][1]}</dd></div>}
-              <div><dt>Accused of</dt><dd className="sm">{of(row)}</dd></div>
+              <div><dt>Types of case declared</dt><dd className="sm">{of(row)}</dd></div>
               <div><dt>Assets declared</dt><dd>{money(row[7])}</dd></div>
-              <div><dt>Debts declared</dt><dd className="sm">{row[8] ? money(row[8]) : "None"}</dd></div>
+              <div><dt>Liabilities declared</dt><dd className="sm">{row[8] ? money(row[8]) : "None"}</dd></div>
               <div><dt>Age and education</dt><dd className="sm">{row[5] ?? "Age not given"}{row[11] ? `, ${row[11]}` : ""}</dd></div>
             </dl>
             <Since small k={mlaKey(st, row[0], row[3])} />
@@ -66,14 +66,14 @@ export default function MlaTool({ states, offence, parties, path }: { states: Ml
             <header><span className="pty">{pn(a[1])}</span><h3>{a[4]?.id ? <a href={`/politicians/${a[4].id}/`}>{a[0]}</a> : a[0]}</h3><b className="stamp">Announced</b></header>
             {a[4] ? <><dl>
               <div className={a[4].c ? "bad" : ""}><dt>Criminal cases declared</dt><dd>{a[4].c}</dd></div>
-              <div className={a[4].s ? "bad" : ""}><dt>Serious charges</dt><dd>{a[4].s || "None"}</dd></div>
-              <div><dt>Accused of</dt><dd className="sm">{a[4].off.length ? a[4].off.map((k) => offence[k]).join(", ") : a[4].c ? "Other offences" : "Nothing declared"}</dd></div>
+              <div className={a[4].s ? "bad" : ""}><dt>Serious charges, ADR classification</dt><dd>{a[4].s || "None"}</dd></div>
+              <div><dt>Types of case declared</dt><dd className="sm">{a[4].off.length ? a[4].off.map((k) => offence[k]).join(", ") : a[4].c ? "Other offences" : "Nothing declared"}</dd></div>
               <div><dt>Assets declared</dt><dd>{money(a[4].t)}</dd></div>
             </dl><p className="src">Sworn in 2024, when {a[4].won ? "elected to" : "standing for"} the Lok Sabha from {a[4].ls}. ADR 2024, Annexures 1 and 2.</p></>
               : <div className="nosworn"><b>Nothing on record yet.</b><p>We found no earlier affidavit we could safely tie to this person. They must swear one when they file their papers. Ask them now.</p></div>}
           </article>)}
         </div>
-        {filed?.rows[id]?.length ? <><h3 style={{ marginTop: 36 }}>They have filed their papers</h3><p className="small soft" style={{ marginTop: 6 }}>From the Election Commission, {filed.asof}. Cases are read from each sworn affidavit by machine, and shown only when two readings and the list of cases agree. Each count is checked against the latest news before it goes live. You can <a href="https://affidavit.eci.gov.in/">read the affidavit itself</a>.</p>
+        {filed?.rows[id]?.length ? <><h3 style={{ marginTop: 36 }}>They have filed their papers</h3><p className="small soft" style={{ marginTop: 6 }}>From the Election Commission, {filed.asof}. Cases are read from each sworn affidavit by machine, and shown only when two readings and the list of cases agree. Each count is checked against the latest news, and a person approves every count above zero before it goes live. You can <a href="https://affidavit.eci.gov.in/">read the affidavit itself</a>.</p>
           <div className="tw" style={{ marginTop: 10 }}><table><thead><tr><th>Name</th><th>Party</th><th>Status</th><th className="n">Cases</th></tr></thead><tbody>{filed.rows[id].map((r, i) => <tr key={i}><td><b>{r[0]}</b><Since small k={filedKey(st, id, r[0], r[1])} /></td><td><span className="chip" style={{ "--c": pc(r[1]), whiteSpace: "normal" } as React.CSSProperties}>{pn(r[1])}</span></td><td>{r[2]}</td>{r[3] ? <><td className={`n${r[3].c ? " red" : ""}`}><b>{r[3].c}</b>{r[3].v ? <><br /><span className="small">{r[3].v} convicted</span></> : null}</td></> : <td className="n soft">Not read yet</td>}</tr>)}</tbody></table></div></> : null}
         {!ann.length && !filed?.rows[id]?.length && S?.next && <p className="soft" style={{ marginTop: 16 }}>No party list we could read names a candidate here yet.</p>}
         {ann.length > 0 && <p className="src">Announced names: <a href={d.src[ann[0][2]][1]}>{d.src[ann[0][2]][0]}</a>. Parties can still change them.{filed && !Object.keys(filed.rows).length ? " Nobody has filed nomination papers." : ""}</p>}
@@ -82,7 +82,7 @@ export default function MlaTool({ states, offence, parties, path }: { states: Ml
         <h2 style={{ marginTop: 64 }}>All of {S.st}</h2>
         <p className="cmp-sum"><b className="red">{S.c}</b> of {S.n} sitting MLAs declared criminal cases, <b className="red">{S.s}</b> of them serious.{S.ann ? <> <b>{S.ann}</b> candidates announced for 2027.</> : null}</p>
         <div className="ctrls"><input className="in" style={{ flex: "1 1 240px", width: "auto" }} aria-label="Find a seat or a name" placeholder="Find a seat or a name" value={q} onChange={(e) => { setQ(e.target.value); setN(25); }} />
-          <div className="seg" role="group" aria-label="Sort by">{([["c", "Most cases"], ["t", "Richest"], ["n", "Seat name"]] as const).map(([k, t]) => <button key={k} aria-pressed={by === k} onClick={() => setBy(k)}>{t}</button>)}</div></div>
+          <div className="seg" role="group" aria-label="Sort by">{([["c", "Most cases"], ["t", "Highest assets"], ["n", "Seat name"]] as const).map(([k, t]) => <button key={k} aria-pressed={by === k} onClick={() => setBy(k)}>{t}</button>)}</div></div>
         <div className="tw" style={{ marginTop: 14 }}><table><thead><tr><th>Seat</th><th>MLA</th><th className="n">Cases</th><th className="n">Assets</th>{S.ann > 0 && <th>Announced for 2027</th>}</tr></thead><tbody>
           {list.slice(0, n).map((r) => <tr key={r[0]} className={r[0] === id ? "on" : ""}><td><button className="rowb" onClick={() => pick(r[0])}>{r[1]}</button></td><td>{r[3]}<br /><span className="chip small" style={{ "--c": pc(r[4]), whiteSpace: "normal" } as React.CSSProperties}>{pn(r[4])}</span></td><td className={`n${r[9] ? " red" : ""}`}><b>{r[9]}</b></td><td className="n">{money(r[7])}</td>{S.ann > 0 && <td>{(d.ann[r[0]] ?? []).map((a) => <span key={a[0]} style={{ display: "block" }}>{a[3] ? "The same MLA" : a[0]} <span className="soft">{a[1]}</span></span>)}</td>}</tr>)}
         </tbody></table></div>

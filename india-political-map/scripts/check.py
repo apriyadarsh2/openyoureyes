@@ -15,7 +15,7 @@ def one(f):
 def courts():   # an overturned or paused conviction must never be shown as a live prison term
     D=os.path.join(O,'..','data'); C=json.load(open(D+'/court.json',encoding='utf8')); A=json.load(open(D+'/accused.json',encoding='utf8')); F=json.load(open(D+'/mpcases.json',encoding='utf8')); bad=[k for k,v in A['prison'].items() if not v.strip()]
     for i,c in C.items():
-        f=F[i]['2024']; t=re.sub(r'<script.*?</script>','',open(f'{O}/politicians/{i}/index.html',encoding='utf8').read(),flags=re.S); a=re.search(r'Convicted\?</dt><dd>([^<]*)',t)
+        f=F[i]['2024']; t=re.sub(r'<script.*?</script>','',open(f'{O}/politicians/{i}/index.html',encoding='utf8').read(),flags=re.S); a=re.search(r'Convictions disclosed in the affidavit</dt><dd>([^<]*)',t)
         if c['k'] not in ('cleared','stayed','held','appeal') or not c['out'] or not f['conv'] or not a or a[1]!=c['head']: bad.append(i)
         if c['k'] in ('cleared','stayed') and (not c.get('url','').startswith('https://') or '<dd>Prison term' in t): bad.append(i)
         if bool(c.get('done'))!=bool(c.get('doneOut')) or any(k>=len(f['pend']) for k in c.get('done',[])): bad.append(i)

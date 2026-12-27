@@ -3,11 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/search-index.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/search-index.mjs",
     "build": "next build",
     "start": "npx --yes serve out",
     "lint": "eslint",
-    "postbuild": "node scripts/trim.mjs",
+    "postbuild": "node scripts/trim.mjs && node scripts/sitemap.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

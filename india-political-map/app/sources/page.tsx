@@ -1,19 +1,23 @@
 import type { Metadata } from "next";
+import { Crumbs, Ld } from "@/components/Ld";
 import { Head } from "@/components/ui";
-export const metadata: Metadata = { title: "Sources, method and gaps" };
+import { TWICE, cover } from "@/lib/coverage";
+import { num } from "@/lib/fmt";
+import { NAME, SITE } from "@/lib/site";
+export const metadata: Metadata = { title: "Sources, method and gaps", description: "Every source behind OpenYourEyes, how each one was checked, and what is still missing." };
 const S: [string, string, string, string][] = [
   ["Seats, votes and margins, 1951 to 2004", "Election Commission of India statistical reports, fourteen volumes", "https://www.eci.gov.in", "Candidate votes add up to the printed valid votes in every seat of the ten volumes that print both."],
   ["Turnout, 1951 to 2024", "ECI Atlas 2024", "https://www.eci.gov.in/EBooks/atlas-2024/files/basic-html/page90.html", ""],
   ["Winners, cases and assets, 2009 to 2024", "ADR reports on Lok Sabha winners, and candidate affidavit data for 2004 to 2019", "https://adrindia.org", "Counts of MPs with cases, serious cases and assets above ₹1 crore match ADR's printed totals for 2014, 2019 and 2024."],
   ["All 2024 candidates and every declared case", "ADR, Lok Sabha 2024, Annexures 1 and 2 (2,330 pages)", "https://adrindia.org", "8,337 candidates, 1,643 with cases and 98 with convictions, the same as ADR printed. For MPs, murder, attempt to murder, crimes against women, kidnapping and hate speech all match ADR’s lists."],
   ["Convictions set aside or put on hold", "Court records, and the MPs’ own 2024 affidavits", "https://indiankanoon.org/doc/184578107/", "Seven MPs declared a prison term in 2024. Four carry a note on their report card. Later results for the other three are not confirmed by a court record."],
-  ["Court results reported since", "News reports, linked beside each result", "/sources/", "Shown only when two separate newsrooms report the same result, or a person has checked it. The sworn count is never changed. Every new count gets this check before it goes live, and older counts are checked in turn."],
+  ["Court results reported since", "News reports, linked beside each result", "/methodology/#news", "Shown only when two separate newsrooms report the same result, or a person has checked it. The sworn count is never changed. Every new count gets this check before it goes live, and older counts are checked in turn."],
   ["Candidates in 2009, 2014 and 2019", "Affidavit file for 2004 to 2019, and ADR Annexure II for 2019", "https://adrindia.org", "All 543 winners matched by party or declared assets, because namesakes often stand in the same seat."],
   ["All 4,084 sitting MLAs", "ADR, sitting MLAs, December 2026, and winners reports for the five states voting next, 2022", "https://adrindia.org/content/Analysis-of-Sitting-MLAs-from-28-State-Assemblies-and-3-Union-Territories-of-India-2026", "All 31 state totals match ADR. All 50 MLAs on its murder list and 227 on its attempt to murder list were joined by seat, name and case count."],
-  ["Who represents you today", "Parliament’s member lists; NeVA, the legislatures’ own portal; and state government sites", "https://sansad.in/ls/members", "All 543 Lok Sabha seats matched. An MP elected after 2024 is never given the previous MP’s record. 28 of 31 Chief Ministers are named by a state government site or a second official page. Andhra Pradesh, Rajasthan and Jammu and Kashmir are named by their legislature’s site alone."],
+  ["Who represents you today", "Parliament’s member lists; NeVA, the legislatures’ own portal; and state government sites", "https://sansad.in/ls/members", "All 543 Lok Sabha seats matched. An MP elected after 2024 is never given the previous MP’s record. " + `${cover.cmTwo} of ${cover.cm} Chief Ministers are named by a state government site or a second official page. ${cover.cmOne} ${cover.cm - cover.cmTwo === 1 ? "is" : "are"} named by the legislature’s site alone.`],
   ["Candidates for 2027", "Election Commission affidavit portal", "https://affidavit.eci.gov.in", "Appears once nominations open. Names reported by parties or the press are not used."],
   ["Sworn papers read directly", "Affidavits on the Telangana Chief Electoral Officer’s site", "https://ceotelangana.nic.in", "Seven Rajya Sabha members and four council members, each checked against the scanned page."],
-  ["Assembly seats", "Election Commission, list of 4,123 seats and the Lok Sabha seat each belongs to", "https://voters.eci.gov.in", "Where a state assembly keeps its own member list up to date, it names the same MLA we do in all but 12 seats. Those 12 carry a note."],
+  ["Assembly seats", "Election Commission, list of 4,123 seats and the Lok Sabha seat each belongs to", "https://voters.eci.gov.in", "Where a state assembly keeps its own member list up to date, it names the same MLA we do in all but " + `${cover.seatDiff} seats. Those ${cover.seatDiff} carry a note.`],
   ["Assembly borders in four states", "Chief Electoral Officer, Telangana; Karnataka, Andhra Pradesh and Delhi government map servers", "https://data.telangana.gov.in/dataset/telangana-assembly-constituency-shape-files", "588 seats. We show your MLA straight away."],
   ["Assembly borders elsewhere", "The government’s national map (Bharat Maps), from a public copy made in 2023; volunteer copies of the redrawn maps for Assam and Jammu and Kashmir", "https://github.com/ramSeraph/indian_admin_boundaries", "Not exact. Against the four official maps it picks the right seat for 70% to 95% of places, and almost every mistake is near a border. So within 3 km of a border we ask you to choose."],
   ["State council members", "NeVA for Bihar, Uttar Pradesh and Andhra Pradesh; the Karnataka council’s own list of 12 November 2026; official results, term list and agenda for Maharashtra; the Telangana government", "https://kla.kar.nic.in/council/members/memberslist.htm", "Karnataka’s 70 members match the council’s party totals. In Maharashtra we show 54 of 78 seats, because no official paper names who holds the rest."],
@@ -32,7 +36,7 @@ const S: [string, string, string, string][] = [
   ["Right to information", "Central Information Commission, Annual Report 2023-24", "https://cic.gov.in", ""],
   ["Rural housing", "Ministry of Rural Development, PMAY-G", "https://pmayg.nic.in", "States add up to the printed target of 4,14,53,959."],
   ["MPLADS limits", "Ministry of Statistics, MPLADS allocation list", "https://www.mplads.gov.in", "543 rows add up to ₹8,248.40 crore."],
-  ["Map", "DataMeet constituency boundaries, CC0", "https://github.com/datameet/maps", "Older state borders are drawn from today’s constituency shapes, so they are close, not exact."],
+  ["Map", "DataMeet, india_pc_2019_simplified, by Arun Ganesh, CC0", "https://github.com/datameet/maps/tree/master/parliamentary-constituencies", "All 543 shapes come from this file. The outline was compared with a Survey of India outline. Older state borders are drawn from today’s constituency shapes, so they are close, not exact."],
 ];
 const G = [
   "Party totals and winner names for the main 1991 election are missing, because we hold no official file for it. By-elections are missing too.",
@@ -45,17 +49,21 @@ const G = [
   "Seats redrawn in Assam and Jammu and Kashmir before 2024 are shown on the nearest seat from the 2019 map.",
   "Seats before 2009 are matched by name. Where no name matches, the map shows the leading party of the state at that time, in a darker shade.",
   "Votes for each candidate are not loaded for 2009 to 2024, so the comparison page cannot show them.",
-  "Records for each MLC are not loaded.",
-  "No candidate for 2027 has sworn an affidavit yet. The record shown is from their last election.",
+  `State councils: we hold ${num(cover.mlc)} members and could read the sworn paper of ${num(cover.mlcRead)}. By state: ${cover.mlcStates}.`,
+  `Town and village members: ${num(cover.towns)} town members in ${cover.townStates} states and ${num(cover.villages)} village members in ${cover.villageStates}. Other states are not loaded.`,
+  `Court results: ${cover.results} people carry a later result, last updated on ${cover.news}. ${cover.checked ? `${num(cover.checked)} people have a dated check against the news.` : "Dates of the news check for each person are not published yet."}`,
+  cover.filed ? `${num(cover.filed)} people have filed for the 2027 assembly elections. We have read ${num(cover.filedRead)} of their affidavits.` : "Nobody had filed for the 2027 assembly elections when this page was built. The record shown is from the last election.",
   "Outside the five states that vote next, ADR names MLAs only for murder, attempt to murder and rape charges.",
-  "People are linked across elections by name, seat and ADR's lists of re-elected MPs. A few may still show as two people.",
+  "People are linked across elections by name, seat and ADR's lists of re-elected MPs. A few may still show as two people, such as " + TWICE.map((t) => t[0]).join(" and ") + ".",
   "District crime data stops at 2012.",
-  "Findings inside CAG reports, state assembly results and chief ministers are not covered yet.",
+  "Findings inside CAG reports and past state assembly results are not covered yet.",
 ];
 export default function Page() {
   return (
     <>
-      <Head t="Sources and gaps"><p className="lead">Where every number comes from, how it was checked, and what is still missing.</p></Head>
+      <Crumbs t={[["Sources and gaps", "/sources/"]]} />
+      <Ld d={{ "@type": "Dataset", name: "Lok Sabha winners and their election affidavits, 2009 to 2024", description: "Winners of the 2009, 2014, 2019 and 2024 Lok Sabha elections, by seat, party and year, with links to the source reports.", url: `${SITE}/sources/`, creator: { "@type": "Organization", name: NAME, url: `${SITE}/` }, isAccessibleForFree: true, temporalCoverage: "2009/2024", spatialCoverage: "India", isBasedOn: ["https://adrindia.org", "https://www.eci.gov.in"], distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${SITE}/data/people.json` }] }} />
+      <Head t="Sources and gaps"><p className="lead">Where every number comes from, how it was checked, and what is still missing. The counts on this page are worked out from the data each time the site is built.</p></Head>
       <div className="w" style={{ paddingBottom: 72 }}><div className="tw" style={{ marginTop: 0 }}><table><thead><tr><th>Data</th><th>Document</th><th>Check</th></tr></thead><tbody>{S.map(([a, b, u, c]) => <tr key={a}><td>{a}</td><td><a href={u}>{b}</a></td><td className="small">{c || <span className="soft">Copied as printed</span>}</td></tr>)}</tbody></table></div></div>
       <section className="sec split"><h2>What is missing</h2><ul>{G.map((g) => <li key={g} style={{ padding: "14px 0", borderBottom: "1px solid var(--line)" }}>{g}</li>)}</ul></section>
       <section className="sec split"><h2>How to read it</h2><div style={{ display: "grid", gap: 18 }}>
@@ -63,7 +71,7 @@ export default function Page() {
         <p><b>Serious cases</b> follow ADR&rsquo;s definition, which covers offences with a maximum sentence of five years or more, non-bailable offences, and crimes such as murder, rape, assault and kidnapping.</p>
         <p><b>Declared assets</b> usually include the spouse and dependants. They are in the rupees of that year.</p>
         <p><b>No scores.</b> Lists are sorted by plain counts, such as declared cases. The site does not rate or recommend any person or party.</p></div></section>
-      <section className="sec split" id="corrections"><h2>Report a mistake</h2><div><p className="lead" style={{ marginTop: 0 }}>If a number about you, or anyone, is wrong, open an issue with the page address and the document that shows the right figure. The request stays public, so anyone can follow it.</p><p style={{ marginTop: 24 }}><a className="btn" href="https://github.com/apriyadarsh2/openyoureyes/issues/new">Open a correction request</a></p></div></section>
+      <section className="sec split" id="corrections"><h2>Report a mistake</h2><div><p className="lead" style={{ marginTop: 0 }}>If a number about you, or anyone, is wrong, tell us in private. You do not need an account. You get a reference number and a reply with reasons.</p><p style={{ marginTop: 24 }}><a className="btn" href="/corrections/#form">Ask for a correction</a></p></div></section>
     </>
   );
 }

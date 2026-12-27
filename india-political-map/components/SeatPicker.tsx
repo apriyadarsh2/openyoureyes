@@ -1,16 +1,16 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
+import { norm, query, score } from "@/lib/find";
 export type Seat = [number, string, string, string, string];
 let cache: Promise<Seat[]> | null = null;
 export const loadSeats = () => (cache ??= fetch("/data/seatlist.json").then((r) => r.json()));
-const norm = (s: string) => s.toLowerCase().replace(/[^a-z ]/g, "");
 /** Find your seat by typing it, or by choosing the state first. */
 export default function SeatPicker({ go, label = "Where do you vote?" }: { go?: (id: number) => void; label?: string }) {
   const [seats, setSeats] = useState<Seat[]>([]), [q, setQ] = useState(""), [st, setSt] = useState(""), [on, setOn] = useState(-1);
   useEffect(() => { loadSeats().then(setSeats); }, []);
   const to = (id: number) => { setQ(""); if (go) go(id); else location.href = `/compare/?seat=${id}`; };
   const states = useMemo(() => [...new Set(seats.map((s) => s[2]))], [seats]);
-  const res = useMemo(() => { const k = norm(q).trim(); return k.length < 2 ? [] : seats.filter((s) => norm(s[1]).includes(k) || norm(s[2]).startsWith(k)).sort((a, b) => +!norm(a[1]).startsWith(k) - +!norm(b[1]).startsWith(k)).slice(0, 7); }, [q, seats]);
+  const res = useMemo(() => { const k = query(q), st = k.words.join(" "); return k.empty ? [] : seats.map((s) => ({ s, n: score(k, norm(s[1])) ?? (score(k, norm(s[2])) === null ? null : 0) })).filter((x) => x.n !== null).sort((a, b) => +!norm(a.s[1]).startsWith(st) - +!norm(b.s[1]).startsWith(st) || b.n! - a.n!).slice(0, 7).map((x) => x.s); }, [q, seats]);
   return (
     <div className="pick">
       <label htmlFor="seat-q">{label}</label>

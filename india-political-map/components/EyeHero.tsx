@@ -151,8 +151,8 @@ export default function EyeHero({ children }: { children?: ReactNode }) {
         </div>
         <div className="eye-time">
           <button className="play" onClick={toggle} aria-label={play ? "Pause" : "Play the years"}><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden>{play ? <path d="M3 1h3.5v14H3zM9.5 1H13v14H9.5z" fill="currentColor" /> : <path d="M3 1l11 7-11 7z" fill="currentColor" />}</svg></button>
-          <ol>{YEARS.map((y) => <li key={y} style={{ "--c": data ? col(data.tally[y][0][0]?.[0] ?? "") : "#666" } as React.CSSProperties}><button aria-pressed={y === year} onClick={() => pick(y)}><i /><span>{y}</span></button></li>)}</ol>
-          <button className="mode" aria-pressed={cases} onClick={() => pick(year >= 2009 ? year : 2024, !cases)}>{cases ? "Show who won" : "Show who is accused"}</button>
+          <ol aria-label="Election year">{YEARS.map((y) => <li key={y} style={{ "--c": data ? col(data.tally[y][0][0]?.[0] ?? "") : "#666" } as React.CSSProperties}><button aria-label={y === 1951 ? "1951 to 1952" : String(y)} aria-pressed={y === year} onClick={() => pick(y)}><i /><span>{y}</span></button></li>)}</ol>
+          <button className="mode" aria-pressed={cases} onClick={() => pick(year >= 2009 ? year : 2024, !cases)}>{cases ? "Show who won" : "Show declared cases"}</button>
         </div>
       </div>
       {tip && data && seat >= 0 && <div className="tip" style={{ left: Math.min(tip.x + 18, innerWidth - 270), top: Math.min(tip.y + 18, innerHeight - 130) }}>

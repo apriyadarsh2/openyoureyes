@@ -7,14 +7,14 @@ import { conById, pcHref } from "@/lib/data";
 import { chargeList, chargeSets, partyHouses, topRows } from "@/lib/props";
 import { mlaStates } from "@/lib/mla";
 import { CAND24, OFFENCE, WINNERS, accused, houses } from "@/lib/record";
-export const metadata: Metadata = { title: "Who is accused of what", description: "Declared criminal cases, serious cases and convictions by party, constituency, MP, MLA and MLC, with sources." };
+export const metadata: Metadata = { title: "Declared criminal cases", description: "Declared criminal cases, serious cases and convictions by party, constituency, MP, MLA and MLC, with sources." };
 export default function Page() {
   const { mla, mlc } = houses, seats = accused.seats.map((s) => ({ id: s[0], n: s[1], s: s[2], h: pcHref(conById.get(s[0])!), a: s[3], c: s[4], x: s[5], v: s[6], t: s[7] }));
   return (<>
-    <Head t="Accused, and convicted"><p className="lead">What candidates swore about their own criminal cases, as compiled by ADR. We grouped the sections of law into types.</p></Head>
+    <Head t="Declared cases and convictions"><p className="lead">What candidates swore about their own criminal cases, as compiled by ADR. We grouped the sections of law into types.</p></Head>
 
     <section className="w" style={{ paddingBottom: 72 }}>
-      <div className="years">{WINNERS.map(([y, n, c, s]) => <a key={y} href={`/elections/${y}/`}><b>{y}</b><span className="col" aria-hidden><i style={{ height: `${(c / n) * 100}%` }} /><i className="s" style={{ height: `${(s / n) * 100}%` }} /></span><span><strong>{c}</strong> accused<br /><em>{s} serious</em><small>of {n} winners checked</small></span></a>)}</div>
+      <div className="years">{WINNERS.map(([y, n, c, s]) => <a key={y} href={`/elections/${y}/`}><b>{y}</b><span className="col" aria-hidden><i style={{ height: `${(c / n) * 100}%` }} /><i className="s" style={{ height: `${(s / n) * 100}%` }} /></span><span><strong>{c}</strong> declared cases<br /><em>{s} serious</em><small>of {n} winners checked</small></span></a>)}</div>
       <Src>ADR, Lok Sabha winners 2009 to 2024. In 2024, {CAND24.v} of all {CAND24.n.toLocaleString("en-IN")} candidates declared a conviction, and 27 of the 543 seats went to one of them. In 8 of those seats it was a prison term. The rest were fines or warnings. Where a court has since set a conviction aside or put it on hold, the report card says so.</Src>
     </section>
 
@@ -29,7 +29,7 @@ export default function Page() {
     <section className="sec black" id="mlas"><h2>MLAs</h2>
       <p className="lead">{mla.c.toLocaleString("en-IN")} of {mla.n.toLocaleString("en-IN")} sitting MLAs have declared criminal cases. {mla.murder} declared a murder case, {mla.att} attempt to murder and {mla.women} crimes against women, {mla.rape} of them rape.</p>
       <p style={{ marginTop: 26 }}><a className="btn" href="/mlas/">Find your MLA</a></p>
-      <div className="tw"><table><thead><tr><th>State</th><th className="n">MLAs checked</th><th className="n">Accused</th><th className="n">Share</th><th className="n">Serious</th></tr></thead><tbody>
+      <div className="tw"><table><thead><tr><th>State</th><th className="n">MLAs checked</th><th className="n">Declared cases</th><th className="n">Share</th><th className="n">Serious</th></tr></thead><tbody>
         {mla.state.map((r) => <tr key={r[0]}><td><a href={`/mlas/?state=${mlaStates.find((x) => x.st === r[0])!.slug}`}>{r[0]}</a> <span className="soft">{r[1]}</span></td><td className="n">{r[2]}</td><td className="n"><b>{r[3]}</b></td><td className="n">{Math.round((r[3] / r[2]) * 100)}%</td><td className="n">{r[4]}</td></tr>)}
       </tbody></table></div>
       <Src><a href={mla.url}>ADR, sitting MLAs, December 2026</a>. The year is when each assembly was elected.</Src></section>
