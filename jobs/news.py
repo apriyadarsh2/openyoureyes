@@ -6,14 +6,14 @@
 
 What may happen by itself, and what may not:
 - The count is what the person swore. News never changes that number.
-- A result in the person's favour (acquitted, discharged, quashed, withdrawn, conviction set aside or paused) appears beside the count only when two
+- A case that ended in the person's favour (acquitted, discharged, quashed, withdrawn) appears beside the count only when two
   separate newsrooms report the same result, for the same day or two, and the date is after the affidavit was sworn.
-- Anything else that touches the record (one source only, a reported conviction, an unclear date or person) holds a NEW count back and asks a person.
+- Anything else that touches the record (one source only, a reported conviction, a conviction set aside or paused, an unclear date or person) holds a NEW count back and asks a person.
 - If the search or the model does not answer, a new count waits. It never goes live unchecked."""
 import json,re,os,sys,html,time,hashlib,datetime,difflib,unicodedata,urllib.request as U,urllib.parse as Q,urllib.robotparser as R,urllib.error
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import affidavit as V
 H=os.path.dirname(os.path.abspath(__file__)); UA='OpenYourEyesBot/1.0 (public election records; checks once a day)'; SX=os.environ.get('OYE_SEARCH','http://localhost:8888/search'); OKF=os.environ.get('OYE_NEWS_OK',H+'/../news_ok.json')
-GOOD={'acquitted','discharged','quashed','withdrawn','set_aside','stayed'}; BADE={'convicted'}; EV=GOOD|BADE
+GOOD={'acquitted','discharged','quashed','withdrawn','set_aside','stayed'}; ALONE={'acquitted','discharged','quashed','withdrawn'}; BADE={'convicted'}; EV=GOOD|BADE
 class Wait(Exception): "the search or the model is not answering: check again another day"
 day=lambda s:datetime.date.fromisoformat(s[:10]); today=lambda:datetime.date.today()
 # ---------- names, in English and in Hindi ----------
@@ -192,8 +192,8 @@ def decide(p,F,say=None):
         src=[s for k,s in enumerate(src) if s[0] not in [z[0] for z in src[:k]]]; n=dict(e=f['e'],d=d,src=src,on=today().isoformat()); did=say.get(i)
         if did=='count': continue
         if did=='note': notes.append(n|{'by':'person'}); continue
-        if f['e'] in GOOD and len(S)>1 and d>p['sworn'] and d<=today().isoformat() and did!='drop': notes.append(n); continue
-        why='a reported conviction' if f['e'] in BADE else 'only one newsroom could be confirmed' if len(S)<2 else 'the date may be before the affidavit'
+        if f['e'] in ALONE and len(S)>1 and d>p['sworn'] and d<=today().isoformat() and did!='drop': notes.append(n); continue
+        why='a reported conviction' if f['e'] in BADE else 'a change to a conviction needs a person' if f['e'] not in ALONE and len(S)>1 else 'only one newsroom could be confirmed' if len(S)<2 else 'the date may be before the affidavit'
         if not ask: ask=dict(id=i,why=why,quote=f['q'],drop=did=='drop',**n)
     if ask: ask['notes']=notes
     return ('ask',ask) if ask else ('note',notes) if notes else ('clear',[])

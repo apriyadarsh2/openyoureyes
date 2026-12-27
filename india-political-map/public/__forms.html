@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<!-- Netlify reads this file at each deploy to learn the form's fields. People use the form on /corrections/. Keep the field names the same as components/CorrectionForm.tsx. -->
+<html lang="en">
+  <head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Form definition</title></head>
+  <body>
+    <h1 hidden>Form definition</h1>
+    <form name="correction" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="website" hidden>
+      <input type="hidden" name="form-name" value="correction">
+      <input type="hidden" name="subject" value="">
+      <input name="website">
+      <input type="text" name="reference">
+      <select name="kind"><option value=""></option></select>
+      <input type="text" name="page">
+      <textarea name="message"></textarea>
+      <input type="url" name="evidence">
+      <input type="file" name="document">
+      <input type="email" name="email">
+      <input type="text" name="name">
+      <input type="checkbox" name="urgent" value="yes">
+    </form>
+  </body>
+</html>

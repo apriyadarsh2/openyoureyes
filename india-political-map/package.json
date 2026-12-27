@@ -3,17 +3,19 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/people.mjs && node scripts/search-index.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/people.mjs && node scripts/search-index.mjs",
     "build": "next build",
     "start": "npx --yes serve out",
     "lint": "eslint",
-    "postbuild": "node scripts/trim.mjs",
+    "postbuild": "node scripts/trim.mjs && node scripts/sitemap.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@fontsource-variable/anek-devanagari": "^5.3.1",
     "@fontsource-variable/anek-latin": "^5.3.1",
-    "next": "16.2.9",
+    "next": "16.5.3",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },
@@ -22,7 +24,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.2.9",
+    "eslint-config-next": "16.5.3",
     "typescript": "^5"
   }
 }

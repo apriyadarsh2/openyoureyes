@@ -1,0 +1,15 @@
+{
+  "about": "Decisions about people who share a name. same: the record on the left is the person on the right. different: two people, and why. scripts/people.mjs applies it before each build, and scripts/check.py stops a release while a pair has no decision.",
+  "same": {
+    "narendra-modi-vadodara": "narendra-modi-varanasi",
+    "manish-tewari-anandpur-sahib": "manish-tewari-chandigarh",
+    "dinesh-chandra-yadav-khagaria": "dinesh-chandra-yadav-madhepura"
+  },
+  "different": [
+    ["bhola-singh-begusarai", "dr-bhola-singh-bulandshahr", "aged 75 and 38 in 2014"],
+    ["dr-jitendra-singh-udhampur", "jitendra-singh-alwar", "aged 57 in 2014 and 38 in 2009"],
+    ["harsh-vardhan-maharajganj", "harsh-vardhan-chandni-chowk", "aged 61 in 2009 and 59 in 2014"],
+    ["rajesh-verma-sitapur", "rajesh-verma-khagaria", "aged 58 in 2019 and 31 in 2024"],
+    ["sunil-kumar-sitamarhi", "sunil-kumar-valmiki-nagar", "aged 58 in 2019 and 39 in 2024"]
+  ]
+}

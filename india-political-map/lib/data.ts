@@ -63,6 +63,12 @@ export const SRC: Record<string, string> = {
   adr2024: "ADR, analysis of winning candidates, Lok Sabha 2024",
 };
 
+/** The report itself, where ADR still has it online. */
+export const SRC_URL: Record<string, string> = {
+  adr2019: "https://adrindia.org/sites/default/files/Analysis_Report_of_Criminal_and_Financial_Background_Details_of_Winners_in_Lok_Sabha_2019_Elections.pdf",
+  adr2024: "https://adrindia.org/sites/default/files/Lok_Sabha_Elections_2024_Criminal_and_Financial_background_details_of_Winning_Candidates_Finalver_English%20(1).pdf",
+};
+
 /** The name voters use, where it differs from the Election Commission code. */
 const COMMON: Record<string, string> = { INC: "Congress", AITC: "TMC", IND: "Independent", OTH: "Not recorded", "SHS(UBT)": "Shiv Sena (UBT)", SHS: "Shiv Sena", JKNC: "National Conference", SOC: "Socialist Party", JP: "Janata Party", JD: "Janata Dal", BJS: "Jana Sangh", "CPI(ML)(L)": "CPI(ML)", SWA: "Swatantra Party" };
 export const short = (k: string) => COMMON[k] ?? k;

@@ -8,6 +8,7 @@ export GIT_SSH_COMMAND="ssh -i $B/keys/deploy -o IdentitiesOnly=yes -o UserKnown
 say() { echo "TELEGRAM: $1"; [ "${QUIET:-0}" = 1 ] || "$HERMES" send -t telegram "$1" || echo "telegram failed"; }
 G() { git -C "$REPO" "$@"; }
 echo "=== $(date)"
+if python3 jobs/election.py list | grep -q "^ALL PUBLISHING IS PAUSED"; then say "OpenYourEyes: publishing is paused, so today's update did not run. To start again: python3 jobs/election.py resume"; exit 0; fi
 for i in 1 2 3 4 5; do curl -s -m 8 -o /dev/null https://github.com && break; sleep 60; done
 if [ ! -d "$REPO/.git" ]; then git clone -q --depth 1 --filter=blob:none --sparse https://github.com/$R.git "$REPO" && G sparse-checkout set india-political-map/public/data india-political-map/data jobs; fi
 if ! { G fetch -q --depth 1 origin master && G reset -q --hard FETCH_HEAD && G clean -fdq; }; then say "OpenYourEyes: could not read the site's data from GitHub today. The live site is not affected."; exit 1; fi

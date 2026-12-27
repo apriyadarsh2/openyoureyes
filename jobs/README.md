@@ -1,6 +1,6 @@
 # Daily job
 
-Runs on the GX10 every morning at 7:10, India time. It reads official sources, checks them, publishes to `master`, and then checks the live site. Nobody has to approve anything, except a count that the news check is unsure about.
+Runs on the GX10 every morning at 7:10, India time. It reads official sources, checks them, publishes to `master`, and then checks the live site. A person approves every new case count above zero, and every new or changed conviction. The rest publishes by itself.
 
 **Sources:** the Election Commission's affidavit portal, Parliament's member lists, the Telangana government, and ADR's list of new reports. Never Wikipedia. News is used only to check a count, never to make one.
 
@@ -8,8 +8,10 @@ Runs on the GX10 every morning at 7:10, India time. It reads official sources, c
 - Its own tests must pass first (`test_daily.py`).
 - A short list, an empty page or many changes at once is refused.
 - Someone who replaces an MP never gets the old MP's record.
-- A case count from a scanned affidavit is used only if two readings agree, the list of cases adds up to the same number, and the name matches. Otherwise the site says "Not read yet". Wealth is never read by machine.
+- No outside AI service is used. A case count from a scanned affidavit is used only if two readings agree, the list of cases adds up to the same number, and the name matches. Otherwise the site says "Not read yet". Wealth is never read by machine.
 - **Every new case count is checked against the latest news before it goes live** (`news.py`, below). If the search or the model is down, the count waits.
+- **Every new count above zero waits for a person** (`approve.py`, below). `guard.py` refuses a release that carries one without an approval.
+- Nothing goes out for a seat in its election pause (`election.py`, below).
 - Only data files may change (`run.sh`), and they must keep their shape (`guard.py`).
 - If the live site does not show the update within about 13 minutes, the job undoes it and sends a Telegram message.
 
@@ -17,8 +19,10 @@ Runs on the GX10 every morning at 7:10, India time. It reads official sources, c
 | --- | --- |
 | `daily.py`, `eci.py`, `build_here.py` | Read the sources and build the data |
 | `affidavit.py` | Reads a scanned affidavit with the GX10's own model |
-| `second.py` | When the two reads of a summary page differ, asks Groq's image model to read that page twice. One key, in `keys/groq` on the GX10 only |
+| `twice.py` | Finds one person who filed for two constituencies, which the law allows, and compares the two papers |
 | `news.py` | The news check, and the commands to decide what it is unsure about |
+| `approve.py` | The list of counts that wait for a person, the decisions, and the record of every step |
+| `election.py` | Pauses near polling day, and the emergency stop |
 | `sworn.json` | Figures read from affidavits and checked against the page by eye |
 | `gx10/` | The runner and its timer |
 
@@ -30,8 +34,8 @@ For each count it searches in English and Hindi (SearXNG on the GX10, and Bing's
 | What it finds | What happens |
 | --- | --- |
 | Nothing a court did | The count goes live, with the day of the check |
-| Two separate newsrooms report the same acquittal, discharge, cancelled case, or conviction set aside or paused | The count goes live as sworn, with the result and both links beside it |
-| One newsroom only, a reported conviction, an unclear date or a possible namesake | A new count waits. Telegram asks you once |
+| Two separate newsrooms report the same acquittal, discharge, or cancelled or withdrawn case | The count goes live as sworn, with the result and both links beside it |
+| One newsroom only, a reported conviction, a conviction set aside or paused, an unclear date or a possible namesake | A new count waits. Telegram asks you once |
 | Search or model down | New counts wait until it works |
 
 News feeds mostly return recent stories, so results older than a few months can be missed. Add those by hand.
@@ -40,6 +44,49 @@ The number is what the person swore. News never changes it. Counts already live 
 
 **To decide:** `python3 jobs/news.py list`, then `count ID`, `note ID` or `drop ID`. The next daily run acts on it, before it checks anyone else. `drop` keeps a new count off the site; one already there stays as it is.
 **After installing:** `python3 jobs/news.py selftest`. It must end without FAIL.
+
+## Approving counts (since 27 December 2026)
+A new count of zero goes live after the news check. Any other new count waits, and Telegram tells you how many. The site says only that the paper is being checked, so it does not hint at the number.
+
+    python3 jobs/approve.py list                 who waits, with the paper to open
+    python3 jobs/approve.py yes ID               it matches the paper
+    python3 jobs/approve.py no ID                it does not: never publish this reading
+    python3 jobs/approve.py yes-all punjab       every waiting count in a state, except convictions
+    python3 jobs/approve.py history NAME         what was read, decided and published, and when
+
+An approval is for one person and one exact count. The next daily run acts on it. Counts that were live before this rule stay as they are.
+`python3 jobs/approve.py reviewed "mp|some-id"` puts today's date on that report card as "Last reviewed by a person".
+`approvals.json` and `evidence.jsonl` stay on the GX10, beside `jobs/`. Back them up: they are the record of who approved what.
+
+## One person, two constituencies (since 27 December 2026)
+The law lets one person stand in two seats at the same election, and no more. Each seat has its own sworn paper.
+- The job pairs two filings when the full name and the party match, in one state or two. Telegram tells you once. Independents are not paired: their names repeat too often.
+- If the two papers show different counts, both wait for you, even a zero. `approve.py list` marks them LOOK.
+- The same name and party in three seats or more cannot be one person. It is reported and never linked.
+- For past Lok Sabha elections, `scripts/people.mjs` does the same check at each build, and `scripts/check.py` stops a release while two records share a name and nobody has decided. Decisions are in `data/people-links.json`.
+
+## Election pauses (since 27 December 2026)
+When the Election Commission announces the dates, add one pause for each state and phase:
+
+    python3 jobs/election.py add punjab --end "2027-02-14 18:00"
+    python3 jobs/election.py add uttar-pradesh --phase 1 --seats kairana,shamli --end "2027-02-10 18:00"
+
+`--end` is when voting ends, India time (the date above is only an example). The pause covers the 48 hours before it. It holds new counts, court results and candidate lists for those seats, and sends them out afterwards. Pages already public do not change. Ask a lawyer whether the law needs more than this.
+`python3 jobs/election.py pause "why"` stops all publishing at once. `resume` starts it again.
+
+## Marking a record "Under review"
+Edit `india-political-map/public/data/here/disputed.json` on GitHub. It is live a few minutes later, and the daily job never touches it:
+
+    {"asof":"2027-01-03","p":{"mp|some-id":{"on":"2027-01-03","t":"The person says one case ended in 2025. We are checking the court record."}}}
+
+Keys: `mp|ID`, `rs|NAME`, `mla|STATE|SEAT|NAME`, `mlc|STATE|NAME`, `f|STATE|SEAT|NAME|PARTY`. Remove the entry when you have decided, and add the correction to `india-political-map/lib/corrections.ts`.
+
+## Installing a new version on the GX10
+The GX10 runs its own copy of `jobs/`, on purpose: nobody who can change the public repository can change what runs there. Changes here do nothing until you install them. On the GX10, with the full commit id you have read:
+
+    curl -fsSL https://raw.githubusercontent.com/apriyadarsh2/openyoureyes/COMMIT/jobs/gx10/install.sh | bash -s COMMIT
+
+It tests the new version on that machine first, keeps the old one, and changes nothing if a test fails. Then run `python3 jobs/news.py selftest`.
 
 ## Every state (since 26 December 2026)
 `states.py` reads the Chief Minister of each state from NeVA (the legislatures' own portal) and checks the name against a second state government site, and reads the councils of Bihar, Uttar Pradesh and Andhra Pradesh. If only NeVA answers, the last confirmed name stays: NeVA was months out of date for Karnataka. `districts.json` and `seatnotes.json` go with it. Seat borders are built once, on the Mac, by `pipeline/build_ac.py`.

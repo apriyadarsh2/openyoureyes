@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
-/* The eye is a 3D render (see eye-render/). The camera is orthographic and the pupil sits at the exact centre,
+/* The eye is a 3D render. Its window reflections were taken out, and the lashes are drawn here, on top of the map. The camera is orthographic and the pupil sits at the exact centre,
    so everything here is in the render's own units: 38 units across the picture. */
 type D = { ids: number[]; names: string[]; slugs: string[]; states: string[]; st: Record<string, number[]>; cases: Record<string, string>; years: Record<string, number[]>; borders: Record<string, string | number>; coast: string; parties: Record<string, [string, string, string]>; tally: Record<string, [[string, number][], number, number, number | null]> };
 type M = { w: number; h: number; pc: Record<string, string> };
@@ -19,14 +19,36 @@ const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))
 const DARK = [30, 27, 24];
 const CASE: Record<string, number[]> = { "2": [226, 24, 32], "1": [122, 18, 22], "0": [66, 62, 58], "-": DARK };
 
-/** Same lid curves as the 3D model, so the map is hidden behind the lids while they move. */
+/** Same lid curves as the 3D model. s runs from the inner corner to the outer one, t from closed to open. */
+function lids(s: number, t: number) {
+  const line = -0.9 + 1.5 * s, S = (p: number, q: number) => Math.pow(Math.max(0, Math.sin(Math.PI * Math.pow(s, p))), q);
+  const u = line + 8 * S(0.9, 0.82), l = line - 6.3 * S(1.12, 0.86), sh = line - 4.3 * S(1.05, 0.9);
+  return { x: XI + (XO - XI) * s, up: sh + (u - sh) * t, lo: sh + (l - sh) * ss(t) };
+}
+/** Eyelashes: [place on the lid, lean, length, width, upper lid?]. Fixed numbers, so they look the same on every visit. */
+const LASH = (() => {
+  let q = 7; const rnd = () => (q = (q * 16807) % 2147483647) / 2147483647, o: [number, number, number, number, boolean][] = [];
+  for (const [n, top, len, wid] of [[150, true, 1, 0.1], [120, true, 0.68, 0.07], [96, false, 0.46, 0.05]] as const) for (let i = 0; i < n; i++) {
+    const s = 0.03 + 0.945 * ((i + rnd() * 0.9) / n), clump = Math.sin(s * 118) * 0.13;      // lashes lean together in small groups
+    o.push([s, -1 + 2.1 * s + clump + (rnd() - 0.5) * 0.14, len * (1.35 + 1.75 * Math.pow(Math.sin(Math.PI * Math.pow(s, 1.25)), 0.7)) * (0.78 + rnd() * 0.42), wid * (0.8 + rnd() * 0.4), top]);
+  }
+  return o;
+})();
+/** The upper lashes hang while the eye is shut and sweep up as it opens. One path, in the render's own units. */
+function lashes(t: number) {
+  const p = new Path2D(), m = ss(Math.min(1, Math.max(0, (t - 0.2) / 0.65)));
+  for (const [s, lean, len, w, top] of LASH) {
+    const e = lids(s, t), y0 = top ? e.up - 0.05 : e.lo + 0.05, v = top ? -0.72 + 1.72 * m : -1, L = len * (top ? 0.8 + 0.2 * m : 1);
+    const dx = Math.sin(lean) * L, dy = Math.cos(lean) * L * v, x1 = e.x + dx, y1 = y0 + dy, bx = e.x + dx * 0.16, by = y0 + dy * 0.62;      // straight off the lid first, then a curl to the side
+    const nx = -(by - y0), ny = bx - e.x, d = Math.hypot(nx, ny) || 1, a = (nx / d) * w * 0.5, b = (ny / d) * w * 0.5;
+    p.moveTo(e.x - a, -(y0 - b)); p.quadraticCurveTo(bx - a * 0.75, -(by - b * 0.75), x1, -y1); p.quadraticCurveTo(bx + a * 0.75, -(by + b * 0.75), e.x + a, -(y0 + b)); p.closePath();
+  }
+  return p;
+}
+/** The opening between the lids, so the map is hidden behind them while they move. */
 function aperture(c: CanvasRenderingContext2D, t: number, k: number) {
   const N = 48, up: [number, number][] = [], lo: [number, number][] = [];
-  for (let i = 0; i <= N; i++) {
-    const s = i / N, x = XI + (XO - XI) * s, line = -0.9 + 1.5 * s, S = (p: number, q: number) => Math.pow(Math.max(0, Math.sin(Math.PI * Math.pow(s, p))), q);
-    const u = line + 8 * S(0.9, 0.82), l = line - 6.3 * S(1.12, 0.86), sh = line - 4.3 * S(1.05, 0.9);
-    lo.push([x, sh + (l - sh) * ss(t)]); up.push([x, sh + (u - sh) * t]);
-  }
+  for (let i = 0; i <= N; i++) { const e = lids(i / N, t); lo.push([e.x, e.lo]); up.push([e.x, e.up]); }
   c.beginPath(); up.forEach(([x, y], i) => c[i ? "lineTo" : "moveTo"](x * k, -y * k)); lo.reverse().forEach(([x, y]) => c.lineTo(x * k, -y * k)); c.closePath();
 }
 
@@ -35,7 +57,7 @@ export default function EyeHero({ children }: { children?: ReactNode }) {
   const [year, setYear] = useState(1951), [cases, setCases] = useState(false), [play, setPlay] = useState(false), [ready, setReady] = useState(false), [opened, setOpened] = useState(false);
   const [data, setData] = useState<D | null>(null);
   const [tip, setTip] = useState<{ x: number; y: number; i: number } | null>(null);
-  const R = useRef({ frames: [] as (HTMLImageElement | null)[], hi: null as HTMLImageElement | null, d: null as D | null, m: null as M | null, paths: [] as Path2D[], coast: null as Path2D | null, border: {} as Record<string, Path2D>, from: [] as number[][], to: [] as number[][], delay: [] as number[], t0: 0, y: 1951, prevY: 1951, open: 0, openT0: 0, dive: 0, px: 0, py: 0, k: 1, z: 1, dirty: true, still: false, map: null as HTMLCanvasElement | null, seams: null as HTMLCanvasElement | null, live: [] as number[], mapKey: "" });
+  const R = useRef({ frames: [] as (HTMLImageElement | null)[], hi: null as HTMLImageElement | null, d: null as D | null, m: null as M | null, paths: [] as Path2D[], coast: null as Path2D | null, border: {} as Record<string, Path2D>, from: [] as number[][], to: [] as number[][], delay: [] as number[], t0: 0, y: 1951, prevY: 1951, open: 0, openT0: 0, dive: 0, px: 0, py: 0, k: 1, z: 1, dirty: true, still: false, map: null as HTMLCanvasElement | null, seams: null as HTMLCanvasElement | null, live: [] as number[], mapKey: "", lash: null as Path2D | null, lashAt: -1 });
 
   const colours = useCallback((d: D, y: number, c: boolean) => d.years[y].map((v, i) => {
     if (c && d.cases[y]) return [...CASE[d.cases[y][i]], 1];
@@ -109,9 +131,9 @@ export default function EyeHero({ children }: { children?: ReactNode }) {
         g.drawImage(mc, ox, oy, w, h); g.drawImage(sm, ox, oy, w, h);
         const fade = moving ? Math.min(1, (now - r.t0) / 700) : 1, ga = g.globalAlpha; g.save(); g.translate(ox, oy); g.scale(ms, ms); g.lineJoin = "round"; g.lineWidth = 1.15; g.strokeStyle = "#fff8e8";
         if (fade < 1) { g.globalAlpha = ga * 0.85 * (1 - fade); g.stroke(r.border[r.prevY]); } g.globalAlpha = ga * 0.85 * fade; g.stroke(r.border[r.y]); g.restore(); g.globalAlpha = 1;
-        if (im) { g.globalCompositeOperation = "screen"; g.globalAlpha = 0.55 * (1 - dv); g.drawImage(im, -iw / 2, -ih / 2, iw, ih); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; }   // window reflection stays on top of the map
         g.restore(); r.px = cx + ox; r.py = cy + oy;
       }
+      if (im) { if (!r.lash || r.lashAt !== r.open) { r.lash = lashes(r.open); r.lashAt = r.open; } g.save(); g.translate(cx, cy); g.scale(k, k); g.fillStyle = "#4d372b"; g.fill(r.lash); g.restore(); }
       const v = g.createRadialGradient(cx, cy, cover * 0.26 * z, cx, cy, cover * 0.56 * z); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,.92)"); g.fillStyle = v; g.fillRect(0, 0, W, H);
       const lg = g.createLinearGradient(0, H * 0.72, 0, H); lg.addColorStop(0, "rgba(0,0,0,0)"); lg.addColorStop(1, "rgba(0,0,0,.88)"); g.fillStyle = lg; g.fillRect(0, H * 0.72, W, H * 0.28);
     };
@@ -141,7 +163,6 @@ export default function EyeHero({ children }: { children?: ReactNode }) {
     <section className={`eye${opened ? " is-open" : ""}${ready ? " is-ready" : ""}`} ref={wrap} aria-label="India’s elections, 1951 to 2024">
       <div className="eye-stage">
         <canvas ref={cv} role="img" aria-label={`Map of India inside an eye, ${year}. ${NOTE[year]}`} onPointerMove={(e) => { const i = hit(e); cv.current!.style.cursor = i >= 0 ? "pointer" : ""; setTip(i >= 0 ? { x: e.clientX, y: e.clientY, i } : null); }} onPointerLeave={() => setTip(null)} onClick={(e) => { const i = hit(e as unknown as React.PointerEvent); if (i >= 0 && matchMedia("(hover:hover)").matches) location.href = `/constituencies/${data!.slugs[i]}/`; }} />
-        <p className="eye-wake" lang="hi" aria-hidden>उठो</p>
         <div className="eye-text">{children}</div>
         <div className="eye-year" aria-live={play ? "off" : "polite"}>
           <b>{year === 1951 ? "1951–52" : year}</b>
@@ -151,8 +172,8 @@ export default function EyeHero({ children }: { children?: ReactNode }) {
         </div>
         <div className="eye-time">
           <button className="play" onClick={toggle} aria-label={play ? "Pause" : "Play the years"}><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden>{play ? <path d="M3 1h3.5v14H3zM9.5 1H13v14H9.5z" fill="currentColor" /> : <path d="M3 1l11 7-11 7z" fill="currentColor" />}</svg></button>
-          <ol>{YEARS.map((y) => <li key={y} style={{ "--c": data ? col(data.tally[y][0][0]?.[0] ?? "") : "#666" } as React.CSSProperties}><button aria-pressed={y === year} onClick={() => pick(y)}><i /><span>{y}</span></button></li>)}</ol>
-          <button className="mode" aria-pressed={cases} onClick={() => pick(year >= 2009 ? year : 2024, !cases)}>{cases ? "Show who won" : "Show who is accused"}</button>
+          <ol aria-label="Election year">{YEARS.map((y) => <li key={y} style={{ "--c": data ? col(data.tally[y][0][0]?.[0] ?? "") : "#666" } as React.CSSProperties}><button aria-label={y === 1951 ? "1951 to 1952" : String(y)} aria-pressed={y === year} onClick={() => pick(y)}><i /><span>{y}</span></button></li>)}</ol>
+          <button className="mode" aria-pressed={cases} onClick={() => pick(year >= 2009 ? year : 2024, !cases)}>{cases ? "Show who won" : "Show declared cases"}</button>
         </div>
       </div>
       {tip && data && seat >= 0 && <div className="tip" style={{ left: Math.min(tip.x + 18, innerWidth - 270), top: Math.min(tip.y + 18, innerHeight - 130) }}>

@@ -35,6 +35,8 @@ function test(rings: number[][], x: number, y: number) {
   return { inside, d };
 }
 
+/** The remembered seat keeps a point rounded to about a kilometre, never the exact spot. */
+const near2 = (v: number) => Math.round(v * 100) / 100;
 const bare = (s: string) => key(s).replace("and", "");
 const recall = (slug: string, x: number, y: number, among: Near[]) => { try { const k = JSON.parse(localStorage.getItem(KEEP) ?? "null"); return k && k.slug === slug && among.some((n) => n.seat === k.seat) && Math.hypot((k.x - x) * 105000, (k.y - y) * 111000) < 3000 ? (k.seat as string) : ""; } catch { return ""; } };
 
@@ -85,8 +87,8 @@ export default function Here({ states, offence, parties }: { states: MlaState[];
     return () => { dead = true; };
   }, [ps, nat, tel, sts, seats]);
   useEffect(() => { if (spot && nat) res.current?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }, [spot, nat]);
-  const pick = (a: Near) => { if (!spot) return; try { if (spot.at) localStorage.setItem(KEEP, JSON.stringify({ slug: spot.slug, seat: a.seat, x: spot.at[0], y: spot.at[1] })); } catch { /* private mode: we simply ask again next time */ } setSpot({ ...spot, seat: a.seat, pc: a.pc, ask: [], alt: spot.ask.filter((q) => q.seat !== a.seat), saved: true }); };
-  const choose = (seat: string) => { const q = seats?.[ps]?.[seat]; if (!seat) return; setSpot({ st: sf?.st ?? "", slug: ps, seat, pc: q ? String(q[0]) : "", ask: [], alt: [], at: spot?.at }); if (spot?.at && spot.slug === ps) try { localStorage.setItem(KEEP, JSON.stringify({ slug: ps, seat, x: spot.at[0], y: spot.at[1] })); } catch { /* as above */ } };
+  const pick = (a: Near) => { if (!spot) return; try { if (spot.at) localStorage.setItem(KEEP, JSON.stringify({ slug: spot.slug, seat: a.seat, x: near2(spot.at[0]), y: near2(spot.at[1]) })); } catch { /* private mode: we simply ask again next time */ } setSpot({ ...spot, seat: a.seat, pc: a.pc, ask: [], alt: spot.ask.filter((q) => q.seat !== a.seat), saved: true }); };
+  const choose = (seat: string) => { const q = seats?.[ps]?.[seat]; if (!seat) return; setSpot({ st: sf?.st ?? "", slug: ps, seat, pc: q ? String(q[0]) : "", ask: [], alt: [], at: spot?.at }); if (spot?.at && spot.slug === ps) try { localStorage.setItem(KEEP, JSON.stringify({ slug: ps, seat, x: near2(spot.at[0]), y: near2(spot.at[1]) })); } catch { /* as above */ } };
   const pickState = (s: string) => { setPs(s); setSf(null); setSpot(null); };
 
   const file = sf && slugOf(sf.st) === ps ? sf : null, me = spot ? sts?.st[spot.slug] : undefined, at = spot?.seat ? seats?.[spot.slug]?.[spot.seat] : undefined;
@@ -102,10 +104,10 @@ export default function Here({ states, offence, parties }: { states: MlaState[];
     <article key={x.n} className={`pol${x.c ? " bad" : ""}`} style={{ "--c": pc(x.p) } as React.CSSProperties}>
       <div className="who"><h3>{href ? <a href={href}>{x.n}</a> : x.n}</h3><p><span className="chip">{pn(x.p)}</span>{sub && <span className="soft"> {sub}</span>}</p></div>
       {x.c === undefined ? <p className="none">We hold no sworn record for this person yet.</p> : <dl>
-        <div className={x.c ? "red" : ""}><dt>Criminal cases declared</dt><dd>{x.c}</dd></div>{x.s !== undefined && <div className={x.s ? "red" : ""}><dt>Serious charges</dt><dd>{x.s}</dd></div>}{x.t !== undefined && <div><dt>Declared wealth</dt><dd>{money(x.t)}</dd></div>}</dl>}
+        <div className={x.c ? "red" : ""}><dt>Criminal cases declared</dt><dd>{x.c}</dd></div>{x.s !== undefined && <div className={x.s ? "red" : ""}><dt>Serious charges, ADR classification</dt><dd>{x.s}</dd></div>}{x.t !== undefined && <div><dt>Declared assets</dt><dd>{money(x.t)}</dd></div>}</dl>}
       {x.k && <p className="off">{x.k}.</p>}
       {x.u && <p className="more"><a href={x.u}>Sworn in {x.y}. See the affidavit</a></p>}
-      {!!x.off && open(x.id, x.off).length > 0 && <p className="off">Accused of: {open(x.id, x.off).map((k) => offence[k]).join(", ")}.</p>}
+      {!!x.off && open(x.id, x.off).length > 0 && <p className="off">Types of case declared: {open(x.id, x.off).map((k) => offence[k]).join(", ")}.</p>}
       {!!x.v && courtOf(x.id) ? <p className="off"><b>Conviction: {courtOf(x.id)!.head.toLowerCase()}.</b> {courtOf(x.id)!.out}</p> : !!x.v && <p className="off"><b>{x.v === 1 ? "Declared a conviction." : `Declared ${x.v} convictions.`}</b> The report card gives the punishment. Many are small fines.</p>}
       {(x.nk || x.id) && <Since small k={x.nk ?? mpKey(x.id!)} />}
       {href && <p className="more"><a href={href}>Full report card</a></p>}
@@ -114,7 +116,7 @@ export default function Here({ states, offence, parties }: { states: MlaState[];
   return (
     <div className="here">
       <div className="here-ask"><button className="btn big" onClick={locate} disabled={busy}>{busy ? "Finding you…" : spot ? "Find me again" : "Use my location"}</button>
-        <p className="small soft">Your location stays on this device. We never receive it.</p></div>
+        <p className="small soft">Your exact GPS position is worked out and used only in your browser. We do not send it to our servers. Your browser downloads the data files for your state, so our host can see which state you looked at. <a href="/privacy/">Privacy policy</a>.</p></div>
       {msg && <p className="note" role="status">{msg}</p>}
       <div className="pick"><label htmlFor="here-st">Or choose</label><div className="pick-or" style={{ marginTop: 8 }}>
         <select id="here-st" value={ps} onChange={(e) => pickState(e.target.value)}><option value="">Choose your state</option>{states.map((s) => <option key={s.slug} value={s.slug}>{s.st}</option>)}</select>
@@ -124,7 +126,7 @@ export default function Here({ states, offence, parties }: { states: MlaState[];
       {spot && nat && <div aria-live="polite" ref={res} className="here-r">
         <h2 className="here-t">{spot.seat ? seatName(spot.seat) : mp?.seat ?? spot.st}<small>{spot.st}</small></h2>
         {spot.ask.length > 0 && <div className="edge"><p><b>Which of these is your seat?</b> The public map is not exact enough here to say. It is printed on your voter ID card. We will remember your answer on this phone.</p>{spot.ask.map((a) => <button key={a.seat} onClick={() => pick(a)}>{seatName(a.seat)}</button>)}<p className="small soft">Not here? Choose it from the list above.</p></div>}
-        {spot.alt.length > 0 && <div className="edge"><p>{spot.saved ? "Not your seat? Switch:" : "You are close to a border. If this is not where you vote, switch:"}</p>{spot.alt.filter((a) => a.seat !== spot.seat).map((a) => <button key={a.seat} onClick={() => { try { if (spot.saved && spot.at) localStorage.setItem(KEEP, JSON.stringify({ slug: spot.slug, seat: a.seat, x: spot.at[0], y: spot.at[1] })); } catch { /* as above */ } setSpot({ ...spot, seat: a.seat, pc: a.pc, alt: [...spot.alt.filter((q) => q.seat !== a.seat), { seat: spot.seat, pc: spot.pc, m: a.m }] }); }}>{seatName(a.seat)}</button>)}</div>}
+        {spot.alt.length > 0 && <div className="edge"><p>{spot.saved ? "Not your seat? Switch:" : "You are close to a border. If this is not where you vote, switch:"}</p>{spot.alt.filter((a) => a.seat !== spot.seat).map((a) => <button key={a.seat} onClick={() => { try { if (spot.saved && spot.at) localStorage.setItem(KEEP, JSON.stringify({ slug: spot.slug, seat: a.seat, x: near2(spot.at[0]), y: near2(spot.at[1]) })); } catch { /* as above */ } setSpot({ ...spot, seat: a.seat, pc: a.pc, alt: [...spot.alt.filter((q) => q.seat !== a.seat), { seat: spot.seat, pc: spot.pc, m: a.m }] }); }}>{seatName(a.seat)}</button>)}</div>}
         <p className="here-sum"><b className={accused.length ? "red" : ""}>{accused.length}</b> of the {known.length} people we hold a sworn record for have declared criminal cases.</p>
         <ol className="ladder">
           {spot.slug && <li><h4>Your ward<small>Town or village council</small></h4>{body && <div className="gap" style={{ marginBottom: 18 }}><b>{body.b}</b><p>{body.t} <a href={body.u}>Official site</a></p></div>}<Ward key={spot.slug} slug={spot.slug} state={spot.st} at={spot.at} pn={pn} pc={pc} /></li>}
@@ -135,7 +137,7 @@ export default function Here({ states, offence, parties }: { states: MlaState[];
             {(() => { const k = council.filter((m) => m.c !== undefined), x = k.filter((m) => m.c); return k.length ? <p className="here-sum" style={{ marginTop: 0 }}><b className={x.length ? "red" : ""}>{x.length}</b> of the {k.length} whose sworn papers we could read declared criminal cases.</p> : null; })()}
             {mine.length > 0 && <ul className="mlcs">{mine.map(mlcRow)}</ul>}
             <details><summary>{mine.length ? `The other ${council.length - mine.length} members` : `All ${council.length} members`}</summary><ul className="mlcs">{council.filter((m) => !mine.includes(m)).sort((m, n) => (n.c ?? -1) - (m.c ?? -1)).map(mlcRow)}</ul></details>
-            <p className="small soft">Case counts are what each member swore in their own affidavit, read off the scanned page by AI. New papers are shown only if two different AI models read the same figures and a check of the latest news finds nothing that contradicts them. Open the paper to check it yourself. A declared case is an accusation, not a conviction. {mine.length > 0 && "Some graduate and teacher seats that cover you may be in the longer list."}</p>
+            <p className="small soft">Case counts are what each member swore in their own affidavit, read off the scanned page by AI. New papers are shown only if two reads of the page agree and match the list of cases, a check of the latest news finds nothing that contradicts them, and a person approves every count above zero. Open the paper to check it yourself. A declared case is an accusation, not a conviction. {mine.length > 0 && "Some graduate and teacher seats that cover you may be in the longer list."}</p>
             {me?.note && <p className="small soft">{me.note.t} <a href={me.note.u}>Official source</a></p>}</li>}
           {me?.note && !council.length && <li><h4>State council</h4><div className="gap"><b>Not loaded</b><p>{me.note.t} <a href={me.note.u}>Official site</a></p></div></li>}
           <li><h4>Your MP<small>{mp ? `${mp.seat}, Lok Sabha` : "Lok Sabha"}</small></h4>{!mp ? <div className="gap"><b>Pick your seat above</b><p>Then we can show your MP. You can also <a href="/compare/">find your constituency by name</a>.</p></div> : mp.vac ? <div className="gap"><b>This seat is empty</b><p>{mp.vac}</p></div> : card(mp, mp.id ? `/politicians/${mp.id}/` : undefined, mp.id ? "Elected 2024" : "Elected after 2024")}</li>

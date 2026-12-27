@@ -1,0 +1,19 @@
+import type { Metadata } from "next";
+import Doc, { sec } from "@/components/Doc";
+import { APPROVAL_FROM } from "@/lib/site";
+import { promises } from "@/lib/record";
+export const metadata: Metadata = { title: "Editorial policy", description: "How OpenYourEyes decides what to publish, how it treats acquittals, and how it stays fair to every party." };
+export default function Page() {
+  return <Doc t="Editorial policy" h="/editorial-policy/" lead="These are the rules we hold ourselves to. If you see us break one, tell us." parts={[
+    sec("fair", "The same rules for every party", <p>Every party and every person is treated in the same way. We back no party and give no scores. Lists are sorted by plain counts. See <a href="/funding/">who pays for this and our party ties</a>.</p>),
+    sec("who", "Who is included", <p>Everyone who won a Lok Sabha seat in 2009, 2014, 2019 or 2024; candidates in those elections where our sources list them; sitting MLAs, Rajya Sabha members and state council members; and, once they file, candidates for the next assembly elections. We do not pick people. If a source leaves someone out, <a href="/sources/">we say so</a>.</p>),
+    sec("words", "Words", <><p>Report cards, tables and comparisons use neutral words. We say “declared cases”, never “criminal”. We name the year a figure was sworn.</p><p>The home page speaks more plainly, because it asks people to look before they vote. It must still be true, and it must show its source.</p></>),
+    sec("court", "Court results", <><p>An acquittal, or a case that was cancelled or withdrawn, is shown beside the count as soon as a court record or two separate newsrooms confirm it. We do not change the number, because it is what the person swore.</p><p>A new conviction, or a change to a conviction, is shown only after a person has checked it.</p></>),
+    sec("person", "What a person must approve", <p>Since {APPROVAL_FROM}, a person approves every new case count above zero before it goes live, and every new or changed conviction. Older counts passed our automatic checks but were not all read by a person one by one.</p>),
+    sec("old", "Past and present", <p>We keep past affidavits because voters have a fair interest in them. Each one shows its year, so it is not taken for the position today.</p>),
+    sec("promises", "Promises", <p>We picked {promises.length} promises by hand. The party had to win and form the government, and the promise had to be specific enough to check. It is not every promise and not a fair sample, so it cannot be used to compare parties. <a href="/methodology/#promises">What each label means</a>.</p>),
+    sec("ai", "AI", <p>An AI model helps to read scanned papers and news reports. It does not decide what is said about anyone. <a href="/ai-policy/">Where we use AI</a>.</p>),
+    sec("reply", "Right of reply", <p>Anyone named here can send a short, factual reply about their own record through the <a href="/corrections/">private form</a>. If we can confirm it, we will show it or correct the record.</p>),
+    sec("fix", "Mistakes", <p>We correct mistakes in the open and list them on the <a href="/corrections/#log">corrections page</a>. If you do not agree with a decision, <a href="/grievance/#again">ask us to look again</a>.</p>),
+  ]} />;
+}
