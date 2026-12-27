@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { share } from "@/lib/site";
 import Compare from "@/components/Compare";
 import { Chip, Head, Src } from "@/components/ui";
 import { compareProps } from "@/lib/props";
@@ -8,7 +9,7 @@ type P = { params: Promise<{ state: string; pc: string }> };
 export const dynamicParams = false;
 export const generateStaticParams = () => cons.map((c) => ({ state: stateByName.get(c.s)!.slug, pc: c.slug }));
 const get = async (p: P["params"]) => { const { state, pc } = await p; return cons.find((c) => c.slug === pc && stateByName.get(c.s)?.slug === state)!; };
-export async function generateMetadata({ params }: P): Promise<Metadata> { const c = await get(params); return { title: `${c.n}, ${c.s}`, description: `Everyone elected to the Lok Sabha from ${c.n}, ${c.s}, with declared cases, assets and margins.` }; }
+export async function generateMetadata({ params }: P): Promise<Metadata> { const c = await get(params); return { title: `${c.n}, ${c.s}`, description: `Everyone elected to the Lok Sabha from ${c.n}, ${c.s}, with declared cases, assets and margins.`, openGraph: share(`constituencies/${stateByName.get(c.s)!.slug}/${c.slug}`, `${c.n}, ${c.s}, on OpenYourEyes`) }; }
 export default async function Page({ params }: P) {
   const c = await get(params), st = stateByName.get(c.s)!;
   const mps = [...c.mp].reverse().map(([y, id]) => ({ y, p: personById.get(id)!, t: personById.get(id)!.e.find((t) => t.y === y && t.pc === c.id) })).filter((m) => m.t);

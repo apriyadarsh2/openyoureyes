@@ -10,13 +10,14 @@ import { mpKey } from "@/lib/news";
 import Notice from "@/components/Notice";
 import { alsoStood } from "@/lib/twice";
 import { otherSeat } from "@/lib/won";
+import { share } from "@/lib/site";
 import { Crumbs, PersonLd } from "@/components/Ld";
 type P = { params: Promise<{ id: string }> };
 export const dynamicParams = false;
 export const generateStaticParams = () => people.map((p) => ({ id: p.id }));
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const p = personById.get((await params).id)!, t = p.e[0], c = conById.get(t.pc);
-  return { title: p.n, description: `${p.n}, elected to the Lok Sabha from ${c?.n} in ${t.y}. Declared cases, declared assets and record in Parliament, with sources.` };
+  return { title: p.n, description: `${p.n}, elected to the Lok Sabha from ${c?.n} in ${t.y}. Declared cases, declared assets and record in Parliament, with sources.`, openGraph: share(`politicians/${p.id}`, `${p.n}, on OpenYourEyes`) };
 }
 const Report = ({ k }: { k: string }) => (SRC_URL[k] ? <a href={SRC_URL[k]}>{SRC[k]}</a> : <>{SRC[k]}</>);
 /** The law lets one person stand in two constituencies. Say so, and show the other figure if it differs. */

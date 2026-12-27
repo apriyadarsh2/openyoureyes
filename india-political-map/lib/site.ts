@@ -2,6 +2,9 @@
 export const SITE = process.env.SITE_URL ?? "https://openyoureyes.in";
 export const NAME = "OpenYourEyes";
 export const EMAIL = "contact@openyoureyes.in";
+/** What a shared link shows. scripts/share.mjs draws the picture. */
+export const OG = { type: "website" as const, siteName: NAME, locale: "en_IN" };
+export const share = (path: string, alt: string) => ({ ...OG, images: [{ url: `/share/${path}.png`, width: 1200, height: 630, alt }] });
 export const POLICY_DATE = "27 December 2026";
 /** Days we aim to take for a decision on a complaint. The IT Rules 2021 give news publishers 15 days. */
 export const REPLY_DAYS = 15;
