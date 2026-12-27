@@ -31,7 +31,7 @@
    ],
    "overlap": 0.993,
    "lowest": "above 0.9",
-   "open": "The source has one more shape, for the area with no assembly election. We leave it out of the seat lookup. The national outline does include it."
+   "open": "The source has one more shape, without a seat name or number. We leave it out of the seat lookup."
   },
   {
    "what": "Assembly seats, most other states",
