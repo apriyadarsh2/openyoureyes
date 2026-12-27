@@ -26,19 +26,22 @@ const picture = async (html) => {
   return r.headers.get("content-type")?.startsWith("image/png") && Buffer.from(await r.arrayBuffer()).subarray(1, 4).toString() === "PNG" ? "" : `share picture ${u} is not a PNG`;
 };
 const page = (path, must) => check(path, async () => { const r = await get(path), s = status(r, 200); if (s) return s; const t = await r.text(); return must && !t.includes(must) ? `the words "${must}" are missing` : picture(t); });
-await page("/", "We voted blind");
-for (const p of ["/corrections/", "/sources/", "/privacy/"]) await page(p);
-await check("/robots.txt", async () => status(await get("/robots.txt"), 200));
-await check("search list", async () => { const r = await get("/data/people.json"), s = status(r, 200); return s || (JSON.stringify(await r.json()).length > 10_000 ? "" : "almost empty"); });
-await check("a page that does not exist", async () => status(await get("/no-such-page-live-check/"), 404));
-// A post from nowhere must be refused by our own code: that shows the function runs, and it sends no mail
-await check("correction form", async () => { const r = await get("/api/correction/", { method: "POST" }); return r.status === 403 && (await r.text()).includes("origin") ? "" : r.status === 403 ? "refused, answer 403" : status(r, 403); });
-await check("mail server of openyoureyes.in", async () => ((await resolveMx("openyoureyes.in")).length ? "" : "no MX record, so mail to us is lost"));
-let maps = []; await check("/sitemap.xml", async () => ((maps = await locs("/sitemap.xml")).length ? "" : "empty"));
-for (const kind of ["politicians", "constituencies", "states"]) {
-  let l = []; await check(`sitemap of ${kind}`, async () => { const m = maps.find((u) => u.includes(kind)); if (!m) return "missing"; l = (await locs(m)).filter((u) => u.includes(`/${kind}/`) && !u.endsWith(`/${kind}/`)); return l.length ? "" : "empty"; });
-  for (const u of pick(l, EACH)) await page(new URL(u).pathname);
-}
+const fixed = [
+  page("/", "We voted blind"), ...["/corrections/", "/sources/", "/privacy/"].map((p) => page(p)),
+  check("/robots.txt", async () => status(await get("/robots.txt"), 200)),
+  check("search list", async () => { const r = await get("/data/people.json"), s = status(r, 200); return s || (JSON.stringify(await r.json()).length > 10_000 ? "" : "almost empty"); }),
+  check("a page that does not exist", async () => status(await get("/no-such-page-live-check/"), 404)),
+  // A post from nowhere must be refused by our own code: that shows the function runs, and it sends no mail
+  check("correction form", async () => { const r = await get("/api/correction/", { method: "POST" }); return r.status === 403 && (await r.text()).includes("origin") ? "" : r.status === 403 ? "refused, answer 403" : status(r, 403); }),
+  check("mail server of openyoureyes.in", async () => ((await resolveMx("openyoureyes.in")).length ? "" : "no MX record, so mail to us is lost")),
+];
+const kind = async (k) => {
+  let l = [];
+  await check(`sitemap of ${k}`, async () => { const m = (await locs("/sitemap.xml")).find((u) => u.includes(k)); if (!m) return "missing"; l = (await locs(m)).filter((u) => u.includes(`/${k}/`) && !u.endsWith(`/${k}/`)); return l.length ? "" : "empty"; });
+  await Promise.all(pick(l, EACH).map((u) => page(new URL(u).pathname)));
+};
+// all side by side, so that an alarm takes a minute or two and not a quarter of an hour
+await Promise.all([...fixed, ...["politicians", "constituencies", "states"].map(kind)]);
 console.log(`${good} checks passed on ${SITE}`);
 if (unsure.length) console.log(`\nCould not check ${unsure.length}, because the site refused a robot. This does not mean that it is broken:\n${unsure.map((x) => `- ${x}`).join("\n")}`);
 if (bad.length) { console.log(`\nBroken, ${bad.length}:\n${bad.map((x) => `- ${x}`).join("\n")}`); process.exit(1); }
