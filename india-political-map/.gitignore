@@ -46,3 +46,4 @@ next-env.d.ts
 /public/data/search.json
 # written by scripts/sitemap.mjs before each build
 /public/sitemap*.xml
+/public/share/

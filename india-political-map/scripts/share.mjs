@@ -1,11 +1,12 @@
-// Runs after the build. Draws one share picture for each politician, seat and state: out/share/KIND/ID.png. The other pages use app/opengraph-image.png
+// Runs before the build, like sitemap.mjs: Vercel serves only files that are in public/ when the build starts.
+// Draws one share picture for each politician, seat and state: public/share/KIND/ID.png. The other pages use app/opengraph-image.png
 // A picture has the name, the place, the year, the source and our name. Never cases, convictions or money: a picture is shared without the words around it.
 // Finished pictures are kept in .next/cache, which Vercel keeps between builds, so only new ones are drawn.
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync, copyFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import { Worker, isMainThread, parentPort, workerData } from "node:worker_threads";
-const R = new URL("../", import.meta.url), J = (f) => JSON.parse(readFileSync(new URL(f, R), "utf8")), CACHE = new URL(".next/cache/share/", R), OUT = new URL("out/share/", R);
+const R = new URL("../", import.meta.url), J = (f) => JSON.parse(readFileSync(new URL(f, R), "utf8")), CACHE = new URL(".next/cache/share/", R), OUT = new URL("public/share/", R);
 const h = (style, ...children) => ({ type: "div", props: { style: { display: "flex", ...style }, children } });
 const size = (s) => (s.length > 44 ? 58 : s.length > 30 ? 70 : s.length > 18 ? 84 : 104);
 const card = ([title, sub, source]) => h({ width: 1200, height: 630, background: "#000", color: "#fff", fontFamily: "Anek", position: "relative" },

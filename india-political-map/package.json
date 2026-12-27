@@ -5,11 +5,11 @@
   "scripts": {
     "predev": "node scripts/people.mjs && node scripts/search-index.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/people.mjs && node scripts/search-index.mjs && node scripts/sitemap.mjs",
+    "prebuild": "node scripts/people.mjs && node scripts/search-index.mjs && node scripts/sitemap.mjs && node scripts/share.mjs",
     "build": "next build",
     "start": "npx --yes serve out",
     "lint": "eslint",
-    "postbuild": "node scripts/trim.mjs && node scripts/share.mjs && node scripts/csp.mjs",
+    "postbuild": "node scripts/trim.mjs && node scripts/csp.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
