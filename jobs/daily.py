@@ -6,7 +6,7 @@ A person approves every new count above zero (approve.py). Nothing goes out for 
 Writes: data/filed/*.json, data/here/*.json, the state file and the report.
 It never writes an amount of money, and news never changes a number. Counts come from affidavits, through affidavit.py, mlc.py or pipeline/."""
 import json,re,os,sys,html,time,difflib,datetime,urllib.request as U,urllib.error
-sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import eci,affidavit,second,news,approve,election
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import eci,affidavit,news,approve,election,twice
 H=os.path.dirname(os.path.abspath(__file__)); A=sys.argv; SITE=A[A.index('--site')+1] if '--site' in A else os.path.join(H,'..','india-political-map'); D=SITE+'/public/data/'; STATE=A[A.index('--state')+1] if '--state' in A else H+'/state.json'; OUT=A[A.index('--out')+1] if '--out' in A else H+'/out'
 ST={'punjab':('Punjab','S19'),'uttar-pradesh':('Uttar Pradesh','S24'),'uttarakhand':('Uttarakhand','S28'),'goa':('Goa','S05'),'manipur':('Manipur','S14')}
 LIVE='https://openyoureyes.in'; TODAY=datetime.date.today().isoformat(); J=lambda p:json.load(open(p,encoding='utf8'))
@@ -72,7 +72,17 @@ def filings():
             if quiet: info.append(f'{name}: the lists of {len(quiet)} seats are held, {election.blocked(slug,quiet[0],"lists")}.')
             a={(s,x[0],x[1]) for s,L in old['rows'].items() for x in L}; b={(s,x[0],x[1]) for s,L in out.items() for x in L}
             if out!=old['rows']: act.append(f'**{name}:** {len(b)} people have filed for {len(out)} seats ({len(b-a)} new, {len(a-b)} gone, statuses updated).'); save(D+f'filed/{slug}.json',dict(asof=TODAY,rows=out))
+    seats_twice()
 LINK={}
+def seats_twice():
+    """who has filed for two seats. Tells the owner once about each, and about a name that appears in more than two"""
+    F={s:J(D+f'filed/{s}.json')['rows'] for s in ST if os.path.exists(D+f'filed/{s}.json')}; seen=state.setdefault('twice',[]); say=lambda v:' and '.join(f"{i.replace('-',' ').title()} ({ST[s][0]})" for s,i,_ in v)
+    for (k,p),v in twice.pairs(F).items():
+        t='|'.join(sorted(f'{s}/{i}' for s,i,_ in v))+'|'+k
+        if t not in seen: seen.append(t); act.append(f'**Filed for two seats:** {v[0][2][0]} ({p}), {say(v)}.')
+    for (k,p),v in twice.many(F).items():
+        t=f'many|{len(v)}|{k}|{p}'
+        if t not in seen: seen.append(t); act.append(f'**Look at this:** {v[0][2][0]} ({p}) appears in {len(v)} seats: {say(v)}. The law allows two, so they cannot all be one person. They are not linked.')
 # ---------- News: the last check before a count goes live ----------
 NEWS=D+'here/news.json'; DOWN=[]
 def shown(p,L):
@@ -89,7 +99,7 @@ def tell(key,notes):
     for n in more: approve.log('court result shown',key=key,e=n['e'],d=n['d'],src=n['src'],by=n.get('by','two newsrooms'))
     if more: o['p'][key]=sorted(L+more,key=lambda x:x['d'],reverse=True); o['asof']=TODAY; save(NEWS,o)
     return more
-def cleared(p,live=False,fig=None,paper=None,was=None):
+def cleared(p,live=False,fig=None,paper=None,was=None,note=''):
     """-> True if this person's count may go live. False: it waits, for tomorrow or for a person's decision. fig: the new count. It gets the day of approval as "ok" """
     why=election.person(p,'results' if live else 'counts')
     if why: HELD[why]=HELD.get(why,0)+1; return False
@@ -100,7 +110,7 @@ def cleared(p,live=False,fig=None,paper=None,was=None):
     if did=='drop' and not live: return False
     try: r,x=news.check(p)
     except news.Wait as e: DOWN.append(str(e)); err.append(f'News check: {e}. New case counts wait until it works again.'); return False
-    S.setdefault('seen',{})[p['key']]=TODAY; A.pop(p['key'],None); yes=approve.ask(state,p,fig,paper,was) if fig is not None else ''      # asked now, so that both questions can be answered on the same day
+    S.setdefault('seen',{})[p['key']]=TODAY; A.pop(p['key'],None); yes=approve.ask(state,p,fig,paper,was,note) if fig is not None else ''      # asked now, so that both questions can be answered on the same day
     if r=='ask':
         if live: shown(p,kept+x['notes'])       # what two newsrooms agree on does not wait for the doubtful one
         if not x['drop']:
@@ -124,16 +134,14 @@ def sworn():
         if time.time()>end: info.append('Affidavits: stopped at the time limit, the rest continue tomorrow.'); break
         who=news.person('f|'+tag,n,next((s[1] for s in J(D+f'm/{slug}.json')['seats'] if s[0]==i),i.replace('-',' ')),ST[slug][0],sworn=(datetime.date.today()-datetime.timedelta(days=60)).isoformat())
         def live_(fig):
-            nonlocal good; new=dict(fig)
-            if cleared(who,fig=new,paper=str(LINK[key])): x.append(new|{'nc':TODAY}); held.pop(tag,None); good+=1; save(D+f'filed/{slug}.json',f)
+            nonlocal good; new=dict(fig); T.update({s:J(D+f'filed/{s}.json') for s in ST if s not in T and os.path.exists(D+f'filed/{s}.json')}); o=twice.clash({s:z['rows'] for s,z in T.items()},held,slug,i,n,pa,fig)
+            if cleared(who,fig=new,paper=str(LINK[key]),note=f"the paper for {o[1].replace('-',' ').title()}, {ST[o[0]][0]}, says {o[2]['c']} cases" if o else ''): x.append(new|{'nc':TODAY}); held.pop(tag,None); good+=1; save(D+f'filed/{slug}.json',f)
             else: held[tag]=fig
         if tag in held: live_(held[tag]); continue             # already read off the paper, waiting on the news check
         pdf=OUT+'/a.pdf'; os.makedirs(OUT,exist_ok=True)
         try:
             if not port.affidavit(LINK[key],pdf): continue
-            try: r=affidavit.read(pdf,second=second.read)          # both models must agree
-            except second.Wait: break                              # the second model has no allowance left today: go on tomorrow
-            tried[tag]=tried.get(tag,0)+1
+            r=affidavit.read(pdf); tried[tag]=tried.get(tag,0)+1
         except Exception as e: err.append(f'Affidavit of {n}: {type(e).__name__}: {str(e)[:120]}'); 
         else:
             if r['ok'] and strong(r.get('name') or '',n): live_({k:v for k,v in dict(c=r['cases'],v=r['convicted']).items() if v is not None})   # not wealth: in trials the machine's totals did not match ADR's

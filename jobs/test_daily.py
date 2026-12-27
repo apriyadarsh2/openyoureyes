@@ -146,36 +146,24 @@ def raises(page):
 ok('a changed portal page is an error, not silence',raises('<html>under maintenance</html>'))
 good='<input name="_token" value="t"><select id="electionType"><option value="40-AC-GENERAL-3-70">Assembly 2027</option></select>'
 ok('a normal portal page is read',not raises(good) and (lambda q:(setattr(q,'page',good),q.home().elections())[1])(Q())=={'40-AC-GENERAL-3-70':'Assembly 2027'})
-import second as S2,mlc as M2
-yes=lambda p,c:{'row':True,'pending_text':p,'convicted_text':c}
-ok('a second model is believed only if it reads the same twice',S2.agree([(yes(3,0),yes(3,0))])==[(3,0),(3,0)] and S2.agree([(yes(3,0),yes(2,0))])==[(3,0),(2,0)])
-ok('a page without the summary row gives nothing',S2.agree([({'row':False,'pending_text':'NIL','convicted_text':'NIL'},{})]) is None and S2.agree([({},{})]) is None)
-ok('two pages that both claim the row give nothing',S2.agree([(yes(0,0),yes(0,0)),(yes(1,0),yes(1,0))]) is None)
-ok('a covered figure stays unread',S2.agree([(yes(None,0),yes(0,0))])==[(None,0),(0,0)] and S2.parse('not json')=={})
-S2.KEY='/nonexistent'
-def nokey():
-    try: S2.ask('x','y'); return False
-    except S2.Wait: return True
-ok('without a key the second model is skipped',nokey())
-ok('only unfinished papers are read again',M2.again({'ok':False,'tries':[{'why':['the two reads of pending cases differ: 1 and 2']}]}) and not M2.again({'ok':False,'tries':[{'s':1,'why':['the two reads of pending cases differ: 1 and 2']}]}) and M2.again({'ok':False,'tries':[{'why':'waiting: Groq answered 429'}]}) and not M2.again({'ok':True,'tries':[]}) and not M2.again({'ok':False,'tries':[{'why':['the name on the paper is X']}]}))
+import mlc as M2
+ok('only unfinished papers are read again',M2.again({'ok':False,'tries':[{'why':['the two reads of pending cases differ: 1 and 2']}]}) and not M2.again({'ok':False,'tries':[{'s':1,'why':['the two reads of pending cases differ: 1 and 2']}]}) and M2.again({'ok':False,'tries':[{'why':'RuntimeError waiting: the GX10 stayed too hot'}]}) and not M2.again({'ok':True,'tries':[]}) and not M2.again({'ok':False,'tries':[{'why':['the name on the paper is X']}]}))
 import affidavit as AV
 AV=importlib.reload(AV)
-ok('the second model cannot erase a case the first one saw',not AV.settles([(3,0),(0,3)],[(0,0),(0,0)]) and not AV.settles([(1,0),(0,1)],[(0,0),(0,0)]))
-ok('the second model can break a tie or fill a gap',AV.settles([(3,0),(2,0)],[(3,0),(3,0)]) and AV.settles([(None,None),(None,None)],[(0,0),(0,0)]))
-def paper(first,second,q3,g=None):
+ok('no outside service is used to read papers',not os.path.exists(d.H+'/second.py') and not any('api.groq' in open(d.H+'/'+f,encoding='utf8').read() for f in os.listdir(d.H) if f.endswith('.py') and f!='test_daily.py'))
+def paper(first,second,q3):
     n=[0]
     def ask(im,q,k=500):
         if q is AV.KIND: n[0]+=1; return {'cases':True} if n[0]==1 and q3 is not None else {'abstract':n[0]==2}
         return dict(first) if q is AV.Q1 else dict(second) if q is AV.Q2 else (q3 or {})
     AV.ask=ask; AV.render=lambda p,d,dpi,a=None,b=None:{i:str(i) for i in range(a or 1,(b or 2)+1)}
-    return AV.read('x',workers=1,second=g)
+    return AV.read('x',workers=1)
 z={'pending_text':'NIL','convicted_text':'शून्य'}; y={'pending_text':'2','convicted_text':'NIL'}
 ok('zero needs a page that declares none',not paper(z,z,None)['ok'] and paper(z,z,{'none_declared':True,'cases':[]})['ok'])
 ok('a count needs a list of the same length',paper(y,y,{'cases':[{'fir':'1/20'},{'fir':'2/20'}]})['ok'] and not paper(y,y,{'cases':[{'fir':'1/20'}]})['ok'])
 ok('words on the paper become the right number',[AV.said(x) for x in ('NIL','एक','1 (One)','4(Four)','Four Cases.','01','शून्य','कोई नहीं','लागू नहीं','3','-','Not Applicable','०','३')]==[0,1,1,4,4,1,0,0,0,3,0,0,0,3])
 ok('words not understood are never taken as zero',[AV.said(x) for x in (None,'','see annexure','3 (Four)','12770','शपथ',True)]==[None]*7)
 q={'none_declared':True,'cases':[]}
-ok('both models must agree before a figure is used',paper(z,z,q,lambda *a:[(0,0),(0,0)])['ok'] and not paper(z,z,q,lambda *a:[(1,0),(1,0)])['ok'] and not paper(z,z,q,lambda *a:None)['ok'])
 # a person approves every new count above zero
 A_=d.approve; A_.ask=ASK; EV=lambda:[json.loads(l) for l in open(A_.LOG,encoding='utf8')] if os.path.exists(A_.LOG) else []; WP=N.person('f|punjab|dhuri|Z Y|AAP','Z Y','Dhuri','Punjab',sworn='2024-06-01'); d.news.check=lambda p:('clear',[]); d.DOWN.clear(); d.state.pop('approve',None); d.state['news']={}
 z_=dict(c=0,v=0); ok('a zero goes live without a person',d.cleared(WP,fig=z_) and 'ok' not in z_)
@@ -193,6 +181,20 @@ ok('the guard stops a new count that no person approved',stops(GU.fresh,'/filed/
 cl=lambda **m:{'st':{'bihar':{'mlc':[dict(n='X',**m)]}}}; ok('the same for council members',stops(GU.fresh,'/here/states.json',cl(c=1,nc=day_),cl(np='x')) and not stops(GU.fresh,'/here/states.json',cl(c=1,nc=day_,ok=day_),cl(np='x')) and not stops(GU.fresh,'/here/states.json',cl(c=1),cl(c=1)))
 ok('a paused or cancelled conviction goes to a person, even with two newsrooms',G(A|{'e':'stayed'},B|{'e':'stayed'})[0]=='ask' and G(A|{'e':'set_aside'},B|{'e':'set_aside'})[0]=='ask' and stops(GU.shape,'/here/news',nt(e='set_aside')) and not stops(GU.shape,'/here/news',nt(e='set_aside',by='person')))
 d.news.check=lambda p:('clear',[]); new_={'st':{'bihar':{'mlc':[dict(n='B New',c=3,u='https://p/9')]}}}; old_={'st':{'bihar':{'mlc':[dict(n='B New',np='x')]}}}; d.councils(old_,new_); m2=new_['st']['bihar']['mlc'][0]; ok('a council count waits, and the site does not hint at what it is','c' not in m2 and m2['np']=='We have read the sworn paper and are still checking it.')
+# one person, two constituencies
+import twice as TW
+FL=lambda **k:{st.replace('_','-'):{seat:[list(r) for r in L] for seat,L in v.items()} for st,v in k.items()}
+F2=FL(punjab={'dhuri':[('Dr. Bhagwant Mann','AAP','Accepted')],'sangrur':[('BHAGWANT MANN','AAP','Applied')]},goa={'panaji':[('Ravi Naik','INC','Accepted')]},uttar_pradesh={'karhal':[('Ravi Naik','INC','Accepted')]})
+ok('one person in two seats is found, titles and capitals aside',len(TW.pairs(F2))==2 and {i for _,i,_ in TW.pairs(F2)[('bhagwant mann','AAP')]}=={'dhuri','sangrur'}); ok('even across two states',{s for s,_,_ in TW.pairs(F2)[('naik ravi','INC')]}=={'goa','uttar-pradesh'})
+ok('the same name in another party, or with no party, is not paired',not TW.groups(FL(punjab={'a':[('Ravi Naik','INC','Applied')],'b':[('Ravi Naik','AAP','Applied')],'c':[('Ram Lal','IND','Applied')],'d':[('Ram Lal','IND','Applied')]}))); ok('a rejected paper, or two papers for one seat, is not a second seat',not TW.groups(FL(punjab={'a':[('Ravi Naik','INC','Applied'),('Ravi Naik','INC','Accepted')],'b':[('Ravi Naik','INC','Rejected')]})))
+F3=FL(punjab={i:[('Ravi Naik','INC','Applied')] for i in 'abc'}); ok('three seats are never taken as one person',not TW.pairs(F3) and len(TW.many(F3))==1 and TW.other(F3,'punjab','a','Ravi Naik','INC') is None)
+F2['punjab']['dhuri'][0].append({'c':3,'v':0}); cz=lambda c,held={}:TW.clash(F2,held,'punjab','sangrur','BHAGWANT MANN','AAP',dict(c=c,v=0)); ok('two papers that differ are noticed, and two that agree are not',cz(0)[1]=='dhuri' and cz(3) is None); F2['punjab']['dhuri'][0].pop(); ok('also when the other count is still waiting',cz(0,{'punjab|dhuri|Dr. Bhagwant Mann|AAP':{'c':3,'v':0}})[2]['c']==3 and cz(0) is None)
+for x in ('approve','held','tried','news','twice'): d.state.pop(x,None)
+json.dump({'asof':'','rows':{}},open(T+'/public/data/filed/punjab.json','w')); R2=[('DHURI','BHAGWANT MANN','Aam Aadmi Party','Accepted','Punjab'),('AMARGARH','BHAGWANT MANN','Aam Aadmi Party','Accepted','Punjab')]; d.DOWN.clear(); d.news.check=lambda p:('clear',[]); file(R2,2); ok('the owner is told once that someone filed for two seats',sum('Filed for two seats' in a for a in d.act)==1 and (file(R2,2),not any('two seats' in a for a in d.act))[1])
+RD_=iter([dict(ok=True,name='Bhagwant Mann',cases=4,convicted=0),dict(ok=True,name='Bhagwant Mann',cases=0,convicted=0)]); d.affidavit.read=lambda p,**k:next(RD_); d.LINK.clear(); d.LINK.update({('punjab',i,'Bhagwant Mann','AAP'):'u' for i in ('amargarh','dhuri')}); d.eci.Portal=type('A',(),{'affidavit':lambda s,u,p:True}); d.sworn(); W_=d.state['approve']; ok('a zero waits for a person when the other paper shows cases',len(W_)==2 and any(x['c']==0 and 'says 4 cases' in x['note'] for x in W_.values()) and all(len(x[0])==3 for x in read('filed/punjab.json')['rows'].values()))
+json.dump(d.state,open(T+'/ap.json','w')); ok('the list says why to look, and a bulk approval leaves it out','LOOK: the paper for' in acli('list').stdout and 'still wait' in acli('yes-all','punjab').stdout and sum(x['id'] in A_.said()['ids'] for x in W_.values())==1)
+for x in ('approve','held','tried','twice'): d.state.pop(x,None)
+json.dump({'asof':'','rows':{}},open(T+'/public/data/filed/punjab.json','w')); d.LINK.clear()
 # the dates on the report cards
 d.state['news']={'seen':{'mp|a':'2026-12-01','mla|x':'2026-12-01'}}; d.dates(); C1=json.load(open(T+'/public/data/here/checked.json')); acli('reviewed','mp|a'); d.dates(); C2=json.load(open(T+'/public/data/here/checked.json')); ok('report cards get the day of the news check and of a review',C1['p']=={'mp|a':{'news':'2026-12-01'}} and C2['p']['mp|a']['person']==day); d.state['news']['seen']['mp|a']='2026-12-02'; d.dates(); ok('a new date alone is published weekly, not daily',json.load(open(T+'/public/data/here/checked.json'))==C2); ok('a bad review key is refused',acli('reviewed','rahul').returncode!=0)
 ok('the guard reads the dates file',not stops(GU.shape,'/here/checked',C2) and stops(GU.shape,'/here/checked',{'p':{'mp|a':{'news':'2099-01-01'}}}))

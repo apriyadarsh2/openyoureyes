@@ -1,0 +1,4 @@
+/** The other constituency a person stood in at the same election: [seat id, name, state, cases declared there, won it too]. Worked out by scripts/people.mjs. */
+export type Other = [number, string, string, number | null, number];
+/** The law allows two seats, each with its own affidavit. If the two differ, both figures are shown. */
+export const alsoStood = (o: Other, here?: number | null) => `Also stood in ${o[1]}, ${o[2]}, at this election and ${o[4] ? "won there too" : "did not win there"}.${here !== undefined && here !== null && o[3] !== null && o[3] !== here ? ` The affidavit for that seat shows ${o[3]} declared ${o[3] === 1 ? "case" : "cases"}, and the one for this seat shows ${here}.` : here === undefined && o[3] !== null ? ` The affidavit for that seat shows ${o[3]} declared ${o[3] === 1 ? "case" : "cases"}.` : ""}`;

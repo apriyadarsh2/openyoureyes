@@ -44,13 +44,7 @@ def said(t):
 num=lambda v:v if isinstance(v,int) and not isinstance(v,bool) and v>=0 else (int(re.sub(r'\D','',v)) if isinstance(v,str) and re.sub(r'\D','',v) and len(v)<20 else None)
 def tot(L): 
     X=[num(x) for x in (L or []) if x is not None]; return sum(x for x in X if x is not None) if X and None not in X else None
-def settles(mine,theirs):
-    """the second model may break a tie or fill a gap, never overrule: no reader may have seen a case, or a conviction, that the accepted figure leaves out"""
-    (p,v),(p2,v2)=theirs
-    if None in (p,v) or (p,v)!=(p2,v2): return False
-    P=[r[0] for r in mine if r[0] is not None]; C=[r[1] for r in mine if r[1] is not None]
-    return (not P or p in P) and all(x<=p for x in P) and all(x==v for x in C)
-def read(pdf,workers=4,dpi=(int(os.environ.get('OYE_DPI1','120')),int(os.environ.get('OYE_DPI2','150'))),second=None):
+def read(pdf,workers=4,dpi=(int(os.environ.get('OYE_DPI1','120')),int(os.environ.get('OYE_DPI2','150')))):
     why=[]; 
     with tempfile.TemporaryDirectory() as d:
         P=render(pdf,d,70)
@@ -61,10 +55,6 @@ def read(pdf,workers=4,dpi=(int(os.environ.get('OYE_DPI1','120')),int(os.environ
         A=[i for i in ab if ab[-1]-i<=4][-4:]; H=render(pdf,d,dpi[0],A[0],A[-1]); H2=render(pdf,d,dpi[1],A[0],A[-1])
         r1,r2=ask([H[i] for i in A],Q1),ask([H2[i] for i in A],Q2); a=(said(r1.get('pending_text')),said(r1.get('convicted_text'))); b=(said(r2.get('pending_text')),said(r2.get('convicted_text'))); out['words']=[r1.get('pending_text'),r2.get('pending_text')]
         out.update(name=r1.get('name'),reads=[a,b])
-        if second and (None in a or a!=b):      # the two local reads do not settle it: let the other model read the same page twice, under the same rules
-            g=second(pdf,[i for i in ab if i not in ca0]+[i for i in ab if i in ca0])
-            if g and settles((a,b),g): out.update(local=[a,b],reads=g,by='second'); a,b=g
-            elif g: out['second']=g
         if a[0] is None or a[0]!=b[0]: why.append(f'the two reads of pending cases differ: {a[0]} and {b[0]}')
         if a[1] is None or a[1]!=b[1]: why.append(f'the two reads of convictions differ: {a[1]} and {b[1]}')
         m1,m2,i1,i2=tot(r1.get('movable')),tot(r2.get('movable')),tot(r1.get('immovable')),tot(r2.get('immovable')); out['money']=[m1,m2,i1,i2]
@@ -81,9 +71,5 @@ def read(pdf,workers=4,dpi=(int(os.environ.get('OYE_DPI1','120')),int(os.environ
         out.update(listed=len(S),none=none)
         if a[0]==0 and not none: why.append('the paper says 0 cases, but the page that should declare none was not found')      # a missing list is not a clean record
         if a[0] is not None and a[0]!=len(S): why.append(f'the summary says {a[0]} cases but the list shows {len(S)}')
-        if second and not why and out.get('by')!='second':      # one model can be wrong twice in the same way: a different model must read the same figures
-            g=second(pdf,[i for i in ab if i not in ca0]+[i for i in ab if i in ca0],1); out['other']=g
-            if not g or tuple(g[0])!=a: why.append(f'the second model does not agree: {g and g[0]}')
-            else: out['by']='both'
         return out|dict(ok=not why,cases=a[0],convicted=a[1],assets=assets,why=why,detail=list(S.values()))
 if __name__=='__main__': print(json.dumps(read(sys.argv[1]),ensure_ascii=False))

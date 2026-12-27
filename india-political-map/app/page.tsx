@@ -1,12 +1,10 @@
 import Charges from "@/components/Charges";
 import EyeHero from "@/components/EyeHero";
-import Film from "@/components/Film";
 import NextStates from "@/components/NextStates";
 import PartyBars from "@/components/PartyBars";
 import Promises from "@/components/Promises";
 import SeatPicker from "@/components/SeatPicker";
 import Tally from "@/components/Tally";
-import { FilmLd } from "@/components/Ld";
 import { Chip, Src } from "@/components/ui";
 import { colour, money } from "@/lib/data";
 import { cr } from "@/lib/fmt";
@@ -20,7 +18,6 @@ export default function Home() {
   const bonds = money.bondsParty, riot = accused.mpsT[4] as unknown as Record<string, number>;
   return (
     <>
-      <FilmLd />
       <EyeHero><h1>We voted blind.</h1><p>See what candidates swore about themselves, before you vote again.</p><a className="btn" href="/here/">Who runs my area?</a></EyeHero>
 
       <section className="sec">
@@ -104,7 +101,6 @@ export default function Home() {
         <SeatPicker label="Your constituency" />
       </section>
 
-      <Film />
     </>
   );
 }

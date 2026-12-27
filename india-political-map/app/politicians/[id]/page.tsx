@@ -8,6 +8,8 @@ import { OFFENCE, accused, caseFiles, type CaseFile } from "@/lib/record";
 import { cr, inr } from "@/lib/fmt";
 import { mpKey } from "@/lib/news";
 import Notice from "@/components/Notice";
+import { alsoStood } from "@/lib/twice";
+import { otherSeat } from "@/lib/won";
 import { Crumbs, PersonLd } from "@/components/Ld";
 type P = { params: Promise<{ id: string }> };
 export const dynamicParams = false;
@@ -17,6 +19,8 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   return { title: p.n, description: `${p.n}, elected to the Lok Sabha from ${c?.n} in ${t.y}. Declared cases, declared assets and record in Parliament, with sources.` };
 }
 const Report = ({ k }: { k: string }) => (SRC_URL[k] ? <a href={SRC_URL[k]}>{SRC[k]}</a> : <>{SRC[k]}</>);
+/** The law lets one person stand in two constituencies. Say so, and show the other figure if it differs. */
+const Also = ({ t }: { t: Term }) => { const o = otherSeat(t.y, t.pc); return o ? <p className="also">{alsoStood(o, t.cases)} <a href={`/compare/?seat=${o[0]}&year=${t.y}`}>See {o[1]}</a></p> : null; };
 const last = (n: number) => `${n} ${n === 1 ? "case" : "cases"}`;
 /** What the affidavit says, in neutral words. */
 function Answers({ t, f, after, jail }: { t: Term; f?: CaseFile; after?: Court; jail?: string }) {
@@ -62,13 +66,14 @@ export default async function Page({ params }: P) {
         <p className="lead"><Chip k={t.p} long /> <span>{t.y === 2024 ? "Elected in 2024" : `Last elected in ${t.y}`} from {p.e.filter((x) => x.y === t.y).map((x, i) => { const k = conById.get(x.pc)!; return <span key={k.id}>{i ? " and " : ""}<a href={pcHref(k)}>{k.n}, {k.s}</a></span>; })}</span>{t.age ? <span>Age {t.age} then</span> : null}<span>Won in {n === 1 ? "one election" : `${n} elections`} since 2009</span></p>
         <Notice y={t.y} k={mpKey(p.id)} />
         <Answers t={t} f={f} after={t.y === 2024 ? courtOf(p.id) : undefined} jail={accused.prison[p.id]} />
+        <Also t={t} />
         {t.y === 2024 && <Since k={mpKey(p.id)} />}
         <p style={{ marginTop: 32 }}><a className="btn" href={`/compare/?seat=${c.id}&year=${t.y}`}>Compare with everyone who stood in {c.n}</a></p>
         <p className="src">Source: <Report k={t.src} />{t.pg ? `, assets on page ${t.pg}` : ""}{t.cpg ? `, cases on page ${t.cpg}` : ""}.{t.perf ? ` ADR, performance of MPs, page ${t.perf.pg}.` : ""} Sworn by the candidate. An accusation is not a conviction.</p>
       </header>
       {f && (f.pend.length > 0 || f.conv.length > 0) && <Cases f={f} id={p.id} />}
       {asc.length > 1 && <section className="sec"><h2>{grow >= 1.05 ? `Declared assets ${grow >= 2 ? `${grow.toFixed(1)} times as high as in` : `up ${Math.round((grow - 1) * 100)}% since`} ${asc[0].y}` : `Declared assets since ${asc[0].y}`}</h2><div style={{ marginTop: 28, maxWidth: 1000 }}><Lines h={280} dec={2} label={`Declared assets of ${p.n}, in crore rupees`} pre="₹" unit=" cr" xs={asc.map((x) => x.y)} series={[{ name: "Assets", c: "#ff4a52", v: asc.map((x) => x.tot! / 1e7), w: 4 }]} /></div><p className="src">As declared at each election, not adjusted for inflation.</p></section>}
-      {old.map((x) => { const k = conById.get(x.pc); return <section className="sec" key={x.y + "-" + x.pc}><h2>{x.y}</h2><p style={{ marginTop: 10, display: "flex", flexWrap: "wrap", gap: "4px 20px" }}>{k && <a href={pcHref(k)}>{k.n}, {k.s}</a>}<Chip k={x.p} long /></p><Answers t={x} /><p className="src">Source: <Report k={x.src} />{x.pg ? `, page ${x.pg}` : ""}.</p></section>; })}
+      {old.map((x) => { const k = conById.get(x.pc); return <section className="sec" key={x.y + "-" + x.pc}><h2>{x.y}</h2><p style={{ marginTop: 10, display: "flex", flexWrap: "wrap", gap: "4px 20px" }}>{k && <a href={pcHref(k)}>{k.n}, {k.s}</a>}<Chip k={x.p} long /></p><Answers t={x} /><Also t={x} /><p className="src">Source: <Report k={x.src} />{x.pg ? `, page ${x.pg}` : ""}.</p></section>; })}
       <div className="w" style={{ paddingBottom: 72, paddingTop: 40 }}><p>See something wrong? <a href={`/corrections/?page=/politicians/${p.id}/`}>Ask for a correction in private</a>.</p></div>
     </>
   );

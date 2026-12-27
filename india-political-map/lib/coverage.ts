@@ -26,5 +26,3 @@ export const cover = {
   members: last(nat.asof), states: last(st.asof), news: last(news.asof),
   people: people.length, seats: new Set(seatOf).size, cons: conById.size,
 };
-/** People our records show twice, because we have not confirmed that both are one person. */
-export const TWICE: [string, string, string][] = [["Narendra Modi", "narendra-modi-varanasi", "narendra-modi-vadodara"], ["Manish Tewari", "manish-tewari-chandigarh", "manish-tewari-anandpur-sahib"]];

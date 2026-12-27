@@ -7,4 +7,3 @@ export const SiteLd = () => <Ld d={{ "@graph": [
   { "@type": "Organization", "@id": `${SITE}/#org`, name: NAME, url: `${SITE}/`, email: EMAIL, publishingPrinciples: `${SITE}/editorial-policy/`, correctionsPolicy: `${SITE}/corrections/` },
   { "@type": "WebSite", "@id": `${SITE}/#site`, name: NAME, url: `${SITE}/`, inLanguage: "en-IN", publisher: { "@id": `${SITE}/#org` }, potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: `${SITE}/search/?q={search_term_string}` }, "query-input": "required name=search_term_string" } },
 ] }} />;
-export const FilmLd = () => <Ld d={{ "@type": "VideoObject", name: "Open Your Eyes", description: "A five minute animated film about India’s elections and promises since 1947.", thumbnailUrl: `${SITE}/film/poster.jpg`, contentUrl: `${SITE}/film/open-your-eyes.mp4`, uploadDate: "2026-12-25T12:30:58Z", duration: "PT5M" }} />;

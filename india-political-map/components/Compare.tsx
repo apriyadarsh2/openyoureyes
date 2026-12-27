@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { courtOf, open, stands, type Court } from "@/lib/court";
 import Since from "@/components/Since";
 import { mpKey } from "@/lib/news";
+import { alsoStood, type Other } from "@/lib/twice";
 import SeatPicker, { loadSeats, type Seat } from "@/components/SeatPicker";
 type C = [string, string, number | null, string | null, number | null, number | null, number | null, number | null, number | null, string[], number, string | null, number | null, number];
 type F = Record<string, C[]>;
@@ -11,7 +12,7 @@ const money = (v: number | null) => (v === null ? "Not in our source" : v >= 1e7
 const SRC: Record<string, string> = { "2024": "ADR, Lok Sabha 2024, Annexures 1 and 2", "2019": "ADR, Lok Sabha 2019, Annexure II, and the 2004 to 2019 affidavit file", "2014": "2004 to 2019 affidavit file and ADR’s winners report", "2009": "2004 to 2019 affidavit file and ADR’s winners report" };
 
 export default function Compare({ seat, offence, parties, embedded = false }: { seat?: number; offence: Record<string, string>; parties: Record<string, [string, string]>; embedded?: boolean }) {
-  const [id, setId] = useState<number | null>(seat ?? null), [y, setY] = useState("2024"), [d, setD] = useState<F | null>(null), [sel, setSel] = useState<number[]>([]), [seats, setSeats] = useState<Seat[]>([]), [all, setAll] = useState(false), [err, setErr] = useState(false);
+  const [id, setId] = useState<number | null>(seat ?? null), [y, setY] = useState("2024"), [d, setD] = useState<F | null>(null), [sel, setSel] = useState<number[]>([]), [seats, setSeats] = useState<Seat[]>([]), [all, setAll] = useState(false), [err, setErr] = useState(false), [two, setTwo] = useState<Record<string, Record<string, Record<string, Other>>>>({});
   const want = useRef<number[] | null>(null), top = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!embedded) loadSeats().then(setSeats);
@@ -23,6 +24,7 @@ export default function Compare({ seat, offence, parties, embedded = false }: { 
     fetch(`/data/c/${id}.json`).then((r) => { if (!r.ok) throw 0; return r.json(); }).then((x) => { if (!dead) { setErr(false); setD(x); setAll(false); } }).catch(() => !dead && setErr(true));
     return () => { dead = true; };
   }, [id]);
+  useEffect(() => { fetch("/data/twice.json").then((r) => (r.ok ? r.json() : {})).then(setTwo).catch(() => {}); }, []);
   const list = useMemo(() => d?.[y] ?? [], [d, y]);
   // start with the winner and the two other candidates from the biggest parties
   useEffect(() => {
@@ -62,6 +64,7 @@ export default function Compare({ seat, offence, parties, embedded = false }: { 
                 <div><dt>Age</dt><dd className="sm">{c[2] ?? "Not in our source"}</dd></div>
                 {y !== "2024" && <div><dt>Education</dt><dd className="sm">{c[3] ?? "Not in our source"}</dd></div>}
               </dl>
+              {id && two[y]?.[id]?.[i] && <p className="also">{alsoStood(two[y][id][i], c[4])} <a href={`/compare/?seat=${two[y][id][i][0]}&year=${y}`}>See {two[y][id][i][1]}</a></p>}
               {y === "2024" && c[11] && <Since small k={mpKey(c[11])} />}
               {c[11] && <a className="more" href={`/politicians/${c[11]}/`}>Full report card</a>}
             </article>))}

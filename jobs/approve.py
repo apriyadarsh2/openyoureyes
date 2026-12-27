@@ -20,15 +20,15 @@ def log(what,**k):
     with open(LOG,'a',encoding='utf8') as f: f.write(json.dumps(dict(at=now(),what=what,**k),ensure_ascii=False)+'\n')
 needs=lambda c,v:bool(c or v)
 ident=lambda key,c,v:hashlib.sha1(f'{key}|{c}|{v or 0}'.encode()).hexdigest()[:8]
-def ask(state,p,fig,paper=None,was=None):
-    """-> the day it was approved, '' if none is needed (a zero), or None: it waits, or was refused"""
+def ask(state,p,fig,paper=None,was=None,note=''):
+    """-> the day it was approved, '' if none is needed (a zero), or None: it waits, or was refused. note: a reason to look even at a zero"""
     c,v=fig.get('c'),fig.get('v')
-    if not needs(c,v): return ''
+    if not needs(c,v) and not note: return ''
     i=ident(p['key'],c,v); W=state.setdefault('approve',{}); d=said()['ids'].get(i); today=datetime.date.today().isoformat()
     if d: W.pop(p['key'],None); return d['on'] if d['d']=='yes' else None
     old=W.get(p['key'],{})
     if old.get('id')!=i: log('waiting',id=i,key=p['key'],n=p['n'],seat=p['seat'],st=p['st'],c=c,v=v,was=was,paper=paper)
-    W[p['key']]=dict(id=i,n=p['n'],seat=p['seat'],st=p['st'],c=c,v=v,was=was,paper=paper,since=old.get('since',today) if old.get('id')==i else today,seen=today); return None
+    W[p['key']]=dict(id=i,n=p['n'],seat=p['seat'],st=p['st'],c=c,v=v,was=was,paper=paper,note=note,since=old.get('since',today) if old.get('id')==i else today,seen=today); return None
 def refused(p,fig): d=said()['ids'].get(ident(p['key'],fig.get('c'),fig.get('v'))); return bool(d) and d['d']=='no'
 def tidy(state,days=7):
     """a paper nobody has offered for a week was withdrawn or replaced"""
@@ -36,7 +36,7 @@ def tidy(state,days=7):
 def waiting():
     s=os.environ.get('OYE_STATE',H+'/../state.json'); W=json.load(open(s,encoding='utf8')).get('approve',{}) if os.path.exists(s) else {}; d=said()['ids']
     return {x['id']:dict(x,key=k) for k,x in W.items() if x['id'] not in d}
-def line(x): return f"{x['id']}  {x['n']}, {x['seat']}, {x['st']}: {x['c']} {'case' if x['c']==1 else 'cases'}{', '+str(x['v'])+' with a CONVICTION' if x['v'] else ''}{' (the site has '+str(x['was'])+')' if x.get('was') is not None else ''}\n          paper: {x['paper'] or 'on the Election Commission portal'}"
+def line(x): return f"{x['id']}  {x['n']}, {x['seat']}, {x['st']}: {x['c']} {'case' if x['c']==1 else 'cases'}{', '+str(x['v'])+' with a CONVICTION' if x['v'] else ''}{' (the site has '+str(x['was'])+')' if x.get('was') is not None else ''}\n          paper: {x['paper'] or 'on the Election Commission portal'}{chr(10)+'          LOOK: '+x['note'] if x.get('note') else ''}"
 if __name__=='__main__':
     A=sys.argv[1:]; c=A[0] if A else ''; W=waiting()
     if c=='list':
@@ -48,10 +48,10 @@ if __name__=='__main__':
         for i in A[1:]: x=W[i]; log('approved' if c=='yes' else 'refused',by=getpass.getuser(),**{k:x[k] for k in ('id','key','n','seat','st','c','v','was','paper')}); print(('Approved: ' if c=='yes' else 'Refused: ')+line(x).split('\n')[0])
         print('The next daily run acts on it.')
     elif c=='yes-all' and len(A)==2:
-        L=[x for x in W.values() if slug(x['st'])==slug(A[1])]; go=[x for x in L if not x['v']]
+        L=[x for x in W.values() if slug(x['st'])==slug(A[1])]; go=[x for x in L if not x['v'] and not x.get('note')]
         if not L: sys.exit(f'Nothing is waiting for {A[1]}. Nothing was saved.')
         o=said(); [o['ids'].__setitem__(x['id'],dict(d='yes',on=datetime.date.today().isoformat(),by=getpass.getuser(),bulk=1)) for x in go]; keep(o); [log('approved',by=getpass.getuser(),bulk=1,**{k:x[k] for k in ('id','key','n','seat','st','c','v','was','paper')}) for x in go]
-        print(f"Approved {len(go)} counts in {L[0]['st']}. {len(L)-len(go)} with a conviction still wait: approve them one by one.")
+        print(f"Approved {len(go)} counts in {L[0]['st']}. {len(L)-len(go)} with a conviction, or whose other paper says something else, still wait: approve them one by one.")
     elif c=='reviewed' and len(A)>1:
         if [k for k in A[1:] if k.split('|')[0] not in('mp','rs','mla','mlc','f') or '|' not in k]: sys.exit('A key looks like "mp|rahul-gandhi-wayanad". Nothing was saved.')
         o=said(); [o['reviewed'].__setitem__(k,datetime.date.today().isoformat()) for k in A[1:]]; keep(o); [log('reviewed',key=k,by=getpass.getuser()) for k in A[1:]]; print(f'Saved: {len(A)-1} reviewed today.')

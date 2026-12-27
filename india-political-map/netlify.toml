@@ -34,3 +34,19 @@
   for = "/data/*"
   [headers.values]
     Cache-Control = "public, max-age=600"
+
+# Records that were joined (data/people-links.json). Old links keep working.
+[[redirects]]
+  from = "/politicians/narendra-modi-vadodara/*"
+  to = "/politicians/narendra-modi-varanasi/"
+  status = 301
+
+[[redirects]]
+  from = "/politicians/manish-tewari-anandpur-sahib/*"
+  to = "/politicians/manish-tewari-chandigarh/"
+  status = 301
+
+[[redirects]]
+  from = "/politicians/dinesh-chandra-yadav-khagaria/*"
+  to = "/politicians/dinesh-chandra-yadav-madhepura/"
+  status = 301

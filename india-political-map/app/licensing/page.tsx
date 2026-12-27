@@ -14,7 +14,7 @@ const L: [string, string, string, string][] = [
   ["Fonts", "Anek Latin and Anek Devanagari, by The Anek Project Authors", "https://github.com/EkType/Anek", "SIL Open Font License 1.1."],
 ];
 export default function Page() {
-  return <Doc t="Copyright and licences" h="/licensing/" lead="Facts belong to everyone. The work of collecting them does not always. This is what we use and on what terms." parts={[
+  return <Doc t="Copyright and licences" h="/licensing/" lead="This site is not commercial. Facts belong to everyone. The work of collecting them does not always. This is what we use and on what terms." parts={[
     sec("table", "What we use", <div className="tw"><table><thead><tr><th>What</th><th>From</th><th>Terms</th></tr></thead><tbody>{L.map(([a, b, u, c]) => <tr key={a}><td>{a}</td><td><a href={u}>{b}</a></td><td>{c}</td></tr>)}</tbody></table></div>),
     sec("marks", "Party names and symbols", <p>We use party names and a plain colour for each party. We do not use party logos or election symbols.</p>),
     sec("ours", "Our own work", <p>The words, design and code of this site are ours unless this page says otherwise. The code is public to read, but it has no open licence yet, so please ask before you copy it.</p>),

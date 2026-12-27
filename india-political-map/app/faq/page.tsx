@@ -11,6 +11,6 @@ export default function Page() {
     sec("location", "Do you store my location?", <p>We never receive your exact position. <a href="/privacy/#location">What happens in your browser</a>.</p>),
     sec("missing", "Why is someone missing?", <p>We may not hold a source for them. <a href="/sources/">What is missing</a>.</p>),
     sec("use", "Can I use your figures?", <p>Yes, for a few figures with a link and the year. For more, read <a href="/licensing/">copyright and licences</a> first.</p>),
-    sec("language", "Is the site in Hindi?", <p>Not yet. You can search in Hindi and other Indian scripts.</p>),
+    sec("language", "Is the site in Hindi?", <p>Not yet. It is in English for now, and more languages are planned. You can already search for names in Indian scripts.</p>),
   ]} />;
 }

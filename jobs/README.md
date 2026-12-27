@@ -8,7 +8,7 @@ Runs on the GX10 every morning at 7:10, India time. It reads official sources, c
 - Its own tests must pass first (`test_daily.py`).
 - A short list, an empty page or many changes at once is refused.
 - Someone who replaces an MP never gets the old MP's record.
-- A case count from a scanned affidavit is used only if two readings agree, the list of cases adds up to the same number, and the name matches. Otherwise the site says "Not read yet". Wealth is never read by machine.
+- No outside AI service is used. A case count from a scanned affidavit is used only if two readings agree, the list of cases adds up to the same number, and the name matches. Otherwise the site says "Not read yet". Wealth is never read by machine.
 - **Every new case count is checked against the latest news before it goes live** (`news.py`, below). If the search or the model is down, the count waits.
 - **Every new count above zero waits for a person** (`approve.py`, below). `guard.py` refuses a release that carries one without an approval.
 - Nothing goes out for a seat in its election pause (`election.py`, below).
@@ -19,7 +19,7 @@ Runs on the GX10 every morning at 7:10, India time. It reads official sources, c
 | --- | --- |
 | `daily.py`, `eci.py`, `build_here.py` | Read the sources and build the data |
 | `affidavit.py` | Reads a scanned affidavit with the GX10's own model |
-| `second.py` | When the two reads of a summary page differ, asks Groq's image model to read that page twice. One key, in `keys/groq` on the GX10 only |
+| `twice.py` | Finds one person who filed for two constituencies, which the law allows, and compares the two papers |
 | `news.py` | The news check, and the commands to decide what it is unsure about |
 | `approve.py` | The list of counts that wait for a person, the decisions, and the record of every step |
 | `election.py` | Pauses near polling day, and the emergency stop |
@@ -58,6 +58,13 @@ An approval is for one person and one exact count. The next daily run acts on it
 `python3 jobs/approve.py reviewed "mp|some-id"` puts today's date on that report card as "Last reviewed by a person".
 `approvals.json` and `evidence.jsonl` stay on the GX10, beside `jobs/`. Back them up: they are the record of who approved what.
 
+## One person, two constituencies (since 27 December 2026)
+The law lets one person stand in two seats at the same election, and no more. Each seat has its own sworn paper.
+- The job pairs two filings when the full name and the party match, in one state or two. Telegram tells you once. Independents are not paired: their names repeat too often.
+- If the two papers show different counts, both wait for you, even a zero. `approve.py list` marks them LOOK.
+- The same name and party in three seats or more cannot be one person. It is reported and never linked.
+- For past Lok Sabha elections, `scripts/people.mjs` does the same check at each build, and `scripts/check.py` stops a release while two records share a name and nobody has decided. Decisions are in `data/people-links.json`.
+
 ## Election pauses (since 27 December 2026)
 When the Election Commission announces the dates, add one pause for each state and phase:
 
@@ -75,7 +82,11 @@ Edit `india-political-map/public/data/here/disputed.json` on GitHub. It is live 
 Keys: `mp|ID`, `rs|NAME`, `mla|STATE|SEAT|NAME`, `mlc|STATE|NAME`, `f|STATE|SEAT|NAME|PARTY`. Remove the entry when you have decided, and add the correction to `india-political-map/lib/corrections.ts`.
 
 ## Installing a new version on the GX10
-The GX10 runs its own copy of `jobs/`. Changes here do nothing until that copy is replaced. Then run `python3 jobs/news.py selftest`.
+The GX10 runs its own copy of `jobs/`, on purpose: nobody who can change the public repository can change what runs there. Changes here do nothing until you install them. On the GX10, with the full commit id you have read:
+
+    curl -fsSL https://raw.githubusercontent.com/apriyadarsh2/openyoureyes/COMMIT/jobs/gx10/install.sh | bash -s COMMIT
+
+It tests the new version on that machine first, keeps the old one, and changes nothing if a test fails. Then run `python3 jobs/news.py selftest`.
 
 ## Every state (since 26 December 2026)
 `states.py` reads the Chief Minister of each state from NeVA (the legislatures' own portal) and checks the name against a second state government site, and reads the councils of Bihar, Uttar Pradesh and Andhra Pradesh. If only NeVA answers, the last confirmed name stays: NeVA was months out of date for Karnataka. `districts.json` and `seatnotes.json` go with it. Seat borders are built once, on the Mac, by `pipeline/build_ac.py`.

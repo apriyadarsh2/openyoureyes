@@ -10,6 +10,10 @@ export default function Page() {
       <li>Promise labels changed. “Broken” is now “Deadline missed” or “Unfulfilled”.</li>
       <li>A person now approves every new case count above zero, and every change to a conviction.</li>
       <li>Corrections can be sent in private. You no longer need a GitHub account.</li>
+      <li>Narendra Modi, Manish Tewari and Dinesh Chandra Yadav each had two records. They are now one.</li>
+      <li>Pages now say when a person stood in two constituencies at the same election.</li>
+      <li>No outside AI service reads affidavits any more.</li>
+      <li>The film is no longer on the site.</li>
       <li>New pages: about, privacy, terms, disclaimer, grievance, contact, editorial policy, licences, corrections, funding, AI, election period, accessibility, methodology and questions.</li>
       <li>You can search in Indian scripts.</li>
     </ul>),

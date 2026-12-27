@@ -31,8 +31,8 @@ export default function Search({ limit = 8, sync = false, id = "q" }: { limit?: 
   }, [q, rows]);
   return (
     <form action="/search/" role="search" onSubmit={(e) => { if (sync) e.preventDefault(); }}>
-      <label htmlFor={id} className="soft">Name of an MP, MLA, constituency, state or party. You can type in <span lang="hi">हिन्दी</span> and other Indian scripts.</label>
-      <input id={id} name="q" className="in" style={{ height: 64, fontSize: 24, marginTop: 8 }} autoComplete="off" value={q} onFocus={go} onChange={(e) => { setQ(e.target.value); if (!err) go(); }} placeholder="Try Varanasi or वाराणसी" />
+      <label htmlFor={id} className="soft">Name of an MP, MLA, constituency, state or party. You can also type names in Indian scripts.</label>
+      <input id={id} name="q" className="in" style={{ height: 64, fontSize: 24, marginTop: 8 }} autoComplete="off" value={q} onFocus={go} onChange={(e) => { setQ(e.target.value); if (!err) go(); }} placeholder="Try Varanasi" />
       {err && <div className="note" role="alert">The search list did not load. Check your connection. <button type="button" className="link" style={{ marginTop: 0 }} onClick={() => { setErr(false); go(); }}>Try again</button></div>}
       {!err && !rows && q.length > 1 && <p className="soft" style={{ marginTop: 14 }} role="status">Loading the search list…</p>}
       <ul className="res" aria-live="polite">

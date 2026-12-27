@@ -20,6 +20,19 @@ def courts():   # an overturned or paused conviction must never be shown as a li
         if c['k'] in ('cleared','stayed') and (not c.get('url','').startswith('https://') or '<dd>Prison term' in t): bad.append(i)
         if bool(c.get('done'))!=bool(c.get('doneOut')) or any(k>=len(f['pend']) for k in c.get('done',[])): bad.append(i)
     print('court updates',len(C),'bad',bad); return bad
+def people():
+    """one person, one record. Two records that share a name need a decision in data/people-links.json, and nobody may win two seats of one election under two records"""
+    D=os.path.join(O,'..','data'); J=lambda f:json.load(open(f'{D}/{f}',encoding='utf8')); L=J('people-links.json'); T=J('twice.json'); X=J('people.json'); bad=[]; G={}; toml=open(os.path.join(O,'..','netlify.toml'),encoding='utf8').read()
+    nm=lambda s:' '.join(sorted(w for w in re.findall('[a-z]+',re.sub(r'\(.*?\)',' ',s.lower())) if w not in('shri','smt','dr','prof','adv','sri','kumari'))); known={frozenset(x[:2]) for x in L['different']}; ids={p['id'] for p in X}
+    for p in X: G.setdefault(nm(p['n']),[]).append(p)
+    for V in G.values(): bad+=[('same name, no decision',a['id'],b['id']) for i,a in enumerate(V) for b in V[i+1:] if frozenset((a['id'],b['id'])) not in known]
+    bad+=[('joined, but still there',a) for a in L['same'] if a in ids]+[('joined to nobody',a) for a,b in L['same'].items() if b not in ids]+[('no redirect',a) for a in L['same'] if f'/politicians/{a}/*' not in toml]
+    for p in X:
+        for y in {e['y'] for e in p['e']}:
+            s=[e['pc'] for e in p['e'] if e['y']==y]
+            if len(s)>2: bad.append(('more than two seats in one election',p['id'],y))
+            if len(s)==2 and any((T['won'].get(f'{y}|{a}') or [0])[0]!=b for a,b in (s,s[::-1])): bad.append(('two seats not linked to each other',p['id'],y))
+    print('people',len(X),'joined',len(L['same']),'bad',bad); print('to look at, one person in two seats:',len(T['ask'])); [print('  ',a[0],a[1],f'({a[2]})',', '.join(a[3])+':',a[4]) for a in T['ask']]; return bad
 if __name__=='__main__':
     F=[os.path.join(d,x) for d,_,fs in os.walk(O) for x in fs if x.endswith('.html')]
     with P(6) as e: R=list(e.map(one,F,chunksize=40))
@@ -34,4 +47,4 @@ if __name__=='__main__':
     for f in n:
         d=json.load(open(f'{O}/data/c/{f}'))
         for y,L in d.items(): tot[y]+=len(L); win[y]+=sum(c[10] for c in L); dup+=any((c[6] or 0) and not c[4] for c in L)
-    print('candidates',tot,'winners',win,'convicted without a case',dup); sys.exit(bool(courts() or b or h or len(n)!=543 or set(win.values())!={543} or dup))
+    print('candidates',tot,'winners',win,'convicted without a case',dup); sys.exit(bool(people() or courts() or b or h or len(n)!=543 or set(win.values())!={543} or dup))

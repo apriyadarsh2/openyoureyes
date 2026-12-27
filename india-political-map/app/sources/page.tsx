@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Crumbs, Ld } from "@/components/Ld";
 import { Head } from "@/components/ui";
-import { TWICE, cover } from "@/lib/coverage";
+import { cover } from "@/lib/coverage";
 import { num } from "@/lib/fmt";
 import { NAME, SITE } from "@/lib/site";
 export const metadata: Metadata = { title: "Sources, method and gaps", description: "Every source behind OpenYourEyes, how each one was checked, and what is still missing." };
@@ -54,7 +54,7 @@ const G = [
   `Court results: ${cover.results} people carry a later result, last updated on ${cover.news}. ${cover.checked ? `${num(cover.checked)} people have a dated check against the news.` : "Dates of the news check for each person are not published yet."}`,
   cover.filed ? `${num(cover.filed)} people have filed for the 2027 assembly elections. We have read ${num(cover.filedRead)} of their affidavits.` : "Nobody had filed for the 2027 assembly elections when this page was built. The record shown is from the last election.",
   "Outside the five states that vote next, ADR names MLAs only for murder, attempt to murder and rape charges.",
-  "People are linked across elections by name, seat and ADR's lists of re-elected MPs. A few may still show as two people, such as " + TWICE.map((t) => t[0]).join(" and ") + ".",
+  "People are linked across elections by name, seat and ADR's lists of re-elected MPs. Pairs with the same name are checked one by one before each release.",
   "District crime data stops at 2012.",
   "Findings inside CAG reports and past state assembly results are not covered yet.",
 ];
