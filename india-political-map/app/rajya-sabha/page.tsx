@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Chip, Head, Src } from "@/components/ui";
 import { rs } from "@/lib/data";
 import { inr } from "@/lib/fmt";
-export const metadata: Metadata = { title: "Rajya Sabha members" };
+export const metadata: Metadata = { title: "Rajya Sabha members", description: "The members of the Rajya Sabha in March 2026 and the criminal cases they declared." };
 export default function Page() {
   const c = rs.filter((r) => r.cases > 0).length, s = rs.filter((r) => r.ser > 0).length;
   return (

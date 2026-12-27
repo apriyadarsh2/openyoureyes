@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Bars, Head, Src } from "@/components/ui";
 import { people, states } from "@/lib/data";
 import { cr, num, num1 } from "@/lib/fmt";
-export const metadata: Metadata = { title: "Schemes: rural housing and MPLADS" };
+export const metadata: Metadata = { title: "Schemes: rural housing and MPLADS", description: "Rural houses finished against the target under PMAY-G, and the MPLADS limits for members of the 18th Lok Sabha." };
 export default function Page() {
   const h = states.filter((s) => s.pmay && s.pmay[0] > 0).map((s) => ({ s, t: s.pmay![0], d: s.pmay![11] })), T = h.reduce((a, b) => a + b.t, 0), D = h.reduce((a, b) => a + b.d, 0);
   const m = people.flatMap((p) => p.e.filter((t) => t.mpl !== undefined).map((t) => ({ p, v: t.mpl! / 1e7 }))).sort((a, b) => b.v - a.v);

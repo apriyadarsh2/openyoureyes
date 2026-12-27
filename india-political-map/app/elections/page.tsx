@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Chip, Head, Src, Stack } from "@/components/ui";
 import Lines from "@/components/Lines";
 import { elections } from "@/lib/data";
-export const metadata: Metadata = { title: "Lok Sabha elections, 1951 to 2024" };
+export const metadata: Metadata = { title: "Lok Sabha elections, 1951 to 2024", description: "Every Lok Sabha general election since 1951: turnout, seats won by each party, the closest contests and the largest margins." };
 export default function Page() {
   return (
     <>

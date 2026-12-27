@@ -2,7 +2,7 @@
 
 Runs on the GX10 every morning at 7:10, India time. It reads official sources, checks them and saves the data to `master` daily. It publishes to the live site on Mondays and Thursdays, and then checks the site. A person approves every new case count above zero, and every new or changed conviction. The rest publishes by itself.
 
-**Sources:** the Election Commission's affidavit portal, Parliament's member lists, the Telangana government, and ADR's list of new reports. Never Wikipedia. News is used only to check a count, never to make one.
+**Sources:** the Election Commission's affidavit portal, Parliament's member lists and the Telangana government. Never Wikipedia. ADR's list of new reports is off: ADR's terms ask for written consent before automatic collection. With that consent, set `OYE_ADR=1` for the service. News is used only to check a count, never to make one.
 
 **Brakes**
 - Its own tests must pass first (`test_daily.py`).
@@ -62,7 +62,7 @@ A new count of zero goes live after the news check. Any other new count waits, a
     python3 jobs/approve.py list                 who waits, with the paper to open
     python3 jobs/approve.py yes ID               it matches the paper
     python3 jobs/approve.py no ID                it does not: never publish this reading
-    python3 jobs/approve.py yes-all punjab       every waiting count in a state, except convictions
+    python3 jobs/approve.py yes-all punjab       go through a state one paper at a time, except convictions
     python3 jobs/approve.py history NAME         what was read, decided and published, and when
 
 An approval is for one person and one exact count. The next daily run acts on it. Counts that were live before this rule stay as they are.

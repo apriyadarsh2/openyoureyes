@@ -3,7 +3,7 @@ import Lines from "@/components/Lines";
 import { Bars, Chip, Head, Src } from "@/components/ui";
 import { colour, money } from "@/lib/data";
 import { cr, num, num1 } from "@/lib/fmt";
-export const metadata: Metadata = { title: "Party money and electoral bonds" };
+export const metadata: Metadata = { title: "Party money and electoral bonds", description: "What national parties declared as income and spending, and the electoral bonds each party cashed, from public records." };
 export default function Page() {
   const fy = Object.keys(money.finance), last = fy.at(-1)!, tot = (y: string, j: 0 | 1) => Object.values(money.finance[y]).reduce((a, b) => a + b[j], 0);
   const ks = [...new Set(fy.flatMap((y) => Object.keys(money.finance[y])))];

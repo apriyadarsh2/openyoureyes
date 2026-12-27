@@ -3,7 +3,7 @@ import { Chip, Head, Src } from "@/components/ui";
 import { elections as every, parties } from "@/lib/data";
 import { num } from "@/lib/fmt";
 const elections = every.filter((e) => e.party.length);     // 1991 is left out: no official party totals yet
-export const metadata: Metadata = { title: "Parties" };
+export const metadata: Metadata = { title: "Parties", description: "Every party that has won a Lok Sabha seat since 1951, and how many seats each one holds after 2024." };
 export default function Page() {
   const rows = parties.filter((p) => p.k !== "IND" && p.k !== "OTH").map((p) => {
     const w = elections.map((e) => [e.y, e.party.find(([k]) => k === p.k)?.[1] ?? 0] as const).filter((x) => x[1]);

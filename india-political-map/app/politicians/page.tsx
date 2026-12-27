@@ -3,7 +3,7 @@ import PeopleTable from "@/components/PeopleTable";
 import { Head, Src } from "@/components/ui";
 import { conById, people } from "@/lib/data";
 import { num } from "@/lib/fmt";
-export const metadata: Metadata = { title: "Members of the Lok Sabha since 2009" };
+export const metadata: Metadata = { title: "Members of the Lok Sabha since 2009", description: "Everyone elected to the Lok Sabha in 2009, 2014, 2019 or 2024, with the cases and assets each one declared under oath." };
 const also = Object.fromEntries(people.flatMap((p) => { const t = p.e.filter((e) => e.y === p.e[0].y).slice(1); return t.length ? [[p.id, t.map((e) => conById.get(e.pc)!.n).join(" and ")]] : []; }));
 export default function Page() {
   return (

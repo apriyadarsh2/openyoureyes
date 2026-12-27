@@ -7,7 +7,7 @@ const elections = every.filter((e) => e.party.length);     // 1991 has no offici
 type P = { params: Promise<{ year: string }> };
 export const dynamicParams = false;
 export const generateStaticParams = () => elections.map((e) => ({ year: String(e.y) }));
-export async function generateMetadata({ params }: P): Promise<Metadata> { return { title: `${(await params).year} Lok Sabha election` }; }
+export async function generateMetadata({ params }: P): Promise<Metadata> { const y = (await params).year; return { title: `${y} Lok Sabha election`, description: `The ${y} Lok Sabha election: seats won by each party, turnout, the closest contests and the largest margins.` }; }
 
 function Contests({ rows }: { rows: Close[] }) {
   const ru = rows.some((c) => c[5]);

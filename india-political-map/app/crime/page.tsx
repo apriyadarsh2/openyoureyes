@@ -3,7 +3,7 @@ import Lines from "@/components/Lines";
 import { Head, Src } from "@/components/ui";
 import { india, states } from "@/lib/data";
 import { num } from "@/lib/fmt";
-export const metadata: Metadata = { title: "Riots and crime, 2001 to 2012" };
+export const metadata: Metadata = { title: "Riots and crime, 2001 to 2012", description: "Riots and other crimes that police registered in India’s states from 2001 to 2012, from official crime records." };
 const T: [string, string][] = [["RIOTS", "Riots"], ["CRUELTY BY HUSBAND OR HIS RELATIVES", "Cruelty by husband or relatives"], ["RAPE", "Rape"], ["DOWRY DEATHS", "Dowry deaths"], ["KIDNAPPING & ABDUCTION", "Kidnapping and abduction"], ["MURDER", "Murder"], ["THEFT", "Theft"], ["CHEATING", "Cheating"]];
 export default function Page() {
   const xs = Array.from({ length: 12 }, (_, i) => 2001 + i), t = india.crime["TOTAL IPC CRIMES"];

@@ -2,7 +2,7 @@
   python3 approve.py list [STATE]            what is waiting, with the paper to check
   python3 approve.py yes ID [ID ...]         it matches the paper: publish on the next daily run
   python3 approve.py no ID [ID ...]          it does not: never publish this reading
-  python3 approve.py yes-all STATE           every waiting count in one state. Leaves out convictions: approve those one by one
+  python3 approve.py yes-all STATE           go through one state, one paper at a time: yes, no or later for each. Leaves out convictions
   python3 approve.py reviewed KEY [KEY ...]  a person has read this record today, for example "mp|rahul-gandhi-wayanad". The report card shows the day
   python3 approve.py history [WORD]          the record of what was read, decided and published
 
@@ -50,8 +50,16 @@ if __name__=='__main__':
     elif c=='yes-all' and len(A)==2:
         L=[x for x in W.values() if slug(x['st'])==slug(A[1])]; go=[x for x in L if not x['v'] and not x.get('note')]
         if not L: sys.exit(f'Nothing is waiting for {A[1]}. Nothing was saved.')
-        o=said(); [o['ids'].__setitem__(x['id'],dict(d='yes',on=datetime.date.today().isoformat(),by=getpass.getuser(),bulk=1)) for x in go]; keep(o); [log('approved',by=getpass.getuser(),bulk=1,**{k:x[k] for k in ('id','key','n','seat','st','c','v','was','paper')}) for x in go]
-        print(f"Approved {len(go)} counts in {L[0]['st']}. {len(L)-len(go)} with a conviction, or whose other paper says something else, still wait: approve them one by one.")
+        n=0      # one question for each paper: the site promises that a person looks at every one (app/ai-policy)
+        for k,x in enumerate(go,1):
+            print(f'\n{k} of {len(go)}\n{line(x)}')
+            try: r=input('Open the paper. Does it say this? y yes, n no, Enter later, q stop: ').strip().lower()
+            except EOFError: r='q'
+            if r=='q': break
+            if r not in('y','n'): continue
+            o=said(); o['ids'][x['id']]=dict(d='yes' if r=='y' else 'no',on=datetime.date.today().isoformat(),by=getpass.getuser()); keep(o); n+=1      # saved at once, so stopping loses nothing
+            log('approved' if r=='y' else 'refused',by=getpass.getuser(),asked='one by one',**{k_:x[k_] for k_ in ('id','key','n','seat','st','c','v','was','paper')})
+        print(f"\nDecided {n} of {len(go)} counts in {L[0]['st']}. {len(L)-len(go)} with a conviction, or whose other paper says something else, still wait: approve them by ID.")
     elif c=='reviewed' and len(A)>1:
         if [k for k in A[1:] if k.split('|')[0] not in('mp','rs','mla','mlc','f') or '|' not in k]: sys.exit('A key looks like "mp|rahul-gandhi-wayanad". Nothing was saved.')
         o=said(); [o['reviewed'].__setitem__(k,datetime.date.today().isoformat()) for k in A[1:]]; keep(o); [log('reviewed',key=k,by=getpass.getuser()) for k in A[1:]]; print(f'Saved: {len(A)-1} reviewed today.')
