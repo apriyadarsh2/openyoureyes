@@ -1,7 +1,8 @@
 {
- "why": "MPs whose 2024 list of cases was completed from the affidavit itself, on the Election Commission’s portal. sha: the first 16 characters of the SHA-256 of each filed copy that was read. added: how many rows were missing before.",
+ "why": "MPs whose 2024 list of cases was completed from the affidavit itself, on the Election Commission’s portal. sha: the first 16 characters of the SHA-256 of each filed copy that was read. added: how many rows were missing before. approved: the day the owner compared the additions with the papers and approved them.",
  "url": "https://affidavit.eci.gov.in",
  "on": "2026-12-27",
+ "approved": "2026-12-27",
  "p": {
   "adv-adoor-prakash-attingal": {
    "added": 13,
