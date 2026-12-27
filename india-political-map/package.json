@@ -9,7 +9,7 @@
     "build": "next build",
     "start": "npx --yes serve out",
     "lint": "eslint",
-    "postbuild": "node scripts/trim.mjs && node scripts/csp.mjs",
+    "postbuild": "node scripts/trim.mjs && node scripts/pictures.mjs && node scripts/csp.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

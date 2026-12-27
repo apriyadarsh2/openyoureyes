@@ -65,6 +65,7 @@ export const SRC: Record<string, string> = {
 
 /** The report itself, where ADR still has it online. */
 export const SRC_URL: Record<string, string> = {
+  adr2014: "https://www.adrindia.org/research-and-report/election-watch/lok-sabha/2014/lok-sabha-2014-winners-analysis-criminal-and-finan",
   adr2019: "https://adrindia.org/sites/default/files/Analysis_Report_of_Criminal_and_Financial_Background_Details_of_Winners_in_Lok_Sabha_2019_Elections.pdf",
   adr2024: "https://adrindia.org/sites/default/files/Lok_Sabha_Elections_2024_Criminal_and_Financial_background_details_of_Winning_Candidates_Finalver_English%20(1).pdf",
 };

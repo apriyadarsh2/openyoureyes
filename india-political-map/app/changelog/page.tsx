@@ -14,6 +14,9 @@ export default function Page() {
       <li>Narendra Modi, Manish Tewari and Dinesh Chandra Yadav each had two records. They are now one.</li>
       <li>Pages now say when a person stood in two constituencies at the same election.</li>
       <li>No outside AI service reads affidavits any more.</li>
+      <li>We now say how long we keep messages sent to us, and delete them after that.</li>
+      <li>Links to ADR on the sources page now open the report itself, not its home page.</li>
+      <li>Shared links to a politician, a seat or a state show a picture with the name.</li>
       <li>The film is no longer on the site.</li>
       <li>New pages: about, privacy, terms, disclaimer, grievance, contact, editorial policy, licences, corrections, funding, AI, election period, accessibility, methodology and questions.</li>
       <li>You can search in Indian scripts.</li>

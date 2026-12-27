@@ -14,6 +14,6 @@ export default function Page() {
       <li>We aim to send you a decision with reasons within {REPLY_DAYS} days.</li>
     </ol>),
     sec("again", "If you do not agree", <p>Reply with the same reference number and say what we missed. We will look at it again from the start. This does not take away any right you have under the law.</p>),
-    sec("record", "What we keep", <p>We keep the complaint, the evidence, the decision and its date, so that we can explain it later. See the <a href="/privacy/#write">privacy policy</a>.</p>),
+    sec("record", "What we keep", <p>We keep the complaint for 12 months after we decide, and a short record of the decision, without your name, for 36 months. We delete attached documents once we have decided. <a href="/privacy/#keep">More on how long we keep messages</a>.</p>),
   ]} />;
 }

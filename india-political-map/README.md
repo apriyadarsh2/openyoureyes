@@ -27,10 +27,26 @@ The private form needs two settings in the Vercel project: `RESEND_API_KEY`, and
 | `scripts/trim.mjs` | Deletes router files the static site never requests |
 | `scripts/search-index.mjs` | Writes the search list before each build, from `data/people.json` |
 | `scripts/sitemap.mjs` | Writes the sitemaps before each build, from the data |
+| `scripts/share.mjs` | Draws the share pictures before each build. Finished ones are reused |
+| `scripts/pictures.mjs` | Stops a build if a page names a share picture that would not be served |
+| `scripts/live.mjs` | Checks the live site after each release and once a day. If something is broken, `../.github/workflows/live-check.yml` opens an issue |
 | `lib/site.ts` | The publisher's name, email and policy date, used by every policy page |
 | `lib/corrections.ts` | The public list of corrections |
 | `api/correction.mjs` | Receives the private form and emails it. Stores nothing |
 | `scripts/skip-build.sh` | Tells Vercel not to build a commit marked `[skip publish]` |
+
+## Messages from the form
+
+The privacy page makes a promise, and a person has to keep it in the `CONTACT_TO` inbox. Resend deletes its own copy after 30 days.
+
+| What | Delete |
+| --- | --- |
+| Attached documents | once decided |
+| The message, name and email address | 12 months after the decision |
+| The short record: reference, page, decision, reason, date. No name or email address | after 36 months |
+| Private facts sent by mistake | at once |
+
+Keep what a legal dispute needs until it ends.
 
 ## Rebuild the data
 
