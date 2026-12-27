@@ -1,0 +1,317 @@
+{
+  "310": {
+    "name": "Firozpur",
+    "no": 10,
+    "reserved": "GEN",
+    "previous": "Firozepur",
+    "previousR": "GEN"
+  },
+  "505": {
+    "name": "Hardwar",
+    "no": 5,
+    "reserved": "GEN",
+    "previous": "Haridwar",
+    "previousR": "GEN"
+  },
+  "1801": {
+    "name": "Karimganj",
+    "no": 7,
+    "reserved": "GEN",
+    "previous": "Karimganj",
+    "previousR": "SC"
+  },
+  "1802": {
+    "name": "Silchar",
+    "no": 8,
+    "reserved": "SC",
+    "previous": "Silchar",
+    "previousR": "GEN"
+  },
+  "1803": {
+    "name": "Diphu",
+    "no": 6,
+    "reserved": "ST",
+    "previous": "Autonomous District",
+    "previousR": "ST"
+  },
+  "1804": {
+    "name": "Dhubri",
+    "no": 2,
+    "reserved": "GEN",
+    "previous": "Dhubri",
+    "previousR": "GEN"
+  },
+  "1805": {
+    "name": "Kokrajhar",
+    "no": 1,
+    "reserved": "ST",
+    "previous": "Kokrajhar",
+    "previousR": "ST"
+  },
+  "1806": {
+    "name": "Barpeta",
+    "no": 3,
+    "reserved": "GEN",
+    "previous": "Barpeta",
+    "previousR": "GEN"
+  },
+  "1807": {
+    "name": "Guwahati",
+    "no": 5,
+    "reserved": "GEN",
+    "previous": "Gauhati",
+    "previousR": "GEN"
+  },
+  "1808": {
+    "name": "Darrang-Udalguri",
+    "no": 4,
+    "reserved": "GEN",
+    "previous": "Mangaldoi",
+    "previousR": "GEN"
+  },
+  "1809": {
+    "name": "Sonitpur",
+    "no": 11,
+    "reserved": "GEN",
+    "previous": "Tezpur",
+    "previousR": "GEN"
+  },
+  "1810": {
+    "name": "Nagaon",
+    "no": 9,
+    "reserved": "GEN",
+    "previous": "Nowgong",
+    "previousR": "GEN"
+  },
+  "1811": {
+    "name": "Kaziranga",
+    "no": 10,
+    "reserved": "GEN",
+    "previous": "Kaliabor",
+    "previousR": "GEN"
+  },
+  "1812": {
+    "name": "Jorhat",
+    "no": 14,
+    "reserved": "GEN",
+    "previous": "Jorhat",
+    "previousR": "GEN"
+  },
+  "1814": {
+    "name": "Lakhimpur",
+    "no": 12,
+    "reserved": "GEN",
+    "previous": "Lakhimpur",
+    "previousR": "GEN"
+  },
+  "1901": {
+    "name": "Coochbehar",
+    "no": 1,
+    "reserved": "SC",
+    "previous": "Cooch Behar",
+    "previousR": "SC"
+  },
+  "1915": {
+    "name": "Barrackpur",
+    "no": 15,
+    "reserved": "GEN",
+    "previous": "Barrackpore",
+    "previousR": "GEN"
+  },
+  "1929": {
+    "name": "Arambag",
+    "no": 29,
+    "reserved": "SC",
+    "previous": "Arambagh",
+    "previousR": "SC"
+  },
+  "2203": {
+    "name": "Janjgir-Champa",
+    "no": 3,
+    "reserved": "SC",
+    "previous": "Janjgir",
+    "previousR": "SC"
+  },
+  "2323": {
+    "name": "Mandsour",
+    "no": 23,
+    "reserved": "GEN",
+    "previous": "Mandsaur",
+    "previousR": "GEN"
+  },
+  "2802": {
+    "name": "Peddapalle",
+    "no": 2,
+    "reserved": "SC",
+    "previous": "Peddapalli",
+    "previousR": "SC"
+  },
+  "2729": {
+    "name": "Mumbai North-Central",
+    "no": 29,
+    "reserved": "GEN",
+    "previous": "Mumbai North Central",
+    "previousR": "GEN"
+  },
+  "2727": {
+    "name": "Mumbai North-West",
+    "no": 27,
+    "reserved": "GEN",
+    "previous": "Mumbai North West",
+    "previousR": "GEN"
+  },
+  "2728": {
+    "name": "Mumbai North-East",
+    "no": 28,
+    "reserved": "GEN",
+    "previous": "Mumbai North East",
+    "previousR": "GEN"
+  },
+  "2730": {
+    "name": "Mumbai South-Central",
+    "no": 30,
+    "reserved": "GEN",
+    "previous": "Mumbai South Central",
+    "previousR": "GEN"
+  },
+  "2811": {
+    "name": "Mahbubnagar",
+    "no": 11,
+    "reserved": "GEN",
+    "previous": "Mahabubnagar",
+    "previousR": "GEN"
+  },
+  "2814": {
+    "name": "Bhongir",
+    "no": 14,
+    "reserved": "GEN",
+    "previous": "Bhuvanagiri",
+    "previousR": "GEN"
+  },
+  "2822": {
+    "name": "Anakapalle",
+    "no": 5,
+    "reserved": "GEN",
+    "previous": "Anakapalli",
+    "previousR": "GEN"
+  },
+  "2836": {
+    "name": "Anantapur",
+    "no": 19,
+    "reserved": "GEN",
+    "previous": "Anantapuramu",
+    "previousR": "GEN"
+  },
+  "2913": {
+    "name": "Davanagere",
+    "no": 13,
+    "reserved": "GEN",
+    "previous": "Davangere",
+    "previousR": "GEN"
+  },
+  "2916": {
+    "name": "Hassan",
+    "no": 16,
+    "reserved": "GEN",
+    "previous": "Haasan",
+    "previousR": "GEN"
+  },
+  "3216": {
+    "name": "Mavelikkara",
+    "no": 16,
+    "reserved": "SC",
+    "previous": "Mavelikara",
+    "previousR": "SC"
+  },
+  "3301": {
+    "name": "Tiruvallur",
+    "no": 1,
+    "reserved": "SC",
+    "previous": "Thiruvallur",
+    "previousR": "SC"
+  },
+  "3328": {
+    "name": "Mayiladuthurai",
+    "no": 28,
+    "reserved": "GEN",
+    "previous": "Mayiladuturai",
+    "previousR": "GEN"
+  },
+  "3336": {
+    "name": "Thoothukkudi",
+    "no": 36,
+    "reserved": "GEN",
+    "previous": "Thoothukudi",
+    "previousR": "GEN"
+  },
+  "3339": {
+    "name": "Kanniyakumari",
+    "no": 39,
+    "reserved": "GEN",
+    "previous": "Kanyakumari",
+    "previousR": "GEN"
+  },
+  "2601": {
+    "name": "Dadra and Nagar Haveli",
+    "no": 2,
+    "reserved": "ST",
+    "previous": "Dadra and Nagar Haveli",
+    "previousR": "GEN"
+  },
+  "3101": {
+    "name": "Lakshadweep",
+    "no": 1,
+    "reserved": "ST",
+    "previous": "Lakshadweep",
+    "previousR": "GEN"
+  },
+  "104": {
+    "name": "Ladakh",
+    "no": 1,
+    "reserved": "GEN",
+    "previous": "Ladakh",
+    "previousR": "GEN"
+  },
+  "105": {
+    "name": "Udhampur",
+    "no": 4,
+    "reserved": "GEN",
+    "previous": "Udhampur",
+    "previousR": "GEN"
+  },
+  "106": {
+    "name": "Jammu",
+    "no": 5,
+    "reserved": "GEN",
+    "previous": "Jammu",
+    "previousR": "GEN"
+  },
+  "2901": {
+    "name": "Chikkodi",
+    "no": 1,
+    "reserved": "GEN",
+    "previous": "Chikodi",
+    "previousR": "GEN"
+  },
+  "2902": {
+    "name": "Belgaum",
+    "no": 2,
+    "reserved": "GEN",
+    "previous": "Belagavi",
+    "previousR": "GEN"
+  },
+  "2927": {
+    "name": "Chikkballapur",
+    "no": 27,
+    "reserved": "GEN",
+    "previous": "Chikballapur",
+    "previousR": "GEN"
+  },
+  "103": {
+    "name": "Anantnag-Rajouri",
+    "no": 3,
+    "reserved": "GEN",
+    "previous": "Anantnag",
+    "previousR": "GEN"
+  }
+}

@@ -1,7 +1,11 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { courtOf, open } from "@/lib/court";
-import type { MlaState } from "@/lib/mla";
+import extra from "@/data/assembly-sources.json";
+import { seatLabel } from "@/lib/pc";
+type Region = {st: string; slug: string; direct: {id:string; n:string}[]};
+const names: Record<string,{n:string; u:string; source:string}> = extra;
+const acLabel = (key:string) => key === "jubilee-hills" ? "Jubilee Hills" : key.split("-").map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(" ");
 import Since from "@/components/Since";
 import Ward, { KEEP_WARD } from "@/components/Ward";
 import { mlaKey, mlcKey, mpKey, rsKey } from "@/lib/news";
@@ -40,14 +44,20 @@ const near2 = (v: number) => Math.round(v * 100) / 100;
 const bare = (s: string) => key(s).replace("and", "");
 const recall = (slug: string, x: number, y: number, among: Near[]) => { try { const k = JSON.parse(localStorage.getItem(KEEP) ?? "null"); return k && k.slug === slug && among.some((n) => n.seat === k.seat) && Math.hypot((k.x - x) * 105000, (k.y - y) * 111000) < 3000 ? (k.seat as string) : ""; } catch { return ""; } };
 
-export default function Here({ states, offence, parties }: { states: MlaState[]; offence: Record<string, string>; parties: Record<string, [string, string]> }) {
+export default function Here({ states, offence, parties }: { states: Region[]; offence: Record<string, string>; parties: Record<string, [string, string]> }) {
   const [spot, setSpot] = useState<Spot | null>(null), [nat, setNat] = useState<Nat | null>(null), [tel, setTel] = useState<Tel | null>(null), [sts, setSts] = useState<States | null>(null), [seats, setSeats] = useState<Seats | null>(null), [sf, setSf] = useState<StFile | null>(null), [msg, setMsg] = useState(""), [busy, setBusy] = useState(false), [ps, setPs] = useState("");
   const res = useRef<HTMLDivElement>(null), started = useRef(false);
   const pn = (k?: string) => (!k ? "" : k === "IND" ? "Independent" : k === "NOM" ? "Nominated" : parties[k]?.[0] ?? k), pc = (k?: string) => parties[k ?? ""]?.[1] ?? "#8a8a8a";
-  const slugOf = useCallback((st: string) => states.find((s) => bare(s.st) === bare(st))?.slug ?? "", [states]);
+  const pendingSeat = useRef("");
+  const region = states.find(s=>s.slug===ps);
+  const direct = !!region?.direct.length;
+  const slugOf = useCallback((st: string) => states.find((s) => !s.direct.length && bare(s.st) === bare(st))?.slug ?? "", [states]);
   const place = useCallback(async (x: number, y: number, acc: number) => {
     const [N, P, I, S, T] = await Promise.all([J<Nat>("/data/here/national.json"), J<[number, number[][]][]>("/data/here/pc.json"), J<Record<string, number[]>>("/data/here/ac/index.json"), J<States>("/data/here/states.json"), J<Seats>("/data/here/ac/seats.json")]); setNat(N); setSts(S); setSeats(T);
-    const done = (s: Spot) => { setMsg(""); setSpot({ ...s, at: [x, y] }); setPs(s.slug); };
+    const done = (s: Spot) => {
+      const slug = s.slug || states.find(r=>r.direct.some(p=>p.id===s.pc))?.slug || "";
+      setMsg(""); setSpot({ ...s, slug, at: [x, y] }); setPs(slug);
+    };
     let hit = P.find(([, r]) => test(r, x, y).inside); if (!hit) { const near = P.map((p) => ({ p, d: test(p[1], x, y).d })).sort((a, b) => a.d - b.d)[0]; if (near.d < 5000) hit = near.p; }
     const home = hit ? slugOf(N.mp[hit[0]].st) : "", box = Object.entries(I).filter(([, b]) => x > b[0] - 0.03 && x < b[2] + 0.03 && y > b[1] - 0.03 && y < b[3] + 0.03).sort((a, b) => b[1][4] - a[1][4] || Number(b[0] === home) - Number(a[0] === home));
     const ut = !!hit && !home && test(hit[1], x, y).inside;      // union territories with no assembly of their own
@@ -72,30 +82,55 @@ export default function Here({ states, offence, parties }: { states: MlaState[];
   }, [slugOf, states]);
   const locate = useCallback(() => {
     if (!("geolocation" in navigator)) { setMsg("This browser cannot share a location. Choose your state below."); return; }
-    setBusy(true); setMsg("");
+    pendingSeat.current=""; setBusy(true); setMsg("");
     navigator.geolocation.getCurrentPosition((p) => { place(p.coords.longitude, p.coords.latitude, p.coords.accuracy).catch(() => setMsg("The map did not load. Check your connection and try again.")).finally(() => setBusy(false)); },
       (e) => { setBusy(false); setMsg(e.code === 1 ? "Location is turned off for this app. Allow it in your phone’s settings, or choose your state below." : "Your phone could not find its position. Try again near a window, or choose your state below."); }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 60000 });
   }, [place]);
-  useEffect(() => { if (started.current) return; started.current = true; const q = new URLSearchParams(location.search); if (q.has("auto")) queueMicrotask(locate); }, [locate]);
+  const pickState = useCallback((slug: string) => {
+    pendingSeat.current=""; setPs(slug); setSf(null); setSpot(null); setMsg("");
+    const r = states.find(s=>s.slug===slug);
+    if (r?.direct.length === 1) setSpot({pc:r.direct[0].id, st:r.st, slug, seat:"", ask:[],alt:[]});
+  }, [states]);
+  useEffect(() => {
+    if (started.current) return;
+    started.current = true;
+    const q = new URLSearchParams(location.search);
+    if (q.has("auto")) { queueMicrotask(locate); return; }
+    const r = states.find(s=>s.slug===q.get("state")), seat=q.get("seat");
+    if (!r) return;
+    queueMicrotask(() => {
+      pickState(r.slug);
+      if (seat && !r.direct.length) pendingSeat.current=seat;
+    });
+  }, [locate,pickState,states]);
+  useEffect(()=>{
+    const seat=pendingSeat.current;
+    if (!region || !seat || !seats) return;
+    pendingSeat.current="";
+    const pc=seats[region.slug]?.[seat]?.[0];
+    if (typeof pc==="number") queueMicrotask(()=>setSpot(prev=>prev ?? {st:region.st,slug:region.slug,seat,pc:String(pc),ask:[],alt:[]}));
+  },[region,seats]);
   // the state's MLAs, once we know the state
   useEffect(() => {
-    if (!ps) return; let dead = false; J<StFile>(`/data/m/${ps}.json`).then((f) => !dead && setSf(f)).catch(() => !dead && setMsg("This state did not load. Try again."));
-    if (!nat) J<Nat>("/data/here/national.json").then((n) => !dead && setNat(n)).catch(() => {});
+    if (!ps) return; let dead = false; if (!direct) J<StFile>(`/data/m/${ps}.json`).then((f) => !dead && setSf(f)).catch(() => !dead && setMsg("This state did not load. Try again."));
+    if (!nat) J<Nat>("/data/here/national.json").then((n) => !dead && setNat(n)).catch(() => !dead && setMsg("Member list unavailable. Please reload the page."));
     if (!sts) J<States>("/data/here/states.json").then((n) => !dead && setSts(n)).catch(() => {});
-    if (!seats) J<Seats>("/data/here/ac/seats.json").then((n) => !dead && setSeats(n)).catch(() => {});
+    if (!direct && !seats) J<Seats>("/data/here/ac/seats.json").then((n) => !dead && setSeats(n)).catch(() => !dead && setMsg("Seat list unavailable. Please reload the page."));
     if (ps === "telangana" && !tel) J<Tel>("/data/here/telangana.json").then((t) => !dead && setTel(t)).catch(() => {});
     return () => { dead = true; };
-  }, [ps, nat, tel, sts, seats]);
+  }, [ps, nat, tel, sts, seats, direct]);
   useEffect(() => { if (spot && nat) res.current?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }, [spot, nat]);
   const pick = (a: Near) => { if (!spot) return; try { if (spot.at) localStorage.setItem(KEEP, JSON.stringify({ slug: spot.slug, seat: a.seat, x: near2(spot.at[0]), y: near2(spot.at[1]) })); } catch { /* private mode: we simply ask again next time */ } setSpot({ ...spot, seat: a.seat, pc: a.pc, ask: [], alt: spot.ask.filter((q) => q.seat !== a.seat), saved: true }); };
   const choose = (seat: string) => { const q = seats?.[ps]?.[seat]; if (!seat) return; setSpot({ st: sf?.st ?? "", slug: ps, seat, pc: q ? String(q[0]) : "", ask: [], alt: [], at: spot?.at }); if (spot?.at && spot.slug === ps) try { localStorage.setItem(KEEP, JSON.stringify({ slug: ps, seat, x: near2(spot.at[0]), y: near2(spot.at[1]) })); } catch { /* as above */ } };
-  const pickState = (s: string) => { setPs(s); setSf(null); setSpot(null); };
 
-  const forget = () => { let ok = true; try { localStorage.removeItem(KEEP); localStorage.removeItem(KEEP_WARD); } catch { ok = false; } setSpot(null); setSf(null); setPs(""); setMsg(ok ? "Done. This device no longer remembers your seat, ward or village." : "This browser did not let us clear it. Please clear this site’s data in your browser settings."); };
+
+  const forget = () => { pendingSeat.current=""; let ok = true; try { localStorage.removeItem(KEEP); localStorage.removeItem(KEEP_WARD); } catch { ok = false; } setSpot(null); setSf(null); setPs(""); setMsg(ok ? "Done. This device no longer remembers your seat, ward or village." : "This browser did not let us clear it. Please clear this site’s data in your browser settings."); };
   const file = sf && slugOf(sf.st) === ps ? sf : null, me = spot ? sts?.st[spot.slug] : undefined, at = spot?.seat ? seats?.[spot.slug]?.[spot.seat] : undefined;
   const mla = spot && file?.seats.find((r) => r[0] === spot.seat), vac = spot && file?.vac.find((v) => v[0] === spot.seat), mp = spot?.pc && nat ? nat.mp[spot.pc] : null, nm = spot ? me?.nm?.[spot.seat] : undefined, nv = spot ? me?.nv?.[spot.seat] : undefined;
+  const supplement = spot ? names[spot.slug+"/"+spot.seat] : undefined;
+  const pcName = mp && spot ? seatLabel(spot.pc,mp.seat) : "";
   const rec = (r: Row): Per => ({ nk: mlaKey(ps, r[0], r[3]), n: r[3], p: r[4], c: r[9], s: r[10], t: r[7], off: r[12], v: Array.isArray(r[13]) && r[13][0] !== "aside" ? 1 : 0 });
-  const seatName = (i: string) => file?.seats.find((r) => r[0] === i)?.[1] ?? file?.vac.find((v) => v[0] === i)?.[1] ?? seats?.[ps]?.[i]?.[2] ?? i.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
+  const seatName = (i: string) => file?.seats.find((r) => r[0] === i)?.[1] ?? file?.vac.find((v) => v[0] === i)?.[1] ?? seats?.[ps]?.[i]?.[2] ?? acLabel(i);
   const cm = me?.cm, cmRow = cm?.seat && file ? file.seats.find((r) => r[0] === cm.seat) : undefined, rs = nat && spot ? nat.rs[key(spot.st)] ?? nat.rs[bare(spot.st)] ?? [] : [];
   const td = spot?.slug === "telangana" && tel ? tel.ac.find((q) => q[0] === spot.seat)?.[2] : undefined, mlcT = td ? tel!.mlc.filter((m) => m.d.includes(td)) : [], council = me?.mlc ?? [], mine = at ? council.filter((m) => m.d.includes(at[1])) : [], body = spot?.slug === "telangana" ? tel?.body[spot.seat] : undefined;
   const mlcRow = (m: Mlc) => <li key={m.n + m.a}><b>{m.n}</b> {m.p && <span className="chip small" style={{ "--c": pc(m.p) } as React.CSSProperties}>{pn(m.p)}</span>}
@@ -121,18 +156,23 @@ export default function Here({ states, offence, parties }: { states: MlaState[];
         <button className="link" style={{ marginTop: 0, paddingTop: 6 }} onClick={forget}>Forget my area</button></div>
       {msg && <p className="note" role="status">{msg}</p>}
       <div className="pick"><label htmlFor="here-st">Or choose</label><div className="pick-or" style={{ marginTop: 8 }}>
-        <select id="here-st" value={ps} onChange={(e) => pickState(e.target.value)}><option value="">Choose your state</option>{states.map((s) => <option key={s.slug} value={s.slug}>{s.st}</option>)}</select>
-        {file && <select aria-label="Assembly seat" value={spot?.seat ?? ""} onChange={(e) => choose(e.target.value)}><option value="">Choose your assembly seat</option>{[...file.seats.map((r) => [r[0], r[1]]), ...file.vac.map((v) => [v[0], v[1]]), ...Object.entries(seats?.[ps] ?? {}).filter(([, v]) => v[2]).map(([i, v]) => [i, v[2]!])].sort((a, b) => a[1].localeCompare(b[1])).map(([i, n]) => <option key={i} value={i}>{n}</option>)}</select>}
+        <select id="here-st" value={ps} onChange={(e) => pickState(e.target.value)}><option value="">State or union territory</option>{states.map((s) => <option key={s.slug} value={s.slug}>{s.st}</option>)}</select>
+        {direct && region.direct.length > 1 && <select aria-label="Lok Sabha seat" value={spot?.pc ?? ""} onChange={(e)=>{
+          const pc=e.target.value;
+          setSpot(pc ? {pc,st:region.st,slug:ps,seat:"",ask:[],alt:[]} : null);
+        }}><option value="">Choose your Lok Sabha seat</option>{region.direct.map(p=><option key={p.id} value={p.id}>{p.n}</option>)}</select>}
+        {file && seats?.[ps] && <select aria-label="Assembly seat" value={spot?.seat ?? ""} onChange={(e) => choose(e.target.value)}><option value="">Choose your assembly seat</option>{Object.keys(seats[ps]).map(i=>[i,seatName(i)]).sort((a,b)=>a[1].localeCompare(b[1])).map(([i,n])=><option key={i} value={i}>{n}</option>)}</select>}
       </div></div>
+      {region && <p className="small soft" style={{marginTop:16}}>{direct && "This union territory has no legislative assembly. "}<a href={`/places/?state=${ps}`}>Browse local bodies and villages in {region.st}</a></p>}
 
       {spot && nat && <div aria-live="polite" ref={res} className="here-r">
-        <h2 className="here-t">{spot.seat ? seatName(spot.seat) : mp?.seat ?? spot.st}<small>{spot.st}</small></h2>
+        <h2 className="here-t">{spot.seat ? seatName(spot.seat) : pcName || spot.st}<small>{spot.st}</small></h2>
         {spot.ask.length > 0 && <div className="edge"><p><b>Which of these is your seat?</b> The public map is not exact enough here to say. It is printed on your voter ID card. We will remember your answer on this phone.</p>{spot.ask.map((a) => <button key={a.seat} onClick={() => pick(a)}>{seatName(a.seat)}</button>)}<p className="small soft">Not here? Choose it from the list above.</p></div>}
         {spot.alt.length > 0 && <div className="edge"><p>{spot.saved ? "Not your seat? Switch:" : "You are close to a border. If this is not where you vote, switch:"}</p>{spot.alt.filter((a) => a.seat !== spot.seat).map((a) => <button key={a.seat} onClick={() => { try { if (spot.saved && spot.at) localStorage.setItem(KEEP, JSON.stringify({ slug: spot.slug, seat: a.seat, x: near2(spot.at[0]), y: near2(spot.at[1]) })); } catch { /* as above */ } setSpot({ ...spot, seat: a.seat, pc: a.pc, alt: [...spot.alt.filter((q) => q.seat !== a.seat), { seat: spot.seat, pc: spot.pc, m: a.m }] }); }}>{seatName(a.seat)}</button>)}</div>}
         <p className="here-sum"><b className={accused.length ? "red" : ""}>{accused.length}</b> of the {known.length} people we hold a sworn record for have declared criminal cases.</p>
         <ol className="ladder">
-          {spot.slug && <li><h4>Your ward<small>Town or village council</small></h4>{body && <div className="gap" style={{ marginBottom: 18 }}><b>{body.b}</b><p>{body.t} <a href={body.u}>Official site</a></p></div>}<Ward key={spot.slug} slug={spot.slug} state={spot.st} at={spot.at} pn={pn} pc={pc} /></li>}
-          {spot.slug && <li><h4>Your MLA<small>{spot.seat ? `${seatName(spot.seat)}, state assembly` : "State assembly"}</small></h4>{mla ? card(rec(mla), `/mlas/?state=${ps}&seat=${spot.seat}`, `Elected ${mla[17]}`) : vac ? <div className="gap"><b>This seat is empty</b></div> : nm ? <div className="gap"><b>{nm[0]}</b><p>{nm[1]}. Named by the state assembly’s own site. ADR’s list has no sworn record for this seat, so we cannot show cases or wealth.</p></div> : spot.seat ? <div className="gap"><b>No record</b><p>ADR’s list of sitting MLAs has no entry for this seat.</p></div> : <div className="gap"><b>Pick your seat above</b><p>Then we can show your MLA.</p></div>}
+          {spot.slug && <li><h4>Your ward<small>Town or village council</small></h4><a href={`/places/?state=${spot.slug}`}>Check the local directory</a>{body && <div className="gap" style={{ marginBottom: 18 }}><b>{body.b}</b><p>{body.t} <a href={body.u}>Official site</a></p></div>}<Ward key={spot.slug} slug={spot.slug} state={spot.st} at={spot.at} pn={pn} pc={pc} /></li>}
+          {spot.slug && !direct && <li><h4>Your MLA<small>{spot.seat ? `${seatName(spot.seat)}, state assembly` : "State assembly"}</small></h4>{mla ? card(rec(mla), `/mlas/?state=${ps}&seat=${spot.seat}`, `Elected ${mla[17]}`) : vac ? <div className="gap"><b>Listed as vacant in the assembly data</b><p>A later by-election or appointment may be missing.</p></div> : nm ? <div className="gap"><b>{nm[0]}</b><p>{nm[1]}. Named by the state assembly’s own site. ADR’s list has no sworn record for this seat, so we cannot show cases or wealth.</p></div> : supplement ? <div className="gap"><b>{supplement.n}</b><p><a href={supplement.u}>{supplement.source}</a>. No affidavit profile is available here. Later changes may be missing.</p></div> : spot.seat ? <div className="gap"><b>No record</b><p>ADR’s list of sitting MLAs has no entry for this seat.</p></div> : <div className="gap"><b>Pick your seat above</b><p>Then we can show your MLA.</p></div>}
             {nv !== undefined && <p className="off">{nv ? `The state assembly’s own site names ${nv} for this seat.` : "The state assembly’s own site now lists this seat as vacant."} ADR’s December 2026 report names the person shown here.</p>}</li>}
           {mlcT.length > 0 && <li><h4>Your MLCs<small>State council. Graduates, teachers or local bodies vote for them, not everyone.</small></h4>{mlcT.map((m) => card(m, undefined, `Elected by ${m.of.toLowerCase()}`))}</li>}
           {council.length > 0 && <li><h4>State council<small>{council.length} members (MLCs). Graduates, teachers, local bodies or MLAs vote for them, not everyone.</small></h4>
@@ -142,9 +182,9 @@ export default function Here({ states, offence, parties }: { states: MlaState[];
             <p className="small soft">Case counts are what each member swore in their own affidavit, read off the scanned page by AI. New papers are shown only if two reads of the page agree and match the list of cases, a check of the latest news finds nothing that contradicts them, and a person approves every count above zero. Open the paper to check it yourself. A pending case is an accusation, not a conviction. {mine.length > 0 && "Some graduate and teacher seats that cover you may be in the longer list."}</p>
             {me?.note && <p className="small soft">{me.note.t} <a href={me.note.u}>Official source</a></p>}</li>}
           {me?.note && !council.length && <li><h4>State council</h4><div className="gap"><b>Not loaded</b><p>{me.note.t} <a href={me.note.u}>Official site</a></p></div></li>}
-          <li><h4>Your MP<small>{mp ? `${mp.seat}, Lok Sabha` : "Lok Sabha"}</small></h4>{!mp ? <div className="gap"><b>Pick your seat above</b><p>Then we can show your MP. You can also <a href="/compare/">find your constituency by name</a>.</p></div> : mp.vac ? <div className="gap"><b>This seat is empty</b><p>{mp.vac}</p></div> : card(mp, mp.id ? `/politicians/${mp.id}/` : undefined, mp.id ? "Elected 2024" : "Elected after 2024")}</li>
+          <li><h4>Your MP<small>{mp ? `${pcName}, Lok Sabha` : "Lok Sabha"}</small></h4>{!mp ? <div className="gap"><b>Pick your seat above</b><p>Then we can show your MP. You can also <a href="/compare/">find your constituency by name</a>.</p></div> : mp.vac ? <div className="gap"><b>This seat is empty</b><p>{mp.vac}</p></div> : card(mp, mp.id ? `/politicians/${mp.id}/` : undefined, mp.id ? "Elected 2024" : "Elected after 2024")}</li>
           {rs.length > 0 && <li><h4>Your state in the Rajya Sabha<small>{rs.length} {rs.length === 1 ? "member" : "members"}, chosen by MLAs</small></h4><div className="tw"><table><thead><tr><th>Name</th><th className="n">Cases</th><th className="n">Serious charges</th><th className="n">Wealth</th></tr></thead><tbody>{[...rs].sort((a, b) => (b.c ?? -1) - (a.c ?? -1)).map((r) => <tr key={r.n}><td><b>{r.u ? <a href={r.u}>{r.n}</a> : r.n}</b><br /><span className="chip small" style={{ "--c": pc(r.p) } as React.CSSProperties}>{pn(r.p)}</span>{r.k && <span className="small soft" style={{ display: "block" }}>{r.k}</span>}<Since small k={rsKey(r.n ?? "")} /></td>{r.c === undefined ? <td colSpan={3} className="soft">No sworn record loaded</td> : <><td className={`n${r.c ? " red" : ""}`}><b>{r.c}</b></td><td className="n">{r.s ?? ""}</td><td className="n">{r.t === undefined ? "" : money(r.t)}</td></>}</tr>)}</tbody></table></div></li>}
-          {spot.slug && <li><h4>Chief Minister<small>{spot.st}</small></h4>{cm ? <>{cmRow ? card({ ...rec(cmRow), n: cm.n }, `/mlas/?state=${ps}&seat=${cm.seat}`, `MLA for ${cmRow[1]}`) : <div className="gap"><b>{cm.n}</b><p>We hold no sworn record for this Chief Minister yet.</p></div>}{cm.src === "house" && <p className="small soft">Named by <a href={cm.u}>the state legislature’s site</a>. We could not confirm it on a second official site.</p>}</> : <div className="gap"><b>Not loaded yet</b></div>}</li>}
+          {spot.slug && !direct && <li><h4>Chief Minister<small>{spot.st}</small></h4>{cm ? <>{cmRow ? card({ ...rec(cmRow), n: cm.n }, `/mlas/?state=${ps}&seat=${cm.seat}`, `MLA for ${cmRow[1]}`) : <div className="gap"><b>{cm.n}</b><p>We hold no sworn record for this Chief Minister yet.</p></div>}{cm.src === "house" && <p className="small soft">Named by <a href={cm.u}>the state legislature’s site</a>. We could not confirm it on a second official site.</p>}</> : <div className="gap"><b>Not loaded yet</b></div>}</li>}
           <li><h4>Prime Minister<small>India</small></h4>{card(nat.pm, `/politicians/${nat.pm.id}/`, `MP for ${nat.pm.seat}`)}</li>
         </ol>
         <p className="src">Members as listed by Parliament on {new Date(nat.asof).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}. Chief Ministers and state councils as listed by official state sites{sts ? ` on ${new Date(sts.asof).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}` : ""}. Seat borders: official state maps in Telangana, Karnataka, Andhra Pradesh and Delhi; a public copy of the government’s national map elsewhere, with volunteer copies of the redrawn maps for Assam and Jammu and Kashmir. <a href="/sources/">How exact are they?</a></p>

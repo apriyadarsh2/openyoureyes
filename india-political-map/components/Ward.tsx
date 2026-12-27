@@ -22,13 +22,15 @@ const NONE: Record<string, string> = {
 const NOV = new Set(["delhi", "puducherry", "meghalaya", "nagaland", "mizoram"]);   // no gram panchayats on eGramSwaraj
 const PART: Record<string, string> = {
   maharashtra: "The 29 city corporations, Mumbai and Pune among them, are missing: the commission’s site gives only their party totals. So are the nagar panchayats elected in 2022.",
-  "tamil-nadu": "The 21 city corporations, Chennai among them, are missing: these two gazettes cover municipalities and town panchayats. They print no party names.",
+  "tamil-nadu": "The gazettes cover municipalities and town panchayats without party labels. Chennai has a separate municipal list. Other city corporations are missing.",
   gujarat: "Towns that voted in 2025 are missing: the commission’s site has no list for them.",
   "himachal-pradesh": "Shimla city, Shimla district’s towns and the new corporations of Hamirpur, Una and Baddi are missing: the commission’s search returns no names for them. It prints no party names.",
   goa: "Eleven other councils have no elected members until their next election is held.",
   assam: "This report covers the 80 boards that voted in March 2022. Guwahati, Silchar and the towns of the autonomous councils are not in it.",
   bihar: "Town elections in Bihar are fought without party labels.",
-  mizoram: "Only Aizawl’s corporation publishes its list.",
+  mizoram: "The available list covers Aizawl.",
+  nagaland: "These are partial returns from 2024, with updates for Pfutsero in 2025 and Chumoukedima, Atoizu and Wokha in 2026. Only wards with a clearly identified winner appear.",
+  sikkim: "The 2026 results include 62 ward winners. We could not verify a winner for Gangtok ward 17. The election numbers can differ from the directory.",
   haryana: "Towns voted in different years, from 2022 to 2026.",
 };
 /** Where this device remembers the ward or village. "Forget my area" in Here.tsx clears it. */
@@ -43,9 +45,10 @@ export default function Ward({ slug, state, at, pn, pc }: { slug: string; state:
   const [idx, setIdx] = useState<Idx | null>(null), [k, setK] = useState<"t" | "v" | "">(""), [T, setT] = useState<Towns | null>(null), [V, setV] = useState<VIdx | null>(null), [F, setF] = useState<VFile | null>(null), [a, setA] = useState(""), [b, setB] = useState(""), [c, setC] = useState(""), [here, setHere] = useState(""), [bad, setBad] = useState(false);
   const me = idx?.[slug];
   useEffect(() => { let dead = false; J<Idx>("/data/w/index.json").then((i) => { if (dead) return; setIdx(i); const s = saved(slug), m = i[slug]; if (s && (s.k === "t" ? m?.n : m?.v)) { setK(s.k); setA(s.a); setB(s.b); setC(s.c); } else if (m?.n && !m.v) setK("t"); else if (m?.v && !m.n) setK("v"); }).catch(() => !dead && setBad(true)); return () => { dead = true; }; }, [slug]);
-  useEffect(() => { if (k !== "t" || T) return; let dead = false; J<Towns>(`/data/w/${slug}.json`).then((t) => !dead && setT(t)).catch(() => !dead && setBad(true)); return () => { dead = true; }; }, [k, T, slug]);
+  useEffect(() => { if (k !== "t" || T) return; let dead = false; J<Towns>(slug === "tamil-nadu" ? "/data/places/tamil-nadu/elected.json" : `/data/w/${slug}.json`).then((t) => !dead && setT(t)).catch(() => !dead && setBad(true)); return () => { dead = true; }; }, [k, T, slug]);
   useEffect(() => { if (k !== "v" || V) return; let dead = false; J<VIdx>(`/data/v/${slug}/index.json`).then((t) => !dead && setV(t)).catch(() => !dead && setBad(true)); return () => { dead = true; }; }, [k, V, slug]);
-  useEffect(() => { if (k !== "v" || !a) return; let dead = false; J<VFile>(`/data/v/${slug}/${a}.json`).then((t) => !dead && setF(t)).catch(() => !dead && setBad(true)); return () => { dead = true; }; }, [k, a, slug]);
+  const district = V?.length === 1 ? String(V[0][0]) : a;
+  useEffect(() => { if (k !== "v" || !district || !V?.some(v=>String(v[0])===district)) return; let dead = false; J<VFile>(`/data/v/${slug}/${district}.json`).then((t) => !dead && setF(t)).catch(() => !dead && setBad(true)); return () => { dead = true; }; }, [k, district, V, slug]);
   // Delhi publishes its ward map, so the place decides
   useEffect(() => { if (slug !== "delhi" || !at || !me?.n) return; let dead = false; J<[string, number[][]][]>("/data/w/delhi-map.json").then((m) => { const h = m.find(([, r]) => inside(r, at[0], at[1])); if (!dead && h) { setHere(h[0]); setK("t"); } }).catch(() => {}); return () => { dead = true; }; }, [slug, at, me]);
   const keep = (n: Partial<Keep>) => { try { localStorage.setItem(KEEP_WARD, JSON.stringify({ slug, k, a, b, c, ...n })); } catch { /* private mode */ } };
@@ -53,17 +56,18 @@ export default function Ward({ slug, state, at, pn, pc }: { slug: string; state:
   const L2 = k === "t" ? T?.t.find(([n]) => n === one)?.[1] ?? [] : F?.b ?? [], tw = L2.length === 1 ? L2[0][0] : b;
   const L3 = k === "v" ? (L2 as VFile["b"]).find(([n]) => n === tw)?.[1] ?? [] : [];
   const rows: Row[] = k === "t" ? ((L2 as [string, Row[]][]).find(([n]) => n === tw)?.[1] ?? []) : (L3.find(([n]) => n === c)?.[1] ?? []);
+  const isChennai = slug==="tamil-nadu" && tw==="Greater Chennai Corporation";
   const w = here || c, heads = k === "t" ? rows.filter((r) => POST.includes(r[0])) : rows.filter(head), list = k === "t" ? rows.filter((r) => !POST.includes(r[0])) : rows.filter((r) => !head(r)), mine = k === "t" ? list.filter((r) => r[0] === w) : list;
   const sel = (label: string, v: string, o: string[][], f: (x: string) => void) => <label className="wsel"><span>{label}</span><select value={v} onChange={(e) => f(e.target.value)}><option value="">Choose</option>{o.map(([i, n]) => <option key={i} value={i}>{n}</option>)}</select></label>;
   const li = (n: string, sub: string, p?: string) => <li key={n + sub}><b>{n}</b> {p && <span className="chip small" style={{ "--c": pc(p) } as React.CSSProperties}>{pn(p)}</span>}<span className="small soft">{sub}</span></li>;
   if (bad) return <div className="gap"><b>This did not load</b><p>Check your connection and open the page again.</p></div>;
   if (!idx) return <p className="soft">Loading…</p>;
-  if (!me?.n && !me?.v) return <div className="gap"><b>Not loaded</b><p>{NONE[slug] ?? `We have no complete official list of ward members for ${state} yet.`} {!NOV.has(slug) && "Its village members are being collected from eGramSwaraj and appear here once complete."}</p></div>;
+  if (!me?.n && !me?.v) return <div className="gap"><b>Member list unavailable</b><p>{NONE[slug] ?? `We have no verified ward member list for ${state} yet.`} {!NOV.has(slug) && "We also have no published village member list here."} <a href={`/places/?state=${slug}`}>See the places we can identify</a>.</p></div>;
   return (<div className="ward">
-    {!!me.n && !!me.v && <div className="wkind" role="group" aria-label="Where do you live">{([["t", "Town or city"], ["v", "Village"]] as const).map(([i, n]) => <button key={i} aria-pressed={k === i} onClick={() => { setK(i); setA(""); setB(""); setC(""); setF(null); }}>{n}</button>)}</div>}
+    {!!me.n && !!me.v && <div className="wkind" role="group" aria-label="Where do you live">{([["t", slug==="kerala" ? "Town and GP wards (SEC)" : "Town or city"], ["v", slug==="kerala" ? "Village (eGramSwaraj)" : "Village"]] as const).map(([i, n]) => <button key={i} aria-pressed={k === i} onClick={() => { setK(i); setA(""); setB(""); setC(""); setF(null); }}>{n}</button>)}</div>}
     {k && !here && <div className="wrow">
       {D.length > 1 && sel("District", a, D, (x) => { setA(x); setB(""); setC(""); setF(null); })}
-      {!!one && L2.length > 1 && sel(k === "t" ? "Town or city" : "Block", b, L2.map(([n]) => [n, n]), (x) => { setB(x); setC(""); })}
+      {!!one && L2.length > 1 && sel(k === "t" ? slug==="kerala" ? "Town or gram panchayat (GP)" : "Town or city" : "Block", b, L2.map(([n]) => [n, n]), (x) => { setB(x); setC(""); })}
       {k === "t" && !!tw && list.length > 0 && sel("Ward", c, [...new Set(list.map((r) => r[0]))].map((r) => [r, r]), (x) => { setC(x); keep({ a: one, b: tw, c: x }); })}
       {k === "v" && !!tw && sel("Village panchayat", c, L3.map(([n]) => [n, n]), (x) => { setC(x); keep({ a: one, b: tw, c: x }); })}
     </div>}
@@ -72,8 +76,9 @@ export default function Ward({ slug, state, at, pn, pc }: { slug: string; state:
       {heads.map((r) => (k === "t" ? li(r[1], `${r[0]}, ${tw}`, r[2]) : li(r[0], `${r[1]}, ${c}`)))}
       {k === "v" && mine.map((r) => li(r[0], [r[1], r[2]].filter(Boolean).join(", ")))}
     </ul>}
-    {k === "t" && T && <p className="small soft">Elected {T.y}, from this <a href={T.u}>official list</a>. {PART[slug] ?? "Is your town missing? It votes in a different year and is not loaded."} By-elections since then may be missing too. We hold no sworn records for ward members yet.</p>}
-    {k === "v" && !me.n && NONE[slug] && <p className="small soft">Towns are not loaded. {NONE[slug]}</p>}
+    {k === "t" && isChennai && <p className="small soft">The <a href="https://chennaicorporation.gov.in/gcc/council/council-address/">Greater Chennai Corporation list</a> gave 192 councillor names on 27 December 2026. Wards 5, 59, 74, 122, 146, 165, 169 and 189 have no usable name on that page. We leave them unassigned.</p>}
+    {k === "t" && T && !isChennai && <p className="small soft">Elected {T.y}, from the <a href={T.u}>published results</a>. {PART[slug] ?? "Some local bodies are missing from this list."} By-elections since then may be missing too. We hold no sworn records for ward members yet.</p>}
+    {k === "v" && !me.n && NONE[slug] && <p className="small soft">{NONE[slug]}</p>}
     {k === "v" && <p className="small soft">From <a href={EG}>eGramSwaraj</a>, the government’s own panchayat system. It prints no election date, so a recent change may be missing. Entries that are not a person’s name are left out. {slug === "gujarat" && "In Gujarat the portal gives most ward members an official’s title, Talati or Vahivatdar. We show their ward and leave the title out. A name listed for several wards, or as the only one, is not shown: it may be an official. "}Village members are elected without party labels in most states. We hold no sworn records for them.</p>}
   </div>);
 }

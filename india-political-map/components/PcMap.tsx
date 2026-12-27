@@ -1,4 +1,5 @@
 "use client";
+import { seatLabel } from "@/lib/pc";
 import { useEffect, useMemo, useState } from "react";
 
 type M = { w: number; h: number; pc: Record<string, string>; st: Record<string, string> };
@@ -54,14 +55,14 @@ export default function PcMap({ state, start = "party", fixedYear }: { state?: s
       </div>
       <svg viewBox={view} style={{ marginTop: 16, aspectRatio: state ? undefined : "640/720" }} role="group" aria-label={`Map of ${state ?? "India"} by Lok Sabha constituency, ${yr}`} onPointerLeave={() => setTip(null)}>
         {d && ids.map((i) => (
-          <a key={i} href={`/constituencies/${d.p[i][2]}/`} aria-label={d.p[i][0]} tabIndex={state ? 0 : -1}>
+          <a key={i} href={`/constituencies/${d.p[i][2]}/`} aria-label={seatLabel(i, d.p[i][0], +yr)} tabIndex={state ? 0 : -1}>
             <path data-p d={d.m.pc[i]} fill={fill(i)} style={{ strokeWidth: 0.5 * sw }} onPointerMove={(e) => setTip({ x: e.clientX, y: e.clientY, id: i })} />
           </a>
         ))}
         {d && !state && Object.entries(d.m.st).map(([k, p]) => <path key={k} d={p} style={{ fill: "none", stroke: "#fff", strokeWidth: 0.7, pointerEvents: "none" }} />)}
       </svg>
       {t && <div className="tip" style={{ left: Math.min(tip!.x + 16, innerWidth - 290), top: Math.min(tip!.y + 18, innerHeight - 110) }}>
-        <b>{t[0]}, {yr}</b>{tv ? <>{tv[4]}, {d!.l.parties[tv[0]][0]}<br />{tv[1] === null || tv[1] === undefined ? "cases not available" : `${tv[1]} declared ${tv[1] === 1 ? "case" : "cases"}`}, {money(tv[3])}</> : "No record"}
+        <b>{seatLabel(tip!.id, t[0], +yr)}, {yr}</b>{tv ? <>{tv[4]}, {d!.l.parties[tv[0]][0]}<br />{tv[1] === null || tv[1] === undefined ? "cases not available" : `${tv[1]} declared ${tv[1] === 1 ? "case" : "cases"}`}, {money(tv[3])}</> : "No record"}
       </div>}
     </div>
   );

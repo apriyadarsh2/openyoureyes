@@ -19,6 +19,7 @@ export default async function Page({ params }: P) {
   return (
     <>
       <Head t={s.n}>
+        <p className="lead"><a href={`/places/?state=${s.slug}`}>Districts, villages and wards</a> · <a href={`/here/?state=${s.slug}`}>Find my representatives</a></p>
         <dl className="facts">
           <div><dt>Lok Sabha seats</dt><dd>{s.pcs}</dd></div>
           {s.pc && <div><dt>Income per person</dt><dd>₹{num(s.pc[k]!)}<small>{2011 + k}-{12 + k}, current prices</small></dd></div>}

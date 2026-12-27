@@ -48,6 +48,14 @@ The privacy page makes a promise, and a person has to keep it in the `CONTACT_TO
 
 Keep what a legal dispute needs until it ends.
 
+## Refresh the local directory
+
+The snapshot in `data/directory/` is pinned. Each build runs `scripts/directory.mjs`, checks every part and regenerates the state tables, seat exceptions, lists and lookup files under `public/data/places/`. Member lists are matched again on each release. A new member file does not change the date of the LGD snapshot.
+
+To refresh, review the dated [LGD archive](https://ramseraph.github.io/opendata/lgd/) metadata and set the generation, observation date and metadata SHA-256 in `jobs/places.py`. From the repository root run `python3 jobs/places.py /tmp/oye-lgd` with DuckDB 2.0.1 in an isolated Python 3.12 environment. Review exceptions, orphan codes, dates in the pages, and the manifest before replacing the pinned files. Remove superseded parts. Build and compare the generated `coverage.csv`. The raw source reports stay outside the site.
+
+Election lists keep their own labels. Review the dated sources in `data/ward-sources.json`, `data/chennai.json` and `data/assembly-sources.json` when refreshing them. The parliamentary labels in `data/eci-2024.json` are keyed by stable historical IDs. Check them against the ECI gazette before changing numbers or historical URLs.
+
 ## Rebuild the data
 
 The scripts in `etl/` expect the OpenYourEyes `data` folder beside them and text extracted from the PDFs in `txt/`.
