@@ -1,19 +1,23 @@
-# Checks openyoureyes.in after each release and once a day. If something is broken it opens one issue, and GitHub tells the owner.
+# Checks openyoureyes.in after each release and once a day. If something is broken, or Vercel could not build a release, it opens one issue, and GitHub tells the owner.
 # When the site is well again it closes that issue. The checks are in india-political-map/scripts/live.mjs.
 name: Live check
 on:
-  deployment_status:
+  status:                     # Vercel marks each commit when its build ends. It sends no "deployment" events to this repository
   schedule:
     - cron: "47 4 * * *"      # 10:17, India time
   workflow_dispatch:
+    inputs:
+      site:
+        description: "Another address, only to test the alarm"
+        required: false
 permissions:
   contents: read
   issues: write
 concurrency:
-  group: live-check
+  group: live-check-${{ github.event_name == 'status' && github.event.state == 'pending' && github.run_id || 'one' }}
 jobs:
   live:
-    if: github.event_name != 'deployment_status' || (github.event.deployment_status.state == 'success' && startsWith(github.event.deployment_status.environment, 'Production'))
+    if: github.event_name != 'status' || (github.event.context == 'Vercel' && github.event.state != 'pending' && contains(github.event.branches.*.name, 'master'))
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -23,8 +27,14 @@ jobs:
           sparse-checkout: india-political-map/scripts
       - name: Check the live site
         id: check
+        env:
+          SITE_URL: ${{ inputs.site || 'https://openyoureyes.in' }}
+          STATE: ${{ github.event.state }}
+          SAID: ${{ github.event.description }}
         run: |
           set -o pipefail
+          # A build that Vercel skipped on purpose (scripts/skip-build.sh) is not a failure
+          if [[ "$STATE" =~ ^(failure|error)$ && ! "${SAID,,}" =~ (cancel|ignored|skip) ]]; then echo "Vercel could not build the last release: $SAID. The site still shows the version before it." | tee result.txt; exit 1; fi
           node india-political-map/scripts/live.mjs 2>&1 | tee result.txt
       - name: Open or close the issue
         if: always() && steps.check.outcome != 'skipped'
@@ -35,7 +45,7 @@ jobs:
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           T="The live site has a problem"
-          N=$(gh issue list --state open --search "in:title \"$T\"" --json number,title --jq "[.[] | select(.title == \"$T\")][0].number // empty")
+          N=$(gh api "repos/$GH_REPO/issues?state=open&creator=github-actions%5Bbot%5D&per_page=100" --jq "[.[] | select(.title == \"$T\")][0].number // empty")
           { echo '```'; cat result.txt; echo '```'; echo "Full log: $RUN"; } > body.md
           if [ "$OUTCOME" = failure ] && [ -z "$N" ]; then gh issue create --title "$T" --body-file body.md --assignee "$GITHUB_REPOSITORY_OWNER"
           elif [ "$OUTCOME" = failure ]; then gh issue comment "$N" --body-file body.md
