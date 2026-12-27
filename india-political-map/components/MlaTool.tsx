@@ -8,7 +8,7 @@ type Link = { ls: string; c: number; s: number; v: number; t: number; off: strin
 type Row = [string, string, string, string, string, number | null, string, number, number, number, number, string | null, string[], [string, string] | 0 | null, string | null, number, number | null, number];
 type Ann = [string, string, string, number, Link | null];
 type Filed = { asof: string; rows: Record<string, [string, string, string, { c: number; v: number; t?: number; nc?: string; ok?: string }?][]> };
-type File = { st: string; seats: Row[]; vac: [string, string, string, string, string][]; ann: Record<string, Ann[]>; src: Record<string, [string, string]> };
+type File = { st: string; seats: Row[]; vac: [string, string, string, string, string, string?][]; ann: Record<string, Ann[]>; src: Record<string, [string, string]> };
 const money = (v: number) => (v >= 1e7 ? `₹${(v / 1e7).toLocaleString("en-IN", { maximumFractionDigits: v >= 1e9 ? 0 : 1 })} crore` : v >= 1e5 ? `₹${(v / 1e5).toLocaleString("en-IN", { maximumFractionDigits: 1 })} lakh` : v ? `₹${v.toLocaleString("en-IN")}` : "Nothing");
 
 export default function MlaTool({ states, offence, parties, path }: { states: MlaState[]; offence: Record<string, string>; parties: Record<string, [string, string]>; path: string }) {
@@ -46,7 +46,7 @@ export default function MlaTool({ states, offence, parties, path }: { states: Ml
       {st && !d && !err && <p className="soft" style={{ marginTop: 24 }}>Loading {S?.st}…</p>}
       <div ref={card} style={{ scrollMarginTop: 84 }}>{d && id && (row || vac) && <>
         <div className="cmp-h"><h2>{row?.[1] ?? vac![1]}<small>{d.st}{row?.[2] ? `, reserved (${row[2]})` : ""}</small></h2></div>
-        {vac && <p className="note">This seat is empty. {vac[2]} ({pn(vac[3])}): {vac[4].charAt(0).toLowerCase() + vac[4].slice(1)}.</p>}
+        {vac && <p className="note">This seat is empty. {vac[4] ? <>{vac[2]} ({pn(vac[3])}) {vac[4].charAt(0).toLowerCase() + vac[4].slice(1)}.</> : <>The last MLA we have is {vac[2]} ({pn(vac[3])}).</>}{vac[5] && <> <a href={vac[5]}>Source</a>.</>}</p>}
         <div className="cards" style={{ "--n": Math.max(1, (row ? 1 : 0) + other.length) } as React.CSSProperties}>
           {row && <article className="card won" style={{ "--c": pc(row[4]) } as React.CSSProperties}>
             <header><span className="pty">{pn(row[4])}</span><h3>{row[3]}</h3><b className="stamp">Your MLA</b>{ann.some((a) => a[3]) && <b className="stamp red">Standing again</b>}</header>

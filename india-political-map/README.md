@@ -33,7 +33,7 @@ The private form needs two settings in the Vercel project: `RESEND_API_KEY`, and
 | `lib/site.ts` | The publisher's name, email and policy date, used by every policy page |
 | `lib/corrections.ts` | The public list of corrections |
 | `api/correction.mjs` | Receives the private form and emails it. Stores nothing |
-| `scripts/skip-build.sh` | Tells Vercel not to build a commit marked `[skip publish]` |
+| `scripts/skip-build.sh` | Tells Vercel not to build a commit marked `[skip publish]`, or a side branch unless its commit message has `[preview]`. Kept builds count towards the 10 GB of the free plan |
 
 ## Messages from the form
 

@@ -45,9 +45,10 @@ if __name__=='__main__':
     with P(6) as e: R=list(e.map(one,F,chunksize=40))
     b=[(f,x) for f,x,_ in R if x]; h=[f for f,_,n in R if n!=1]
     print(len(F),'pages;',len(b),'with problems;',len(h),'without exactly one h1',h[:5]); print(b[:12])
+    # ADR's December 2026 report has 4,084 MLAs. A seat that fell empty after it moves to "vac" with the reason and a link, and still counts towards that total here.
     ml=0; ca=0; se=0; bad=0; ann=0
     for f in os.listdir(O+'/data/m'):
-        d=json.load(open(f'{O}/data/m/{f}')); ids={x[0] for x in d['seats']}|{v[0] for v in d['vac']}; ml+=len(d['seats']); ca+=sum(x[9]>0 for x in d['seats']); se+=sum(x[10]>0 for x in d['seats']); bad+=sum(k not in ids for k in d['ann'])+(len(ids)!=len(d['seats'])+len(d['vac'])); ann+=sum(map(len,d['ann'].values()))
+        d=json.load(open(f'{O}/data/m/{f}')); ids={x[0] for x in d['seats']}|{v[0] for v in d['vac']}; ml+=len(d['seats'])+sum(len(v)>5 for v in d['vac']); ca+=sum(x[9]>0 for x in d['seats']); se+=sum(x[10]>0 for x in d['seats']); bad+=sum(k not in ids for k in d['ann'])+(len(ids)!=len(d['seats'])+len(d['vac'])); ann+=sum(map(len,d['ann'].values()))
         bad+=sum(1 for x in d['seats'] if (x[12] or x[13]) and not x[9])   # nobody without a declared case may carry a charge or conviction
     print('MLAs',ml,ca,se,'announced',ann,'bad',bad); assert (ml,ca,se,bad)==(4084,1868,1264,0)
     n=[f for f in os.listdir(O+'/data/c')]; print(len(n),'seat files'); tot={y:0 for y in ('2009','2014','2019','2024')}; win=dict(tot); dup=0
