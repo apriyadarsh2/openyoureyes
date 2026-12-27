@@ -1,5 +1,6 @@
 """Checks the built site in out/: links, data files, ids, and numbers on the page. python3 scripts/check.py"""
 import os,re,json,sys
+import urllib.parse as Q
 from concurrent.futures import ProcessPoolExecutor as P
 O=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','out')
 def one(f):
@@ -33,6 +34,12 @@ def people():
             if len(s)>2: bad.append(('more than two seats in one election',p['id'],y))
             if len(s)==2 and any((T['won'].get(f'{y}|{a}') or [0])[0]!=b for a,b in (s,s[::-1])): bad.append(('two seats not linked to each other',p['id'],y))
     print('people',len(X),'joined',len(L['same']),'bad',bad); print('to look at, one person in two seats:',len(T['ask'])); [print('  ',a[0],a[1],f'({a[2]})',', '.join(a[3])+':',a[4]) for a in T['ask']]; return bad
+def sitemaps(F):
+    """the sitemaps must list every page that was built, and nothing else"""
+    S=[f for f in os.listdir(O) if re.fullmatch(r'sitemap-[a-z]+\.xml',f)]; L=[re.sub(r'^https?://[^/]+','',u) for f in S for u in re.findall('<loc>(.*?)</loc>',open(f'{O}/{f}',encoding='utf8').read())]; idx=os.path.exists(O+'/sitemap.xml') and len(re.findall('<loc>',open(O+'/sitemap.xml').read()))==len(S)
+    P_={'/'+os.path.relpath(os.path.dirname(f),O)+'/' if os.path.dirname(f)!=O else '/' for f in F if f.endswith('index.html')}-{'/404/','/_not-found/'}; L=[Q.unquote(u) for u in L]; bad=sorted(set(L)^P_)[:8]
+    if len(L)!=len(set(L)): bad.append('a page is listed twice')
+    print('sitemaps',len(S),'pages',len(L),'bad',bad); return bad or not idx
 if __name__=='__main__':
     F=[os.path.join(d,x) for d,_,fs in os.walk(O) for x in fs if x.endswith('.html')]
     with P(6) as e: R=list(e.map(one,F,chunksize=40))
@@ -47,4 +54,4 @@ if __name__=='__main__':
     for f in n:
         d=json.load(open(f'{O}/data/c/{f}'))
         for y,L in d.items(): tot[y]+=len(L); win[y]+=sum(c[10] for c in L); dup+=any((c[6] or 0) and not c[4] for c in L)
-    print('candidates',tot,'winners',win,'convicted without a case',dup); sys.exit(bool(people() or courts() or b or h or len(n)!=543 or set(win.values())!={543} or dup))
+    print('candidates',tot,'winners',win,'convicted without a case',dup); sys.exit(bool(sitemaps(F) or people() or courts() or b or h or len(n)!=543 or set(win.values())!={543} or dup))

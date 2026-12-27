@@ -26,7 +26,7 @@ The private form needs two settings in the Vercel project: `RESEND_API_KEY`, and
 | `etl/` | First version of the data scripts. The current ones are in `../pipeline/` |
 | `scripts/trim.mjs` | Deletes router files the static site never requests |
 | `scripts/search-index.mjs` | Writes the search list before each build, from `data/people.json` |
-| `scripts/sitemap.mjs` | Writes the sitemaps after each build, from the pages that were built |
+| `scripts/sitemap.mjs` | Writes the sitemaps before each build, from the data |
 | `lib/site.ts` | The publisher's name, email and policy date, used by every policy page |
 | `lib/corrections.ts` | The public list of corrections |
 | `api/correction.mjs` | Receives the private form and emails it. Stores nothing |
