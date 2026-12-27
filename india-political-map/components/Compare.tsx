@@ -1,4 +1,5 @@
 "use client";
+import { seatLabel } from "@/lib/pc";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { courtOf, custodyOf, open, stands, type Court, type Custody } from "@/lib/court";
 import Since from "@/components/Since";
@@ -46,7 +47,7 @@ export default function Compare({ seat, offence, parties, embedded = false }: { 
       {id && !d && !err && <p className="soft" style={{ marginTop: 32 }}>Loading the candidates…</p>}
       {d && <>
         <div className="cmp-h">
-          {!embedded && s && <h2><a href={`/constituencies/${s[4]}/`}>{s[1]}</a><small>{s[2]}{s[3] === "GEN" ? "" : `, reserved (${s[3]})`}</small></h2>}
+          {!embedded && s && <h2><a href={`/constituencies/${s[4]}/`}>{seatLabel(s[0], s[1], +y)}</a><small>{s[2]}{y !== "2024" || s[3] === "GEN" ? "" : `, reserved (${s[3]})`}</small></h2>}
           <div className="seg" role="group" aria-label="Election">{YRS.filter((k) => d[k]?.length).map((k) => <button key={k} aria-pressed={k === y} onClick={() => setY(k)}>{k}</button>)}</div>
         </div>
         <p className="cmp-sum"><b>{list.length}</b> people stood in {y}. <b className={acc ? "red" : ""}>{acc}</b> declared criminal cases in their affidavits.</p>

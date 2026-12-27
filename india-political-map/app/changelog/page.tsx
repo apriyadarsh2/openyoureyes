@@ -4,6 +4,9 @@ export const metadata: Metadata = { title: "What changed", description: "Changes
 export default function Page() {
   return <Doc t="What changed" h="/changelog/" date={false} lead={<>Changes to our rules, our words and how the site works. Corrections to a person’s record are on the <a href="/corrections/#log">corrections page</a>.</>} parts={[
     sec("2026-12-27", "27 December 2026", <ul>
+      <li><a href="/places/">The local directory</a> lists villages, councils and wards by government code. The coverage table distinguishes places from member records.</li>
+      <li>My area now includes all union territories and Jubilee Hills. We added assembly source links and 192 Chennai ward names, and separated Kerala’s gram panchayat records from town totals.</li>
+      <li>Lok Sabha seat names, numbers and reservations follow the 2024 election gazette. Older names remain searchable.</li>
       <li>New data stays on our own computer until it is published. Before this, it could be seen on GitHub a few days earlier.</li>
       <li>We are told if a message from the private form does not reach us.</li>
       <li>The form refuses a PDF that holds a program or another file.</li>

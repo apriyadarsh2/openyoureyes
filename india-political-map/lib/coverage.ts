@@ -1,3 +1,4 @@
+import { areas, total } from "@/lib/places";
 import { readFileSync, readdirSync } from "node:fs";
 import { conById, people } from "@/lib/data";
 import { mlaStates } from "@/lib/mla";
@@ -7,7 +8,7 @@ type M = { n: string; c?: number; v?: number };
 const st = J("here/states.json") as { asof: string; st: Record<string, { cm?: { n: string; src?: string }; mlc?: M[]; nv?: Record<string, string> }> };
 const nat = J("here/national.json") as { asof: string; mp: Record<string, { n?: string; c?: number }>; rs: Record<string, M[]> };
 const tel = J("here/telangana.json") as { mlc: M[] };
-const w = J("w/index.json") as Record<string, { n?: number; v?: number }>;
+
 const news = J("here/news.json") as { asof: string; p: Record<string, unknown[]> };
 const checked = J("here/checked.json") as { p: Record<string, { news?: string }> };
 const name = (slug: string) => mlaStates.find((s) => s.slug === slug)?.st ?? slug;
@@ -20,7 +21,7 @@ export const cover = {
   cm: cms.length, cmTwo: cms.filter(([, v]) => v.cm!.src !== "house").length, cmOne: list(cms.filter(([, v]) => v.cm!.src === "house").map(([s]) => name(s))),
   mlc: councils.reduce((a, c) => a + c.m.length, 0), mlcRead: councils.reduce((a, c) => a + c.m.filter((m) => m.c !== undefined).length, 0), mlcStates: list(councils.map((c) => `${c.s} (${c.m.filter((m) => m.c !== undefined).length} of ${c.m.length})`)),
   seatDiff: Object.values(st.st).reduce((a, v) => a + Object.keys(v.nv ?? {}).length, 0),
-  towns: Object.values(w).reduce((a, x) => a + (x.n ?? 0), 0), townStates: Object.values(w).filter((x) => x.n).length, villages: Object.values(w).reduce((a, x) => a + (x.v ?? 0), 0), villageStates: Object.values(w).filter((x) => x.v).length,
+  towns: total(s=>s.municipalRows), townStates: areas.filter(s=>s.municipalRows).length, villages: total(s=>s.gpRows), villageStates: areas.filter(s=>s.gpRows).length, kerala: total(s=>s.keralaGpRows),
   filed: filed.length, filedRead: filed.filter((r) => r.length > 3).length,
   results: Object.keys(news.p).length, checked: Object.values(checked.p).filter((x) => x.news).length, checkable: Object.values(nat.mp).filter((x) => x.c !== undefined).length + mlaStates.reduce((a, s) => a + s.n, 0),
   members: last(nat.asof), states: last(st.asof), news: last(news.asof),

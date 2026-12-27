@@ -3,11 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/people.mjs && node scripts/search-index.mjs",
+    "predev": "node scripts/directory.mjs && node scripts/people.mjs && node scripts/search-index.mjs",
     "dev": "next dev",
     "verify": "node scripts/verify.mjs",
     "test": "node --test scripts/test-correction.mjs scripts/test-release.mjs",
-    "prebuild": "node scripts/people.mjs && node scripts/verify.mjs && node scripts/search-index.mjs && node scripts/sitemap.mjs && node scripts/share.mjs",
+    "prebuild": "node scripts/directory.mjs && node scripts/people.mjs && node scripts/verify.mjs && node scripts/search-index.mjs && node scripts/sitemap.mjs && node scripts/share.mjs",
     "build": "next build",
     "start": "npx --yes serve out",
     "lint": "eslint",

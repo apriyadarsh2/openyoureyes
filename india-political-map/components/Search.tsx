@@ -1,4 +1,5 @@
 "use client";
+import { seatLabel } from "@/lib/pc";
 import { useEffect, useMemo, useState } from "react";
 import { norm, query, score } from "@/lib/find";
 /** Names voters use that are not on the affidavit. */
@@ -10,14 +11,17 @@ const get = (f: string) => fetch(`/data/${f}.json`).then((r) => { if (!r.ok) thr
 /** The short names voters use for the larger parties, in Hindi. Longer names are matched by sound. */
 const PARTY_HI: Record<string, string> = { BJP: "भाजपा बीजेपी", INC: "कांग्रेस", SP: "सपा", BSP: "बसपा", AAP: "आप", RJD: "राजद आरजेडी", "JD(U)": "जदयू जेडीयू", AITC: "टीएमसी तृणमूल", RLD: "रालोद", "CPI(M)": "माकपा", CPI: "भाकपा", JMM: "झामुमो", SHS: "शिवसेना", NCP: "राकांपा एनसीपी", SAD: "अकाली" };
 async function build(): Promise<Row[]> {
-  const [pe, pc, lk, ml] = await Promise.all(["search", "pcs", "lookup", "mlaindex"].map(get));
+  const [pe, pc, lk, ml, ac] = await Promise.all(["search", "pcs", "lookup", "mlaindex", "places/assemblies"].map(get));
   const out: Row[] = [];
   for (const p of pe as [string, string, string, string, number, string][]) out.push({ h: `/politicians/${p[0]}/`, t: p[1], s: p[2], k: norm(`${ALSO[p[1]] ?? ""} ${p[1]} ${p[3]}`), l: p[5], w: p[4] });
   const st = new Set<string>();
-  for (const c of Object.values(pc) as [string, string, string][]) { out.push({ h: `/constituencies/${c[2]}/`, t: c[0], s: `Constituency in ${c[1]}`, k: norm(`${c[0]} ${c[1]}`), l: "", w: 3000 }); st.add(c[1]); }
+  for (const [id, c] of Object.entries(pc) as [string, [string, string, string]][]) { const title = seatLabel(id, c[0]); out.push({ h: `/constituencies/${c[2]}/`, t: title, s: `Lok Sabha constituency in ${c[1]}`, k: norm(`${title} ${c[0]} ${c[1]}`), l: "", w: 3000 }); st.add(c[1]); }
   for (const s of st) out.push({ h: `/states/${slug(s)}/`, t: s, s: "State or union territory", k: norm(s), l: "", w: 5000 });
   for (const p of lk.parties as [string, string][]) if (p[0] !== "IND" && p[0] !== "OTH") out.push({ h: `/parties/${slug(p[0])}/`, t: p[1], s: p[1] === p[0] ? "Party" : `Party, ${p[0]}`, k: norm(`${p[0]} ${p[1]}`), l: PARTY_HI[p[0]] ?? "", w: 4000 });
   for (const m of ml as [string, string, string, string, string, number][]) out.push({ h: `/mlas/?state=${m[2]}&seat=${m[3]}`, t: m[0], s: `MLA, ${m[1]}`, k: norm(`${ALSO[m[0]] ?? ""} ${m[0]} ${m[1]}`), l: "", w: 1000 });
+  for (const [state, id, name, region, extra] of ac as string[][]) {
+    out.push({ h: `/here/?state=${state}&seat=${id}`, t: name, s: `Assembly constituency in ${region}${extra ? " · " + extra : ""}`, k: norm([name, region, extra].join(" ")), l: "", w: 2000 });
+  }
   return out;
 }
 export default function Search({ limit = 8, sync = false, id = "q" }: { limit?: number; sync?: boolean; id?: string }) {
@@ -37,7 +41,7 @@ export default function Search({ limit = 8, sync = false, id = "q" }: { limit?: 
       {!err && !rows && q.length > 1 && <p className="soft" style={{ marginTop: 14 }} role="status">Loading the search list…</p>}
       <ul className="res" aria-live="polite">
         {res.slice(0, limit).map(({ r }) => <li key={r.h}><a href={r.h}><b>{r.t}</b><span className="soft">{r.s}</span></a></li>)}
-        {q.length > 1 && rows && !res.length && <li style={{ padding: "18px 0" }}>No match for “{q}”. This record covers Lok Sabha winners from 2009, sitting MLAs, constituencies, states and parties. Try a shorter spelling.</li>}
+        {q.length > 1 && rows && !res.length && <li style={{ padding: "18px 0" }}>No match for “{q}”. This record covers Lok Sabha winners from 2009, sitting MLAs, constituencies, states and parties. Try a shorter spelling or browse the <a href="/places/">village and ward directory</a>.</li>}
         {res.length > limit && !sync && <li style={{ padding: "14px 0" }}><a href={`/search/?q=${encodeURIComponent(q)}`}>See all {res.length} results</a></li>}
       </ul>
     </form>

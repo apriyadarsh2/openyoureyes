@@ -1,3 +1,4 @@
+import { seatLabel } from "@/lib/pc";
 import type { Metadata } from "next";
 import Lines from "@/components/Lines";
 import Since from "@/components/Since";
@@ -63,23 +64,23 @@ export default async function Page({ params }: P) {
   const f = caseFiles[p.id]?.["2024"], old = p.e.filter((x) => x.y !== t.y), n = new Set(p.e.map((x) => x.y)).size, x0 = asc[0]?.tot, x1 = asc.at(-1)?.tot, grow = x0 && x1 && asc.length > 1 ? x1 / x0 : 0;
   return (
     <>
-      <PersonLd id={p.id} n={p.n} d={`Elected to the Lok Sabha from ${c.n}, ${c.s}, in ${t.y}`} />
+      <PersonLd id={p.id} n={p.n} d={`Elected to the Lok Sabha from ${seatLabel(c.id, c.n, t.y)}, ${c.s}, in ${t.y}`} />
       <Crumbs t={[["MPs", "/politicians/"], [p.n, `/politicians/${p.id}/`]]} />
       <header className="rc">
         <p className="rc-k">Report card</p>
         <h1>{p.n}</h1>
-        <p className="lead"><Chip k={t.p} long /> <span>{t.y === 2024 ? "Elected in 2024" : `Last elected in ${t.y}`} from {p.e.filter((x) => x.y === t.y).map((x, i) => { const k = conById.get(x.pc)!; return <span key={k.id}>{i ? " and " : ""}<a href={pcHref(k)}>{k.n}, {k.s}</a></span>; })}</span>{t.age ? <span>Age {t.age} then</span> : null}<span>Won in {n === 1 ? "one election" : `${n} elections`} since 2009</span></p>
+        <p className="lead"><Chip k={t.p} long /> <span>{t.y === 2024 ? "Elected in 2024" : `Last elected in ${t.y}`} from {p.e.filter((x) => x.y === t.y).map((x, i) => { const k = conById.get(x.pc)!; return <span key={k.id}>{i ? " and " : ""}<a href={pcHref(k)}>{seatLabel(k.id, k.n, x.y)}, {k.s}</a></span>; })}</span>{t.age ? <span>Age {t.age} then</span> : null}<span>Won in {n === 1 ? "one election" : `${n} elections`} since 2009</span></p>
         <Notice y={t.y} k={mpKey(p.id)} />
         <Answers t={t} f={f} after={t.y === 2024 ? courtOf(p.id) : undefined} jail={accused.prison[p.id]} held={t.y === 2024 ? custodyOf(p.id) : undefined} adr={t.y === 2024 ? declaredConv(p.id) : 0} />
         <Also t={t} />
         {t.y === 2024 && <Since k={mpKey(p.id)} />}
-        <p style={{ marginTop: 32 }}><a className="btn" href={`/compare/?seat=${c.id}&year=${t.y}`}>Compare with everyone who stood in {c.n}</a></p>
+        <p style={{ marginTop: 32 }}><a className="btn" href={`/compare/?seat=${c.id}&year=${t.y}`}>Compare with everyone who stood in {seatLabel(c.id, c.n, t.y)}</a></p>
         <p className="src">Source: <Report k={t.src} />{t.pg ? `, assets on page ${t.pg}` : ""}{t.cpg ? `, cases on page ${t.cpg}` : ""}.{t.perf ? ` ADR, performance of MPs, page ${t.perf.pg}.` : ""} Sworn by the candidate. The total can include pending cases and convictions. A pending case is an accusation, not a conviction.</p>
       </header>
       {f && (f.pend.length > 0 || f.conv.length > 0) && <Cases f={f} id={p.id} total={t.cases ?? 0} />}
       {!f && t.y === 2024 && !!t.cases && <section className="sec"><h2>Cases declared in 2024</h2><p className="note"><b>We do not hold this list.</b> ADR counts {last(t.cases)} in this affidavit{declaredConv(p.id) ? `, ${declaredConv(p.id)} of them convictions` : ""}. We could not read the list of cases from its report, so we cannot show them one by one. We have still to check it against the affidavit.</p></section>}
       {asc.length > 1 && <section className="sec"><h2>{grow >= 1.05 ? `Declared assets ${grow >= 2 ? `${grow.toFixed(1)} times as high as in` : `up ${Math.round((grow - 1) * 100)}% since`} ${asc[0].y}` : `Declared assets since ${asc[0].y}`}</h2><div style={{ marginTop: 28, maxWidth: 1000 }}><Lines h={280} dec={2} label={`Declared assets of ${p.n}, in crore rupees`} pre="₹" unit=" cr" xs={asc.map((x) => x.y)} series={[{ name: "Assets", c: "#ff4a52", v: asc.map((x) => x.tot! / 1e7), w: 4 }]} /></div><p className="src">As declared at each election, not adjusted for inflation.</p></section>}
-      {old.map((x) => { const k = conById.get(x.pc); return <section className="sec" key={x.y + "-" + x.pc}><h2>{x.y}</h2><p style={{ marginTop: 10, display: "flex", flexWrap: "wrap", gap: "4px 20px" }}>{k && <a href={pcHref(k)}>{k.n}, {k.s}</a>}<Chip k={x.p} long /></p><Answers t={x} /><Also t={x} /><p className="src">Source: <Report k={x.src} />{x.pg ? `, page ${x.pg}` : ""}.</p></section>; })}
+      {old.map((x) => { const k = conById.get(x.pc); return <section className="sec" key={x.y + "-" + x.pc}><h2>{x.y}</h2><p style={{ marginTop: 10, display: "flex", flexWrap: "wrap", gap: "4px 20px" }}>{k && <a href={pcHref(k)}>{seatLabel(k.id, k.n, x.y)}, {k.s}</a>}<Chip k={x.p} long /></p><Answers t={x} /><Also t={x} /><p className="src">Source: <Report k={x.src} />{x.pg ? `, page ${x.pg}` : ""}.</p></section>; })}
       <div className="w" style={{ paddingBottom: 72, paddingTop: 40 }}><p>See something wrong? <a href={`/corrections/?page=/politicians/${p.id}/`}>Ask for a correction in private</a>.</p></div>
     </>
   );

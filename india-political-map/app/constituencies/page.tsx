@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Constituencies", description: "Find 
 export default function Page() {
   return (
     <>
-      <Head t="543 constituencies"><div style={{ maxWidth: 760, marginTop: 32 }}><Search limit={6} /></div></Head>
+      <Head t="543 constituencies"><p className="lead">Choose a Lok Sabha seat below, <a href="/here/">find an assembly seat</a> or <a href="/places/">look up a village or ward</a>.</p><div style={{ maxWidth: 760, marginTop: 32 }}><Search limit={6} /></div></Head>
       <div className="w" style={{ maxWidth: 1080, paddingBottom: 72 }}><PcMap /></div>
       <section className="sec">
         <h2>By state</h2>

@@ -1,3 +1,4 @@
+import { revised } from "@/lib/pc";
 import electionsJson from "@/data/elections.json";
 import peopleJson from "@/data/people.json";
 import partiesJson from "@/data/parties.json";
@@ -31,7 +32,10 @@ export const elections = electionsJson as unknown as Election[];
 export const people = peopleJson as unknown as Person[];
 export const parties = partiesJson as unknown as Party[];
 export const states = statesJson as unknown as State[];
-export const cons = consJson as unknown as Con[];
+export const cons = (consJson as unknown as Con[]).map((c) => {
+  const r = revised[c.id];
+  return r ? { ...c, n: r.name, no: r.no, r: r.reserved, hi: r.name === c.n ? c.hi : "" } : c;
+});
 export const rs = rsJson as unknown as RSMember[];
 export const india = indiaJson as unknown as {
   debt: number[]; debtp: number[]; edu: number[]; hlth: number[]; crime: Record<string, number[]>; rti: [number, number, number][]; lok: [number, number, number, number, number][];

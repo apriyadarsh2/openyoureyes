@@ -23,10 +23,11 @@ if (!isMainThread) {
   }
   parentPort.postMessage("done");
 } else {
+  const updated = J("data/eci-2024.json");
   const con = new Map(J("data/constituencies.json").map((c) => [c.id, c])), and = (l) => l.join(" and "), L = [];
-  for (const p of J("data/people.json")) { const y = p.e[0].y, s = p.e.filter((t) => t.y === y).map((t) => con.get(t.pc)); L.push([`politicians/${p.id}`, [p.n, `Elected to the Lok Sabha from ${and([...new Set(s.map((c) => `${c.n}, ${c.s}`))])} in ${y}`, p.e[0].src === "aff" ? `Source: sworn affidavit, ${y}` : `Source: sworn affidavit, ${y}, as compiled by ADR`]]); }
+  for (const p of J("data/people.json")) { const y = p.e[0].y, s = p.e.filter((t) => t.y === y).map((t) => con.get(t.pc)); L.push([`politicians/${p.id}`, [p.n, `Elected to the Lok Sabha from ${and([...new Set(s.map((c) => `${(y >= 2024 && updated[c.id]?.name) || c.n}, ${c.s}`))])} in ${y}`, p.e[0].src === "aff" ? `Source: sworn affidavit, ${y}` : `Source: sworn affidavit, ${y}, as compiled by ADR`]]); }
   const states = J("data/states.json"), st = new Map(states.map((s) => [s.n, s.slug]));
-  for (const c of con.values()) L.push([`constituencies/${st.get(c.s)}/${c.slug}`, [c.n, `Lok Sabha constituency, ${c.s}`, "Source: Election Commission of India and ADR"]]);
+  for (const c of con.values()) L.push([`constituencies/${st.get(c.s)}/${c.slug}`, [updated[c.id]?.name ?? c.n, `Lok Sabha constituency, ${c.s}`, "Source: Election Commission of India and ADR"]]);
   for (const s of states) L.push([`states/${s.slug}`, [s.n, "Its Lok Sabha seats and public record", "Source: Election Commission of India, ADR and government reports"]]);
   const only = process.env.SHARE_LIMIT, todo = only ? L.filter((_, i) => i % Math.ceil(L.length / +only) === 0) : L;
   const code = createHash("sha1").update(card.toString() + size.toString() + JSON.parse(readFileSync(new URL("node_modules/next/package.json", R))).version).digest("hex");

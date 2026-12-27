@@ -47,3 +47,6 @@ next-env.d.ts
 # written by scripts/sitemap.mjs before each build
 /public/sitemap*.xml
 /public/share/
+
+# Published by scripts/directory.mjs from the pinned district and ward records
+/public/data/places/

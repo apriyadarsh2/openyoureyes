@@ -1,0 +1,45 @@
+import type { Metadata } from "next";
+import { Head, Src } from "@/components/ui";
+import Places from "@/components/Places";
+import { areas, total } from "@/lib/places";
+import { num } from "@/lib/fmt";
+export const metadata: Metadata = {
+  title: "Districts, villages, panchayats and wards",
+  description: "Find an Indian village, district, local body or ward by name or LGD code. Check which member lists are available in each state and union territory."
+};
+const show = (v:number) => v ? num(v) : "—";
+export default function Page() {
+  return <>
+    <Head t="Find your area">
+      <p className="lead">Look up a village, panchayat or ward across all 28 states and 8 union territories. Choose a place to see its government code and the member lists we found.</p>
+    </Head>
+    <section className="w place" aria-label="Local government directory">
+      <Places areas={areas} />
+      <p className="small soft">Place names and codes come from the Local Government Directory (LGD) on 8 December 2026. Elections can change ward numbers and boundaries. <a href="#coverage">Check coverage by state</a>.</p>
+    </section>
+    <section className="sec" id="coverage">
+      <h2>Which areas are listed?</h2>
+      <p className="lead">{num(total(s=>s.districts))} districts, {num(total(s=>s.subdistricts))} subdistricts and {num(total(s=>s.villages))} village records. A village may be urban, rural, uninhabited or linked to multiple councils.</p>
+      <p className="lead"><a href="/data/places/coverage.csv" download>Download state totals (CSV)</a> · <a href="#members">Check gaps in member lists</a></p>
+      <div className="tw" tabIndex={0} role="region" aria-label="Directory counts by state">
+        <table><thead><tr><th>State or UT</th>{["Lok Sabha","Assembly","Districts","Villages","Gram panchayats","Panchayat wards","Urban bodies","Urban wards"].map(t=><th className="n" key={t}>{t}</th>)}</tr></thead>
+          <tbody>{areas.map(s=><tr key={s.key}><th scope="row"><a href={`/places/?state=${s.key}`}>{s.name}</a></th>{[s.pc,s.ac,s.districts,s.villages,s.gps,s.priWards,s.towns,s.urbanWards].map((v,i)=><td key={i} className="n">{show(v)}</td>)}</tr>)}</tbody>
+          <tfoot><tr><th>India</th>{[total(s=>s.pc),total(s=>s.ac),total(s=>s.districts),total(s=>s.villages),total(s=>s.gps),total(s=>s.priWards),total(s=>s.towns),total(s=>s.urbanWards)].map((v,i)=><td key={i} className="n"><b>{num(v)}</b></td>)}</tr></tfoot>
+        </table>
+      </div>
+      <Src>Ministry of Panchayati Raj, <a href="https://lgdirectory.gov.in/">Local Government Directory</a> via <a href="https://ramseraph.github.io/opendata/lgd/">ramSeraph’s public archive</a>, release checked 27 December 2026. <a href="/data/places/sources.json">Report dates and file checksums</a>. Electoral seats use the <a href="https://www.eci.gov.in/term-of-the-houses">Election Commission</a>. A dash indicates no records in that category. Five UTs have no legislative assembly.</Src>
+      <p className="src">Panchayat wards cover village, intermediate and district levels. The directory also includes {num(total(s=>s.traditional))} traditional bodies. {num(total(s=>s.noWards))} urban bodies have no linked wards. We excluded eight ward entries each for Ramgarh and Delhi Cantonment Board because their body codes are absent from the LGD master list. Delhi’s older three corporations remain here as directory records. Use <a href="/here/?state=delhi">My area</a> for the 250 elected municipal wards.</p>
+    </section>
+    <section className="sec" id="members">
+      <h2>Where are names missing?</h2>
+      <p className="lead">We have town member lists in {areas.filter(s=>s.municipalLists).length} states and UTs and eGramSwaraj lists in {areas.filter(s=>s.gpLists).length}. A dash means we have no list from that source. It does not mean the office is vacant.</p>
+      <div className="tw" tabIndex={0} role="region" aria-label="Member list coverage">
+        <table><thead><tr><th>State or UT</th>{["Towns with lists","Municipal records","Panchayats with eGram lists","eGram records","Assembly profiles","Vacancies in source","Other assembly seats"].map(t=><th className="n" key={t}>{t}</th>)}</tr></thead>
+          <tbody>{areas.map(s=><tr key={s.key}><th scope="row"><a href={`/here/?state=${s.key}`}>{s.name}</a></th>{[s.municipalLists,s.municipalRows,s.gpLists,s.gpRows,s.profiles,s.vacancies,s.ac-s.profiles-s.vacancies].map((v,i)=><td key={i} className="n">{show(v)}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+      <p className="src">The municipal column counts published records including mayors and chairs. Some wards elect several people. Kerala’s State Election Commission also lists {num(total(s=>s.keralaGpRows))} ward records in {num(total(s=>s.keralaGpLists))} gram panchayats. We keep these separate because the same people can appear on eGramSwaraj. Other assembly seats have no ADR profile or vacancy in the snapshot. <a href="/sources/">Read the sources and limitations</a>.</p>
+      <p className="src">Local lists are linked by a unique council name in English or the local script within the state, or by district panchayat code, block and gram panchayat name. Spelling, boundary and date differences can prevent a match. Each list keeps its own ward numbers. If a match is missing, try <a href="/here/">My area</a> or <a href="/corrections/">send a correction</a>.</p>
+    </section>
+  </>;
+}
