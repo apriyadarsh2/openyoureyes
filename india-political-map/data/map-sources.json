@@ -38,7 +38,10 @@
    "from": "https://github.com/ramSeraph/indian_admin_boundaries",
    "version": "release 'constituencies', LGD Assembly Constituencies, December 2023",
    "licence": "CC0 1.0 according to that repository. It says itself that the original source is uncertain",
-   "open": "Our input file has not been matched to that release byte by byte."
+   "open": "The maker of the copy says that the original source is uncertain.",
+   "file": "LGD_Assembly_Constituencies.geojsonl.7z",
+   "sha": "5b8c64bd1ed58996",
+   "match": "Our input file is the same, byte for byte, as the file in that release on 27 December 2026."
   },
   {
    "what": "Lok Sabha seats",
