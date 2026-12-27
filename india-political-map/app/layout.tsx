@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { SiteLd } from "@/components/Ld";
 import Nav from "@/components/Nav";
-import { EMAIL, NAME, SITE } from "@/lib/site";
+import { EMAIL, NAME, OG, SITE } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
   // Set SITE_URL to build for another address.
   metadataBase: new URL(SITE),
-  openGraph: { type: "website", siteName: NAME, locale: "en_IN" },
+  openGraph: OG,
   alternates: { canonical: "./" },
   twitter: { card: "summary_large_image" },
   title: { default: "OpenYourEyes India | MP, MLA, Election Affidavits and Political Records", template: "%s | OpenYourEyes" },
