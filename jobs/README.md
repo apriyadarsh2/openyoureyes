@@ -13,7 +13,7 @@ Runs on the GX10 every morning at 7:10, India time. It reads official sources, c
 - **Every new count above zero waits for a person** (`approve.py`, below). `guard.py` refuses a release that carries one without an approval.
 - Nothing goes out for a seat in its election pause (`election.py`, below).
 - Only data files may change (`run.sh`), and they must keep their shape (`guard.py`).
-- If the site breaks after a release, the job undoes it and sends a Telegram message. If the old version simply stays up, Netlify has not published: the data stays on GitHub, and you get a message.
+- If the site breaks after a release, the job undoes it and sends a Telegram message. If the old version simply stays up, Vercel has not published: the data stays on GitHub, and you get a message.
 
 | File | What it does |
 | --- | --- |
@@ -47,8 +47,8 @@ The number is what the person swore. News never changes it. Counts already live 
 **After installing:** `python3 jobs/news.py selftest`. It must end without FAIL.
 
 ## When data goes live (since 27 December 2026)
-Each release uses up part of the month's Netlify allowance, so the site is published twice a week, about nine times a month.
-- **Every day** the job reads, checks and saves the data to `master`. The commit says `[skip netlify]`, so Netlify does not build it.
+The site is published twice a week, about nine times a month.
+- **Every day** the job reads, checks and saves the data to `master`. The commit says `[skip publish]`, so Vercel does not build it.
 - **Monday and Thursday** everything saved since the last release goes out together.
 - **At once, on any day:** a court result from the last 10 days, or a conviction set aside or paused. At most five times a month.
 - **Election pauses:** what is saved goes out in the day before a pause begins, and nothing older goes out during it.

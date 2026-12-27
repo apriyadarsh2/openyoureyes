@@ -1,5 +1,5 @@
 /** Facts about the publisher. Every policy page reads them from here, so a change is made once. */
-export const SITE = process.env.URL ?? "https://openyoureyes.in";
+export const SITE = process.env.SITE_URL ?? "https://openyoureyes.in";
 export const NAME = "OpenYourEyes";
 export const EMAIL = "contact@openyoureyes.in";
 export const POLICY_DATE = "27 December 2026";

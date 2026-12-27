@@ -25,8 +25,8 @@ if ! python3 jobs/guard.py "$REPO"; then G reset -q --hard; say "OpenYourEyes: t
 DONE=""; MEM=$B/.publish.json; ME=(-c user.name="OpenYourEyes daily" -c user.email="daily@openyoureyes.in"); send() { G push -q "git@github.com:$R.git" HEAD:master; }
 IFS='|' read -r WHEN WHY <<<"$(python3 jobs/publish.py plan "$REPO" "$MEM" || echo 'fail|')"; echo "publish: $WHEN $WHY"
 if [ "$WHEN" = fail ] || [ -z "$WHEN" ]; then G reset -q --hard; say "OpenYourEyes: could not work out whether to publish today, so nothing was published. Details: $LOG"; exit 1; fi
-if [ "${DRY:-0}" != 1 ] && [ "$WHEN" = later ]; then      # saved on GitHub, and Netlify is told not to build: nothing is lost, and no release is used up
-  G "${ME[@]}" commit -qm "Daily update, $DAY [skip netlify]" && send || { say "OpenYourEyes: today's data could not be sent to GitHub. The live site is unchanged."; exit 1; }
+if [ "${DRY:-0}" != 1 ] && [ "$WHEN" = later ]; then      # saved on GitHub, and Vercel is told not to build: nothing is lost
+  G "${ME[@]}" commit -qm "Daily update, $DAY [skip publish]" && send || { say "OpenYourEyes: today's data could not be sent to GitHub. The live site is unchanged."; exit 1; }
   python3 jobs/publish.py saved "$REPO" "$MEM"; DONE=$WHY; echo "saved $(G rev-parse --short HEAD), goes out on $WHY"
 elif [ "${DRY:-0}" != 1 ] && [ "$WHEN" = now ]; then
   python3 jobs/publish.py mark "$REPO" && G add -A
@@ -36,8 +36,8 @@ elif [ "${DRY:-0}" != 1 ] && [ "$WHEN" = now ]; then
   if [ $good = 1 ]; then DONE=1; python3 jobs/publish.py done "$MEM" $([ "$WHY" = "urgent court result" ] && echo urgent); echo "published $(G rev-parse --short HEAD)"
   else
     for i in 1 2 3; do curl -s -m 20 "https://openyoureyes.in/?t=$i$RANDOM" | grep "We voted blind" >/dev/null && home=1 && break; sleep 20; done
-    if [ $home = 1 ]; then      # the old version is up and well: Netlify did not publish. The data stays on GitHub for the next try
-      python3 jobs/publish.py saved "$REPO" "$MEM"; say "OpenYourEyes: the update is saved on GitHub, but Netlify has not published it. The site still shows the last version. Check the credits and the Deploys page on Netlify."; exit 1
+    if [ $home = 1 ]; then      # the old version is up and well: Vercel did not publish. The data stays on GitHub for the next try
+      python3 jobs/publish.py saved "$REPO" "$MEM"; say "OpenYourEyes: the update is saved on GitHub, but Vercel has not published it. The site still shows the last version. Check the Deployments page on Vercel."; exit 1
     fi
     G "${ME[@]}" revert --no-edit HEAD >/dev/null && send; say "OpenYourEyes: the site did not come up correctly after today's update, so I undid it."; exit 1; fi
 fi

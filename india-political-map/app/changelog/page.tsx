@@ -9,6 +9,7 @@ export default function Page() {
       <li>Report cards use neutral words, and say which election the affidavit is from and when we last checked for court results.</li>
       <li>Promise labels changed. “Broken” is now “Deadline missed” or “Unfulfilled”.</li>
       <li>A person now approves every new case count above zero, and every change to a conviction.</li>
+      <li>The site moved from Netlify to Vercel. Messages from the private form now reach us by email, through Resend.</li>
       <li>Corrections can be sent in private. You no longer need a GitHub account.</li>
       <li>Narendra Modi, Manish Tewari and Dinesh Chandra Yadav each had two records. They are now one.</li>
       <li>Pages now say when a person stood in two constituencies at the same election.</li>

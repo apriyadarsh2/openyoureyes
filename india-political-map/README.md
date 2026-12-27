@@ -11,9 +11,9 @@ India's political record as a fast static website. Next.js 16, no server, no dat
 
     npm run build      # writes the finished site to out/
 
-Upload `out/` to any static host. On Netlify, `netlify.toml` already does this.
-On other hosts, set `URL=https://your-domain` when you build so links, sitemaps and previews point there, and copy the headers from `netlify.toml`.
-The private form needs Netlify: turn on **Forms > Enable form detection**, deploy again, and add an email notification.
+The site runs on Vercel, with `india-political-map` as the root directory. `vercel.json` holds the build, the headers and the redirects.
+To build for another address, set `SITE_URL=https://your-domain`.
+The private form needs two settings in the Vercel project: `RESEND_API_KEY`, and `CONTACT_TO`, the inbox that receives the messages. Without them it tells people that the message was not sent.
 
 ## Where things are
 
@@ -29,7 +29,8 @@ The private form needs Netlify: turn on **Forms > Enable form detection**, deplo
 | `scripts/sitemap.mjs` | Writes the sitemaps after each build, from the pages that were built |
 | `lib/site.ts` | The publisher's name, email and policy date, used by every policy page |
 | `lib/corrections.ts` | The public list of corrections |
-| `public/__forms.html` | Tells Netlify the fields of the private form. Keep it the same as `components/CorrectionForm.tsx` |
+| `api/correction.mjs` | Receives the private form and emails it. Stores nothing |
+| `scripts/skip-build.sh` | Tells Vercel not to build a commit marked `[skip publish]` |
 
 ## Rebuild the data
 
