@@ -34,7 +34,7 @@ export default function CorrectionForm({ kind = KINDS[0] }: { kind?: string }) {
       <label className="tick"><input type="checkbox" name="urgent" value="yes" /> This could cause someone serious harm. Please look at it first.</label>
       <p className="small soft">This form is private. It comes only to us, by email. It is not stored on this site or put on GitHub. Please cover ID numbers, bank details and home addresses in any document. <a href="/privacy/">How we use what you send</a>.</p>
       {state === "big" && <p className="note" role="alert">That file is too large. Please send one under 4 MB, or a link.</p>}
-      {state === "type" && <p className="note" role="alert">The document must be a PDF, JPG or PNG file.</p>}
+      {state === "type" && <p className="note" role="alert">The document must be a PDF, JPG or PNG file. A PDF may not hold programs or other files: if yours does, print it to a new PDF, or send a link.</p>}
       {state === "long" && <p className="note" role="alert">Nothing was sent, because part of it is too long{what && `: ${what}`}. What you wrote is still here. Please shorten it and send it again.</p>}
       {state === "many" && <p className="note" role="alert">Too many messages came from your network in a short time. What you wrote is still here. Please wait ten minutes and send it again, or email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>}
       {state === "err" && <p className="note" role="alert">Your message was not sent. Please try again, or email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>}

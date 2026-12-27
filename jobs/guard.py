@@ -1,7 +1,8 @@
-"""Last check before publishing: every changed data file must parse, keep its shape and not lose people. Exit 1 stops the release."""
+"""Last check before publishing: every changed data file must parse, keep its shape and not lose people. Exit 1 stops the release.
+  python3 guard.py REPO [DIR]   DIR: what publish.py keeps on this machine"""
 import datetime,json,os,re,subprocess,sys,urllib.parse
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import village_clean as VC,election
-R=sys.argv[1] if len(sys.argv)>1 else '.'; g=lambda *a:subprocess.run(['git','-C',R,*a],capture_output=True,text=True); bad=[]
+R=sys.argv[1] if len(sys.argv)>1 else '.'; KEPT=sys.argv[2] if len(sys.argv)>2 else ''; g=lambda *a:subprocess.run(['git','-C',R,*a],capture_output=True,text=True); bad=[]
 def fresh(p,new,old):
     """a case count that was not live before must carry the day its news check was done and, if it is above zero, the day a person approved it"""
     if '/filed/' in p:
@@ -11,7 +12,8 @@ def fresh(p,new,old):
                 if len(r)>3 and {k:v for k,v in was.get((s,r[0],r[1]),{}).items() if k not in('nc','ok')}!={k:v for k,v in r[3].items() if k not in('nc','ok')}: 
                     assert r[3].get('nc'),r[0]+': a new count without a news check'
                     assert r[3].get('ok') or not (r[3]['c'] or r[3].get('v')),r[0]+': a new count that no person approved'
-        for s in set(new['rows'])|set(old['rows']): assert new['rows'].get(s)==old['rows'].get(s) or not election.blocked(p.split('/')[-1][:-5],s,'lists'),s+': in its election pause'
+        k=f'{KEPT}/new/{p}'; kept=json.load(open(k,encoding='utf8'))['rows'] if KEPT and os.path.exists(k) else {}      # read before the pause and not released since: publish.py holds it
+        for s in set(new['rows'])|set(old['rows']): assert new['rows'].get(s)==old['rows'].get(s) or (s in kept and new['rows'].get(s)==kept[s]) or not election.blocked(p.split('/')[-1][:-5],s,'lists'),s+': in its election pause'
     if '/here/states' in p:
         for s,d in new['st'].items():
             was={m['n']:(m.get('c'),m.get('v')) for m in old['st'].get(s,{}).get('mlc',[])}

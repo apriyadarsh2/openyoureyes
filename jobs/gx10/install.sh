@@ -2,7 +2,7 @@
 # Installs a new version of jobs/ on the GX10. Run it on the GX10, with the full commit id you want:
 #   curl -fsSL https://raw.githubusercontent.com/apriyadarsh2/openyoureyes/COMMIT/jobs/gx10/install.sh | bash -s COMMIT
 # It fetches that exact commit, runs its tests against this machine's own files, keeps a copy of the old version, and only then swaps.
-# If a test fails, nothing changes. It never touches keys/, state.json, approvals.json, evidence.jsonl, election.json or sources/.
+# If a test fails, nothing changes. It never touches keys/, state.json, approvals.json, evidence.jsonl, election.json, staged/, rejected/ or sources/.
 set -euo pipefail
 C=${1:-}; B=${OYE_HOME:-$HOME/ai-stack/openyoureyes}; FROM=${OYE_FROM:-https://github.com/apriyadarsh2/openyoureyes.git}
 [[ $C =~ ^[0-9a-f]{40}$ ]] || { echo "Give the full 40 character commit id. Nothing was changed."; exit 1; }
@@ -17,7 +17,7 @@ if ! OYE_SRC="$B/sources/official" python3 "$T/r/jobs/test_daily.py" --site "$T/
 tail -1 "$T/test.txt"; O=$B/jobs.old-$(date +%Y%m%d-%H%M%S); mkdir "$O"; cp -a "$B/jobs" "$O/jobs"; cp -a "$B/run.sh" "$O/run.sh"
 # files this machine made itself inside jobs/ (caches, notes) are kept; code that is gone from the repository goes
 for f in "$B"/jobs/*.py; do [ -e "$T/r/jobs/$(basename "$f")" ] || rm -f "$f"; done
-cp -a "$T/r/jobs/." "$B/jobs/"; cp "$T/r/jobs/gx10/run.sh" "$B/.run.sh.new"; chmod +x "$B/.run.sh.new"; mv "$B/.run.sh.new" "$B/run.sh"
+cp -a "$T/r/jobs/." "$B/jobs/"; cp "$T/r/jobs/gx10/run.sh" "$B/.run.sh.new"; chmod +x "$B/.run.sh.new"; mv "$B/.run.sh.new" "$B/run.sh"; echo "$C" >"$B/.version"
 echo "Installed ${C:0:7}. The old version is in $O. Put it back with: cp -a $O/jobs/. $B/jobs/ && cp $O/run.sh $B/run.sh"
 [ -f "$B/keys/groq" ] && echo "keys/groq is no longer used. You can delete it, and the key at Groq."
 echo "Now run: cd $B && python3 jobs/news.py selftest"

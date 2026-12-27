@@ -1,6 +1,6 @@
 # Daily job
 
-Runs on the GX10 every morning at 7:10, India time. It reads official sources, checks them and saves the data to `master` daily. It publishes to the live site on Mondays and Thursdays, and then checks the site. A person approves every new case count above zero, and every new or changed conviction. The rest publishes by itself.
+Runs on the GX10 every morning at 7:10, India time. It reads official sources and checks them. The data stays on the GX10 until it is published, on Mondays and Thursdays. Then it checks the site. A person approves every new case count above zero, and every new or changed conviction. The rest publishes by itself.
 
 **Sources:** the Election Commission's affidavit portal, Parliament's member lists and the Telangana government. Never Wikipedia. ADR's list of new reports is off: ADR's terms ask for written consent before automatic collection. With that consent, set `OYE_ADR=1` for the service. News is used only to check a count, never to make one.
 
@@ -25,6 +25,7 @@ Runs on the GX10 every morning at 7:10, India time. It reads official sources, c
 | `publish.py` | Decides whether today's data goes on the site now or on the next publishing day |
 | `election.py` | Pauses near polling day, and the emergency stop |
 | `sworn.json` | Figures read from affidavits and checked against the page by eye |
+| `sweep.py` | One search of older news about every MP |
 | `gx10/` | The runner and its timer |
 
 Not automated: promise status and Parliament activity.
@@ -46,13 +47,24 @@ The number is what the person swore. News never changes it. Counts already live 
 **To decide:** `python3 jobs/news.py list`, then `count ID`, `note ID` or `drop ID`. The next daily run acts on it, before it checks anyone else. `drop` keeps a new count off the site; one already there stays as it is.
 **After installing:** `python3 jobs/news.py selftest`. It must end without FAIL.
 
+## Older news (since 27 December 2026)
+The daily check mostly sees recent news. `python3 jobs/sweep.py run` goes through all MPs and Rajya Sabha members once and asks for each year since 2024. It takes a night or more, waits while the daily job runs, and can be stopped and started. `python3 jobs/sweep.py list` shows what it found. It never changes the site: read the reports, then add a result by hand.
+
+## Complaints by email
+The live check asks the site once a day whether messages from the form arrived. If one bounced or is over two hours late, GitHub opens an issue with the number only. This needs a Resend key that may read, not only send.
+**Once a month:** delete attachments of decided complaints, messages 12 months after the decision and notes after 36 months, from the mailbox, its trash and any copy. Write the day down. Resend deletes its own copy after 30 days on the plan the privacy policy describes.
+
 ## When data goes live (since 27 December 2026)
 The site is published twice a week, about nine times a month.
-- **Every day** the job reads, checks and saves the data to `master`. The commit says `[skip publish]`, so Vercel does not build it.
-- **Monday and Thursday** everything saved since the last release goes out together.
+- **Every day** the job reads, checks and keeps the data in `staged/` on the GX10. Nothing unpublished is on GitHub, which is public.
+- **Monday and Thursday** everything kept since the last release goes out together.
+- **A release** goes to a side branch `daily/…` first. The job waits up to 15 minutes for GitHub's checks, and only then pushes to `master`. If a check fails or gives no answer, nothing is published, the data stays in `staged/` and Telegram tells you.
+- **If you change a file on GitHub** while data waits, both changes are joined. If both changed the same record, yours on GitHub wins and Telegram names it.
+- **If a release breaks the site**, the job undoes it and moves the data to `rejected/DATE`. It does not come back by itself.
+- `releases.jsonl` lists each release with its commit and the version of `jobs/`. GitHub links the commit to its Vercel deployment.
 - **At once, on any day:** a court result from the last 10 days, or a conviction set aside or paused. At most five times a month.
 - **Election pauses:** what is saved goes out in the day before a pause begins, and nothing older goes out during it.
-- A push to `master` that changes the website folder still publishes at once, and takes the saved data along.
+- A push to `master` that changes the website folder still publishes at once. It no longer takes waiting data along.
 
 To publish today: `FORCE=1 ./run.sh` on the GX10. It keeps to election pauses. If a correction cannot wait for the end of a pause, use `FORCE=correction ./run.sh`. That is written to `evidence.jsonl`. To change the days or the limit, set `OYE_PUBLISH_DAYS="1 4"` (Monday is 1) or `OYE_URGENT=5` for the service.
 
@@ -67,7 +79,7 @@ A new count of zero goes live after the news check. Any other new count waits, a
 
 An approval is for one person, one exact count and one paper. If the same count is read from another paper, it asks again. The next daily run acts on it. Counts that were live before this rule stay as they are.
 `python3 jobs/approve.py reviewed "mp|some-id"` puts today's date on that report card as "Last reviewed by a person".
-`approvals.json` and `evidence.jsonl` stay on the GX10, beside `jobs/`. Back them up: they are the record of who approved what.
+`approvals.json` and `evidence.jsonl` stay on the GX10, beside `jobs/`. Back them up, with `releases.jsonl`, `staged/` and `affidavits/`: they are the record of who approved what.
 
 ## One person, two constituencies (since 27 December 2026)
 The law lets one person stand in two seats at the same election, and no more. Each seat has its own sworn paper.
@@ -100,7 +112,9 @@ Keys: `mp|ID`, `rs|NAME`, `mla|STATE|SEAT|NAME`, `mlc|STATE|NAME`, `f|STATE|SEAT
 - a punishment may mean custody and nobody has decided what to say (`data/custody.json`)
 - a ward or village list holds a phone number, an ID number or an email address
 
-**Before `master` can require these checks,** the daily job has to stop pushing straight to it. Until then only force pushes and deletion can be blocked.
+`python3 jobs/test_run.py` rehearses the whole daily run with a pretend GitHub and website. GitHub runs it on every change.
+
+**To make the checks compulsory:** the daily job already pushes to `master` only what GitHub has checked. After one good Monday or Thursday release, add the rule "Require status checks to pass" with the check `site` to the ruleset of `master`. An undo of a broken release would then have to be done in Vercel (Instant Rollback), because it goes to `master` without waiting.
 
 ## Installing a new version on the GX10
 The GX10 runs its own copy of `jobs/`, on purpose: nobody who can change the public repository can change what runs there. Changes here do nothing until you install them. On the GX10, with the full commit id you have read:

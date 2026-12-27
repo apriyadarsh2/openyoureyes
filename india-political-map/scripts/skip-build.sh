@@ -1,10 +1,11 @@
 #!/bin/bash
 # Vercel runs this before each build. Exit 0: do not build. Exit 1: build.
-# The daily job saves data on most days without publishing it, and says so in its commit message (jobs/gx10/run.sh).
-# [skip netlify] is the mark it used until December 2026.
+# [skip publish] marks a commit that is saved without a release. The daily job used it until 27 December 2026, and [skip netlify] before that.
 cd "$(dirname "$0")/.." || exit 1
 MSG=${SKIP_BUILD_MESSAGE-$(git log -1 --format=%B)}
 grep -qF -e '[skip publish]' -e '[skip netlify]' <<<"$MSG" && { echo "Saved only. It goes out with the next release."; exit 0; }
+# A side branch of the daily job is only there for GitHub's checks. The same commit is built when it reaches master.
+[[ "${VERCEL_GIT_COMMIT_REF:-}" == daily/* ]] && { echo "Waiting for the checks."; exit 0; }
 # Previews are not public, so an election pause (data/pauses.json) holds only the live site.
 [ "${VERCEL_ENV:-production}" = production ] || exit 1
 # The daily job has already kept back everything about the seats that are voting (jobs/publish.py). A correction that cannot wait says so.

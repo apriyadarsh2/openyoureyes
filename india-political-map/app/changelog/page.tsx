@@ -4,6 +4,10 @@ export const metadata: Metadata = { title: "What changed", description: "Changes
 export default function Page() {
   return <Doc t="What changed" h="/changelog/" date={false} lead={<>Changes to our rules, our words and how the site works. Corrections to a person’s record are on the <a href="/corrections/#log">corrections page</a>.</>} parts={[
     sec("2026-12-27", "27 December 2026", <ul>
+      <li>New data stays on our own computer until it is published. Before this, it could be seen on GitHub a few days earlier.</li>
+      <li>We are told if a message from the private form does not reach us.</li>
+      <li>The form refuses a PDF that holds a program or another file.</li>
+      <li>For candidates who lost, we no longer say “Fined” as a fact when we have not read the affidavit.</li>
       <li>We now say that a count of declared cases can include convictions as well as pending cases. Before this, some pages said that all of them were pending.</li>
       <li>If our list of cases is shorter than ADR’s total, the report card says so.</li>
       <li>The correction form no longer cuts long messages. It tells you what is too long and sends nothing until you shorten it.</li>

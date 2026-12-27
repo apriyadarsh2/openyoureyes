@@ -33,6 +33,11 @@ const fixed = [
   check("a page that does not exist", async () => status(await get("/no-such-page-live-check/"), 404)),
   // A post from nowhere must be refused by our own code: that shows the function runs, and it sends no mail
   check("correction form", async () => { const r = await get("/api/correction/", { method: "POST" }); return r.status === 403 && (await r.text()).includes("origin") ? "" : r.status === 403 ? "refused, answer 403" : status(r, 403); }),
+  check("complaint emails", async () => {
+    const r = await get("/api/correction-health"), s = status(r, 200); if (s) return s; const o = await r.json();
+    if (!o.known) return `refused: ${{ key: "the Resend key may send mail but not read what became of it. Give it full access at resend.com/api-keys", shape: "Resend answers in a new form" }[o.why] ?? o.why}`;
+    return o.bad || o.late ? `${o.bad} did not arrive and ${o.late} are late, of ${o.sent} in eight days. Look at resend.com/emails` : "";
+  }),
   check("mail server of openyoureyes.in", async () => ((await resolveMx("openyoureyes.in")).length ? "" : "no MX record, so mail to us is lost")),
 ];
 const kind = async (k) => {

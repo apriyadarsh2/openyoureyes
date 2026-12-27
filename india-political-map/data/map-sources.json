@@ -1,0 +1,75 @@
+{
+ "why": "Where each seat map comes from, which version was compared with ours, and what is still open. sha: first 16 characters of the SHA-256 of the source file. overlap: median share of area that our simplified seat and the source seat have in common. Compared on the day in on.",
+ "on": "2026-12-27",
+ "maps": [
+  {
+   "what": "Assembly seats, Assam",
+   "from": "https://github.com/saisantoshv3/assemnbly_gis_files",
+   "version": "730263a08afa3cf7a0cd12db68bcddc90aefcc03",
+   "file": "2026_assembly_election/assam_S03/assam.geojson",
+   "sha": "2b3efc17aea2aded",
+   "origin": "https://results.eci.gov.in/ResultAcGenMay2026/ac/S03.js, the Election Commission's results map of May 2026",
+   "licence": "none stated in the copy",
+   "seats": [
+    126,
+    126
+   ],
+   "overlap": 0.993,
+   "lowest": "above 0.9",
+   "open": "The Election Commission's own terms for this map have not been found. Its copyright page could not be read by program on this day."
+  },
+  {
+   "what": "Assembly seats, Jammu and Kashmir",
+   "from": "https://github.com/shijithpk/2024_maps_supplement",
+   "version": "ea7b72fc761815bfd2392b19793d5af2deb52455",
+   "file": "j_and_k_assembly_new_borders.geojson",
+   "sha": "7a5bc488686e202d",
+   "licence": "The Unlicense",
+   "seats": [
+    90,
+    91
+   ],
+   "overlap": 0.993,
+   "lowest": "above 0.9",
+   "open": "The source has one more shape, for the area with no assembly election. We leave it out of the seat lookup. The national outline does include it."
+  },
+  {
+   "what": "Assembly seats, most other states",
+   "from": "https://github.com/ramSeraph/indian_admin_boundaries",
+   "version": "release 'constituencies', LGD Assembly Constituencies, December 2023",
+   "licence": "CC0 1.0 according to that repository. It says itself that the original source is uncertain",
+   "open": "Our input file has not been matched to that release byte by byte."
+  },
+  {
+   "what": "Lok Sabha seats",
+   "from": "https://github.com/datameet/maps",
+   "version": "b3fbbde595310b397a55d718e0958ce249a4fa1f",
+   "file": "parliamentary-constituencies/india_pc_2019_simplified",
+   "licence": "CC0 1.0"
+  },
+  {
+   "what": "Assembly seats, Telangana, Karnataka, Andhra Pradesh, Delhi",
+   "from": "state government map servers",
+   "licence": "government data, with credit"
+  }
+ ],
+ "check": {
+  "why": "The Bharat Maps seats against the Election Commission's results map of May 2026, from the same copy as Assam. This is why the site asks people near a border to choose.",
+  "kerala": {
+   "overlap": 0.753,
+   "whole": 0.967
+  },
+  "west-bengal": {
+   "overlap": 0.851,
+   "whole": 0.949
+  },
+  "tamil-nadu": {
+   "overlap": 0.733,
+   "whole": 0.982
+  },
+  "puducherry": {
+   "overlap": 0.762,
+   "whole": 0.95
+  }
+ }
+}

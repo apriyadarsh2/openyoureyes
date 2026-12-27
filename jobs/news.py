@@ -56,7 +56,7 @@ def fetch(u,n=2_000_000,t=30):
     w=PAUSE[0]-(time.time()-PAUSE[1]); time.sleep(max(0,w)); PAUSE[1]=time.time()
     return U.urlopen(U.Request(u,headers={'User-Agent':UA,'Accept-Language':'en-IN,hi;q=0.8'}),timeout=t).read(n).decode('utf8','ignore')
 def searx(q):
-    J=json.loads(fetch(SX+'?'+Q.urlencode(dict(q=q,format='json',categories='news',language='all')))); return [dict(t=x.get('title') or '',s=x.get('content') or '',u=x.get('url') or '',d=(x.get('publishedDate') or '')[:10]) for x in J.get('results',[])]
+    J=json.loads(fetch(SX+'?'+Q.urlencode(dict(q=q,format='json',categories='news,general' if WIDE else 'news',language='all')))); return [dict(t=x.get('title') or '',s=x.get('content') or '',u=x.get('url') or '',d=(x.get('publishedDate') or '')[:10]) for x in J.get('results',[])]
 def bing(q):
     o=[]; t=fetch('https://www.bing.com/news/search?'+Q.urlencode(dict(q=q,format='rss',mkt='en-IN')))
     if '<rss' not in t: raise ValueError('not a feed')
@@ -67,6 +67,7 @@ def bing(q):
         o.append(dict(t=g('title'),s=re.sub('<[^>]+>',' ',g('description')),u=u,d=d))
     return o
 ENGINES=[searx,bing]
+WIDE=[]      # sweep.py puts the years here: news feeds mostly return recent stories, so older ones are asked for by year, on ordinary web pages too
 def search(q):
     o=[]; up=0
     for e in ENGINES:
@@ -160,10 +161,11 @@ def reports(p):
     go(f'{v} court acquitted',f'{v} conviction',f'{p["seat"]} {en} acquitted',*([f'"{X[0]}" court'] if len(X)>1 else []))
     if z: go(f'{z} {hi} बरी',f'{z} {hi} कोर्ट')         # finds a person however the name is spelt
     if H: go(H[0])
+    for y in WIDE: go(f'{v} {en} court convicted sentenced {y}',f'{v} {en} acquitted discharged {y}')
     own=spelt(A,v)[:2]
     for h in own or H: go(f'{h} बरी',f'{h} सजा')
     for h in [h for h in spelt(A,v)[:2] if h not in own]: go(f'{h} बरी',f'{h} सजा')
-    o=sorted(sorted(S.values(),key=lambda r:r['d'],reverse=True),key=lambda r:not STRONG.search(r['t']+' '+r['s']))[:12]
+    o=sorted(sorted(S.values(),key=lambda r:r['d'],reverse=True),key=lambda r:not STRONG.search(r['t']+' '+r['s']))[:20 if WIDE else 12]
     TRACE[:]=[f"model's spellings {H}, seat {z or 'none'}; papers' spellings {spelt(A,v)[:3]}; {len(done)} searches, {len(A)} results with the name, {len(S)} about a court, {len(o)} opened"]; return o
 def findings(p):
     o=[]

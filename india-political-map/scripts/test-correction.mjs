@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
 import { POST } from "../api/correction.mjs";
+import { count } from "../api/_mail.mjs";
 const LIMIT = { message: 10_000, evidence: 500, page: 300, name: 200, email: 200 };
 let sent, up; console.error = () => {};
 beforeEach(() => { sent = []; up = true; Object.assign(process.env, { RESEND_API_KEY: "test", CONTACT_TO: "inbox@example.org" }); globalThis.fetch = async (_, o) => { sent.push(JSON.parse(o.body)); return new Response("{}", { status: up ? 200 : 500 }); }; });
@@ -19,3 +20,9 @@ test("no success is shown if the mail service fails or is not set up", async () 
 test("other sites, unknown kinds and files that are not documents are refused", async () => { assert.equal((await post({}, { origin: "https://evil.example" })).status, 403); assert.equal((await post({}, { origin: "" })).status, 403); assert.equal((await post({ kind: "x" })).status, 400); assert.equal((await post({ document: new File(["MZ not a pdf"], "a.pdf", { type: "application/pdf" }) })).status, 415); assert.equal(sent.length, 0); });
 test("a robot that fills the hidden field sends nothing", async () => { assert.equal((await post({ website: "x" })).status, 200); assert.equal(sent.length, 0); });
 test("the attached file gets our own name", async () => { await post({ document: new File(["%PDF-1.4 x"], "../../evil.exe", { type: "application/pdf" }) }); assert.match(sent[0].attachments[0].filename, /^OYE-\d{6}-\w{4}\.pdf$/); });
+test("a PDF that carries a program or a file is refused, a plain one is not", async () => { for (const x of ["/OpenAction << /S /JavaScript /JS (app.alert(1)) >>", "/Names << /EmbeddedFiles 3 0 R >>", "/S /Launch"]) { const r = await post({ document: new File([`%PDF-1.4 ${x}`], "a.pdf", { type: "application/pdf" }) }); assert.equal(r.status, 415, x); assert.equal((await r.json()).error, "active"); } assert.equal((await post({ document: new File(["%PDF-1.4 /OpenAction [3 0 R /Fit]"], "a.pdf", { type: "application/pdf" }) })).status, 200); });
+test("mail that did not arrive is counted, and only ours", () => {
+  const now = Date.parse("2026-12-27T12:00:00Z"), m = (last_event, h, subject = "OYE-261227-K7QM: Privacy", to = ["inbox@example.org"]) => ({ last_event, subject, to, created_at: new Date(now - h * 36e5).toISOString() });
+  assert.deepEqual(count([m("delivered", 1), m("bounced", 5), m("sent", 1), m("delivery_delayed", 3), m("bounced", 500), m("bounced", 1, "Hello"), m("bounced", 1, undefined, ["x@example.org"])], "inbox@example.org", now), { known: true, sent: 4, bad: 1, late: 1 });
+  assert.deepEqual(count([{ ...m("x", 1), last_event: undefined }], "inbox@example.org", now), { known: false, why: "shape" });
+});
