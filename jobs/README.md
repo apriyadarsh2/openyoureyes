@@ -1,6 +1,6 @@
 # Daily job
 
-Runs on the GX10 every morning at 7:10, India time. It reads official sources, checks them, publishes to `master`, and then checks the live site. A person approves every new case count above zero, and every new or changed conviction. The rest publishes by itself.
+Runs on the GX10 every morning at 7:10, India time. It reads official sources, checks them and saves the data to `master` daily. It publishes to the live site on Mondays and Thursdays, and then checks the site. A person approves every new case count above zero, and every new or changed conviction. The rest publishes by itself.
 
 **Sources:** the Election Commission's affidavit portal, Parliament's member lists, the Telangana government, and ADR's list of new reports. Never Wikipedia. News is used only to check a count, never to make one.
 
@@ -13,7 +13,7 @@ Runs on the GX10 every morning at 7:10, India time. It reads official sources, c
 - **Every new count above zero waits for a person** (`approve.py`, below). `guard.py` refuses a release that carries one without an approval.
 - Nothing goes out for a seat in its election pause (`election.py`, below).
 - Only data files may change (`run.sh`), and they must keep their shape (`guard.py`).
-- If the live site does not show the update within about 13 minutes, the job undoes it and sends a Telegram message.
+- If the site breaks after a release, the job undoes it and sends a Telegram message. If the old version simply stays up, Netlify has not published: the data stays on GitHub, and you get a message.
 
 | File | What it does |
 | --- | --- |
@@ -22,6 +22,7 @@ Runs on the GX10 every morning at 7:10, India time. It reads official sources, c
 | `twice.py` | Finds one person who filed for two constituencies, which the law allows, and compares the two papers |
 | `news.py` | The news check, and the commands to decide what it is unsure about |
 | `approve.py` | The list of counts that wait for a person, the decisions, and the record of every step |
+| `publish.py` | Decides whether today's data goes on the site now or on the next publishing day |
 | `election.py` | Pauses near polling day, and the emergency stop |
 | `sworn.json` | Figures read from affidavits and checked against the page by eye |
 | `gx10/` | The runner and its timer |
@@ -44,6 +45,16 @@ The number is what the person swore. News never changes it. Counts already live 
 
 **To decide:** `python3 jobs/news.py list`, then `count ID`, `note ID` or `drop ID`. The next daily run acts on it, before it checks anyone else. `drop` keeps a new count off the site; one already there stays as it is.
 **After installing:** `python3 jobs/news.py selftest`. It must end without FAIL.
+
+## When data goes live (since 27 December 2026)
+Each release uses up part of the month's Netlify allowance, so the site is published twice a week, about nine times a month.
+- **Every day** the job reads, checks and saves the data to `master`. The commit says `[skip netlify]`, so Netlify does not build it.
+- **Monday and Thursday** everything saved since the last release goes out together.
+- **At once, on any day:** a court result from the last 10 days, or a conviction set aside or paused. At most five times a month.
+- **Election pauses:** what is saved goes out in the day before a pause begins, and nothing older goes out during it.
+- A push to `master` that changes the website folder still publishes at once, and takes the saved data along.
+
+To publish today: `FORCE=1 ./run.sh` on the GX10. To change the days or the limit, set `OYE_PUBLISH_DAYS="1 4"` (Monday is 1) or `OYE_URGENT=5` for the service.
 
 ## Approving counts (since 27 December 2026)
 A new count of zero goes live after the news check. Any other new count waits, and Telegram tells you how many. The site says only that the paper is being checked, so it does not hint at the number.
