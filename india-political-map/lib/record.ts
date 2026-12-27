@@ -19,6 +19,8 @@ export const STATUS: Record<Promise_["st"], string> = { kept: "Fulfilled", late:
 /** pend: [sections, other law, court, charges framed]; conv: [sections, other law, court, punishment, date, appeal filed] */
 export type CaseFile = { off: string[]; pg: number; pend: [string, string, string, number][]; conv: [string, string, string, string, string, number, string][] };
 export const caseFiles = casesJson as unknown as Record<string, Record<string, CaseFile>>;
+/** How many convictions ADR counts for an MP elected in 2024. It can be above zero for someone whose list of cases we do not hold. */
+export const declaredConv = (id: string) => accused.top.find((t) => t[0] === id)?.[7] ?? 0;
 export const growth = growthJson as unknown as [string, string, string, number, number][];
 export const OFFENCE = Object.fromEntries(accused.offences.map(([k, n]) => [k, n]));
 /** ADR's printed totals, Lok Sabha winners. */

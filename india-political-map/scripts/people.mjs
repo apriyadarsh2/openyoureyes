@@ -1,5 +1,6 @@
 // Runs before each build. 1. Joins the records of one person, as decided in data/people-links.json. Safe to run again: it changes nothing the second time.
 // 2. Finds people who stood in two constituencies at the same election and writes public/data/twice.json (every candidate) and data/twice.json (winners, and what a person should look at).
+// 3. Copies the 2024 totals of each MP from data/ into public/data/here/national.json, so that "My area" can never say something else than the report card.
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 const R = new URL("../", import.meta.url), J = (f) => JSON.parse(readFileSync(new URL(f, R), "utf8")), W = (f, o) => writeFileSync(new URL(f, R), JSON.stringify(o));
 const { same } = J("data/people-links.json"), P = "public/data/";
@@ -37,6 +38,10 @@ for (const [y, M] of Object.entries(G)) for (const L of M.values()) {
     if (m.length === 1 && L.filter((b) => b !== m[0] && one(m[0], b)).length === 1) { const b = m[0], c = con.get(b.pc); ((out[y] ??= {})[a.pc] ??= {})[a.i] = [b.pc, c.n, c.s, b.c[4], b.c[10]]; if (a.c[10]) won[`${y}|${a.pc}`] = [b.pc, c.n, c.s, b.c[4], b.c[10]]; if (a.pc < b.pc && a.c[4] !== b.c[4]) ask.push([+y, a.c[0], a.c[1], [con.get(a.pc).n, c.n], `the two affidavits show ${a.c[4]} and ${b.c[4]} cases`]); }
   }
 }
+// ---------- 3. one record behind every view ----------
+const nat = J(P + "here/national.json"), top = new Map(J("data/accused.json").top.map((t) => [t[0], t[7]])), term = new Map(J("data/people.json").flatMap((p) => { const t = p.e.find((e) => e.y === 2024); return t ? [[p.id, t]] : []; })); let fixed = 0;
+for (const x of [...Object.values(nat.mp), nat.pm]) { const t = term.get(x.id); if (!t) continue; const v = top.get(x.id) ?? 0; if (x.c !== t.cases || x.s !== t.ser || x.v !== v) { Object.assign(x, { c: t.cases, s: t.ser, v }); fixed++; } }
+if (fixed) { W(P + "here/national.json", nat); console.log(`My area: ${fixed} records brought in line with the report card`); }
 W(P + "twice.json", out); W("data/twice.json", { won, ask });
 const n = Object.fromEntries(Object.entries(out).map(([y, o]) => [y, Object.values(o).reduce((a, x) => a + Object.keys(x).length, 0) / 2]));
 console.log(`People: ${old.length} records joined, ${changed} files updated. Stood in two seats:`, JSON.stringify(n), `| to look at: ${ask.length}`); for (const a of ask) console.log("  ", a[0], a[1], `(${a[2]})`, a[3].join(", ") + ":", a[4]);

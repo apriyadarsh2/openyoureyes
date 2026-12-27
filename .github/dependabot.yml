@@ -1,5 +1,11 @@
 version: 2
 updates:
+  # The two workflows name an exact version of each action, so somebody has to say when there is a new one.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 1
   - package-ecosystem: npm
     directory: /india-political-map
     # One pull request a month.

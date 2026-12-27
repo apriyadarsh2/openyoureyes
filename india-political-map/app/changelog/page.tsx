@@ -4,6 +4,11 @@ export const metadata: Metadata = { title: "What changed", description: "Changes
 export default function Page() {
   return <Doc t="What changed" h="/changelog/" date={false} lead={<>Changes to our rules, our words and how the site works. Corrections to a person’s record are on the <a href="/corrections/#log">corrections page</a>.</>} parts={[
     sec("2026-12-27", "27 December 2026", <ul>
+      <li>We now say that a count of declared cases can include convictions as well as pending cases. Before this, some pages said that all of them were pending.</li>
+      <li>If our list of cases is shorter than ADR’s total, the report card says so.</li>
+      <li>The correction form no longer cuts long messages. It tells you what is too long and sends nothing until you shorten it.</li>
+      <li>“Forget my area” removes the seat, ward or village that your device remembers. The privacy policy now names everything that is stored on your device.</li>
+      <li>Each release now stops if two pages disagree about a person’s record.</li>
       <li>Search results now show each seat with the years it was won. Before this, 82 people who had changed seat or party were shown with only the latest one beside all their years.</li>
       <li>The home page now counts seats, not people: 251 of 543 seats. One person won two seats in 2024.</li>
       <li>Report cards use neutral words, and say which election the affidavit is from and when we last checked for court results.</li>

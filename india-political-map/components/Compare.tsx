@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { courtOf, open, stands, type Court } from "@/lib/court";
+import { courtOf, custodyOf, open, stands, type Court, type Custody } from "@/lib/court";
 import Since from "@/components/Since";
 import { mpKey } from "@/lib/news";
 import { alsoStood, type Other } from "@/lib/twice";
@@ -37,7 +37,7 @@ export default function Compare({ seat, offence, parties, embedded = false }: { 
   const s = seats.find((x) => x[0] === id), pn = (k: string) => parties[k]?.[0] ?? (k === "IND" ? "Independent" : k), pc = (k: string) => parties[k]?.[1] ?? "#8a8a8a";
   const tog = (i: number) => setSel((v) => (v.includes(i) ? v.filter((x) => x !== i) : v.length >= 4 ? [...v.slice(1), i] : [...v, i]));
   const acc = list.filter((c) => c[4]).length, shown = all ? list : list.slice(0, 12), mxA = Math.max(1, ...sel.map((i) => list[i]?.[7] ?? 0));
-  const ct = (c: C): Court | undefined => (y === "2024" && c[6] ? courtOf(c[11]) : undefined), offs = (c: C) => (y === "2024" ? open(c[11], c[9]) : c[9]);
+  const ct = (c: C): Court | undefined => (y === "2024" && c[6] ? courtOf(c[11]) : undefined), hd = (c: C): Custody | undefined => (y === "2024" && c[6] ? custodyOf(c[11]) : undefined), offs = (c: C) => (y === "2024" ? open(c[11], c[9]) : c[9]);
   const cards = sel.map((i) => [i, list[i]] as const).filter((x) => x[1]);
   return (
     <div className="cmp" ref={top}>
@@ -57,7 +57,7 @@ export default function Compare({ seat, offence, parties, embedded = false }: { 
               <dl>
                 <div className={c[4] ? "bad" : ""}><dt>Criminal cases declared</dt><dd>{c[4] ?? "Not in our source"}</dd></div>
                 <div className={c[5] ? "bad" : ""}><dt>Serious charges or cases</dt><dd>{c[5] === null ? (c[4] ? "Not in our source" : c[4] === 0 ? 0 : "Not in our source") : c[5] ? "Yes" : "None"}</dd></div>
-                {y === "2024" && <div className={(ct(c) ? stands(ct(c)!) : c[6] && !c[13]) ? "bad" : ""}><dt>Conviction declared</dt><dd>{ct(c) ? <>{ct(c)!.head}<small style={{ display: "block", fontSize: 15, fontWeight: 400, lineHeight: 1.35, marginTop: 6 }}>{ct(c)!.out}</small></> : c[6] ? c[13] ? `Fined, ${c[6]} ${c[6] === 1 ? "case" : "cases"}` : `Yes, ${c[6]} ${c[6] === 1 ? "case" : "cases"}` : "No"}</dd></div>}
+                {y === "2024" && <div className={(ct(c) ? stands(ct(c)!) : c[6] && !c[13]) ? "bad" : ""}><dt>Conviction declared</dt><dd>{ct(c) ? <>{ct(c)!.head}<small style={{ display: "block", fontSize: 15, fontWeight: 400, lineHeight: 1.35, marginTop: 6 }}>{ct(c)!.out}</small></> : hd(c) ? <>{hd(c)!.head}<small style={{ display: "block", fontSize: 15, fontWeight: 400, lineHeight: 1.35, marginTop: 6 }}>{hd(c)!.out}</small></> : c[6] ? c[13] ? `Fined, ${c[6]} ${c[6] === 1 ? "case" : "cases"}` : `Yes, ${c[6]} ${c[6] === 1 ? "case" : "cases"}` : "No"}</dd></div>}
                 <div><dt>Types of case declared</dt><dd className="sm">{offs(c).length ? offs(c).map((k) => offence[k]).join(", ") : c[4] ? (y === "2024" || y === "2019" ? "Other offences" : "Not in our source") : "Nothing declared"}</dd></div>
                 <div><dt>Assets declared</dt><dd>{money(c[7])}{c[7] !== null && <i className="bar" style={{ width: `${Math.max(1, (c[7] / mxA) * 100)}%` }} />}</dd></div>
                 {c[8] !== null && <div><dt>Liabilities declared</dt><dd className="sm">{c[8] ? money(c[8]) : "None"}</dd></div>}
@@ -74,10 +74,10 @@ export default function Compare({ seat, offence, parties, embedded = false }: { 
         <p className="soft small" style={{ marginTop: 6 }}>Tick up to four people to put them side by side.</p>
         <div className="tw" style={{ marginTop: 12 }}><table className="cand">
           <thead><tr><th><span className="sr">Compare</span></th><th>Candidate</th><th>Party</th><th className="n">Cases</th><th className="n">Assets</th></tr></thead>
-          <tbody>{shown.map((c, i) => <tr key={i} className={sel.includes(i) ? "on" : ""}><td><input type="checkbox" id={`c${i}`} checked={sel.includes(i)} onChange={() => tog(i)} aria-label={`Compare ${c[0]}`} /></td><td><label htmlFor={`c${i}`}>{c[0]}</label>{c[10] ? <b className="tag">Won</b> : null}{c[6] ? <b className={`tag${(ct(c) ? stands(ct(c)!) : !c[13]) ? " red" : ""}`}>{ct(c) ? (ct(c)!.k === "cleared" ? "Conviction set aside" : ct(c)!.k === "stayed" ? "Conviction paused" : ct(c)!.head) : c[13] ? "Fined" : "Declared a conviction"}</b> : null}</td><td><span className="chip" style={{ "--c": pc(c[1]), whiteSpace: "normal" } as React.CSSProperties}>{pn(c[1])}</span></td><td className={`n${c[4] ? " red" : ""}`}><b>{c[4] ?? "Not known"}</b></td><td className="n">{money(c[7])}</td></tr>)}</tbody>
+          <tbody>{shown.map((c, i) => <tr key={i} className={sel.includes(i) ? "on" : ""}><td><input type="checkbox" id={`c${i}`} checked={sel.includes(i)} onChange={() => tog(i)} aria-label={`Compare ${c[0]}`} /></td><td><label htmlFor={`c${i}`}>{c[0]}</label>{c[10] ? <b className="tag">Won</b> : null}{c[6] ? <b className={`tag${(ct(c) ? stands(ct(c)!) : !c[13]) ? " red" : ""}`}>{ct(c) ? (ct(c)!.k === "cleared" ? "Conviction set aside" : ct(c)!.k === "stayed" ? "Conviction paused" : ct(c)!.head) : hd(c) ? hd(c)!.head : c[13] ? "Fined" : "Declared a conviction"}</b> : null}</td><td><span className="chip" style={{ "--c": pc(c[1]), whiteSpace: "normal" } as React.CSSProperties}>{pn(c[1])}</span></td><td className={`n${c[4] ? " red" : ""}`}><b>{c[4] ?? "Not known"}</b></td><td className="n">{money(c[7])}</td></tr>)}</tbody>
         </table></div>
         {list.length > shown.length && <button className="link" onClick={() => setAll(true)}>Show all {list.length} candidates</button>}
-        <p className="src">Source: {SRC[y]}. These figures come from the candidates’ own affidavits at that election. Winner first, then by assets. Votes per candidate are not in these files. A declared case is an accusation, not a conviction, and it may have ended since. Some candidates share a name with a bigger one, so check the party.</p>
+        <p className="src">Source: {SRC[y]}. These figures come from the candidates’ own affidavits at that election. The count is ADR’s total and can include convictions as well as pending cases. Winner first, then by assets. Votes per candidate are not in these files. A pending case is an accusation, not a conviction, and it may have ended since. Some candidates share a name with a bigger one, so check the party.</p>
       </>}
     </div>
   );

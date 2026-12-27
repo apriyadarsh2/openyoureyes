@@ -25,7 +25,7 @@ export default async function Page({ params }: P) {
         <Compare seat={c.id} embedded {...compareProps} />
         <h2 style={{ marginTop: 72 }}>Winners since 2009</h2>
         <div className="tw"><table><thead><tr><th>Year</th><th>Winner</th><th>Party</th><th className="n">Declared cases</th><th className="n">Declared assets</th></tr></thead><tbody>{mps.map((m) => <tr key={m.y}><td>{m.y}</td><td><a href={`/politicians/${m.p.id}/`}>{m.p.n}</a></td><td><Chip k={m.t!.p} /></td><td className="n">{m.t!.cases ?? "Not available"}</td><td className="n">{inr(m.t!.tot)}</td></tr>)}</tbody></table></div>
-        <Src>ADR reports on Lok Sabha winners. By-elections are not included. A declared case is not a conviction.</Src>
+        <Src>ADR reports on Lok Sabha winners. By-elections are not included. A pending case is not a conviction.</Src>
         {hist.length > 0 ? <>
           <h2 style={{ marginTop: 72 }}>Before 2009</h2>
           <div className="tw"><table><thead><tr><th>Year</th><th>Winner</th><th>Party</th><th>Runner-up</th><th className="n">Margin, votes</th><th className="n">Turnout</th></tr></thead><tbody>{hist.map((h, i) => <tr key={i}><td>{h[0]}</td><td>{h[1]}</td><td><Chip k={h[2]} /></td><td>{h[5] ? <>{h[5]} {h[6] && <Chip k={h[6]} after />}</> : <span className="soft">Not recorded</span>}</td><td className="n">{h[4] === null ? "Not recorded" : num(h[4])}</td><td className="n">{h[7] === null ? "Not recorded" : `${h[7]}%`}</td></tr>)}</tbody></table></div>

@@ -1,0 +1,59 @@
+{
+ "why": "MPs elected in 2024 whose ADR total is higher than the number of cases we hold. The report card tells the reader. adr: page of ADR's winners report. To close one, read the Form 26 affidavit, correct data/mpcases.json or the total everywhere, log it in lib/corrections.ts and remove the line here. scripts/verify.mjs stops the build if this list and the data disagree.",
+ "p": {
+  "adv-adoor-prakash-attingal": {
+   "total": 13,
+   "rows": null,
+   "adr": 413,
+   "on": "2026-12-27"
+  },
+  "khagen-murmu-maldaha-uttar": {
+   "total": 7,
+   "rows": 3,
+   "adr": 251,
+   "on": "2026-12-27"
+  },
+  "khan-saumitra-bishnupur": {
+   "total": 15,
+   "rows": 14,
+   "adr": 167,
+   "on": "2026-12-27"
+  },
+  "nalin-soren-dumka": {
+   "total": 2,
+   "rows": 1,
+   "adr": 265,
+   "on": "2026-12-27"
+  },
+  "patel-umeshbhai-babubhai-daman-and-diu": {
+   "total": 14,
+   "rows": 11,
+   "adr": 218,
+   "on": "2026-12-27"
+  },
+  "rajesh-ranjan-alias-pappu-yadav-purnia": {
+   "total": 41,
+   "rows": 37,
+   "adr": 126,
+   "on": "2026-12-27"
+  },
+  "raju-bista-darjeeling": {
+   "total": 2,
+   "rows": 1,
+   "adr": 373,
+   "on": "2026-12-27"
+  },
+  "rambhual-nishad-sultanpur": {
+   "total": 8,
+   "rows": 6,
+   "adr": 215,
+   "on": "2026-12-27"
+  },
+  "surendra-prasad-yadav-jahanabad": {
+   "total": 7,
+   "rows": 2,
+   "adr": 274,
+   "on": "2026-12-27"
+  }
+ }
+}

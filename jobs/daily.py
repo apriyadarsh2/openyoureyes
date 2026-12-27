@@ -5,7 +5,7 @@ Every new case count is checked against the latest news (news.py) before it goes
 A person approves every new count above zero (approve.py). Nothing goes out for a seat that is in its election pause (election.py).
 Writes: data/filed/*.json, data/here/*.json, the state file and the report.
 It never writes an amount of money, and news never changes a number. Counts come from affidavits, through affidavit.py, mlc.py or pipeline/."""
-import json,re,os,sys,html,time,difflib,datetime,urllib.request as U,urllib.error
+import hashlib,json,re,os,sys,html,time,difflib,datetime,urllib.request as U,urllib.error
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import eci,affidavit,news,approve,election,twice
 H=os.path.dirname(os.path.abspath(__file__)); A=sys.argv; SITE=A[A.index('--site')+1] if '--site' in A else os.path.join(H,'..','india-political-map'); D=SITE+'/public/data/'; STATE=A[A.index('--state')+1] if '--state' in A else H+'/state.json'; OUT=A[A.index('--out')+1] if '--out' in A else H+'/out'
 ST={'punjab':('Punjab','S19'),'uttar-pradesh':('Uttar Pradesh','S24'),'uttarakhand':('Uttarakhand','S28'),'goa':('Goa','S05'),'manipur':('Manipur','S14')}
@@ -99,18 +99,18 @@ def tell(key,notes):
     for n in more: approve.log('court result shown',key=key,e=n['e'],d=n['d'],src=n['src'],by=n.get('by','two newsrooms'))
     if more: o['p'][key]=sorted(L+more,key=lambda x:x['d'],reverse=True); o['asof']=TODAY; save(NEWS,o)
     return more
-def cleared(p,live=False,fig=None,paper=None,was=None,note=''):
+def cleared(p,live=False,fig=None,paper=None,was=None,note='',ver=''):
     """-> True if this person's count may go live. False: it waits, for tomorrow or for a person's decision. fig: the new count. It gets the day of approval as "ok" """
     why=election.person(p,'results' if live else 'counts')
     if why: HELD[why]=HELD.get(why,0)+1; return False
-    if fig is not None and approve.refused(p,fig): return False
+    if fig is not None and approve.refused(p,fig,ver): return False
     S=state.setdefault('news',{}); A=S.setdefault('ask',{})
     if DOWN: return False
     a=A.get(p['key'],{}); did=news.said().get(a.get('id')); kept=a.get('kept',[])+([a['n']] if did=='note' else [])      # results the owner chose to show stay chosen, even if the search misses them today
     if did=='drop' and not live: return False
     try: r,x=news.check(p)
     except news.Wait as e: DOWN.append(str(e)); err.append(f'News check: {e}. New case counts wait until it works again.'); return False
-    S.setdefault('seen',{})[p['key']]=TODAY; A.pop(p['key'],None); yes=approve.ask(state,p,fig,paper,was,note) if fig is not None else ''      # asked now, so that both questions can be answered on the same day
+    S.setdefault('seen',{})[p['key']]=TODAY; A.pop(p['key'],None); yes=approve.ask(state,p,fig,paper,was,note,ver) if fig is not None else ''      # asked now, so that both questions can be answered on the same day
     if r=='ask':
         if live: shown(p,kept+x['notes'])       # what two newsrooms agree on does not wait for the doubtful one
         if not x['drop']:
@@ -121,7 +121,7 @@ def cleared(p,live=False,fig=None,paper=None,was=None,note=''):
     shown(p,kept+(x if r=='note' else []))
     if fig is not None:
         if yes: fig['ok']=yes
-        approve.log('published',key=p['key'],n=p['n'],seat=p['seat'],st=p['st'],c=fig.get('c'),v=fig.get('v'),was=was,paper=paper,approved=yes or 'zero, no approval needed')
+        approve.log('published',key=p['key'],n=p['n'],seat=p['seat'],st=p['st'],c=fig.get('c'),v=fig.get('v'),was=was,paper=paper,ver=ver,approved=yes or 'zero, no approval needed')
     return True
 HELD={}
 def sworn():
@@ -134,17 +134,18 @@ def sworn():
         if time.time()>end: info.append('Affidavits: stopped at the time limit, the rest continue tomorrow.'); break
         who=news.person('f|'+tag,n,next((s[1] for s in J(D+f'm/{slug}.json')['seats'] if s[0]==i),i.replace('-',' ')),ST[slug][0],sworn=(datetime.date.today()-datetime.timedelta(days=60)).isoformat())
         def live_(fig):
-            nonlocal good; new=dict(fig); T.update({s:J(D+f'filed/{s}.json') for s in ST if s not in T and os.path.exists(D+f'filed/{s}.json')}); o=twice.clash({s:z['rows'] for s,z in T.items()},held,slug,i,n,pa,fig)
-            if cleared(who,fig=new,paper=str(LINK[key]),note=f"the paper for {o[1].replace('-',' ').title()}, {ST[o[0]][0]}, says {o[2]['c']} cases" if o else ''): x.append(new|{'nc':TODAY}); held.pop(tag,None); good+=1; save(D+f'filed/{slug}.json',f)
+            nonlocal good; new={k:v for k,v in fig.items() if k!='h'};      # h, the fingerprint of the paper, stays on this machine
+            T.update({s:J(D+f'filed/{s}.json') for s in ST if s not in T and os.path.exists(D+f'filed/{s}.json')}); o=twice.clash({s:z['rows'] for s,z in T.items()},held,slug,i,n,pa,fig)
+            if cleared(who,fig=new,paper=str(LINK[key]),note=f"the paper for {o[1].replace('-',' ').title()}, {ST[o[0]][0]}, says {o[2]['c']} cases" if o else '',ver=fig.get('h','')): x.append(new|{'nc':TODAY}); held.pop(tag,None); good+=1; save(D+f'filed/{slug}.json',f)
             else: held[tag]=fig
         if tag in held: live_(held[tag]); continue             # already read off the paper, waiting on the news check
         pdf=OUT+'/a.pdf'; os.makedirs(OUT,exist_ok=True)
         try:
             if not port.affidavit(LINK[key],pdf): continue
-            r=affidavit.read(pdf); tried[tag]=tried.get(tag,0)+1
+            h=hashlib.sha256(open(pdf,'rb').read()).hexdigest()[:16] if os.path.exists(pdf) else ''; r=affidavit.read(pdf); tried[tag]=tried.get(tag,0)+1
         except Exception as e: err.append(f'Affidavit of {n}: {type(e).__name__}: {str(e)[:120]}'); 
         else:
-            if r['ok'] and strong(r.get('name') or '',n): live_({k:v for k,v in dict(c=r['cases'],v=r['convicted']).items() if v is not None})   # not wealth: in trials the machine's totals did not match ADR's
+            if r['ok'] and strong(r.get('name') or '',n): live_({k:v for k,v in dict(c=r['cases'],v=r['convicted'],h=h or None).items() if v is not None})   # not wealth: in trials the machine's totals did not match ADR's
             else: no+=1
         if len(err)>12: break
     if good or no: act.append(f'**Affidavits read:** {good} added to the site after the news check, {no} not clear enough to use.')
@@ -185,7 +186,7 @@ def councils(old,n):
             if 'c' not in m: continue
             if (w.get('c'),w.get('v'))==(m['c'],m.get('v')): m.update({k:w[k] for k in ('nc','ok') if k in w}); continue
             fig={k:m[k] for k in ('c','v') if k in m}
-            if cleared(news.person(f"mlc|{s}|{m['n']}",m['n'],m.get('a') or name,name,y=m.get('y') or 2020),fig=fig,paper=m.get('u'),was=w.get('c')): m.update(fig,nc=TODAY)
+            if cleared(news.person(f"mlc|{s}|{m['n']}",m['n'],m.get('a') or name,name,y=m.get('y') or 2020),fig=fig,paper=m.get('u'),was=w.get('c'),ver=m.get('u') or ''): m.update(fig,nc=TODAY)
             else: [m.pop(k,None) for k in ('c','v','w','y')]; m['np']='We have read the sworn paper and are still checking it.'      # the same words whatever the count is
 def states():
     import subprocess

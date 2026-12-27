@@ -1,11 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { courtOf } from "@/lib/court";
+import { courtOf, custodyOf } from "@/lib/court";
 /** 543 seats scratched on a wall in fives. Each stroke is one seat. The wall is a picture; the button under it opens the same facts as a table. */
 export type Mark = [string, string, string, string, number, number, number]; // id, name, party, seat, cases, serious, convicted
 const STEP = [["all", "Seats won"], ["c", "Declared criminal cases"], ["s", "Declared serious cases"], ["v", "Declared a conviction"]] as const;
 const IN: Record<string, (k: Mark) => boolean> = { all: () => true, c: (k) => k[4] > 0, s: (k) => k[5] > 0, v: (k) => k[6] > 0 };
-const conviction = (k: Mark) => (!k[6] ? "None declared" : courtOf(k[0])?.head ?? (k[6] === 2 ? "Prison term declared" : "Fined or warned"));
+const conviction = (k: Mark) => (!k[6] ? "None declared" : courtOf(k[0])?.head ?? custodyOf(k[0])?.head ?? (k[6] === 2 ? "Prison term declared" : k[6] === 3 ? "Declared. We do not hold the punishment" : "Fined or warned"));
 export default function Tally({ marks, totals }: { marks: Mark[]; totals: number[] }) {
   const [m, setM] = useState<string>("c"), [tip, setTip] = useState<{ x: number; y: number; k: Mark } | null>(null), [near, setNear] = useState(false), [list, setList] = useState(false);
   const wall = useRef<HTMLDivElement>(null);
@@ -35,7 +35,7 @@ export default function Tally({ marks, totals }: { marks: Mark[]; totals: number
           <thead><tr><th scope="col">Winner</th><th scope="col">Party</th><th scope="col">Seat</th><th scope="col" className="n">Declared cases</th><th scope="col">Serious cases</th><th scope="col">Conviction</th></tr></thead>
           <tbody>{rows.map((k) => <tr key={k[0] + k[3]}><td><a href={`/politicians/${k[0]}/`}>{k[1]}</a></td><td>{k[2]}</td><td>{k[3]}</td><td className="n">{k[4]}</td><td>{k[5] ? "Yes" : "None declared"}</td><td>{conviction(k)}</td></tr>)}</tbody>
         </table></div></>}</div>
-      {tip && <div className="tip" style={{ left: Math.min(tip.x + 16, innerWidth - 280), top: tip.y + 18 }}><b>{tip.k[1]}</b>{tip.k[2]}, {tip.k[3]}<br />{tip.k[4] ? `${tip.k[4]} declared ${tip.k[4] === 1 ? "case" : "cases"}${tip.k[5] ? `, serious charges` : ""}${tip.k[6] ? courtOf(tip.k[0]) ? `, and ${courtOf(tip.k[0])!.tip}` : tip.k[6] === 2 ? ", and declared a prison term" : ", and was fined or warned in at least one" : ""}. Sworn in 2024` : "No declared cases"}</div>}
+      {tip && <div className="tip" style={{ left: Math.min(tip.x + 16, innerWidth - 280), top: tip.y + 18 }}><b>{tip.k[1]}</b>{tip.k[2]}, {tip.k[3]}<br />{tip.k[4] ? `${tip.k[4]} declared ${tip.k[4] === 1 ? "case" : "cases"}${tip.k[5] ? `, serious charges` : ""}${tip.k[6] ? courtOf(tip.k[0]) ? `, and ${courtOf(tip.k[0])!.tip}` : custodyOf(tip.k[0]) ? `, and ${custodyOf(tip.k[0])!.tip}` : tip.k[6] === 3 ? ", and declared a conviction" : tip.k[6] === 2 ? ", and declared a prison term" : ", and was fined or warned in at least one" : ""}. Sworn in 2024` : "No declared cases"}</div>}
     </div>
   );
 }

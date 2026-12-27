@@ -1,0 +1,1 @@
+{"why":"Election pauses that also hold releases made by hand. Add the same lines as in jobs/election.py, India time, for example {\"state\":\"punjab\",\"start\":\"2027-02-12 18:00\",\"end\":\"2027-02-14 18:00\"}. scripts/skip-build.sh reads this. A commit with [correction] in its message still goes out.","windows":[]}

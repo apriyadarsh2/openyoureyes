@@ -6,7 +6,8 @@
   python3 approve.py reviewed KEY [KEY ...]  a person has read this record today, for example "mp|rahul-gandhi-wayanad". The report card shows the day
   python3 approve.py history [WORD]          the record of what was read, decided and published
 
-An approval holds for one person and one exact count. If a later reading differs, it asks again.
+An approval holds for one person, one exact count and one paper. If a later reading differs, or the paper itself is another one, it asks again.
+The paper is known by the fingerprint of the PDF, or by its address where the address never changes. Counts read before 28 December 2026 carry no fingerprint and keep the old kind of ID.
 Decisions are kept in approvals.json, and every step in evidence.jsonl, both beside jobs/ on the GX10 and never published."""
 import json,os,sys,hashlib,datetime,getpass
 H=os.path.dirname(os.path.abspath(__file__)); OKA=os.environ.get('OYE_APPROVALS',H+'/../approvals.json'); LOG=os.environ.get('OYE_EVIDENCE',H+'/../evidence.jsonl')
@@ -19,17 +20,17 @@ def log(what,**k):
     """one line for each step, only ever added to"""
     with open(LOG,'a',encoding='utf8') as f: f.write(json.dumps(dict(at=now(),what=what,**k),ensure_ascii=False)+'\n')
 needs=lambda c,v:bool(c or v)
-ident=lambda key,c,v:hashlib.sha1(f'{key}|{c}|{v or 0}'.encode()).hexdigest()[:8]
-def ask(state,p,fig,paper=None,was=None,note=''):
-    """-> the day it was approved, '' if none is needed (a zero), or None: it waits, or was refused. note: a reason to look even at a zero"""
+ident=lambda key,c,v,ver='':hashlib.sha1((f'{key}|{c}|{v or 0}'+(f'|{ver}' if ver else '')).encode()).hexdigest()[:8]
+def ask(state,p,fig,paper=None,was=None,note='',ver=''):
+    """-> the day it was approved, '' if none is needed (a zero), or None: it waits, or was refused. note: a reason to look even at a zero. ver: which paper it was read from"""
     c,v=fig.get('c'),fig.get('v')
     if not needs(c,v) and not note: return ''
-    i=ident(p['key'],c,v); W=state.setdefault('approve',{}); d=said()['ids'].get(i); today=datetime.date.today().isoformat()
+    i=ident(p['key'],c,v,ver); W=state.setdefault('approve',{}); d=said()['ids'].get(i); today=datetime.date.today().isoformat()
     if d: W.pop(p['key'],None); return d['on'] if d['d']=='yes' else None
     old=W.get(p['key'],{})
-    if old.get('id')!=i: log('waiting',id=i,key=p['key'],n=p['n'],seat=p['seat'],st=p['st'],c=c,v=v,was=was,paper=paper)
-    W[p['key']]=dict(id=i,n=p['n'],seat=p['seat'],st=p['st'],c=c,v=v,was=was,paper=paper,note=note,since=old.get('since',today) if old.get('id')==i else today,seen=today); return None
-def refused(p,fig): d=said()['ids'].get(ident(p['key'],fig.get('c'),fig.get('v'))); return bool(d) and d['d']=='no'
+    if old.get('id')!=i: log('waiting',id=i,key=p['key'],n=p['n'],seat=p['seat'],st=p['st'],c=c,v=v,was=was,paper=paper,ver=ver)
+    W[p['key']]=dict(id=i,n=p['n'],seat=p['seat'],st=p['st'],c=c,v=v,was=was,paper=paper,ver=ver,note=note,since=old.get('since',today) if old.get('id')==i else today,seen=today); return None
+def refused(p,fig,ver=''): d=said()['ids'].get(ident(p['key'],fig.get('c'),fig.get('v'),ver)); return bool(d) and d['d']=='no'
 def tidy(state,days=7):
     """a paper nobody has offered for a week was withdrawn or replaced"""
     lim=(datetime.date.today()-datetime.timedelta(days=days)).isoformat(); W=state.get('approve',{}); [W.pop(k) for k in [k for k,x in W.items() if x['seen']<lim]]

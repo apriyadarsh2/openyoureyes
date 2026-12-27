@@ -1,7 +1,7 @@
 #!/bin/bash
 # OpenYourEyes daily update on the GX10 (openyoureyes-daily.timer). Reads official sources, checks them, publishes, then checks the live site.
 # Brakes: its own tests, a data check, only data files may change, and it undoes its own release if the live site breaks.
-# It reads and saves daily, and publishes on Mondays and Thursdays (publish.py).   FORCE=1 publish today
+# It reads and saves daily, and publishes on Mondays and Thursdays (publish.py).   FORCE=1 publish today, except in an election pause   FORCE=correction even then, for a correction that cannot wait
 # Its code is a fixed copy in jobs/: only DATA is taken from the public repo.   QUIET=1 no Telegram   DRY=1 stop before publishing
 set -uo pipefail; cd "$(dirname "$0")"; B=$PWD; REPO=$B/repo; R=apriyadarsh2/openyoureyes; HERMES="$HOME/.local/bin/hermes"; DAY=$(date +%F); LOG=$B/log/$DAY.log; mkdir -p log; exec >>"$LOG" 2>&1
 exec 9>"$B/.lock"; flock -n 9 || { echo "already running"; exit 0; }

@@ -22,7 +22,7 @@ export default function Home() {
 
       <section className="sec">
         <h2 className="shout" style={{ maxWidth: "none" }}>251 of 543 Lok Sabha seats were won by candidates who declared criminal cases in 2024.</h2>
-        <p className="lead">Every scratch on this wall is one seat won in 2024. Touch one to see who won it. Counted as people, that is {PEOPLE24.c} of {PEOPLE24.people}, because Rahul Gandhi won two seats. A declared case is not a conviction: 27 seats went to someone who declared a conviction. Most of those were small fines, often for protests. Seven people had been given prison terms. Courts have since set one aside, and put three others on hold in full or in part.</p>
+        <p className="lead">Every scratch on this wall is one seat won in 2024. Touch one to see who won it. Counted as people, that is {PEOPLE24.c} of {PEOPLE24.people}, because Rahul Gandhi won two seats. A pending case is not a conviction: 27 seats went to someone who declared a conviction. Most of those declared only fines, often for protests. Seven people had been given prison terms. Courts have since set one aside, and put three others on hold in full or in part.</p>
         <Tally marks={marks} totals={[543, 251, 170, 27]} />
         <Src>ADR, winning candidates, Lok Sabha 2024, from their own sworn affidavits. ADR counts seats, so we do too. Cases are as sworn in 2024 and may have ended since.</Src>
       </section>
@@ -91,8 +91,8 @@ export default function Home() {
       </section>
 
       <section className="sec black">
-        <h2 className="shout">A declared case is not a conviction.</h2>
-        <p className="lead">This record is only worth something if it is fair. In 2024, 27 seats went to someone who declared a conviction. In 19 of them it was only a fine or a warning. Every report card shows which.</p>
+        <h2 className="shout">A pending case is not a conviction.</h2>
+        <p className="lead">This record is only worth something if it is fair. In 2024, 27 seats went to someone who declared a conviction. In 16 of them the affidavit lists only fines or a warning, and in two it lists fines with custody until the court rose for the day. In eight it was a prison term. For one we do not hold the punishment. Every report card shows which.</p>
         <p style={{ marginTop: 28 }}><a className="btn" href="/accused/">Read the declared cases</a></p>
       </section>
 

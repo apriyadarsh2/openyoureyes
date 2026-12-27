@@ -17,6 +17,7 @@ def fresh(p,new,old):
             was={m['n']:(m.get('c'),m.get('v')) for m in old['st'].get(s,{}).get('mlc',[])}
             for m in d.get('mlc',[]):
                 if 'c' in m and was.get(m['n'])!=(m['c'],m.get('v')): assert m.get('nc'),m['n']+': a new count without a news check'; assert m.get('ok') or not (m['c'] or m.get('v')),m['n']+': a new count that no person approved'
+PRIVATE=re.compile(r'(?<!\d)(?:\+?91[- ]?)?[6-9]\d{9}(?!\d)|(?<!\d)\d{4}[ -]\d{4}[ -]\d{4}(?!\d)|[\w.+-]+@[\w-]+\.\w+')      # a mobile number, an Aadhaar number or an email address
 def shape(p,o):
     if '/here/news' in p:
         for k,L in o['p'].items():
@@ -48,9 +49,9 @@ def shape(p,o):
         return 31+sum(len(v.get('mlc',[])) for v in o['st'].values())
     if '/here/pc' in p: assert len(o)==543; return 543
     if '/w/index' in p: assert all(isinstance(v,dict) for v in o.values()); return sum(v.get('n',0)+v.get('v',0) for v in o.values())
-    if '/data/w/' in p and 'map' not in p: assert o['u'].startswith('http') and all(len(r)==3 for _,T in o['t'] for _,L in T for r in L); return sum(len(L) for _,T in o['t'] for _,L in T)
+    if '/data/w/' in p and 'map' not in p: assert o['u'].startswith('http') and all(len(r)==3 for _,T in o['t'] for _,L in T for r in L); assert not PRIVATE.search(json.dumps(o['t'],ensure_ascii=False)),'a phone number, an ID number or an email address'; return sum(len(L) for _,T in o['t'] for _,L in T)
     if '/data/v/' in p and p.endswith('/index.json'): return sum(r[2] for r in o)
-    if '/data/v/' in p: assert not re.search(r'[6-9]\d{9}',json.dumps(o)),'a phone number'; assert not any(VC.OFFICIAL.search(m[1]) or VC.filler(m[0],g) for _,G in o['b'] for g,M in G for m in M),'an official or a filler name'; return sum(len(m) for _,G in o['b'] for _,m in G)
+    if '/data/v/' in p: assert not PRIVATE.search(json.dumps(o,ensure_ascii=False)),'a phone number, an ID number or an email address'; assert not any(VC.OFFICIAL.search(m[1]) or VC.filler(m[0],g) for _,G in o['b'] for g,M in G for m in M),'an official or a filler name'; return sum(len(m) for _,G in o['b'] for _,m in G)
     if '/filed/' in p: assert all(len(r)==3 or (len(r)==4 and set(r[3])<={'c','v','nc','ok'} and all(isinstance(z,int) and z>=0 for k,z in r[3].items() if k not in('nc','ok')) and r[3]['c']<400) for L in o['rows'].values() for r in L); return sum(map(len,o['rows'].values()))
     if '/m/' in p: return len(o['seats'])
     return None

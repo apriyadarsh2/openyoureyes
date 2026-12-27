@@ -1,3 +1,9 @@
 /** Corrections to a published record, newest first. Say what was wrong and what changed. Never say who asked.
  *  Example: { on: "3 January 2027", page: "/politicians/some-id/", what: "A person’s name, 2019 cases", fix: "We showed 3. The affidavit says 2." } */
-export const CORRECTIONS: { on: string; page: string; what: string; fix: string }[] = [];
+export const CORRECTIONS: { on: string; page: string; what: string; fix: string }[] = [
+  { on: "27 December 2026", page: "/methodology/#cases", what: "What a count of declared cases means", fix: "We said that every counted case was pending. ADR’s totals for 2024 also include convictions. The page now says so. The numbers did not change." },
+  { on: "27 December 2026", page: "/politicians/adv-adoor-prakash-attingal/", what: "Adv Adoor Prakash, Attingal, 2024", fix: "My area showed no conviction and the report card left that line out. ADR counts 13 cases, three of them convictions. Every page now shows this, and says that we do not hold the list of cases." },
+  { on: "27 December 2026", page: "/politicians/adv-k-francis-george-kottayam/", what: "Adv K Francis George, Kottayam, 2024", fix: "We said “No prison term”. For one of five convictions the affidavit also lists custody until the court rose for the day. We now say that." },
+  { on: "27 December 2026", page: "/politicians/v-k-sreekandan-palakkad/", what: "V K Sreekandan, Palakkad, 2024", fix: "We said “No prison term”. For each of four convictions the affidavit lists a fine and custody until the court rose for the day. We now say that." },
+  { on: "27 December 2026", page: "/methodology/#gaps", what: "Eight MPs whose list of cases is shorter than ADR’s total, 2024", fix: "The report cards of the MPs for Maldaha Uttar, Bishnupur, Dumka, Daman and Diu, Purnia, Darjeeling, Sultanpur and Jahanabad did not say that some cases were missing from the list. They now do." },
+];

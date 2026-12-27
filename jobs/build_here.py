@@ -12,7 +12,7 @@ def same(a,b):
     A,B=toks(a),toks(b); n=sum(any(difflib.SequenceMatcher(None,x,y).ratio()>=.8 for y in B) for x in A)
     return (bool(A and B) and n>=min(2,len(A),len(B))) or difflib.SequenceMatcher(None,''.join(sorted(nz(a))),''.join(sorted(nz(b)))).ratio()>.9
 SW=J(next(f for f in (H+'/sworn.json',H+'/../jobs/sworn.json') if os.path.exists(f)))   # read from the affidavit itself
-con=J(S+'data/constituencies.json'); P={p['id']:p for p in J(S+'data/people.json')}; C=J(S+'data/mpcases.json'); ls=J(O+'ls.json')['membersDtoList']
+con=J(S+'data/constituencies.json'); P={p['id']:p for p in J(S+'data/people.json')}; C=J(S+'data/mpcases.json'); CV={t[0]:t[7] for t in J(S+'data/accused.json')['top']}; ls=J(O+'ls.json')['membersDtoList']
 ALIAS={'janjgir':'janjgirchampa','anantnag':'anantnagrajouri','gauhati':'guwahati','mangaldoi':'darrangudalguri','tezpur':'sonitpur','nowgong':'nagaon','kaliabor':'kaziranga','autonomousdistrict':'diphu','haasan':'hassan','bhuvanagiri':'bhongir','haridwar':'hardwar','belagavi':'belgaum'}
 by={}
 for m in ls: by.setdefault(st(m['stateName']),[]).append(m)
@@ -26,7 +26,7 @@ for c in con:
     o=dict(seat=c['n'],st=c['s'],slug=c['slug'],n=re.sub(r'\s+',' ',m['mpFirstLastName']).strip(),p=m['partySname'].strip())
     p=P.get(i) if i else None; e=next((e for e in p['e'] if e['y']==2024),None) if p else None
     gone=[q for q in X if q['status']!='Sitting' and p and same(p['n'],re.sub(r'\s+',' ',q['mpFirstLastName']))]   # the 2024 winner has died or resigned: never hand that record to whoever came next
-    if e and not gone and same(p['n'],o['n']): f=C.get(i,{}).get('2024',{}); o.update(id=i,n=p['n'],p=e['p'],c=e['cases'],s=e['ser'],v=len(f.get('conv',[])),t=e['tot'],off=f.get('off',[]))
+    if e and not gone and same(p['n'],o['n']): f=C.get(i,{}).get('2024',{}); o.update(id=i,n=p['n'],p=e['p'],c=e['cases'],s=e['ser'],v=CV.get(i,0),t=e['tot'],off=f.get('off',[]))
     else: new.append((c['n'],p and p['n'],o['n']))
     mp[c['id']]=o
 print('MPs',len(mp),'| seat not found',un,'\nempty',empty,'\nno sworn record tied',new)

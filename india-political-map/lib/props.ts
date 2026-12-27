@@ -1,5 +1,5 @@
 import { parties } from "@/lib/data";
-import { OFFENCE, accused, houses, type Roll } from "@/lib/record";
+import { OFFENCE, accused, caseFiles, houses, type Roll } from "@/lib/record";
 import type { House, PRow } from "@/components/PartyBars";
 import type { CRow } from "@/components/Charges";
 import { colour, hasPartyPage, party } from "@/lib/data";
@@ -27,4 +27,4 @@ export const topRows = accused.top.map((t) => { const k = courtOf(t[0])?.k; retu
 export const chargeList = (["murder", "att", "women", "riot", "hate", "corr", "fraud", "kidnap"] as const).map((k) => [k, OFFENCE[k]] as [string, string]);
 const conv = new Map(accused.top.filter((t) => t[7]).map((t) => [t[0], t[7]]));
 /** All 543 seats won in 2024, worst first, for the wall. */
-export const marks: Mark[] = people.flatMap((p) => p.e.filter((e) => e.y === 2024).map((e): Mark => [p.id, p.n, short(e.p), conById.get(e.pc)!.n, e.cases ?? 0, e.ser ?? 0, conv.has(p.id) ? (accused.prison[p.id] ? 2 : 1) : 0])).sort((a, b) => +!!b[6] - +!!a[6] || +!!b[5] - +!!a[5] || b[4] - a[4]);
+export const marks: Mark[] = people.flatMap((p) => p.e.filter((e) => e.y === 2024).map((e): Mark => [p.id, p.n, short(e.p), conById.get(e.pc)!.n, e.cases ?? 0, e.ser ?? 0, conv.has(p.id) ? (accused.prison[p.id] ? 2 : caseFiles[p.id]?.["2024"] ? 1 : 3) : 0])).sort((a, b) => +!!b[6] - +!!a[6] || +!!b[5] - +!!a[5] || b[4] - a[4]);

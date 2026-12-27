@@ -14,4 +14,4 @@ export const onDay = (d: string) => new Date(d + "T00:00:00Z").toLocaleDateStrin
 
 /** A record someone has challenged with good reason, while we look into it. Written by jobs/approve.py dispute. */
 export const disputeOf = (key: string) => (disputedJson as unknown as { p: Record<string, { on: string; t: string }> }).p[key];
-export const NOTICE = (y: number) => `This information reflects what the candidate declared in the ${y} election affidavit. It may not represent the current legal position. A pending case does not establish guilt. Later court results are shown where we could confirm them.`;
+export const NOTICE = (y: number) => `This information reflects what the candidate declared in the ${y} election affidavit. It may not represent the current legal position. The number of cases can include convictions as well as pending cases. A pending case does not establish guilt. Later court results are shown where we could confirm them.`;

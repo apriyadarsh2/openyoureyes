@@ -54,7 +54,7 @@ The site is published twice a week, about nine times a month.
 - **Election pauses:** what is saved goes out in the day before a pause begins, and nothing older goes out during it.
 - A push to `master` that changes the website folder still publishes at once, and takes the saved data along.
 
-To publish today: `FORCE=1 ./run.sh` on the GX10. To change the days or the limit, set `OYE_PUBLISH_DAYS="1 4"` (Monday is 1) or `OYE_URGENT=5` for the service.
+To publish today: `FORCE=1 ./run.sh` on the GX10. It keeps to election pauses. If a correction cannot wait for the end of a pause, use `FORCE=correction ./run.sh`. That is written to `evidence.jsonl`. To change the days or the limit, set `OYE_PUBLISH_DAYS="1 4"` (Monday is 1) or `OYE_URGENT=5` for the service.
 
 ## Approving counts (since 27 December 2026)
 A new count of zero goes live after the news check. Any other new count waits, and Telegram tells you how many. The site says only that the paper is being checked, so it does not hint at the number.
@@ -65,7 +65,7 @@ A new count of zero goes live after the news check. Any other new count waits, a
     python3 jobs/approve.py yes-all punjab       go through a state one paper at a time, except convictions
     python3 jobs/approve.py history NAME         what was read, decided and published, and when
 
-An approval is for one person and one exact count. The next daily run acts on it. Counts that were live before this rule stay as they are.
+An approval is for one person, one exact count and one paper. If the same count is read from another paper, it asks again. The next daily run acts on it. Counts that were live before this rule stay as they are.
 `python3 jobs/approve.py reviewed "mp|some-id"` puts today's date on that report card as "Last reviewed by a person".
 `approvals.json` and `evidence.jsonl` stay on the GX10, beside `jobs/`. Back them up: they are the record of who approved what.
 
@@ -74,7 +74,7 @@ The law lets one person stand in two seats at the same election, and no more. Ea
 - The job pairs two filings when the full name and the party match, in one state or two. Telegram tells you once. Independents are not paired: their names repeat too often.
 - If the two papers show different counts, both wait for you, even a zero. `approve.py list` marks them LOOK.
 - The same name and party in three seats or more cannot be one person. It is reported and never linked.
-- For past Lok Sabha elections, `scripts/people.mjs` does the same check at each build, and `scripts/check.py` stops a release while two records share a name and nobody has decided. Decisions are in `data/people-links.json`.
+- For past Lok Sabha elections, `scripts/people.mjs` does the same check at each build, and `scripts/check.py`, which runs at the end of each build, stops a release while two records share a name and nobody has decided. Decisions are in `data/people-links.json`.
 
 ## Election pauses (since 27 December 2026)
 When the Election Commission announces the dates, add one pause for each state and phase:
@@ -83,6 +83,7 @@ When the Election Commission announces the dates, add one pause for each state a
     python3 jobs/election.py add uttar-pradesh --phase 1 --seats kairana,shamli --end "2027-02-10 18:00"
 
 `--end` is when voting ends, India time (the date above is only an example). The pause covers the 48 hours before it. It holds new counts, court results and candidate lists for those seats, and sends them out afterwards. Pages already public do not change. Ask a lawyer whether the law needs more than this.
+**Releases made by hand:** the GX10 cannot stop a push to `master`. Add the same pause to `india-political-map/data/pauses.json`, with `state`, `start` and `end`. During it, Vercel builds the live site only for the daily job, or for a commit with `[correction]` in its message.
 `python3 jobs/election.py pause "why"` stops all publishing at once. `resume` starts it again.
 
 ## Marking a record "Under review"
@@ -91,6 +92,15 @@ Edit `india-political-map/public/data/here/disputed.json` on GitHub. It is live 
     {"asof":"2027-01-03","p":{"mp|some-id":{"on":"2027-01-03","t":"The person says one case ended in 2025. We are checking the court record."}}}
 
 Keys: `mp|ID`, `rs|NAME`, `mla|STATE|SEAT|NAME`, `mlc|STATE|NAME`, `f|STATE|SEAT|NAME|PARTY`. Remove the entry when you have decided, and add the correction to `india-political-map/lib/corrections.ts`.
+
+## What stops a bad release (since 27 December 2026)
+`npm run build` runs `scripts/verify.mjs` first and `scripts/check.py` last, on Vercel and on GitHub (`.github/workflows/checks.yml`). If either fails, the live site stays as it is. `verify.mjs` stops a release if:
+- two pages show different totals or convictions for one MP elected in 2024
+- a list of cases is shorter than the total and is not in `data/count-gaps.json`
+- a punishment may mean custody and nobody has decided what to say (`data/custody.json`)
+- a ward or village list holds a phone number, an ID number or an email address
+
+**Before `master` can require these checks,** the daily job has to stop pushing straight to it. Until then only force pushes and deletion can be blocked.
 
 ## Installing a new version on the GX10
 The GX10 runs its own copy of `jobs/`, on purpose: nobody who can change the public repository can change what runs there. Changes here do nothing until you install them. On the GX10, with the full commit id you have read:

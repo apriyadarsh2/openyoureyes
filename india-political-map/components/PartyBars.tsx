@@ -25,7 +25,7 @@ export default function PartyBars({ houses, more = 9 }: { houses: House[]; more?
         ))}
       </ul>
       {rows.length > more && <button className="link" onClick={() => setAll(!all)}>{all ? "Show fewer parties" : `Show all ${rows.length} parties`}</button>}
-      <p className="src">Source: {H.url ? <a href={H.url}>{H.src}</a> : H.src}. {share ? "Share view leaves out parties with fewer than four members. " : ""}A declared case is an accusation, not a conviction.</p>
+      <p className="src">Source: {H.url ? <a href={H.url}>{H.src}</a> : H.src}. {share ? "Share view leaves out parties with fewer than four members. " : ""}A pending case is an accusation, not a conviction.</p>
     </div>
   );
 }

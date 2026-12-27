@@ -31,10 +31,12 @@ const PART: Record<string, string> = {
   mizoram: "Only Aizawl’s corporation publishes its list.",
   haryana: "Towns voted in different years, from 2022 to 2026.",
 };
-const KEEP = "oye-ward", J = <T,>(u: string): Promise<T> => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); });
+/** Where this device remembers the ward or village. "Forget my area" in Here.tsx clears it. */
+export const KEEP_WARD = "oye-ward";
+const J = <T,>(u: string): Promise<T> => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); });
 const EG = "https://egramswaraj.gov.in/ElectedRepresentativeReportVp.do";
 const POST = ["Mayor", "Deputy Mayor", "Chairperson", "Vice chairperson", "President", "Chief councillor", "Deputy chief councillor"], head = (r: Row) => /^(sarpanch|president|pradhan|chairman|gaon ?bura|mukhiya|adhyaksh)/i.test(r[1]);
-const saved = (slug: string): Keep | null => { try { const k = JSON.parse(localStorage.getItem(KEEP) ?? "null") as Keep | null; return k?.slug === slug ? k : null; } catch { return null; } };
+const saved = (slug: string): Keep | null => { try { const k = JSON.parse(localStorage.getItem(KEEP_WARD) ?? "null") as Keep | null; return k?.slug === slug ? k : null; } catch { return null; } };
 
 /** The lowest rung: town ward members from the State Election Commission, village members from eGramSwaraj. */
 export default function Ward({ slug, state, at, pn, pc }: { slug: string; state: string; at?: [number, number]; pn: (k?: string) => string; pc: (k?: string) => string }) {
@@ -46,7 +48,7 @@ export default function Ward({ slug, state, at, pn, pc }: { slug: string; state:
   useEffect(() => { if (k !== "v" || !a) return; let dead = false; J<VFile>(`/data/v/${slug}/${a}.json`).then((t) => !dead && setF(t)).catch(() => !dead && setBad(true)); return () => { dead = true; }; }, [k, a, slug]);
   // Delhi publishes its ward map, so the place decides
   useEffect(() => { if (slug !== "delhi" || !at || !me?.n) return; let dead = false; J<[string, number[][]][]>("/data/w/delhi-map.json").then((m) => { const h = m.find(([, r]) => inside(r, at[0], at[1])); if (!dead && h) { setHere(h[0]); setK("t"); } }).catch(() => {}); return () => { dead = true; }; }, [slug, at, me]);
-  const keep = (n: Partial<Keep>) => { try { localStorage.setItem(KEEP, JSON.stringify({ slug, k, a, b, c, ...n })); } catch { /* private mode */ } };
+  const keep = (n: Partial<Keep>) => { try { localStorage.setItem(KEEP_WARD, JSON.stringify({ slug, k, a, b, c, ...n })); } catch { /* private mode */ } };
   const D = useMemo(() => (k === "t" ? (T?.t ?? []).map(([n]) => [n, n]) : (V ?? []).map(([i, n]) => [String(i), n])), [k, T, V]), one = D.length === 1 ? D[0][0] : a;
   const L2 = k === "t" ? T?.t.find(([n]) => n === one)?.[1] ?? [] : F?.b ?? [], tw = L2.length === 1 ? L2[0][0] : b;
   const L3 = k === "v" ? (L2 as VFile["b"]).find(([n]) => n === tw)?.[1] ?? [] : [];

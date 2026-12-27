@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { courtOf, open } from "@/lib/court";
 import type { MlaState } from "@/lib/mla";
 import Since from "@/components/Since";
-import Ward from "@/components/Ward";
+import Ward, { KEEP_WARD } from "@/components/Ward";
 import { mlaKey, mlcKey, mpKey, rsKey } from "@/lib/news";
 type Per = { nk?: string; n?: string; p?: string; id?: string; c?: number; s?: number; v?: number; t?: number; off?: string[]; vac?: string; u?: string; y?: number; k?: string };
 type Mp = Per & { seat: string; st: string; slug: string };
@@ -91,6 +91,7 @@ export default function Here({ states, offence, parties }: { states: MlaState[];
   const choose = (seat: string) => { const q = seats?.[ps]?.[seat]; if (!seat) return; setSpot({ st: sf?.st ?? "", slug: ps, seat, pc: q ? String(q[0]) : "", ask: [], alt: [], at: spot?.at }); if (spot?.at && spot.slug === ps) try { localStorage.setItem(KEEP, JSON.stringify({ slug: ps, seat, x: near2(spot.at[0]), y: near2(spot.at[1]) })); } catch { /* as above */ } };
   const pickState = (s: string) => { setPs(s); setSf(null); setSpot(null); };
 
+  const forget = () => { let ok = true; try { localStorage.removeItem(KEEP); localStorage.removeItem(KEEP_WARD); } catch { ok = false; } setSpot(null); setSf(null); setPs(""); setMsg(ok ? "Done. This device no longer remembers your seat, ward or village." : "This browser did not let us clear it. Please clear this site’s data in your browser settings."); };
   const file = sf && slugOf(sf.st) === ps ? sf : null, me = spot ? sts?.st[spot.slug] : undefined, at = spot?.seat ? seats?.[spot.slug]?.[spot.seat] : undefined;
   const mla = spot && file?.seats.find((r) => r[0] === spot.seat), vac = spot && file?.vac.find((v) => v[0] === spot.seat), mp = spot?.pc && nat ? nat.mp[spot.pc] : null, nm = spot ? me?.nm?.[spot.seat] : undefined, nv = spot ? me?.nv?.[spot.seat] : undefined;
   const rec = (r: Row): Per => ({ nk: mlaKey(ps, r[0], r[3]), n: r[3], p: r[4], c: r[9], s: r[10], t: r[7], off: r[12], v: Array.isArray(r[13]) && r[13][0] !== "aside" ? 1 : 0 });
@@ -116,7 +117,8 @@ export default function Here({ states, offence, parties }: { states: MlaState[];
   return (
     <div className="here">
       <div className="here-ask"><button className="btn big" onClick={locate} disabled={busy}>{busy ? "Finding you…" : spot ? "Find me again" : "Use my location"}</button>
-        <p className="small soft">Your exact GPS position is worked out and used only in your browser. We do not send it to our servers. Your browser downloads the data files for your state, so our host can see which state you looked at. <a href="/privacy/">Privacy policy</a>.</p></div>
+        <p className="small soft">Your exact position is used only in your browser. If you choose a seat, ward or village, this device may remember it. Our host receives requests for map and directory files, which can show the state or district you looked up. <a href="/privacy/#location">Privacy policy</a>.</p>
+        <button className="link" style={{ marginTop: 0, paddingTop: 6 }} onClick={forget}>Forget my area</button></div>
       {msg && <p className="note" role="status">{msg}</p>}
       <div className="pick"><label htmlFor="here-st">Or choose</label><div className="pick-or" style={{ marginTop: 8 }}>
         <select id="here-st" value={ps} onChange={(e) => pickState(e.target.value)}><option value="">Choose your state</option>{states.map((s) => <option key={s.slug} value={s.slug}>{s.st}</option>)}</select>
@@ -137,7 +139,7 @@ export default function Here({ states, offence, parties }: { states: MlaState[];
             {(() => { const k = council.filter((m) => m.c !== undefined), x = k.filter((m) => m.c); return k.length ? <p className="here-sum" style={{ marginTop: 0 }}><b className={x.length ? "red" : ""}>{x.length}</b> of the {k.length} whose sworn papers we could read declared criminal cases.</p> : null; })()}
             {mine.length > 0 && <ul className="mlcs">{mine.map(mlcRow)}</ul>}
             <details><summary>{mine.length ? `The other ${council.length - mine.length} members` : `All ${council.length} members`}</summary><ul className="mlcs">{council.filter((m) => !mine.includes(m)).sort((m, n) => (n.c ?? -1) - (m.c ?? -1)).map(mlcRow)}</ul></details>
-            <p className="small soft">Case counts are what each member swore in their own affidavit, read off the scanned page by AI. New papers are shown only if two reads of the page agree and match the list of cases, a check of the latest news finds nothing that contradicts them, and a person approves every count above zero. Open the paper to check it yourself. A declared case is an accusation, not a conviction. {mine.length > 0 && "Some graduate and teacher seats that cover you may be in the longer list."}</p>
+            <p className="small soft">Case counts are what each member swore in their own affidavit, read off the scanned page by AI. New papers are shown only if two reads of the page agree and match the list of cases, a check of the latest news finds nothing that contradicts them, and a person approves every count above zero. Open the paper to check it yourself. A pending case is an accusation, not a conviction. {mine.length > 0 && "Some graduate and teacher seats that cover you may be in the longer list."}</p>
             {me?.note && <p className="small soft">{me.note.t} <a href={me.note.u}>Official source</a></p>}</li>}
           {me?.note && !council.length && <li><h4>State council</h4><div className="gap"><b>Not loaded</b><p>{me.note.t} <a href={me.note.u}>Official site</a></p></div></li>}
           <li><h4>Your MP<small>{mp ? `${mp.seat}, Lok Sabha` : "Lok Sabha"}</small></h4>{!mp ? <div className="gap"><b>Pick your seat above</b><p>Then we can show your MP. You can also <a href="/compare/">find your constituency by name</a>.</p></div> : mp.vac ? <div className="gap"><b>This seat is empty</b><p>{mp.vac}</p></div> : card(mp, mp.id ? `/politicians/${mp.id}/` : undefined, mp.id ? "Elected 2024" : "Elected after 2024")}</li>

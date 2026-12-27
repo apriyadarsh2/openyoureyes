@@ -5,11 +5,13 @@
   "scripts": {
     "predev": "node scripts/people.mjs && node scripts/search-index.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/people.mjs && node scripts/search-index.mjs && node scripts/sitemap.mjs && node scripts/share.mjs",
+    "verify": "node scripts/verify.mjs",
+    "test": "node --test scripts/test-correction.mjs scripts/test-release.mjs",
+    "prebuild": "node scripts/people.mjs && node scripts/verify.mjs && node scripts/search-index.mjs && node scripts/sitemap.mjs && node scripts/share.mjs",
     "build": "next build",
     "start": "npx --yes serve out",
     "lint": "eslint",
-    "postbuild": "node scripts/trim.mjs && node scripts/pictures.mjs && node scripts/csp.mjs",
+    "postbuild": "node scripts/trim.mjs && node scripts/pictures.mjs && node scripts/csp.mjs && python3 scripts/check.py",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

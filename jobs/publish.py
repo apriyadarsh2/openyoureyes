@@ -5,7 +5,8 @@
   python3 publish.py done MEMORY [urgent] remembers a release
 Published at once, on any day: a court result from the last 10 days, or a conviction that was set aside or paused, because an old record is unfair to that person.
 At most OYE_URGENT (5) of those a month. After that they wait for the next publishing day.
-Election pauses (election.py): what is saved goes out in the day before a pause begins. If that failed, it stays saved until the pause is over."""
+Election pauses (election.py): what is saved goes out in the day before a pause begins. If that failed, it stays saved until the pause is over.
+FORCE=1 publishes today, but never during a pause. FORCE=correction does, for a correction that cannot wait, and is put on record."""
 import json,os,sys,datetime,subprocess,urllib.request as U
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import election
 DAYS=[int(x) for x in os.environ.get('OYE_PUBLISH_DAYS','1 4').split()]; MAX=int(os.environ.get('OYE_URGENT','5')); LIVE='https://openyoureyes.in/'; P='india-political-map/public/'; NAME='Monday Tuesday Wednesday Thursday Friday Saturday Sunday'.split()
@@ -35,9 +36,10 @@ def plan(R,mem,day=None,at=None):
     day=day or today(); o=load(mem); C=changed(R); W=still(R,o['files']) if o['files'] else []
     if W!=o['files']: o['files']=W; o['since']=o.get('since') if W else None; keep(mem,o)
     if not C and not W: return 'none',''
-    if os.environ.get('FORCE')=='1': return 'now','asked for'
-    z=pauses(W,o.get('since'),at)
+    z=pauses(W,o.get('since'),at); force=os.environ.get('FORCE')
+    if z and z[0]=='hold' and force=='correction': election.approve.log('released during an election pause',files=W); return 'now','urgent correction during a pause'
     if z and z[0]=='hold': return ('later' if C else 'none'),'the day after the election pause'
+    if force in('1','correction'): return 'now','asked for'
     if z: return 'now','an election pause begins soon'
     if day.isoweekday() in DAYS: return 'now','publishing day'
     if o['last'] and (day-datetime.date.fromisoformat(o['last'])).days>=5: return 'now','a publishing day was missed'

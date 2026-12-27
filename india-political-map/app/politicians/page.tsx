@@ -11,7 +11,7 @@ export default function Page() {
       <Head t="Members of Parliament"><p className="lead">{num(people.length)} people elected to the Lok Sabha in 2009, 2014, 2019 or 2024, with what each one declared under oath.</p></Head>
       <div className="w" style={{ paddingBottom: 80 }}>
         <PeopleTable also={also} />
-        <Src>ADR reports on Lok Sabha winners 2009 to 2024 and the candidate affidavit dataset for 2004 to 2019. A declared case is not a conviction. The same person can appear twice if their name was written very differently in two elections.</Src>
+        <Src>ADR reports on Lok Sabha winners 2009 to 2024 and the candidate affidavit dataset for 2004 to 2019. A pending case is not a conviction. The same person can appear twice if their name was written very differently in two elections.</Src>
       </div>
     </>
   );

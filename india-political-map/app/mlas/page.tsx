@@ -11,6 +11,6 @@ export default function Page() {
   return (<>
     <Head t="Who is your MLA?"><p className="lead">{num(mla.n)} people sit in India’s 31 state assemblies. {num(mla.c)} of them declared criminal cases. Find yours.</p></Head>
     <div className="w" style={{ paddingBottom: 88 }}><MlaTool states={mlaStates} path="/mlas/" {...compareProps} />
-      <Src><a href={mla.url}>ADR, sitting MLAs, December 2026</a>, from each MLA’s own affidavit at their last election. Outside the five states that vote next, ADR names only murder, attempt to murder and rape, so other charges are not listed. 20 seats are empty or were not checked. A declared case is an accusation, not a conviction.</Src></div>
+      <Src><a href={mla.url}>ADR, sitting MLAs, December 2026</a>, from each MLA’s own affidavit at their last election. Outside the five states that vote next, ADR names only murder, attempt to murder and rape, so other charges are not listed. 20 seats are empty or were not checked. A pending case is an accusation, not a conviction.</Src></div>
   </>);
 }
