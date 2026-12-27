@@ -1,0 +1,42 @@
+# Checks openyoureyes.in after each release and once a day. If something is broken it opens one issue, and GitHub tells the owner.
+# When the site is well again it closes that issue. The checks are in india-political-map/scripts/live.mjs.
+name: Live check
+on:
+  deployment_status:
+  schedule:
+    - cron: "47 4 * * *"      # 10:17, India time
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: live-check
+jobs:
+  live:
+    if: github.event_name != 'deployment_status' || (github.event.deployment_status.state == 'success' && startsWith(github.event.deployment_status.environment, 'Production'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          sparse-checkout: india-political-map/scripts
+      - name: Check the live site
+        id: check
+        run: |
+          set -o pipefail
+          node india-political-map/scripts/live.mjs 2>&1 | tee result.txt
+      - name: Open or close the issue
+        if: always() && steps.check.outcome != 'skipped'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OUTCOME: ${{ steps.check.outcome }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          T="The live site has a problem"
+          N=$(gh issue list --state open --search "in:title \"$T\"" --json number,title --jq "[.[] | select(.title == \"$T\")][0].number // empty")
+          { echo '```'; cat result.txt; echo '```'; echo "Full log: $RUN"; } > body.md
+          if [ "$OUTCOME" = failure ] && [ -z "$N" ]; then gh issue create --title "$T" --body-file body.md --assignee "$GITHUB_REPOSITORY_OWNER"
+          elif [ "$OUTCOME" = failure ]; then gh issue comment "$N" --body-file body.md
+          elif [ "$OUTCOME" = success ] && [ -n "$N" ]; then gh issue close "$N" --comment "The site is well again. $RUN"; fi
