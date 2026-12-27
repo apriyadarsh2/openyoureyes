@@ -35,7 +35,11 @@ elif [ "${DRY:-0}" != 1 ] && [ "$WHEN" = now ]; then
   for i in $(seq 1 40); do sleep 20; [ "$(curl -s -m 20 "$U?t=$i$RANDOM" | sha256sum | cut -c1-64)" = "$W" ] && curl -s -m 20 https://openyoureyes.in/ | grep "We voted blind" >/dev/null && good=1 && break; done
   if [ $good = 1 ]; then DONE=1; python3 jobs/publish.py done "$MEM" $([ "$WHY" = "urgent court result" ] && echo urgent); echo "published $(G rev-parse --short HEAD)"
   else
-    for i in 1 2 3; do curl -s -m 20 "https://openyoureyes.in/?t=$i$RANDOM" | grep "We voted blind" >/dev/null && home=1 && break; sleep 20; done
+    # broken means that the site itself answers with a wrong page or an error. No answer, or a refusal (Vercel's check for robots), says nothing about the release
+    for i in 1 2 3; do CODE=$(curl -s -m 20 -o "$B/.home" -w '%{http_code}' "https://openyoureyes.in/?t=$i$RANDOM"); case "$CODE" in 000|401|403|429|"") home=2;; *) if grep "We voted blind" "$B/.home" >/dev/null 2>&1; then home=1; break; else home=0; fi;; esac; sleep 20; done; rm -f "$B/.home"
+    if [ $home = 2 ]; then
+      python3 jobs/publish.py saved "$REPO" "$MEM"; say "OpenYourEyes: today's update is on GitHub, but the site did not let me check it (answer $CODE). Please open openyoureyes.in and look."; exit 1
+    fi
     if [ $home = 1 ]; then      # the old version is up and well: Vercel did not publish. The data stays on GitHub for the next try
       python3 jobs/publish.py saved "$REPO" "$MEM"; say "OpenYourEyes: the update is saved on GitHub, but Vercel has not published it. The site still shows the last version. Check the Deployments page on Vercel."; exit 1
     fi
