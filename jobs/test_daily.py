@@ -174,6 +174,23 @@ ok('words on the paper become the right number',[AV.said(x) for x in ('NIL','ए
 ok('words not understood are never taken as zero',[AV.said(x) for x in (None,'','see annexure','3 (Four)','12770','शपथ',True)]==[None]*7)
 q={'none_declared':True,'cases':[]}
 ok('both models must agree before a figure is used',paper(z,z,q,lambda *a:[(0,0),(0,0)])['ok'] and not paper(z,z,q,lambda *a:[(1,0),(1,0)])['ok'] and not paper(z,z,q,lambda *a:None)['ok'])
+# the owner's decisions
+OK_=T+'/ok.json'; ST_=T+'/st.json'; N.OKF=OK_; say_=lambda o:json.dump(o,open(OK_,'w')); q1=dict(id='q1',why='only one newsroom could be confirmed',quote='He was acquitted.',drop=False,e='acquitted',d='2025-05-05',src=[['a.in','https://a.in/1']],on=day,notes=[])
+nf=lambda k:json.load(open(d.NEWS))['p'].get(k,[]) if os.path.exists(d.NEWS) else []
+def owner(did,live,key):
+    """one doubtful report about a person, the owner's answer, and a next day on which the search finds nothing"""
+    d.state['news']={}; d.DOWN.clear(); say_({}); w=N.person(key,'Ravi Kumar','Dhuri','Punjab',sworn='2024-06-01'); d.news.check=lambda p:('ask',dict(q1)); first=d.cleared(w,live); say_({'q1':did} if did else {}); calls=[]; d.news.check=lambda p:(calls.append(p['key']),('clear',[]))[1]
+    if live: ev=d.everyone; d.everyone=lambda:[(9,N.person(f'mla|x|{i}|y','A B','C','D',y=2024)) for i in range(5)]+[(1,w)]; os.environ['OYE_NEWS_MINUTES']='0'; d.newsround(); d.everyone=ev; os.environ.pop('OYE_NEWS_MINUTES'); second=None
+    else: second=d.cleared(w)
+    return first,second,nf(key),key in d.state['news'].get('ask',{})
+f1=owner('note',True,'mla|t|1|Ravi'); ok('a decision on a count already live is acted on the next day, before any search',len(f1[2])==1 and f1[2][0]['by']=='person' and f1[2][0]['d']=='2025-05-05' and not f1[3])
+f2=owner('count',True,'mla|t|2|Ravi'); f3=owner('drop',True,'mla|t|3|Ravi'); ok('count and drop add nothing to a live count, and close the question',f2[2]==[] and f3[2]==[] and not f2[3] and not f3[3]); ok('no answer: the question stays open',owner(None,True,'mla|t|4|Ravi')[3])
+f4=owner('note',False,'mlc|t|Ravi'); ok('a new count goes live with the chosen result, even if the search misses it that day',f4[0] is False and f4[1] is True and len(f4[2])==1); ok('count: a new count goes live without it',owner('count',False,'mlc|t|Ravi2')[1:3]==(True,[])); ok('drop: a new count stays off the site',owner('drop',False,'mlc|t|Ravi3')[1:3]==(False,[]))
+json.dump({'news':{'ask':{'mp|x':dict(id='abc123',quote='q',line='**P, S:** news says acquitted. Decide: x',n=dict(e='acquitted',d='2025-05-05')),'mp|y':dict(id='nod123',quote='q',line='**R, S:** news says acquitted. Decide: x',n=dict(e='acquitted',d=''))}}},open(ST_,'w')); say_({})
+cli=lambda *a:subprocess.run([sys.executable,d.H+'/news.py',*a],capture_output=True,text=True,env=dict(os.environ,OYE_STATE=ST_,OYE_NEWS_OK=OK_))
+import subprocess
+ok('a wrong ID is refused and saves nothing',cli('note','zzz').returncode!=0 and json.load(open(OK_))=={}); ok('a report without a date cannot be shown',cli('note','nod123').returncode!=0 and json.load(open(OK_))=={}); r1=cli('note','abc123'); ok('a right ID is saved, and the answer names the person',r1.returncode==0 and 'P, S' in r1.stdout and json.load(open(OK_))=={'abc123':'note'} and 'Decided: note' in cli('list').stdout)
+N.OKF=T+'/none.json'; d.state['news']={}
 # village lists
 import village_clean as VC, subprocess
 real='Khali Pradhan|Jagya Naik|Panch Deo Saw|Election Marandi|Nil Ratan Midya|Sarpanch Pulamma|Talati Suryakala|Sabavath Khali Bai|K S|Shobha|Subha Rani|Swgwmsar Boro|Aarti Cherty|Vinodbhai Vallbhbhai Padmani|Goswami Vashntbhai|Stewert Marak|Abdul Khalil Bepari|Mannnyai Kaildam|Raju|रमेश कुमार'.split('|'); junk='abcd|xyz|Mr and Mrs xyz|aaaaaaaa|ward member|Ward No VII|wordno|Sabhya|Khali Jagya|khali bethak|member k|Name|nill|sdfsdgsdgf|asdfghj vcbnm|no election|list of candidates not available|Ward Memaber|.'.split('|')

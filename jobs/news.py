@@ -1,6 +1,6 @@
 """Checks the latest news about a person before their case count goes live, and keeps checking afterwards.
   python3 news.py list                          what is waiting for a person to decide
-  python3 news.py count ID | note ID | drop ID  publish the count as sworn | publish it with the reported result beside it | never publish it
+  python3 news.py count ID | note ID | drop ID  the count as sworn, without the report | the count with the reported result beside it | the report is wrong: a new count stays off the site, one already there stays as it is
   python3 news.py selftest                      runs known cases through the live search and the GX10's model. Do this after installing.
   python3 news.py try "NAME" "SEAT" [YEAR]      shows what the check finds for one person, and writes nothing
 
@@ -177,9 +177,12 @@ def findings(p):
         a['u']=r['u']; f=judge(a,p); TRACE.append(f"{r['d']} {host(r['u'])}{' (headline only)' if a.get('part') else ''}: "+(f"{f['e']} {f['d']}, {'sure' if f['sure'] else 'not sure'}" if f else 'nothing a court did'))
         if f: f['sure']=f['sure'] and not a.get('part'); o.append(f)
     return o
+def said(): return json.load(open(OKF,encoding='utf8')) if os.path.exists(OKF) else {}
+def waiting():
+    s=os.environ.get('OYE_STATE',H+'/../state.json'); return json.load(open(s,encoding='utf8')).get('news',{}).get('ask',{}) if os.path.exists(s) else {}
 def decide(p,F,say=None):
     """-> ('clear',[]), ('note',[notes]) or ('ask',{why,...}). p: n seat st from(count nothing older) sworn(certainly after the oath from this day)"""
-    say=json.load(open(OKF,encoding='utf8')) if say is None and os.path.exists(OKF) else say or {}; notes=[]; ask=None; left=[f for f in F if f['e'] not in p.get('skip',())]
+    say=said() if say is None else say; notes=[]; ask=None; left=[f for f in F if f['e'] not in p.get('skip',())]
     while left:
         f=left.pop(0); G=[f]+[g for g in left if g['e']==f['e'] and (not f['d'] or not g['d'] or abs((day(f['d'])-day(g['d'])).days)<=2)]; left=[g for g in left if g not in G]
         S=[]
@@ -205,9 +208,12 @@ KNOWN=[('Rajesh Ranjan Alias Pappu Yadav','Purnia','Bihar',LS,{'acquitted'}),('D
 if __name__=='__main__':
     A=sys.argv[1:]; c=A[0] if A else ''
     if c in ('count','note','drop') and len(A)==2:
-        o=json.load(open(OKF,encoding='utf8')) if os.path.exists(OKF) else {}; o[A[1]]=c; open(OKF,'w',encoding='utf8').write(json.dumps(o,indent=0)); print('Saved. The next daily run acts on it.')
+        x=next((v for v in waiting().values() if v['id']==A[1]),None)
+        if not x: sys.exit(f'Nothing is waiting with the ID {A[1]}. Nothing was saved. See: news.py list')
+        if c=='note' and not x['n']['d']: sys.exit('The report gives no date, so it cannot be shown. Nothing was saved. Use count or drop.')
+        o=said(); o[A[1]]=c; open(OKF,'w',encoding='utf8').write(json.dumps(o,indent=0)); print(f"Saved: {c} {A[1]}. {x['line'].replace('**','').split('Decide:')[0]}The next daily run acts on it.")
     elif c=='list':
-        s=json.load(open(os.environ.get('OYE_STATE',H+'/../state.json'),encoding='utf8')).get('news',{}).get('ask',{}); print('\n'.join(x['line'].replace('**','')+f"\n    \"{x['quote']}\"" for x in s.values()) or 'Nothing is waiting.')
+        o=said(); print('\n'.join(x['line'].replace('**','')+f"\n    \"{x['quote']}\""+(f"\n    Decided: {o[x['id']]}" if x['id'] in o else '') for x in waiting().values()) or 'Nothing is waiting.')
     elif c=='try' and len(A)>2:
         p=person('try',A[1],A[2],'India',sworn=None,y=int(A[3]) if len(A)>3 else 2023); F=findings(p); [print({k:v for k,v in f.items() if k!='x'}) for f in F]; print(decide(p,F,{})); print('\n'.join(TRACE))
     elif c=='selftest':

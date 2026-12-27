@@ -77,24 +77,27 @@ def told():
 def tell(key,notes):
     """puts reported results beside a person's count. The number itself is never touched"""
     o=told(); L=o['p'].get(key,[]); had={(x['e'],x['d']) for x in L}
-    more=[n for n in notes if not any(n['e']==e and abs((news.day(n['d'])-news.day(d)).days)<=2 for e,d in had)]
+    more=[]
+    for n in notes:
+        if n['d'] and not any(n['e']==e and abs((news.day(n['d'])-news.day(d)).days)<=2 for e,d in had): more.append(n); had.add((n['e'],n['d']))
     if more: o['p'][key]=sorted(L+more,key=lambda x:x['d'],reverse=True); o['asof']=TODAY; save(NEWS,o)
     return more
 def cleared(p,live=False):
     """-> True if this person's count may go live. False: it waits, for tomorrow or for a person's decision"""
     S=state.setdefault('news',{}); A=S.setdefault('ask',{})
     if DOWN: return False
+    a=A.get(p['key'],{}); did=news.said().get(a.get('id')); kept=a.get('kept',[])+([a['n']] if did=='note' else [])      # results the owner chose to show stay chosen, even if the search misses them today
+    if did=='drop' and not live: return False
     try: r,x=news.check(p)
     except news.Wait as e: DOWN.append(str(e)); err.append(f'News check: {e}. New case counts wait until it works again.'); return False
     S.setdefault('seen',{})[p['key']]=TODAY; A.pop(p['key'],None)
     if r=='ask':
-        if live: shown(p,x['notes'])       # what two newsrooms agree on does not wait for the doubtful one
+        if live: shown(p,kept+x['notes'])       # what two newsrooms agree on does not wait for the doubtful one
         if not x['drop']:
-            A[p['key']]=dict(id=x['id'],quote=x['quote'],line=news.line(p,x))
+            A[p['key']]=dict(id=x['id'],quote=x['quote'],line=news.line(p,x),n={k:x[k] for k in ('e','d','src','on')}|{'by':'person'},kept=kept)
             if x['id'] not in S.setdefault('told',[]): S['told'].append(x['id']); act.append('**Needs your decision.** '+news.line(p,x)[2:].replace(':**',':',1))
         return False
-    if r=='note':
-        shown(p,x)
+    shown(p,kept+(x if r=='note' else []))
     return True
 def sworn():
     """Reads the affidavits of people who have filed, with the GX10's model. Saves a figure only if affidavit.py is sure. Big parties first. Stops after OYE_MINUTES."""
@@ -222,6 +225,10 @@ def newsround():
     end=time.time()+60*int(os.environ.get('OYE_NEWS_MINUTES','60')); seen=state.setdefault('news',{}).setdefault('seen',{}); P=everyone(); keys={p['key'] for _,p in P}; k=0
     o=told(); gone=[x for x in o['p'] if x not in keys and not x.startswith('mp|')]
     if gone and len(gone)<=max(5,len(o['p'])//5): [o['p'].pop(x) for x in gone]; o['asof']=TODAY; save(NEWS,o)      # the seat has a new member: the old one's notes go with them
+    A=state['news'].setdefault('ask',{}); say=news.said()
+    for _,p in P:                       # the owner's decisions about counts already live come first, and need no new search
+        a=A.get(p['key']); did=say.get(a['id']) if a else None
+        if did: shown(p,a.get('kept',[])+([a['n']] if did=='note' else [])); A.pop(p['key'])
     for c,p in sorted(P,key=lambda x:(seen.get(x[1]['key'],'')>'' and x[0]==0,seen.get(x[1]['key'],''),-x[0])):
         if time.time()>end or DOWN: break
         cleared(p,True); k+=1
