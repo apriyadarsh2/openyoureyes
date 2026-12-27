@@ -5,7 +5,7 @@ import { EMAIL, NAME, SITE } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  // Netlify sets URL at build time. Set it yourself on any other host so links and previews point there.
+  // Set SITE_URL to build for another address.
   metadataBase: new URL(SITE),
   openGraph: { type: "website", siteName: NAME, locale: "en_IN" },
   alternates: { canonical: "./" },

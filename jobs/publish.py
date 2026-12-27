@@ -1,4 +1,4 @@
-"""When the day's data goes on the live site. Each release uses up part of the month's Netlify allowance, so data is saved to GitHub daily and published twice a week.
+"""When the day's data goes on the live site. Data is saved to GitHub daily and published twice a week.
   python3 publish.py plan REPO MEMORY     -> "now|why", "later|day it will go out" or "none|"
   python3 publish.py mark REPO            writes public/data/here/published.json, so that a release always changes a file and the live site can be checked
   python3 publish.py saved REPO MEMORY    remembers what was saved today without a release

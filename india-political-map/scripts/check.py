@@ -22,11 +22,11 @@ def courts():   # an overturned or paused conviction must never be shown as a li
     print('court updates',len(C),'bad',bad); return bad
 def people():
     """one person, one record. Two records that share a name need a decision in data/people-links.json, and nobody may win two seats of one election under two records"""
-    D=os.path.join(O,'..','data'); J=lambda f:json.load(open(f'{D}/{f}',encoding='utf8')); L=J('people-links.json'); T=J('twice.json'); X=J('people.json'); bad=[]; G={}; toml=open(os.path.join(O,'..','netlify.toml'),encoding='utf8').read()
+    D=os.path.join(O,'..','data'); J=lambda f:json.load(open(f'{D}/{f}',encoding='utf8')); L=J('people-links.json'); T=J('twice.json'); X=J('people.json'); bad=[]; G={}; vj=json.load(open(os.path.join(O,'..','vercel.json'),encoding='utf8')); red={r['source']:r['destination'] for r in vj['redirects']}
     nm=lambda s:' '.join(sorted(w for w in re.findall('[a-z]+',re.sub(r'\(.*?\)',' ',s.lower())) if w not in('shri','smt','dr','prof','adv','sri','kumari'))); known={frozenset(x[:2]) for x in L['different']}; ids={p['id'] for p in X}
     for p in X: G.setdefault(nm(p['n']),[]).append(p)
     for V in G.values(): bad+=[('same name, no decision',a['id'],b['id']) for i,a in enumerate(V) for b in V[i+1:] if frozenset((a['id'],b['id'])) not in known]
-    bad+=[('joined, but still there',a) for a in L['same'] if a in ids]+[('joined to nobody',a) for a,b in L['same'].items() if b not in ids]+[('no redirect',a) for a in L['same'] if f'/politicians/{a}/*' not in toml]
+    bad+=[('joined, but still there',a) for a in L['same'] if a in ids]+[('joined to nobody',a) for a,b in L['same'].items() if b not in ids]+[('no redirect',a) for a in L['same'] if red.get(f'/politicians/{a}/')!=f"/politicians/{L['same'][a]}/"]
     for p in X:
         for y in {e['y'] for e in p['e']}:
             s=[e['pc'] for e in p['e'] if e['y']==y]
