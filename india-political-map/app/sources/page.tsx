@@ -1,3 +1,4 @@
+import wardSources from "@/data/ward-sources.json";
 import type { Metadata } from "next";
 import { Crumbs, Ld } from "@/components/Ld";
 import { Head } from "@/components/ui";
@@ -71,6 +72,13 @@ export default function Page() {
       <Ld d={{ "@type": "Dataset", name: "Lok Sabha winners and their election affidavits, 2009 to 2024", description: "Winners of the 2009, 2014, 2019 and 2024 Lok Sabha elections, by seat, party and year, with links to the source reports.", url: `${SITE}/sources/`, creator: { "@type": "Organization", name: NAME, url: `${SITE}/` }, isAccessibleForFree: true, temporalCoverage: "2009/2024", spatialCoverage: "India", isBasedOn: ["https://adrindia.org", "https://www.eci.gov.in"] }} />
       <Head t="Sources and gaps"><p className="lead">Where every number comes from, how it was checked, and what is still missing. See <a href="/places/#coverage">coverage by state</a> and <a href="/places/#members">gaps in local member lists</a>.</p></Head>
       <div className="w" style={{ paddingBottom: 72 }}><div className="tw" style={{ marginTop: 0 }}><table><thead><tr><th>Data</th><th>Document</th><th>Check</th></tr></thead><tbody>{S.map(([a, b, u, c, more = []]) => <tr key={a}><td>{a}</td><td><a href={u}>{b}</a>{more.map(([t, v]) => <span key={v} className="small" style={{ display: "block", marginTop: 6 }}><a href={v}>{t}</a></span>)}</td><td className="small">{c || <span className="soft">Copied as printed</span>}</td></tr>)}</tbody></table></div></div>
+      <section className="sec split"><h2>Municipal results in the Northeast</h2>
+        <div>{Object.entries(wardSources).map(([key,refs])=><div id={key+"-wards"} style={{scrollMarginTop:90, marginBottom:32}} key={key}>
+          <h3>{key==="nagaland"?"Nagaland":"Sikkim"}</h3>
+          <p>{key==="nagaland"?"Some 2024 returns name parties without ward winners. We included only confirmed name and ward pairs and updated four wards from later results.":"The 2026 returns use 21 ward numbers in Gangtok. The LGD snapshot contains 19. The returns confirm winners for all except ward 17."}</p>
+          {refs.map(([title,url])=><p key={url} style={{marginTop:9}}><a href={url}>{title}</a></p>)}
+        </div>)}</div>
+      </section>
       <section className="sec split"><h2>What is missing</h2><ul>{G.map((g) => <li key={g} style={{ padding: "14px 0", borderBottom: "1px solid var(--line)" }}>{g}</li>)}</ul></section>
       <section className="sec split"><h2>How to read it</h2><div style={{ display: "grid", gap: 18 }}>
         <p><b>Declared cases</b> are those a candidate listed in their own sworn affidavit. ADR’s totals can include convictions as well as pending cases. A pending case is an accusation, and some may have ended since. Nobody here is called a criminal.</p>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Head, Src } from "@/components/ui";
 import Places from "@/components/Places";
-import { areas, total } from "@/lib/places";
+import { areas, exceptions, total } from "@/lib/places";
 import { num } from "@/lib/fmt";
 export const metadata: Metadata = {
   title: "Districts, villages, panchayats and wards",
@@ -34,10 +34,16 @@ export default function Page() {
       <h2>Where are names missing?</h2>
       <p className="lead">We have town member lists in {areas.filter(s=>s.municipalLists).length} states and UTs and eGramSwaraj lists in {areas.filter(s=>s.gpLists).length}. A dash means we have no list from that source. It does not mean the office is vacant.</p>
       <div className="tw" tabIndex={0} role="region" aria-label="Member list coverage">
-        <table><thead><tr><th>State or UT</th>{["Towns with lists","Municipal records","Panchayats with eGram lists","eGram records","Assembly profiles","Vacancies in source","Other assembly seats"].map(t=><th className="n" key={t}>{t}</th>)}</tr></thead>
-          <tbody>{areas.map(s=><tr key={s.key}><th scope="row"><a href={`/here/?state=${s.key}`}>{s.name}</a></th>{[s.municipalLists,s.municipalRows,s.gpLists,s.gpRows,s.profiles,s.vacancies,s.ac-s.profiles-s.vacancies].map((v,i)=><td key={i} className="n">{show(v)}</td>)}</tr>)}</tbody>
+        <table><thead><tr><th>State or UT</th>{["Towns with lists","Municipal records","Urban bodies without a linked list","Panchayats with eGram lists","eGram records","Gram panchayats without a linked eGram list","Assembly profiles","Vacancies in source","Other assembly seats"].map(t=><th className="n" key={t}>{t}</th>)}</tr></thead>
+          <tbody>{areas.map(s=><tr key={s.key}><th scope="row"><a href={`/here/?state=${s.key}`}>{s.name}</a></th>{[s.municipalLists,s.municipalRows,s.towns-s.paired,s.gpLists,s.gpRows,s.gps-s.links,s.profiles,s.vacancies,s.ac-s.profiles-s.vacancies].map((v,i)=><td key={i} className="n">{show(v)}</td>)}</tr>)}</tbody>
         </table>
       </div>
+      <details style={{marginTop:24}}>
+        <summary style={{cursor:"pointer"}}><b>Assembly seats with missing profiles, reported vacancies or map gaps</b></summary>
+        <p className="small soft">Some seats share a single map outline. Select the constituency by name below. A missing profile means we have no affidavit on file. The source may still name the winner.</p>
+        <div className="tw"><table><thead><tr><th>State</th><th>Assembly seat</th><th>Coverage issue</th></tr></thead>
+        <tbody>{exceptions.map(([k,id,n,st,profile,map])=><tr key={k+"/"+id}><td>{st}</td><td><a href={`/here/?state=${k}&seat=${id}`}>{n}</a></td><td>{[profile,map].filter(Boolean).join(" · ")}</td></tr>)}</tbody></table></div>
+      </details>
       <p className="src">The municipal column counts published records including mayors and chairs. Some wards elect several people. Kerala’s State Election Commission also lists {num(total(s=>s.keralaGpRows))} ward records in {num(total(s=>s.keralaGpLists))} gram panchayats. We keep these separate because the same people can appear on eGramSwaraj. Other assembly seats have no ADR profile or vacancy in the snapshot. <a href="/sources/">Read the sources and limitations</a>.</p>
       <p className="src">Local lists are linked by a unique council name in English or the local script within the state, or by district panchayat code, block and gram panchayat name. Spelling, boundary and date differences can prevent a match. Each list keeps its own ward numbers. If a match is missing, try <a href="/here/">My area</a> or <a href="/corrections/">send a correction</a>.</p>
     </section>

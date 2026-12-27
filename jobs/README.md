@@ -128,7 +128,7 @@ It tests the new version on that machine first, keeps the old one, and changes n
 
 ## Wards, villages and council papers (since 26 December 2026)
 - `towns.py` reads town ward members from each State Election Commission. `scanlist.py` reads a scanned list twice and keeps rows where both reads agree.
-- `villages.py` collects village members from eGramSwaraj, three requests at a time, and can be stopped and resumed. `build_wards.py` turns both into `data/w` and `data/v`; a state's villages appear only when every panchayat has been read.
+- `villages.py` collects village members from eGramSwaraj, three requests at a time, and can be stopped and resumed. `build_wards.py` turns both into `data/w` and `data/v`; the collection gate requires a response for at least 97% of expected panchayat codes. Empty lists and records that fail the quality checks can still leave gaps. See the site README for the separate LGD directory refresh.
 
 ### Village lists
 Panchayats type these lists in themselves, so `village_clean.py` leaves out filler ("abcd", "ward member"), officials, members marked as dead, and one name entered for four or more wards. In Gujarat most ward members carry an official's title; the title is dropped and the ward is shown.

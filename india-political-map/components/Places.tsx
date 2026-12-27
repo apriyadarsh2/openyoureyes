@@ -13,7 +13,7 @@ type Town = [number,string,string,number[],Ward[],[string,string]?];
 type Village = [number,string,number,number[],number[],string,number,number];
 type District = [IdName[],IdName[],Village[]];
 type Source = [string,[string,Row[]][]][];
-type Mode = "village" | "council" | "town";
+type Mode = "village" | "council" | "town" | "lists";
 const states = directory as unknown as Record<string,{districts:[number,string,number,number,number][]; code:number}>;
 const norm = (s:string) => s.normalize("NFC").toLowerCase().replace(/[\s.\-\u200b-\u200d]/gu,"");
 const label = (name:string,local:string) => local ? name+" · "+local : name;
@@ -58,7 +58,13 @@ function Finder<T extends IdName | Council | Village | Town>({title,rows,detail,
 function WardList({list}:{list:Ward[]}) {
   const [q,search]=useState("");
   if (!list.length) return <p>No wards were linked to this body in the directory.</p>;
-  const hits=list.filter(([id,n,name])=>!q || String(id)===q.trim() || norm(n)===norm(q) || (!/^\d+$/.test(q) && norm(name??"").includes(norm(q))));
+  const value=norm(q), numeric=/^\d+$/.test(value);
+  const hits=list.filter(([id,n,name])=>{
+    if(!value || String(id)===value || norm(n)===value) return true;
+    if (!numeric) return norm(n).includes(value) || norm(name??"").includes(value);
+    const number=norm(n).match(/^(?:ward(?:no|number)?)?0*(\d+)$/);
+    return number && +number[1]===+value;
+  });
   return <details open={list.length<41}><summary>{num(list.length)} directory wards</summary>
     {list.length>12 && <label>Ward number, code or name<input className="in" type="search" value={q} onChange={e=>search(e.target.value)}/></label>}
     {hits.length ? <div className="tw"><table><thead><tr><th>Ward</th><th>LGD code</th>{list.some(w=>w[2]) && <th>Directory name</th>}</tr></thead>
@@ -68,7 +74,7 @@ function WardList({list}:{list:Ward[]}) {
 function Members({rows,url,source,village=false}:{rows?:Row[];url:string;source:string;village?:boolean}) {
   if (!rows?.length) return <p>We could not match this list. <a href="/here/">Check My area</a>.</p>;
   return <details open><summary>{num(rows.length)} records · {source}</summary>
-    <p className="small soft"><a href={url}>Official list</a>. The source may use a different year or ward numbering. Read its labels separately from the directory.</p>
+    <p className="small soft"><a href={url}>Published results</a>. The source may use a different year or ward numbering. Read its labels separately from the directory.</p>
     <ul className="mlcs">{rows.map(([a,b,c],i)=><li key={i}><b>{village?a:b}</b> · {village?b:/^\d/.test(a)?"Ward "+a:a}{c?" · "+c:""}</li>)}</ul>
   </details>;
 }
@@ -125,16 +131,37 @@ function Rural({area,rows,mode}:{area:string;rows:Council[];mode:Mode}) {
     }</Load>}
   </>;
 }
+function ElectionLists({s}:{s:Coverage}) {
+  const [q,search]=useState(""), [count,show]=useState(15);
+  return <Load<{t:Source;u:string;y:number|string}> file={s.key==="tamil-nadu"?"places/tamil-nadu/elected":"w/"+s.key}>{data=>{
+    const rows=data.t.flatMap(([district,towns])=>towns.map(([name,rs])=>({district,name,rs})));
+    const results=rows.filter(r=>norm(r.name+" "+r.district).includes(norm(q)));
+    return <div>
+      <p className="small soft">These lists keep the spellings and scripts in the election results, including names we could not link to directory codes.{s.keralaGpLists>0 && " Kerala’s lists also include gram panchayats marked (GP)."}</p>
+      <label>Search election lists by town or district<input className="in" type="search" value={q} onChange={e=>{search(e.target.value);show(15);}}/></label>
+      <p role="status">{num(results.length)} lists</p>
+      {results.slice(0,count).map(({district,name,rs})=>{
+        const gcc=s.key==="tamil-nadu" && name===chennai.n;
+        return <details key={district+"/"+name}><summary>{name} · {district} · {num(rs.length)} records</summary>
+          <Members rows={rs} url={gcc ? chennai.u : data.u} source={gcc ? "Greater Chennai Corporation, 27 December 2026" : "Election list, "+data.y}/>
+        </details>;
+      })}
+      {results.length>count && <button className="link" onClick={()=>show(count+20)}>Show more</button>}
+    </div>;
+  }}</Load>;
+}
 function Region({s}:{s:Coverage}) {
   const [mode,choose]=useState<Mode>(s.villages?"village":"town");
   const districts=new Map(states[s.key].districts.map(d=>[d[0],d[1]]));
-  const options:[Mode,string,number][]=[["village","Villages",s.villages],["council","Panchayats and other bodies",s.gps+s.traditional+s.priWards],["town","Towns and wards",s.towns]];
+  const options:[Mode,string,number][]=[["village","Villages",s.villages],["council","Panchayats and other bodies",s.gps+s.traditional+s.priWards],["town","Towns and wards",s.towns],["lists","Election lists",s.municipalLists+s.keralaGpLists]];
   return <section className="region">
     <h2>{s.name}</h2>
     <p className="soft">{num(s.districts)} districts · {num(s.villages)} villages · {num(s.towns)} urban bodies · <a href={`/here/?state=${s.key}`}>Find my representatives</a></p>
     <div className="wkind" role="group" aria-label="Directory type">{options.filter(o=>o[2]).map(([key,title])=><button key={key} aria-pressed={mode===key} onClick={()=>choose(key)}>{title}</button>)}</div>
+    {s.key==="sikkim" && (mode==="town"||mode==="lists") && <p className="note">Gangtok’s 2026 election used wards 1 to 21. We found no winner for ward 17. The directory lists 19 wards in Gangtok and none in Pakyong or Soreng. Use Election lists for all nine councils.</p>}
+    {s.key==="nagaland" && (mode==="town"||mode==="lists") && <p className="note">Only some wards have a named winner in the available results. The lists include the 2025 Pfutsero by-election and three by-elections in June 2026.</p>}
     {s.key==="delhi" && <p className="note">These are older LGD ward records. For the unified corporation’s 250 wards, use <a href="/here/?state=delhi">the Delhi election list</a>.</p>}
-    {mode==="town" ? <Load<Town[]> file={`places/${s.key}/towns`}>{rows=>
+    {mode==="lists" ? <ElectionLists s={s}/> : mode==="town" ? <Load<Town[]> file={`places/${s.key}/towns`}>{rows=>
       <Finder title="Town or city" rows={rows} detail={t=>[t[2],...t[3].map(id=>districts.get(id)),num(t[4].length)+" wards"].filter(Boolean).join(" · ")}
         match={t=>!!t[5]} filter="Only towns without a linked member list" render={t=><TownDetails area={s.key} t={t}/>}/>
     }</Load> : <Load<Council[]> file={`places/${s.key}/councils`}>{rows=><Rural area={s.key} rows={rows} mode={mode}/>}</Load>}

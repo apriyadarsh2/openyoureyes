@@ -7,4 +7,5 @@ export type Coverage = {
   paired:number; links:number; noWards:number; sharedMap:string[];
 };
 export const areas: Coverage[] = JSON.parse(readFileSync("public/data/places/coverage.json","utf8"));
+export const exceptions: [string,string,string,string,string,string][] = JSON.parse(readFileSync("public/data/places/exceptions.json","utf8"));
 export const total = (fn:(s:Coverage)=>number) => areas.reduce((a,s)=>a+fn(s),0);

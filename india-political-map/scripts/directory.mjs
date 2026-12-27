@@ -36,12 +36,13 @@ const ac = from("here/ac/seats"), national = from("here/national").mp, official 
 const eci = json("data/eci-2024.json"), other = json("data/assembly-sources.json"), chennai = json("data/chennai.json");
 const seats = json("data/constituencies.json"), members = from("w/index"), assemblies = [], coverage = [];
 const trim = (n) => n.normalize("NFC").toLowerCase().replace(/[\s.\-\u200b-\u200d]/gu,"");
-const townKey = (n) => trim(n.replace(/^(?:municipal (?:corporation of|council)|नगर (?:पंचायत|पालिका परिषद|परिषद|निगम))[, ]+/iu,"").replace(/\s+(?:municipality|municipal (?:corporation|council)|nagar panchayat)$/iu,""));
+const townKey = (n) => trim(n.replace(/^(?:city corporation|municipal (?:corporation of|council)|नगर (?:पंचायत|पालिका परिषद|परिषद|निगम))[, ]+/iu,"").replace(/\s+(?:municipality|municipal (?:corporation|council)|nagar panchayat|n[.\s]*a[.\s]*c\.?)$/iu,""));
 const unique = (arr, key) => {
   const map = new Map();
   for (const a of arr) { const k = key(a); if (k) map.set(k,map.has(k) ? null : a); }
   return map;
 };
+const exceptions=[];
 const isGP = (name) => name.endsWith(" (GP)");
 const post = /^(Mayor|Deputy Mayor|Chairperson|Vice chairperson|President|Chief councillor|Deputy chief councillor)$/i;
 const sum = (a,f) => a.reduce((n,x)=>n+f(x),0);
@@ -69,6 +70,10 @@ for (const [key, s] of Object.entries(states)) {
     assert(n && pcs.some(c=>c.id===pc) && geometry.get(id)?.[1]===pc, key+"/"+id);
     const extra = onFile.has(id) ? "" : official[key]?.nm?.[id]?.[0] ?? other[key+"/"+id]?.n ?? "";
     assemblies.push([key,id,n,s.name,extra]);
+    if (!onFile.has(id) || f.vac.some(a=>a[0]===id) || !geometry.get(id).at(-1).length) {
+      exceptions.push([key,id,n,s.name,!onFile.has(id) ? "No affidavit profile" : f.vac.some(a=>a[0]===id) ? "Listed as vacant" : "",
+        geometry.get(id).at(-1).length ? "" : id==="sangha" ? "Non-territorial seat" : "Shared map area"]);
+    }
   }
   const townFile = info.n ? from("w/"+key) : {t:[]};
   if (key==="tamil-nadu" && !townFile.t.some(([,ts])=>ts.some(([n])=>/chennai/i.test(n)))) {
@@ -78,6 +83,14 @@ for (const [key, s] of Object.entries(states)) {
   } else if (key==="tamil-nadu") write(key+"/elected",townFile);
   const all = townFile.t.flatMap(([d,ts])=>ts.map(([n,rs])=>[d,n,rs]));
   const rural = all.filter(t=>isGP(t[1])), towns = all.filter(t=>!isGP(t[1]));
+  if (["nagaland","sikkim"].includes(key) && townFile.u?.startsWith("/sources/#")) {
+    assert.equal(towns.length,info.t);
+    assert.equal(sum(towns,x=>x[2].length),info.n);
+    for (const [,,rs] of towns) {
+      assert.equal(new Set(rs.map(r=>r[0])).size,rs.length);
+      assert(rs.every(([w,n])=>/^\d+$/.test(w) && +w>0 && n.trim() && !privacy.test(n)));
+    }
+  }
   const reps = [];
   if (info.v) for (const [zp,,count] of from("v/"+key+"/index")) {
     const list = from("v/"+key+"/"+zp).b.flatMap(([block,ps])=>ps.map(([n,r])=>[+zp,block,n,r.length]));
@@ -155,6 +168,7 @@ assert.equal(sum(coverage,s=>s.priWards),manifest.files.pri_local_body_wards.row
 assert.equal(sum(coverage,s=>s.urbanWards),manifest.files.urban_local_body_wards.rows-16);
 write("coverage",coverage);
 write("assemblies",assemblies);
+write("exceptions",exceptions);
 write("sources",manifest);
 const columns=Object.keys(coverage[0]).filter(k=>k!=="sharedMap");
 writeFileSync(new URL("coverage.csv",out),[columns,...coverage.map(s=>columns.map(k=>s[k]))].map(r=>r.join(",")).join("\r\n")+"\r\n");

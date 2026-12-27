@@ -28,7 +28,9 @@ const PART: Record<string, string> = {
   goa: "Eleven other councils have no elected members until their next election is held.",
   assam: "This report covers the 80 boards that voted in March 2022. Guwahati, Silchar and the towns of the autonomous councils are not in it.",
   bihar: "Town elections in Bihar are fought without party labels.",
-  mizoram: "Only Aizawl’s corporation publishes its list.",
+  mizoram: "The available list covers Aizawl.",
+  nagaland: "These are partial returns from 2024, with updates for Pfutsero in 2025 and Chumoukedima, Atoizu and Wokha in 2026. Only wards with a clearly identified winner appear.",
+  sikkim: "The 2026 results include 62 ward winners. We could not verify a winner for Gangtok ward 17. The election numbers can differ from the directory.",
   haryana: "Towns voted in different years, from 2022 to 2026.",
 };
 /** Where this device remembers the ward or village. "Forget my area" in Here.tsx clears it. */
@@ -75,7 +77,7 @@ export default function Ward({ slug, state, at, pn, pc }: { slug: string; state:
       {k === "v" && mine.map((r) => li(r[0], [r[1], r[2]].filter(Boolean).join(", ")))}
     </ul>}
     {k === "t" && isChennai && <p className="small soft">The <a href="https://chennaicorporation.gov.in/gcc/council/council-address/">Greater Chennai Corporation list</a> gave 192 councillor names on 27 December 2026. Wards 5, 59, 74, 122, 146, 165, 169 and 189 have no usable name on that page. We leave them unassigned.</p>}
-    {k === "t" && T && !isChennai && <p className="small soft">Elected {T.y}, from this <a href={T.u}>official list</a>. {PART[slug] ?? "Some local bodies are missing from this list."} By-elections since then may be missing too. We hold no sworn records for ward members yet.</p>}
+    {k === "t" && T && !isChennai && <p className="small soft">Elected {T.y}, from the <a href={T.u}>published results</a>. {PART[slug] ?? "Some local bodies are missing from this list."} By-elections since then may be missing too. We hold no sworn records for ward members yet.</p>}
     {k === "v" && !me.n && NONE[slug] && <p className="small soft">{NONE[slug]}</p>}
     {k === "v" && <p className="small soft">From <a href={EG}>eGramSwaraj</a>, the government’s own panchayat system. It prints no election date, so a recent change may be missing. Entries that are not a person’s name are left out. {slug === "gujarat" && "In Gujarat the portal gives most ward members an official’s title, Talati or Vahivatdar. We show their ward and leave the title out. A name listed for several wards, or as the only one, is not shown: it may be an official. "}Village members are elected without party labels in most states. We hold no sworn records for them.</p>}
   </div>);
