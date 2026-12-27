@@ -18,7 +18,7 @@ export default function Page() {
       <li>Corrections can be sent in private. You no longer need a GitHub account.</li>
       <li>Narendra Modi, Manish Tewari and Dinesh Chandra Yadav each had two records. They are now one.</li>
       <li>Pages now say when a person stood in two constituencies at the same election.</li>
-      <li>No outside AI service reads affidavits in our daily work any more. One read nine public affidavits on this day, to complete nine report cards. <a href="/ai-policy/#data">More</a>.</li>
+      <li>No outside AI service reads affidavits in our daily work any more. One read the public affidavits of eleven MPs on this day, to complete nine report cards and check two. <a href="/ai-policy/#data">More</a>.</li>
       <li>We now say how long we keep messages sent to us, and delete them after that.</li>
       <li>Links to ADR on the sources page now open the report itself, not its home page.</li>
       <li>The licences page now names the maker and the terms of the Jammu and Kashmir seat map, and says what we still do not know about the Assam one.</li>

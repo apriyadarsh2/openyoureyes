@@ -29,6 +29,8 @@ for (const id of [...Object.keys(court), ...Object.keys(custody), ...Object.keys
 // words that can mean custody. The machine never decides what they mean: a person puts each one in prison (accused.json), custody.json, court.json or here
 const READ = { "hibi-eden-ernakulam": "three days only if the fine is not paid", "dr-mallu-ravi-nagarkurnool": "admonished, released on a bond for one year" };
 for (const [id, y] of Object.entries(files)) for (const c of y["2024"]?.conv ?? []) if (/impris|custod|\bjail|\b[RS]\.? ?I\b|month|year|r[ai]+sing|dismissal|adjourn/i.test(c[3]) && !A.prison[id] && !custody[id] && !court[id] && !READ[id]) no(id, `the punishment "${c[3].slice(0, 80)}" may mean custody, but the report card would say "No prison term". A person must decide`);
+// a sentence beside a court result must belong to a result we show
+const news = J("public/data/here/news.json").p; for (const k of Object.keys(J("data/result-notes.json").p)) { const q = k.split("|"), d = q.pop(), e = q.pop(); if (!news[q.join("|")]?.some((n) => n.e === e && n.d === d)) no(k, "is in data/result-notes.json, but there is no such result in news.json"); }
 // ---------- nothing private in the published lists ----------
 const PRIVATE = /(?<!\d)(?:\+?91[- ]?)?[6-9]\d{9}(?!\d)|(?<!\d)\d{4}[ -]\d{4}[ -]\d{4}(?!\d)|[\w.+-]+@[\w-]+\.\w+/; let lists = 0;
 const scan = (path, t) => { lists++; const m = t.match(PRIVATE); if (m) no(path, `looks like a phone number, an ID number or an email address, at character ${m.index}`); };

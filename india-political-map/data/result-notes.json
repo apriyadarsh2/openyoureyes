@@ -1,0 +1,6 @@
+{
+ "why": "One plain sentence beside a court result, where the bare result could mislead. The key is the person, the result and its day, as in public/data/here/news.json. Written by a person. It is kept here because jobs/guard.py lets only fixed fields into that file.",
+ "p": {
+  "mp|shafi-parambil-vadakara|convicted|2026-01-27": "A protest that blocked a national highway in June 2022. The reports give the sentence as a fine of ₹1,000 and being held in court until it closed for the day."
+ }
+}
