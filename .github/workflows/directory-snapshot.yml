@@ -1,4 +1,4 @@
-name: Build LGD directory snapshot
+name: Collect published ward and constituency lists for comparison
 on:
   push:
     branches: [content/india-directory-20261227]
@@ -14,17 +14,17 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
-            jobs
-            india-political-map/data
-      - name: Read checksum-pinned LGD reports
-        run: |
-          python3.12 -m venv "$RUNNER_TEMP/lgd"
-          source "$RUNNER_TEMP/lgd/bin/activate"
-          echo 'duckdb==2.0.1 --hash=sha256:39ffeb136abed770a496e5592a464f18a07b1543e7ddb1ff6453215e179f1647' | pip install --only-binary=:all: --require-hashes -r /dev/stdin
-          python jobs/places.py
+            india-political-map/public/data/here
+            india-political-map/public/data/m
+            india-political-map/public/data/w
+            india-political-map/public/data/v
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: directory
-          path: india-political-map/data/directory/
+          name: source-lists
+          path: |
+            india-political-map/public/data/here
+            india-political-map/public/data/m
+            india-political-map/public/data/v
+            india-political-map/public/data/w
           if-no-files-found: error
           retention-days: 1
