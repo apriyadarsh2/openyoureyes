@@ -1,6 +1,7 @@
 #!/bin/bash
 # OpenYourEyes daily update on the GX10 (openyoureyes-daily.timer). Reads official sources, checks them, publishes, then checks the live site.
-# Brakes: its own tests, a data check, only data files may change, and it undoes its own release if the live site does not come up right.
+# Brakes: its own tests, a data check, only data files may change, and it undoes its own release if the live site breaks.
+# It reads and saves daily, and publishes on Mondays and Thursdays (publish.py).   FORCE=1 publish today
 # Its code is a fixed copy in jobs/: only DATA is taken from the public repo.   QUIET=1 no Telegram   DRY=1 stop before publishing
 set -uo pipefail; cd "$(dirname "$0")"; B=$PWD; REPO=$B/repo; R=apriyadarsh2/openyoureyes; HERMES="$HOME/.local/bin/hermes"; DAY=$(date +%F); LOG=$B/log/$DAY.log; mkdir -p log; exec >>"$LOG" 2>&1
 exec 9>"$B/.lock"; flock -n 9 || { echo "already running"; exit 0; }
@@ -21,13 +22,24 @@ timeout 7h python3 jobs/daily.py --site "$S" --state "$B/state.json" --out "$OUT
 rm -rf "$B/.sources.bak"; G add -A
 if G diff --cached --name-only | grep -vE '^(india-political-map/public/data/(filed|here|m|w|v/[a-z-]+)/[a-z0-9-]+\.json)$'; then G reset -q --hard; say "OpenYourEyes: the daily job tried to change a file that is not data, so it published nothing."; exit 1; fi
 if ! python3 jobs/guard.py "$REPO"; then G reset -q --hard; say "OpenYourEyes: today's data failed the safety check, so nothing was published. Details: $LOG"; exit 1; fi
-DONE=""; DATA=$(G diff --cached --name-only -- india-political-map | wc -l)
-if [ "$DATA" -gt 0 ] && [ "${DRY:-0}" != 1 ]; then
-  G -c user.name="OpenYourEyes daily" -c user.email="daily@openyoureyes.in" commit -qm "Daily update, $DAY" && G push -q "git@github.com:$R.git" HEAD:master || { say "OpenYourEyes: today's update could not be sent to GitHub. The live site is unchanged."; exit 1; }
-  F=$(G show --name-only --format= HEAD -- india-political-map/public/data | head -1); W=$(sha256sum "$REPO/$F" | cut -c1-64); U="https://openyoureyes.in/${F#india-political-map/public/}"; good=0
-  for i in $(seq 1 40); do sleep 20; [ "$(curl -s -m 20 "$U?t=$i$RANDOM" | sha256sum | cut -c1-64)" = "$W" ] && curl -s -m 20 https://openyoureyes.in/ | grep -q "We voted blind" && good=1 && break; done
-  if [ $good = 1 ]; then DONE=1; echo "published $(G rev-parse --short HEAD)"; else
-    G -c user.name="OpenYourEyes daily" -c user.email="daily@openyoureyes.in" revert --no-edit HEAD >/dev/null && G push -q "git@github.com:$R.git" HEAD:master; say "OpenYourEyes: today's update did not appear correctly on the site, so I undid it."; exit 1; fi
+DONE=""; MEM=$B/.publish.json; ME=(-c user.name="OpenYourEyes daily" -c user.email="daily@openyoureyes.in"); send() { G push -q "git@github.com:$R.git" HEAD:master; }
+IFS='|' read -r WHEN WHY <<<"$(python3 jobs/publish.py plan "$REPO" "$MEM" || echo 'fail|')"; echo "publish: $WHEN $WHY"
+if [ "$WHEN" = fail ] || [ -z "$WHEN" ]; then G reset -q --hard; say "OpenYourEyes: could not work out whether to publish today, so nothing was published. Details: $LOG"; exit 1; fi
+if [ "${DRY:-0}" != 1 ] && [ "$WHEN" = later ]; then      # saved on GitHub, and Netlify is told not to build: nothing is lost, and no release is used up
+  G "${ME[@]}" commit -qm "Daily update, $DAY [skip netlify]" && send || { say "OpenYourEyes: today's data could not be sent to GitHub. The live site is unchanged."; exit 1; }
+  python3 jobs/publish.py saved "$REPO" "$MEM"; DONE=$WHY; echo "saved $(G rev-parse --short HEAD), goes out on $WHY"
+elif [ "${DRY:-0}" != 1 ] && [ "$WHEN" = now ]; then
+  python3 jobs/publish.py mark "$REPO" && G add -A
+  G "${ME[@]}" commit -qm "Daily update, $DAY" && send || { say "OpenYourEyes: today's update could not be sent to GitHub. The live site is unchanged."; exit 1; }
+  W=$(sha256sum "$S/public/data/here/published.json" | cut -c1-64); U="https://openyoureyes.in/data/here/published.json"; good=0; home=0
+  for i in $(seq 1 40); do sleep 20; [ "$(curl -s -m 20 "$U?t=$i$RANDOM" | sha256sum | cut -c1-64)" = "$W" ] && curl -s -m 20 https://openyoureyes.in/ | grep "We voted blind" >/dev/null && good=1 && break; done
+  if [ $good = 1 ]; then DONE=1; python3 jobs/publish.py done "$MEM" $([ "$WHY" = "urgent court result" ] && echo urgent); echo "published $(G rev-parse --short HEAD)"
+  else
+    for i in 1 2 3; do curl -s -m 20 "https://openyoureyes.in/?t=$i$RANDOM" | grep "We voted blind" >/dev/null && home=1 && break; sleep 20; done
+    if [ $home = 1 ]; then      # the old version is up and well: Netlify did not publish. The data stays on GitHub for the next try
+      python3 jobs/publish.py saved "$REPO" "$MEM"; say "OpenYourEyes: the update is saved on GitHub, but Netlify has not published it. The site still shows the last version. Check the credits and the Deploys page on Netlify."; exit 1
+    fi
+    G "${ME[@]}" revert --no-edit HEAD >/dev/null && send; say "OpenYourEyes: the site did not come up correctly after today's update, so I undid it."; exit 1; fi
 fi
 msg=$(python3 jobs/message.py "$OUT/result.json" "$B/.told" "$DONE") && [ -n "$msg" ] && say "$msg"
 find log -name '*.log' -mtime +60 -delete; echo "done"
