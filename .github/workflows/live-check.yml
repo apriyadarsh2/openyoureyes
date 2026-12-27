@@ -13,8 +13,6 @@ on:
 permissions:
   contents: read
   issues: write
-concurrency:
-  group: live-check-${{ github.event_name == 'status' && github.event.state == 'pending' && github.run_id || 'one' }}
 jobs:
   live:
     if: github.event_name != 'status' || (github.event.context == 'Vercel' && github.event.state != 'pending' && contains(github.event.branches.*.name, 'master'))
