@@ -19,7 +19,7 @@
     { "source": "/eye/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] },
     { "source": "/data/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=600" }] }
   ],
-  "rewrites": [{ "source": "/api/correction/", "destination": "/api/correction" }],
+  "rewrites": [{ "source": "/api/correction/", "destination": "/api/correction" }, { "source": "/api/correction-health/", "destination": "/api/correction-health" }],
   "redirects": [
     { "source": "/politicians/narendra-modi-vadodara/", "destination": "/politicians/narendra-modi-varanasi/", "statusCode": 301 },
     { "source": "/politicians/manish-tewari-anandpur-sahib/", "destination": "/politicians/manish-tewari-chandigarh/", "statusCode": 301 },
