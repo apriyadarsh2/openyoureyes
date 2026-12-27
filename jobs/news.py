@@ -122,6 +122,8 @@ def judge(a,p):
     if not x or not y: raise Wait('the model gave no usable answer')
     E={z.get('event') for z in (x,y)}&EV
     if not E or (x.get('same_person') is False and y.get('same_person') is False): return None
+    SENT=re.compile(r'convict|sentence|jail term|prison term|दोषसिद्धि|दोषी|सजा|सज़ा',re.I)
+    if E=={'stayed'} and not any(SENT.search(z.get('quote') or '') for z in (x,y) if z.get('event')=='stayed'): return None      # a stay on an arrest or a hearing is not a paused conviction
     f=x.get('quote') if x.get('event') in EV else y.get('quote'); D=[isday(z.get('date')) for z in (x,y)]; d=D[0] if D[0]==D[1] else None if None not in D else D[0] or D[1]
     if not d and a['d']: d=None
     near=bool(d and a['d'] and -1<=(day(a['d'])-day(d)).days<=30)
@@ -130,17 +132,39 @@ def judge(a,p):
 def copy_of(a,b):
     """the same agency text on two sites is one report"""
     g=lambda t:{tuple(t[i:i+6]) for i in range(len(t)-5)}; A,B=g(words(a)),g(words(b)); return bool(A and B) and len(A&B)/min(len(A),len(B))>.5
-def hindi(v):
-    """most reports of a local court are in Hindi. The model writes the name, and it is used only if it sounds the same"""
-    try: h=V.ask([],'Write this Indian politician\'s name in Devanagari, the way Hindi newspapers write it. Answer only with JSON: {"name": "..."}\n'+v,60).get('name') or ''
+def hindi(p,v):
+    """-> spellings of the name, and the seat, in Hindi. The model writes them; one is used only if it sounds the same. The papers' own spelling, once seen, comes before these"""
+    try: J=V.ask([],'Write names in Devanagari the way Hindi newspapers write them. Answer only with JSON: {"names": [up to 4 different spellings of the politician\'s name, the most used first], "seat": "the place"}\nPolitician: '+v+'\nPlace: '+re.sub(r'\(.*?\)','',p['seat']),160)
     except Exception as e: raise Wait(f'the model did not answer: {type(e).__name__}') from e
-    return h if named(h,v) else ''
+    if not isinstance(J,dict): J={}
+    L=J.get('names') if isinstance(J.get('names'),list) else []; z=J.get('seat') if isinstance(J.get('seat'),str) else ''; T=[w for w in words(re.sub(r'\(.*?\)','',p['seat'])) if len(w)>2]
+    dev=lambda x:isinstance(x,str) and re.search('[\u0900-\u097f]',x) and not re.search('[a-z]',x,re.I)
+    return list(dict.fromkeys(' '.join(words(x)) for x in L if dev(x) and named(x,v)))[:4],z if dev(z) and T and all(any(alike(t,w) for w in words(z)) for t in T[:2]) else ''
+def spelt(R,v):
+    """the spellings of a name that Hindi headlines use themselves, most used first"""
+    C={}; t=words(v)
+    for r in R:
+        W=[w for w in words(r['t']) if re.match('[\u0900-\u097f]',w)]
+        for k in range(len(W)-len(t)+1):
+            if all(alike(a,b) for a,b in zip(t,W[k:k+len(t)])): h=' '.join(W[k:k+len(t)]); C[h]=C.get(h,0)+1
+    return sorted(C,key=lambda h:-C[h])
+ROLE={'mla':('MLA','विधायक'),'f':('MLA','विधायक'),'mlc':('MLC','एमएलसी')}; TRACE=[]
 def reports(p):
-    awake(); X=[' '.join(x).title() for x in variants(p['n'])]; v=X[-1]; h=hindi(v); S={}
-    for q in [f'{v} {p["seat"]} court acquitted',f'"{v}" court verdict']+([f'"{X[0]}" court'] if len(X)>1 else [])+([f'{h} बरी',f'{h} कोर्ट सजा'] if h else []):
-        for r in search(q):
-            if r['u'].startswith('http') and COURT.search(r['t']+' '+r['s']) and (not r['d'] or r['d']>=p['from']) and (named(r['t']+' '+r['s'],p['n'],12)): S.setdefault(r['u'].split('?')[0].split('#')[0],r)
-    return sorted(sorted(S.values(),key=lambda r:r['d'],reverse=True),key=lambda r:not STRONG.search(r['t']+' '+r['s']))[:12]
+    awake(); X=[' '.join(x).title() for x in variants(p['n'])]; v=X[-1]; H,z=hindi(p,v); S={}; A=[]; done=[]; en,hi=ROLE.get(p['key'].split('|')[0],('MP','सांसद'))
+    def go(*Q_):
+        for q in Q_:
+            if q in done: continue
+            done.append(q); R=[r for r in search(q) if r['u'].startswith('http') and named(r['t']+' '+r['s'],p['n'],12)]; A.extend(R)
+            for r in R:
+                if COURT.search(r['t']+' '+r['s']) and (not r['d'] or r['d']>=p['from']): S.setdefault(r['u'].split('?')[0].split('#')[0],r)
+    go(f'{v} court acquitted',f'{v} conviction',f'{p["seat"]} {en} acquitted',*([f'"{X[0]}" court'] if len(X)>1 else []))
+    if z: go(f'{z} {hi} बरी',f'{z} {hi} कोर्ट')         # finds a person however the name is spelt
+    if H: go(H[0])
+    own=spelt(A,v)[:2]
+    for h in own or H: go(f'{h} बरी',f'{h} सजा')
+    for h in [h for h in spelt(A,v)[:2] if h not in own]: go(f'{h} बरी',f'{h} सजा')
+    o=sorted(sorted(S.values(),key=lambda r:r['d'],reverse=True),key=lambda r:not STRONG.search(r['t']+' '+r['s']))[:12]
+    TRACE[:]=[f"model's spellings {H}, seat {z or 'none'}; papers' spellings {spelt(A,v)[:3]}; {len(done)} searches, {len(A)} results with the name, {len(S)} about a court, {len(o)} opened"]; return o
 def findings(p):
     o=[]
     for r in reports(p):
@@ -150,7 +174,7 @@ def findings(p):
         except Wait: raise
         except Exception: a=dict(text=r['t']+'. '+r['s'],d=r['d'],part=1)
         if len(a['text'])<60: continue
-        a['u']=r['u']; f=judge(a,p)
+        a['u']=r['u']; f=judge(a,p); TRACE.append(f"{r['d']} {host(r['u'])}{' (headline only)' if a.get('part') else ''}: "+(f"{f['e']} {f['d']}, {'sure' if f['sure'] else 'not sure'}" if f else 'nothing a court did'))
         if f: f['sure']=f['sure'] and not a.get('part'); o.append(f)
     return o
 def decide(p,F,say=None):
@@ -168,6 +192,7 @@ def decide(p,F,say=None):
         if f['e'] in GOOD and len(S)>1 and d>p['sworn'] and d<=today().isoformat() and did!='drop': notes.append(n); continue
         why='a reported conviction' if f['e'] in BADE else 'only one newsroom could be confirmed' if len(S)<2 else 'the date may be before the affidavit'
         if not ask: ask=dict(id=i,why=why,quote=f['q'],drop=did=='drop',**n)
+    if ask: ask['notes']=notes
     return ('ask',ask) if ask else ('note',notes) if notes else ('clear',[])
 def check(p): return decide(p,findings(p))
 def person(key,n,seat,st,y=None,sworn=None):
@@ -176,7 +201,7 @@ def person(key,n,seat,st,y=None,sworn=None):
 LS='2024-06-01'     # every affidavit for the 2024 Lok Sabha election was sworn before this day
 WORD=dict(acquitted='acquitted',discharged='discharged',quashed='case cancelled',withdrawn='case withdrawn',set_aside='conviction set aside',stayed='conviction or sentence paused',convicted='convicted')
 line=lambda p,a:f"**{p['n']}, {p['seat']}:** news says {WORD[a['e']]}, {a['d'] or 'date unknown'} ({a['why']}). Decide: news.py count, note or drop {a['id']}. {a['src'][0][1]}"
-KNOWN=[('Rajesh Ranjan Alias Pappu Yadav','Purnia','Bihar',LS,'acquitted'),('Dulu Mahato','Dhanbad','Jharkhand',LS,'acquitted'),('Afzal Ansari','Ghazipur','Uttar Pradesh',LS,'set_aside')]
+KNOWN=[('Rajesh Ranjan Alias Pappu Yadav','Purnia','Bihar',LS,{'acquitted'}),('Dulu Mahato','Dhanbad','Jharkhand',LS,{'acquitted'}),('Afzal Ansari','Ghazipur','Uttar Pradesh',LS,{'acquitted','set_aside'})]
 if __name__=='__main__':
     A=sys.argv[1:]; c=A[0] if A else ''
     if c in ('count','note','drop') and len(A)==2:
@@ -184,10 +209,11 @@ if __name__=='__main__':
     elif c=='list':
         s=json.load(open(os.environ.get('OYE_STATE',H+'/../state.json'),encoding='utf8')).get('news',{}).get('ask',{}); print('\n'.join(x['line'].replace('**','')+f"\n    \"{x['quote']}\"" for x in s.values()) or 'Nothing is waiting.')
     elif c=='try' and len(A)>2:
-        p=person('try',A[1],A[2],'India',sworn=None,y=int(A[3]) if len(A)>3 else 2023); F=findings(p); [print({k:v for k,v in f.items() if k!='x'}) for f in F]; print(decide(p,F,{}))
+        p=person('try',A[1],A[2],'India',sworn=None,y=int(A[3]) if len(A)>3 else 2023); F=findings(p); [print({k:v for k,v in f.items() if k!='x'}) for f in F]; print(decide(p,F,{})); print('\n'.join(TRACE))
     elif c=='selftest':
         bad=0
-        for n,s,t,d,e in KNOWN:
-            p=person('self',n,s,t,sworn=d); F=findings(p); r=decide(p,F,{}); got={f['e'] for f in F}; good=e in got and r[0] in ('note','ask'); bad+=not good; print('ok  ' if good else 'FAIL',n,'->',r[0],[(x['e'],x['d'],[z[0] for z in x['src']]) for x in (r[1] if isinstance(r[1],list) else [r[1]])],f'{len(F)} findings')
-        p=person('self','Pappu Yadav','Ernakulam','Kerala',sworn=LS); r=decide(p,findings(p),{}); good=r[0]!='note'; bad+=not good; print('ok  ' if good else 'FAIL','a namesake from another seat gets no note ->',r[0]); sys.exit(bool(bad))
+        for n,s,t,d,E in KNOWN:
+            p=person('self',n,s,t,sworn=d); F=findings(p); r=decide(p,F,{}); got={f['e'] for f in F}; N_=r[1] if r[0]=='note' else r[1]['notes'] if r[0]=='ask' else []; good=bool(got&E) and all(x['e'] in E for x in N_); bad+=not good
+            print('ok  ' if good else 'FAIL',n,'->',r[0]); [print('       shown:',x['e'],x['d'],[z[0] for z in x['src']]) for x in N_]; r[0]=='ask' and print('       asks:',r[1]['e'],r[1]['d'],[z[0] for z in r[1]['src']],r[1]['why']); [print('       .',x) for x in TRACE]
+        p=person('self','Pappu Yadav','Ernakulam','Kerala',sworn=LS); r=decide(p,findings(p),{}); good=r[0]!='note' and not (r[0]=='ask' and r[1]['notes']); bad+=not good; print('ok  ' if good else 'FAIL','a namesake from another seat gets no note ->',r[0]); sys.exit(bool(bad))
     else: print(__doc__)

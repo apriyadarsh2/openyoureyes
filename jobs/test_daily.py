@@ -99,7 +99,8 @@ o,n=again_(('clear',[])); ok('no news: the count goes live with the day of the c
 o,n=again_('down',('clear',[])); ok('search or model down: the count waits and the owner is told',not o[0][0] and o[0][2]); ok('it goes live the next day, without reading the paper again',o[1][0] and n==1)
 o,n=again_(ask,ask,('clear',[])); ok('a reported conviction holds the count and asks once',not o[0][0] and any('decision' in a for a in o[0][1]) and not any('decision' in a for a in o[1][1])); ok('after the decision it goes live',o[2][0] and n==1)
 o,n=again_(('note',[note])); ok('an acquittal goes beside the count, which stays as sworn',o[0][0] and row()[3]['c']==2 and read('here/news.json')['p'][KEY]==[note])
-d.tell(KEY,[note|{'d':(datetime.date.today()-datetime.timedelta(days=1)).isoformat()}]); ok('the same result a day apart is not listed twice',len(read('here/news.json')['p'][KEY])==1)
+d.tell(KEY,[note|{'d':(datetime.date.today()-datetime.timedelta(days=1)).isoformat()}]); d.news.check=lambda p:('ask',ask_|{'notes':[note|{'d':'2025-01-09'}]}); ask_=dict(id='zz1',why='only one newsroom could be confirmed',quote='q',drop=False,e='acquitted',d=day,src=[['a.in','https://a.in/1']],on=day); d.DOWN.clear(); wh=N.person(KEY,'Bhagwant Mann','Dhuri','Punjab',sworn='2024-06-01'); d.cleared(wh); n0=len(read('here/news.json')['p'][KEY]); d.cleared(wh,True); ok('for a count already live, the agreed result is shown while the doubtful one waits',n0==1 and len(read('here/news.json')['p'][KEY])==2); json.dump({'asof':day,'p':{KEY:[note]}},open(T+'/public/data/here/news.json','w'))
+ok('the same result a day apart is not listed twice',len(read('here/news.json')['p'][KEY])==1)
 P=N.person('k','Rajesh Ranjan Alias Pappu Yadav','Purnia','Bihar',sworn='2024-06-01'); F=lambda u,**k:dict(e='acquitted',d='2026-12-10',sure=True,u=u,x=u*9,q='q')|k; G=lambda *f,say={}:N.decide(P,list(f),say)
 A,B=F('https://www.x.in/1',x='one two three four five six seven eight nine ten'),F('https://y.in/1',x='totally other words are used in this second report by them')
 ok('two newsrooms, one result: a note',G(A,B)[0]=='note' and len(G(A,B)[1])==1 and len(G(A,B)[1][0]['src'])==2); ok('one newsroom is not enough',G(A)[0]=='ask' and G(A,F('https://hindi.x.in/2',x='different text on another page of theirs entirely here'))[0]=='ask'); ok('the same agency text twice is one report',G(A,B|{'x':A['x']})[0]=='ask')
@@ -120,6 +121,15 @@ def empty():
     except N.Wait: return True
     finally: N.ENGINES=e
 ok('a search that finds nothing at all means wait, not clear',empty())
+arr=dict(text='The High Court on Monday stayed the arrest of Purnia MP Pappu Yadav in three police cases until the next hearing.',d='2026-08-03',u='https://x.in/1'); st=dict(same_person=True,event='stayed',date='2026-08-03',quote=arr['text'])
+def jt(t,*z): z=list(z); N.V.ask=lambda im,q,n=0:z.pop(0); return N.judge(t,P)
+ok('a stay on an arrest is not a paused conviction',jt(arr,st,st) is None and jt(arr,st,dict(st,event='none')) is None)
+con=dict(arr,text='The High Court on Monday stayed the conviction of Purnia MP Pappu Yadav in the 1995 case until the appeal is heard.'); ok('a stay on a conviction still counts',jt(con,st|{'quote':con['text']},st|{'quote':con['text']})['e']=='stayed')
+r_=G(A,B,F('https://z.in/1',e='acquitted',d='2025-05-05')); ok('a doubtful result does not hide one that two newsrooms agree on',r_[0]=='ask' and [n['d'] for n in r_[1]['notes']]==['2026-12-10'])
+DM=N.person('mp|x','Dulu Mahato','Dhanbad','Jharkhand',sworn='2024-06-01'); hit=dict(t='धनबाद सांसद ढुल्लू महतो रंगदारी केस में बरी',s='',u='https://a.in/1',d='2026-12-17'); hit2=dict(hit,u='https://b.in/2'); asked=[]
+def paper(q): asked.append(q); return [hit] if q.startswith('धनबाद सांसद') else [hit2] if q=='ढुल्लू महतो बरी' else [dict(t='Supreme Court',s='',u='https://s.in',d='')] if q=='Supreme Court' else []
+e_,N.ENGINES=N.ENGINES,[paper]; N._C.clear(); N.V.ask=lambda im,q,n=0:dict(names=['दुलु महतो'],seat='धनबाद'); ok('a wrong spelling from the model does not hide a result',{r['u'] for r in N.reports(DM)}=={'https://a.in/1','https://b.in/2'} and 'ढुल्लू महतो बरी' in asked)
+N.V.ask=lambda im,q,n=0:dict(names=['राहुल गांधी',7,None],seat='मुंबई'); ok('a wrong name or seat from the model is not searched for',N.hindi(DM,'Dulu Mahato')==([],'')); N.V.ask=lambda im,q,n=0:dict(names='x'); ok('a broken answer does no harm',N.hindi(DM,'Dulu Mahato')==([],'')); N.ENGINES=e_; N._C.clear(); N.V.ask=ask0
 # council members: new counts only
 old_={'st':{'bihar':{'mlc':[dict(n='A Old',c=1,u='u'),dict(n='B New',np='x')]}}}; new_={'st':{'bihar':{'mlc':[dict(n='A Old',c=1,u='u'),dict(n='B New',c=3,u='u')]}}}; d.DOWN.clear(); d.news.check=lambda p:ask; d.councils(old_,new_); m1,m2=new_['st']['bihar']['mlc']
 ok('a council count already live stays',m1['c']==1); ok('a new council count is held when the news needs a person','c' not in m2 and 'latest news' in m2['np'])
