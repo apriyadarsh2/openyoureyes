@@ -4,6 +4,8 @@ Runs on the GX10 every morning at 7:10, India time. It reads official sources an
 
 **Sources:** the Election Commission's affidavit portal, Parliament's member lists and the Telangana government. Never Wikipedia. ADR's list of new reports is off: ADR's terms ask for written consent before automatic collection. With that consent, set `OYE_ADR=1` for the service. News is used only to check a count, never to make one.
 
+If the connection to GitHub drops, the job tries up to five times in about half an hour before it gives up for the day.
+
 **Brakes**
 - Its own tests must pass first (`test_daily.py`).
 - A short list, an empty page or many changes at once is refused.
