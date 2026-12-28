@@ -12,7 +12,7 @@ T=$(mktemp -d "$B/.new.XXXXXX"); trap 'rm -rf "$T"' EXIT
 git init -q "$T/r"; git -C "$T/r" remote add origin "$FROM"; git -C "$T/r" sparse-checkout set jobs india-political-map/data india-political-map/public/data
 # files the daily job already has are not downloaded again: Git takes them from there by their fingerprint, so they cannot differ
 [ -d "$B/repo/.git/objects" ] && echo "$B/repo/.git/objects" >"$T/r/.git/objects/info/alternates"
-git -C "$T/r" config remote.origin.promisor true; git -C "$T/r" config remote.origin.partialclonefilter blob:none
+git -C "$T/r" config core.alternateRefsCommand true; git -C "$T/r" config remote.origin.promisor true; git -C "$T/r" config remote.origin.partialclonefilter blob:none
 # the rest comes 50 at a time and is kept, so that a dropped connection does not start it all again
 load() {
   git -C "$T/r" -c "http.version=$1" fetch -q --depth 1 --filter=blob:none origin "$C" || return 1
