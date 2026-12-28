@@ -14,11 +14,18 @@ G() { git -C "$REPO" "$@"; }
 echo "=== $(date)"
 if python3 jobs/election.py list | grep -q "^ALL PUBLISHING IS PAUSED"; then say "OpenYourEyes: publishing is paused, so today's update did not run. To start again: python3 jobs/election.py resume"; exit 0; fi
 for i in 1 2 3 4 5; do curl -s -m 8 -o /dev/null "$API" && break; sleep 60; done
-# the connection can drop in the middle of this download (it did on 28 December 2026), so it is tried five times in about half an hour. Git keeps what has already arrived
+# the connection can drop in the middle of this download (it did on 28 December 2026), so it is tried five times in about half an hour.
+# Git throws a broken download away as a whole, so the files come 50 at a time: what has arrived stays, and the next try goes on from there
+files() {
+  local d; d=$(mktemp -d)
+  G rev-list --objects --missing=print FETCH_HEAD -- india-political-map/public/data india-political-map/data jobs | sed -n 's/^?//p' | split -l 50 - "$d/"
+  for f in "$d"/*; do [ -s "$f" ] || continue; G "$@" -c fetch.negotiationAlgorithm=noop fetch -q --no-tags --no-write-fetch-head --recurse-submodules=no --filter=blob:none --stdin origin <"$f" || { rm -rf "$d"; return 1; }; done
+  rm -rf "$d"
+}
 get() {
   local h=("$@")
-  if [ ! -d "$REPO/.git" ]; then git "${h[@]}" clone -q --depth 1 --filter=blob:none --sparse "$FETCH" "$REPO" && G "${h[@]}" sparse-checkout set india-political-map/public/data india-political-map/data jobs || { rm -rf "$REPO"; return 1; }; fi
-  G "${h[@]}" fetch -q --depth 1 origin master && G "${h[@]}" reset -q --hard FETCH_HEAD && G clean -fdq
+  if [ ! -d "$REPO/.git" ]; then git "${h[@]}" clone -q --no-checkout --depth 1 --filter=blob:none --sparse "$FETCH" "$REPO" && G "${h[@]}" sparse-checkout set india-political-map/public/data india-political-map/data jobs || { rm -rf "$REPO"; return 1; }; fi
+  G "${h[@]}" fetch -q --depth 1 origin master && files "${h[@]}" && G "${h[@]}" reset -q --hard FETCH_HEAD && G clean -fdq
 }
 got=0; how=(-c core.quotePath=true)
 for i in 1 2 3 4 5; do
