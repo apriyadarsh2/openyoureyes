@@ -46,7 +46,7 @@ News feeds mostly return recent stories, so results older than a few months can 
 
 The number is what the person swore. News never changes it. Counts already live are checked in turn, `OYE_NEWS_MINUTES` a day (60), those with cases first.
 
-**To decide:** `python3 jobs/news.py list`, then `count ID`, `note ID` or `drop ID`. The next daily run acts on it, before it checks anyone else. `drop` keeps a new count off the site; one already there stays as it is.
+**To decide:** `python3 jobs/news.py list`, then `count ID`, `note ID` or `drop ID`. The next daily run acts on it, before it checks anyone else. If a report gives the wrong day, correct it: `note ID 2026-06-30`. `drop` keeps a new count off the site; one already there stays as it is.
 **After installing:** `python3 jobs/news.py selftest`. It must end without FAIL.
 
 ## Older news (since 27 December 2026)

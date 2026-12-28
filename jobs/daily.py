@@ -106,8 +106,9 @@ def cleared(p,live=False,fig=None,paper=None,was=None,note='',ver=''):
     if fig is not None and approve.refused(p,fig,ver): return False
     S=state.setdefault('news',{}); A=S.setdefault('ask',{})
     if DOWN: return False
-    a=A.get(p['key'],{}); did=news.said().get(a.get('id')); kept=a.get('kept',[])+([a['n']] if did=='note' else [])      # results the owner chose to show stay chosen, even if the search misses them today
+    a=A.get(p['key'],{}); did=news.said().get(a.get('id')); kept=a.get('kept',[])+([news.fixed(a['n'],a['id'])] if did=='note' else [])      # results the owner chose to show stay chosen, even if the search misses them today
     if did=='drop' and not live: return False
+    p=p|{'known':[(x['e'],x['d']) for x in told()['p'].get(p['key'],[])]}
     try: r,x=news.check(p)
     except news.Wait as e: DOWN.append(str(e)); err.append(f'News check: {e}. New case counts wait until it works again.'); return False
     S.setdefault('seen',{})[p['key']]=TODAY; A.pop(p['key'],None); yes=approve.ask(state,p,fig,paper,was,note,ver) if fig is not None else ''      # asked now, so that both questions can be answered on the same day
@@ -255,7 +256,7 @@ def newsround():
     if quiet: info.append(f'News: {len(quiet)} people are in an election pause and were left as they are.')
     for _,p in P:                       # the owner's decisions about counts already live come first, and need no new search
         a=A.get(p['key']); did=say.get(a['id']) if a else None
-        if did: shown(p,a.get('kept',[])+([a['n']] if did=='note' else [])); A.pop(p['key'])
+        if did: shown(p,a.get('kept',[])+([news.fixed(a['n'],a['id'])] if did=='note' else [])); A.pop(p['key'])
     for c,p in sorted(P,key=lambda x:(seen.get(x[1]['key'],'')>'' and x[0]==0,seen.get(x[1]['key'],''),-x[0])):
         if time.time()>end or DOWN: break
         cleared(p,True); k+=1
