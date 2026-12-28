@@ -4,6 +4,8 @@ Runs on the GX10 every morning at 7:10, India time. It reads official sources an
 
 **Sources:** the Election Commission's affidavit portal, Parliament's member lists and the Telangana government. Never Wikipedia. ADR's list of new reports is off: ADR's terms ask for written consent before automatic collection. With that consent, set `OYE_ADR=1` for the service. News is used only to check a count, never to make one.
 
+If the connection to GitHub drops, the job tries up to five times in about half an hour before it gives up for the day.
+
 **Brakes**
 - Its own tests must pass first (`test_daily.py`).
 - A short list, an empty page or many changes at once is refused.
@@ -44,7 +46,7 @@ News feeds mostly return recent stories, so results older than a few months can 
 
 The number is what the person swore. News never changes it. Counts already live are checked in turn, `OYE_NEWS_MINUTES` a day (60), those with cases first.
 
-**To decide:** `python3 jobs/news.py list`, then `count ID`, `note ID` or `drop ID`. The next daily run acts on it, before it checks anyone else. `drop` keeps a new count off the site; one already there stays as it is.
+**To decide:** `python3 jobs/news.py list`, then `count ID`, `note ID` or `drop ID`. The next daily run acts on it, before it checks anyone else. If a report gives the wrong day, correct it: `note ID 2026-06-30`. `drop` keeps a new count off the site; one already there stays as it is.
 **After installing:** `python3 jobs/news.py selftest`. It must end without FAIL.
 
 ## Older news (since 27 December 2026)

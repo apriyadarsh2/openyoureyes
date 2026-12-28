@@ -9,6 +9,8 @@ if not act and not bad:
 if quiet: sys.exit()
 plain=lambda s:re.sub(r'\[([^\]]+)\]\(([^)]+)\)',r'\1 \2',re.sub(r'\s*\n\s*-\s*',' ',s)).replace('**','').replace('`','')
 L=['OpenYourEyes, '+today.strftime('%-d %B')]
-if act: L+=['','New, and now on the site:' if pub=='1' else f'New, saved, and on the site on {pub}:' if pub else 'Noticed:']+['• '+plain(x)[:260] for x in act[:8]]+([f'…and {len(act)-8} more'] if len(act)>8 else [])
+ask=[x for x in act if re.match(r'\**(Needs your|Village list held back)',x)]; new=[x for x in act if x not in ask]; more=lambda A:[f'…and {len(A)-8} more'] if len(A)>8 else []
+if new: L+=['','New, and now on the site:' if pub=='1' else f'New, saved, and on the site on {pub}:' if pub else 'Noticed:']+['• '+plain(x)[:260] for x in new[:8]]+more(new)
+if ask: L+=['','Waiting for you, not on the site:']+['• '+plain(x)[:420] for x in ask[:8]]+more(ask)
 if bad: L+=['','Could not be checked:']+['• '+plain(x)[:220] for x in bad[:5]]
 print('\n'.join(L)); json.dump({'key':k,'date':r['date']},open(mem,'w'))

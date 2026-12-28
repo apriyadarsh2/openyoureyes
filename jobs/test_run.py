@@ -51,6 +51,23 @@ h=head(); c,t=run({},True); ok('nothing new, nothing released',c==0 and head()==
 run({'mp|e':note('2025-05-05')},False); person('news.json',lambda o:o['p'].update({'mp|e':note('2025-06-06')})); c,t=run({},False); ok('if both changed the same record, GitHub wins and the owner is told once',master()['p']['mp|e'][0]['d']=='2025-06-06' and not kept() and 'was kept' in t and 'was kept' not in run({},False)[1]); ok('the message names the record','mp|e' in t)
 before=master(); SAY['site']='broken'; c,t=run({'mp|f':note('2025-07-07')},True); ok('a release that breaks the site is undone',c==1 and master()==before and 'I undid it' in t); SAY['site']='follows'
 ok('and is put aside, not queued',not kept() and os.path.isdir(B+'/rejected/'+datetime.date.today().isoformat())); c,t=run({},True); ok('so it does not come back',master()==before)
+# the connection to GitHub drops while the files are being downloaded
+os.makedirs(T+'/shim'); REAL=shutil.which('git'); open(T+'/shim/git','w').write(f'''#!/bin/bash
+if [[ " $* " == *" reset -q --hard FETCH_HEAD "* ]] || [[ " $* " == *" clone "* && -e {T}/dropclone ]]; then
+  echo "$*" >>{T}/tries; n=$(cat {T}/drops); [ "$n" -gt 0 ] && {{ echo $((n-1)) >{T}/drops; echo "fatal: early EOF" >&2; exit 128; }}
+fi
+exec {REAL} "$@"
+'''); os.chmod(T+'/shim/git',0o755)
+def drops(n,**k): open(T+'/drops','w').write(str(n)); open(T+'/tries','w').write(''); r=run({},False,PATH=T+'/shim:'+os.environ['PATH']); return *r,open(T+'/tries').read().strip().split('\n')
+c,t,y=drops(2); ok('a download that drops twice is tried again, and the day goes on',c==0 and len(y)==3 and 'could not read' not in t and 'HTTP/1.1' not in y[0] and 'HTTP/1.1' in y[1])
+c,t,y=drops(9); ok('after five drops it stops, and says so once',c==1 and len(y)==5 and t.count('after five tries')==1)
+shutil.rmtree(B+'/repo'); open(T+'/dropclone','w').write(''); c,t,y=drops(1); ok('the first download of all is tried again too',c==0 and os.path.isdir(B+'/repo/jobs'))
+sh('git','fetch','-q','origin',cwd=W); sh('git','reset','-q','--hard','origin/master',cwd=W)
+for i in range(130): open(f'{W}/{DAT}x{i}.json','w').write(f'{{"n":{i}}}')
+sh('git','add','-A',cwd=W); sh('git',*ID,'commit','-qm','many files',cwd=W); sh('git','push','-q','origin','HEAD:master',cwd=W)
+s_=open(T+'/shim/git').read(); open(T+'/shim/git','w').write(s_.replace('exec ',f'''if [[ " $* " == *" --stdin "* ]]; then n=$(cat {T}/cut); echo $((n+1)) >{T}/cut; wc -l </dev/stdin >{T}/asked.$n; [ "$n" = 1 ] && {{ echo "fatal: early EOF" >&2; exit 128; }}; set -- "${{@}}"; fi
+exec ''',1).replace('wc -l </dev/stdin','tee '+T+'/list | wc -l').replace('exec '+REAL+' "$@"',f'if [[ " $* " == *" --stdin "* ]]; then exec {REAL} "$@" <{T}/list; fi\nexec {REAL} "$@"'))
+open(T+'/cut','w').write('0'); c,t,y=drops(0); A_=[int(open(f'{T}/asked.{i}').read()) for i in range(9) if os.path.exists(f'{T}/asked.{i}')]; ok('files that arrived before the drop are not fetched again',c==0 and A_[:2]==[50,50] and sum(A_[2:])==sum(A_)-100 and sum(A_[2:])>=80 and A_[2]<=50 and os.path.exists(f'{B}/repo/{DAT}x129.json'))
 sys.path.insert(0,H); import publish as P
 l=[]; ok('two changes to one file are joined',P.merge({'p':{'a':1,'b':2,'c':3}},{'p':{'a':1,'b':5,'c':3,'h':9}},{'p':{'a':7,'b':2,'n':8}},'',l)=={'p':{'a':7,'b':5,'h':9,'n':8}} and not l)
 l=[]; ok('a real conflict is reported',P.merge({'a':1},{'a':2},{'a':3},'',l)=={'a':2} and l==['/a'])
