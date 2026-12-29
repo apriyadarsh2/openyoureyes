@@ -13,12 +13,14 @@ master=lambda f='news.json':json.loads(sh('git','show','master:'+DAT+f,cwd=BARE)
 def person(f,fn):      # somebody edits a file on GitHub
     sh('git','fetch','-q','origin',cwd=W); sh('git','reset','-q','--hard','origin/master',cwd=W); o=json.load(open(W+'/'+DAT+f,encoding='utf8')); fn(o); wr(W+'/'+DAT+f,o); sh('git',*ID,'commit','-qam','by hand',cwd=W); sh('git','push','-q','origin','HEAD:master',cwd=W)
 # ---------- the pretend website and checks ----------
-SAY={'check':'success','site':'follows'}; SEEN=[]
+SAY={'check':'success','site':'follows','vercel':'success'}; HITS=[]; SEEN=[]
 class S(http.server.BaseHTTPRequestHandler):
     def log_message(s,*a): pass
     def do_GET(s):
         p=s.path.split('?')[0]; b=b''; c=200
         if '/check-runs' in p: SEEN.append((branches(),head())); b=json.dumps({'check_runs':[{'conclusion':SAY['check']}]}).encode()
+        elif p.endswith('/status'): b=json.dumps({'statuses':[{'context':'Vercel','state':SAY['vercel'],'description':'Deployment has completed'}]}).encode()
+        elif SAY['site']=='refuses': HITS.append(p); b,c=b'Vercel Security Checkpoint',403
         elif p.startswith('/data/'):
             r=subprocess.run(['git','show','master:india-political-map/public'+p],cwd=BARE,capture_output=True); b,c=(r.stdout,200) if SAY['site']=='follows' and not r.returncode else (b'old',200)
         elif p=='/': b=b'We voted blind' if SAY['site']!='broken' else b'oops'; c=200 if SAY['site']!='broken' else 500
@@ -51,6 +53,10 @@ h=head(); c,t=run({},True); ok('nothing new, nothing released',c==0 and head()==
 run({'mp|e':note('2025-05-05')},False); person('news.json',lambda o:o['p'].update({'mp|e':note('2025-06-06')})); c,t=run({},False); ok('if both changed the same record, GitHub wins and the owner is told once',master()['p']['mp|e'][0]['d']=='2025-06-06' and not kept() and 'was kept' in t and 'was kept' not in run({},False)[1]); ok('the message names the record','mp|e' in t)
 before=master(); SAY['site']='broken'; c,t=run({'mp|f':note('2025-07-07')},True); ok('a release that breaks the site is undone',c==1 and master()==before and 'I undid it' in t); SAY['site']='follows'
 ok('and is put aside, not queued',not kept() and os.path.isdir(B+'/rejected/'+datetime.date.today().isoformat())); c,t=run({},True); ok('so it does not come back',master()==before)
+# the site is up but takes the job for a robot
+SAY['site']='refuses'; c,t=run({'mp|g':note('2025-08-08')},True); ok('a refusal by the site is not a failure when Vercel says the release is out',c==0 and 'mp|g' in master()['p'] and 'published, but not checked' in t and 'undid' not in t and not kept()); ok('and the site is asked only a few times',len(HITS)<=8)
+SAY['site']='follows'; h=head(); c,t=run({},True); ok('it is not sent again the next time',c==0 and head()==h)
+SAY.update(site='refuses',vercel='pending'); c,t=run({'mp|h':note('2025-08-09')},True); ok('if Vercel cannot confirm it either, the owner is asked to look',c==1 and 'neither Vercel nor the site' in t); SAY.update(site='follows',vercel='success'); run({},True)
 # the connection to GitHub drops while the files are being downloaded
 os.makedirs(T+'/shim'); REAL=shutil.which('git'); open(T+'/shim/git','w').write(f'''#!/bin/bash
 if [[ " $* " == *" reset -q --hard FETCH_HEAD "* ]] || [[ " $* " == *" clone "* && -e {T}/dropclone ]]; then
