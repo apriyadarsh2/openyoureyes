@@ -97,6 +97,14 @@ When the Election Commission announces the dates, add one pause for each state a
     python3 jobs/election.py add uttar-pradesh --phase 1 --seats kairana,shamli --end "2027-02-10 18:00"
 
 `--end` is when voting ends, India time (the date above is only an example). The pause covers the 48 hours before it. It holds new counts, court results and candidate lists for those seats, and sends them out afterwards. Pages already public do not change. Ask a lawyer whether the law needs more than this.
+## Claude's desk (`desk.py`)
+
+A private repository, `openyoureyes-desk`, so that nobody has to carry messages between the GX10 and Claude. It is off until `keys/desk` exists.
+- After each run the GX10 writes `report.json` there: how the day ended, and the open questions that Claude may settle.
+- A scheduled Claude task reads the reports, checks each question against the news, and writes `answers.json`. The next run uses the answers that pass the checks in `desk.py`.
+- Claude may settle only a result in the person's favour, beside a count that is already live, with two newsrooms. New counts above zero, convictions and changes to a conviction still wait for a person. `guard.py` enforces this again.
+- `evidence.jsonl` records these answers with `by: claude`. To switch it off, remove `keys/desk`. Questions then come to Telegram again.
+
 **Releases made by hand:** the GX10 cannot stop a push to `master`. Add the same pause to `india-political-map/data/pauses.json`, with `state`, `start` and `end`. During it, Vercel builds the live site only for the daily job, or for a commit with `[correction]` in its message.
 `python3 jobs/election.py pause "why"` stops all publishing at once. `resume` starts it again.
 

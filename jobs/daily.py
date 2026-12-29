@@ -115,8 +115,8 @@ def cleared(p,live=False,fig=None,paper=None,was=None,note='',ver=''):
     if r=='ask':
         if live: shown(p,kept+x['notes'])       # what two newsrooms agree on does not wait for the doubtful one
         if not x['drop']:
-            A[p['key']]=dict(id=x['id'],quote=x['quote'],line=news.line(p,x),n={k:x[k] for k in ('e','d','src','on')}|{'by':'person'},kept=kept)
-            if x['id'] not in S.setdefault('told',[]): S['told'].append(x['id']); act.append('**Needs your decision.** '+news.line(p,x)[2:].replace(':**',':',1))
+            A[p['key']]=dict(id=x['id'],quote=x['quote'],line=news.line(p,x),n={k:x[k] for k in ('e','d','src','on')}|{'by':'person'},kept=kept,live=live,who=p['n'],seat=p['seat'],sworn=p['sworn'])
+            if x['id'] not in S.setdefault('told',[]): S['told'].append(x['id']); act.append(('**Needs a check.** ' if live and x['e'] in news.ALONE else '**Needs your decision.** ')+news.line(p,x)[2:].replace(':**',':',1))
         return False
     if yes is None: return False
     shown(p,kept+(x if r=='note' else []))

@@ -3,6 +3,9 @@ import Doc, { sec } from "@/components/Doc";
 export const metadata: Metadata = { title: "What changed", description: "Changes to how OpenYourEyes works, its rules and its words." };
 export default function Page() {
   return <Doc t="What changed" h="/changelog/" date={false} lead={<>Changes to our rules, our words and how the site works. Corrections to a person’s record are on the <a href="/corrections/#log">corrections page</a>.</>} parts={[
+    sec("2026-12-30", "30 December 2026", <ul>
+      <li>Claude, an outside AI model by Anthropic, now checks open questions about court results that went in a person’s favour. It cannot approve a case count or anything about a conviction. <a href="/ai-policy/#news">More</a>.</li>
+    </ul>),
     sec("2026-12-27", "27 December 2026", <ul>
       <li><a href="/places/">The local directory</a> lists villages, councils and wards by government code. The coverage table distinguishes places from member records.</li>
       <li>My area now includes all union territories and Jubilee Hills. We added assembly source links and 192 Chennai councillor names and municipal results in Sikkim and Nagaland, and separated Kerala’s gram panchayat records from town totals.</li>

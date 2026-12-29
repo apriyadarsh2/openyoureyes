@@ -27,6 +27,7 @@ def shape(p,o):
             for n in L:
                 assert set(n)<={'e','d','src','on','by'} and datetime.date(2004,1,1)<=datetime.date.fromisoformat(n['d'])<=datetime.date.today(),k+': a bad date'
                 assert all(len(s)==2 and s[1].startswith('http') for s in n['src']) and n['src'],k+': a result without a source'
+                assert n.get('by') in (None,'person','claude'),k
                 if n.get('by')!='person': assert n['e'] in ('acquitted','discharged','quashed','withdrawn') and len({s[0] for s in n['src']})>1,k+': needs two newsrooms, or a person'
                 else: assert n['e'] in ('acquitted','discharged','quashed','withdrawn','set_aside','stayed','convicted'),k
         return None

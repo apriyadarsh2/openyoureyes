@@ -13,12 +13,14 @@ master=lambda f='news.json':json.loads(sh('git','show','master:'+DAT+f,cwd=BARE)
 def person(f,fn):      # somebody edits a file on GitHub
     sh('git','fetch','-q','origin',cwd=W); sh('git','reset','-q','--hard','origin/master',cwd=W); o=json.load(open(W+'/'+DAT+f,encoding='utf8')); fn(o); wr(W+'/'+DAT+f,o); sh('git',*ID,'commit','-qam','by hand',cwd=W); sh('git','push','-q','origin','HEAD:master',cwd=W)
 # ---------- the pretend website and checks ----------
-SAY={'check':'success','site':'follows'}; SEEN=[]
+SAY={'check':'success','site':'follows','vercel':'success'}; HITS=[]; SEEN=[]
 class S(http.server.BaseHTTPRequestHandler):
     def log_message(s,*a): pass
     def do_GET(s):
         p=s.path.split('?')[0]; b=b''; c=200
         if '/check-runs' in p: SEEN.append((branches(),head())); b=json.dumps({'check_runs':[{'conclusion':SAY['check']}]}).encode()
+        elif p.endswith('/status'): b=json.dumps({'statuses':[{'context':'Vercel','state':SAY['vercel'],'description':'Deployment has completed'}]}).encode()
+        elif SAY['site']=='refuses': HITS.append(p); b,c=b'Vercel Security Checkpoint',403
         elif p.startswith('/data/'):
             r=subprocess.run(['git','show','master:india-political-map/public'+p],cwd=BARE,capture_output=True); b,c=(r.stdout,200) if SAY['site']=='follows' and not r.returncode else (b'old',200)
         elif p=='/': b=b'We voted blind' if SAY['site']!='broken' else b'oops'; c=200 if SAY['site']!='broken' else 500
@@ -26,7 +28,7 @@ class S(http.server.BaseHTTPRequestHandler):
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),S); threading.Thread(target=srv.serve_forever,daemon=True).start(); U=f'http://127.0.0.1:{srv.server_port}'
 # ---------- the pretend GX10 ----------
 os.makedirs(B+'/jobs'); os.makedirs(B+'/sources/official'); os.makedirs(T+'/home/.local/bin'); shutil.copy(H+'/gx10/run.sh',B); open(B+'/.version','w').write('v1')
-for f in ('publish.py','election.py','approve.py','guard.py','village_clean.py','message.py'): shutil.copy(H+'/'+f,B+'/jobs')
+for f in ('publish.py','election.py','approve.py','guard.py','village_clean.py','message.py','news.py','affidavit.py','desk.py'): shutil.copy(H+'/'+f,B+'/jobs')
 open(B+'/jobs/test_daily.py','w').write(''); open(B+'/jobs/mlc.py','w').write('')
 open(B+'/jobs/daily.py','w').write('''import json,os,sys
 A=sys.argv; S=A[A.index('--site')+1]; O=A[A.index('--out')+1]; f=S+'/public/data/here/news.json'; o=json.load(open(f,encoding='utf8')); n=json.loads(os.environ['NEW']); o['p'].update(n)
@@ -36,7 +38,7 @@ os.makedirs(O,exist_ok=True); json.dump({'date':__import__('datetime').date.toda
 open(T+'/home/.local/bin/hermes','w').write(f'#!/bin/bash\necho "$4" >>{T}/told\n'); os.chmod(T+'/home/.local/bin/hermes',0o755)
 D=datetime.date.today().isoweekday(); OTHER=str(D%7+1)
 def run(new,publish,**k):
-    open(T+'/told','w').write(''); e=dict(os.environ,HOME=T+'/home',NEW=json.dumps(new),OYE_PUBLISH_DAYS=str(D) if publish else OTHER,OYE_FETCH='file://'+BARE,OYE_PUSH=BARE,OYE_API=U,OYE_LIVE=U,OYE_NAP='0',**k); r=subprocess.run(['bash',B+'/run.sh'],env=e,capture_output=True,text=True,timeout=120)
+    open(T+'/told','w').write(''); e=dict(os.environ,HOME=T+'/home',NEW=json.dumps(new),OYE_PUBLISH_DAYS=str(D) if publish else OTHER,OYE_FETCH='file://'+BARE,OYE_PUSH=BARE,OYE_API=U,OYE_LIVE=U,OYE_NAP='0',OYE_DESK=T+'/desk.git',**k); r=subprocess.run(['bash',B+'/run.sh'],env=e,capture_output=True,text=True,timeout=120)
     return r.returncode,open(T+'/told',encoding='utf8').read()
 kept=lambda:sorted(os.path.relpath(os.path.join(d,x),B+'/staged/new') for d,_,F in os.walk(B+'/staged/new') for x in F)
 h=head(); c,t=run({'mp|b':note('2025-02-02')},False); ok('on a waiting day nothing reaches GitHub',c==0 and head()==h and branches()==['master'] and kept()==[DAT+'news.json']); ok('and Telegram says when it goes out','on the site on' in t)
@@ -51,6 +53,32 @@ h=head(); c,t=run({},True); ok('nothing new, nothing released',c==0 and head()==
 run({'mp|e':note('2025-05-05')},False); person('news.json',lambda o:o['p'].update({'mp|e':note('2025-06-06')})); c,t=run({},False); ok('if both changed the same record, GitHub wins and the owner is told once',master()['p']['mp|e'][0]['d']=='2025-06-06' and not kept() and 'was kept' in t and 'was kept' not in run({},False)[1]); ok('the message names the record','mp|e' in t)
 before=master(); SAY['site']='broken'; c,t=run({'mp|f':note('2025-07-07')},True); ok('a release that breaks the site is undone',c==1 and master()==before and 'I undid it' in t); SAY['site']='follows'
 ok('and is put aside, not queued',not kept() and os.path.isdir(B+'/rejected/'+datetime.date.today().isoformat())); c,t=run({},True); ok('so it does not come back',master()==before)
+# the site is up but takes the job for a robot
+SAY['site']='refuses'; c,t=run({'mp|g':note('2025-08-08')},True); ok('a refusal by the site is not a failure when Vercel says the release is out',c==0 and 'mp|g' in master()['p'] and 'published, but not checked' in t and 'undid' not in t and not kept()); ok('and the site is asked only a few times',len(HITS)<=8)
+SAY['site']='follows'; h=head(); c,t=run({},True); ok('it is not sent again the next time',c==0 and head()==h)
+SAY.update(site='refuses',vercel='pending'); c,t=run({'mp|h':note('2025-08-09')},True); ok('if Vercel cannot confirm it either, the owner is asked to look',c==1 and 'neither Vercel nor the site' in t); SAY.update(site='follows',vercel='success'); run({},True)
+# Claude's desk
+report=lambda:json.loads(sh('git','show','master:report.json',cwd=T+'/desk.git'))
+c,t=run({'mp|i':note('2025-08-10')},False); ok('without a key for the desk the day goes on as before',c==0 and 'mp|i' in t)
+os.makedirs(T+'/dw'); open(T+'/dw/README.md','w').write('x'); sh('git','init','-q','-b','master',cwd=T+'/dw'); sh('git','add','-A',cwd=T+'/dw'); sh('git',*ID,'commit','-qm','start',cwd=T+'/dw'); sh('git','clone','-q','--bare',T+'/dw',T+'/desk.git'); os.makedirs(B+'/keys',exist_ok=True); open(B+'/keys/desk','w').write('x')
+Q_=lambda i,e,live=True:dict(id=i,quote='q',line='l',n=dict(e=e,d='2026-01-05',src=[['a.in','https://a.in/1']],on='2026-01-06',by='person'),kept=[],live=live,who='Asha Verma',seat='S',sworn='2024-06-01')
+st=json.load(open(B+'/state.json')); st['news']={'ask':{'mp|1':Q_('aaa111','acquitted'),'mp|2':Q_('bbb222','convicted'),'mp|3':Q_('ccc333','acquitted',False),'mp|4':Q_('ddd444','stayed'),'mp|5':Q_('eee555','quashed')}}; st['approve']={'k':dict(id='zzz',n='SECRET NAME',c=3,v=0)}; wr(B+'/state.json',st)
+c,t=run({},False); r=report(); ok('the desk gets only questions Claude may settle',c==0 and [q['id'] for q in r['questions']]==['aaa111','eee555'] and r['owner']=={'news':3,'counts':1} and r['ended']=='well'); ok('and no count that waits for approval','SECRET NAME' not in json.dumps(r))
+sh('git','fetch','-q',T+'/desk.git','master',cwd=T+'/dw'); sh('git','reset','-q','--hard','FETCH_HEAD',cwd=T+'/dw'); wr(T+'/dw/answers.json',{'answers':{i:{'say':'drop','why':'another person'} for i in('aaa111','bbb222','ccc333','ddd444','nope')}}); sh('git','add','-A',cwd=T+'/dw'); sh('git',*ID,'commit','-qm','answers',cwd=T+'/dw'); sh('git','push','-q',T+'/desk.git','HEAD:master',cwd=T+'/dw')
+c,t=run({},False); ok('an answer is used, and only for a question that is open to Claude',c==0 and json.load(open(B+'/news_ok.json'))=={'aaa111':'drop claude'} and [q['id'] for q in report()['questions']]==['eee555']); ok('it is on record as Claude, not as a person',any(json.loads(l).get('by')=='claude' and json.loads(l)['id']=='aaa111' for l in open(B+'/evidence.jsonl')))
+SAY['check']='failure'; c,t=run({},True); ok('a day that goes wrong is reported to the desk too',c==1 and report()['ended']=='with a problem'); SAY['check']='success'; run({},True)
+os.rename(T+'/desk.git',T+'/desk.off'); c,t=run({},False); ok('if the desk is away, the day still goes on',c==0); os.rename(T+'/desk.off',T+'/desk.git')
+sys.path.insert(0,H); import desk as DK, news as NW
+NW.allowed=lambda u:'shut' not in u; NW.article=lambda u:dict(text='A court acquitted Asha Verma, the member for S, on Monday, the judge said in the order. '*2 if 'good' in u else 'A story about somebody else entirely, long enough to be read as an article here.',d=''); g1,g2,w1,s1,s2='https://good.in/a','https://good2.in/a','https://wrong.in/a','https://shut.in/a','https://shut2.in/a'
+a=lambda on='2026-01-05',src=(g1,g2),**k:DK.why_not(Q_('x','acquitted'),dict(say='note',on=on,src=list(src),why='w')|k)
+ok('a good answer passes, also if one paper does not let machines read it',a()=='' and a(src=(g1,s1))==''); ok('a weak one does not',all((a(src=(g1,w1)),a(src=(s1,s2)),a(src=(g1,)),a(src=(g1,g1+'b')),a(on='2024-05-01'),a(on='2099-01-01'),a(on='x'),a(why=''),a(say='count'),a(src=(g1,'http://good2.in/a b')))))
+import guard as GU
+gn=lambda **k:GU.shape('/here/news',{'p':{'mp|a':[dict(e='acquitted',d='2026-01-05',src=[['a.in','https://a.in/1'],['b.in','https://b.in/1']],on='2026-01-06',by='claude')|k]}})
+def no(**k):
+    try: gn(**k); return False
+    except AssertionError: return True
+gn(); ok('the guard holds Claude to two newsrooms and to results in the person’s favour',no(e='convicted') and no(e='stayed') and no(src=[['a.in','https://a.in/1']]) and no(by='someone'))
+os.remove(B+'/keys/desk')
 # the connection to GitHub drops while the files are being downloaded
 os.makedirs(T+'/shim'); REAL=shutil.which('git'); open(T+'/shim/git','w').write(f'''#!/bin/bash
 if [[ " $* " == *" reset -q --hard FETCH_HEAD "* ]] || [[ " $* " == *" clone "* && -e {T}/dropclone ]]; then
