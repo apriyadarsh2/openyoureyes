@@ -12,7 +12,7 @@ export default function Page() {
     sec("person", "What a person must approve", <p>Since {APPROVAL_FROM}, a person approves every new case count above zero before it goes live, and every new or changed conviction. Older counts passed our automatic checks but were not all read by a person one by one.</p>),
     sec("old", "Past and present", <p>We keep past affidavits because voters have a fair interest in them. Each one shows its year, so it is not taken for the position today.</p>),
     sec("promises", "Promises", <p>We picked {promises.length} promises by hand. The party had to win and form the government, and the promise had to be specific enough to check. It is not every promise and not a fair sample, so it cannot be used to compare parties. <a href="/methodology/#promises">What each label means</a>.</p>),
-    sec("ai", "AI", <p>An AI model helps to read scanned papers and news reports. It does not decide what is said about anyone. <a href="/ai-policy/">Where we use AI</a>.</p>),
+    sec("ai", "AI", <p>An AI model helps to read scanned papers and news reports. It may confirm a result in the person’s favour when two newsrooms report it. It never decides that someone has a case or a conviction. <a href="/ai-policy/">Where we use AI</a>.</p>),
     sec("reply", "Right of reply", <p>Anyone named here can send a short, factual reply about their own record through the <a href="/corrections/">private form</a>. If we can confirm it, we will show it or correct the record.</p>),
     sec("fix", "Mistakes", <p>We correct mistakes in the open and list them on the <a href="/corrections/#log">corrections page</a>. If you do not agree with a decision, <a href="/grievance/#again">ask us to look again</a>.</p>),
   ]} />;

@@ -183,7 +183,8 @@ def raw(): return json.load(open(OKF,encoding='utf8')) if os.path.exists(OKF) el
 def said(): return {k:v.split()[0] for k,v in raw().items()}
 def fixed(n,i):
     """the owner may correct the day a report gave: note ID 2026-06-30"""
-    v=raw().get(i,'').split(); return n|{'d':v[1]} if len(v)>1 else n
+    v=raw().get(i,'').split(); f=os.path.join(os.path.dirname(os.path.abspath(OKF)),'news_src.json'); s=json.load(open(f,encoding='utf8')).get(i) if v[-1:]==['claude'] and os.path.exists(f) else None
+    return n|({'d':v[1]} if len(v)>1 else {})|({'by':'claude','src':s} if s else {'by':'person'})      # settled through desk.py, or by the owner
 def waiting():
     s=os.environ.get('OYE_STATE',H+'/../state.json'); return json.load(open(s,encoding='utf8')).get('news',{}).get('ask',{}) if os.path.exists(s) else {}
 def decide(p,F,say=None):
@@ -197,7 +198,7 @@ def decide(p,F,say=None):
         d=min((g['d'] for g in S or G if g['d']),default=''); i=hashlib.sha1(f"{p['key']}|{f['e']}|{d}".encode()).hexdigest()[:6]; src=[[host(g['u']),g['u']] for g in (S if len(S)>1 else G)][:3]
         src=[s for k,s in enumerate(src) if s[0] not in [z[0] for z in src[:k]]]; n=dict(e=f['e'],d=d,src=src,on=today().isoformat()); did=say.get(i)
         if did=='count': continue
-        if did=='note': notes.append(fixed(n,i)|{'by':'person'}); continue
+        if did=='note': notes.append(fixed(n,i)); continue
         if d and any(e==f['e'] and abs((day(d)-day(k)).days)<=2 for e,k in p.get('known',())): continue      # it is on the site already: no question to ask
         if f['e'] in ALONE and len(S)>1 and d>p['sworn'] and d<=today().isoformat() and did!='drop': notes.append(n); continue
         why='a reported conviction' if f['e'] in BADE else 'a change to a conviction needs a person' if f['e'] not in ALONE and len(S)>1 else 'only one newsroom could be confirmed' if len(S)<2 else 'the date may be before the affidavit'

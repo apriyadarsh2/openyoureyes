@@ -12,6 +12,18 @@ FETCH=${OYE_FETCH:-https://github.com/$R.git} PUSH=${OYE_PUSH:-git@github.com:$R
 say() { echo "TELEGRAM: $1"; [ "${QUIET:-0}" = 1 ] || "$HERMES" send -t telegram "$1" || echo "telegram failed"; }
 G() { git -C "$REPO" "$@"; }
 echo "=== $(date)"
+# Claude's desk (jobs/desk.py): a private repository for the day's report and the answers to simple questions. Without keys/desk it is off, and every question comes to Telegram. It never stops the day's work
+DESK=${OYE_DESK:-git@github.com:apriyadarsh2/openyoureyes-desk.git}; SENT=0; DSSH="ssh -i $B/keys/desk -o IdentitiesOnly=yes -o UserKnownHostsFile=$B/keys/known_hosts -o StrictHostKeyChecking=yes"
+desk() {
+  [ -f "$B/keys/desk" ] && [ -f jobs/desk.py ] || return 1; local i
+  for i in 1 2 3; do
+    rm -rf "$B/desk"; GIT_SSH_COMMAND=$DSSH timeout 120 git clone -q --depth 1 "$DESK" "$B/desk" || { sleep "$NAP"; continue; }
+    if [ "$1" = take ]; then python3 jobs/desk.py take "$B/desk"; return; fi
+    python3 jobs/desk.py send "$B/desk" "$B/out/result.json" "$2" && git -C "$B/desk" add report.json && git -C "$B/desk" -c user.name="OpenYourEyes daily" -c user.email="daily@openyoureyes.in" commit -qm "Report, $DAY" && GIT_SSH_COMMAND=$DSSH timeout 120 git -C "$B/desk" push -q origin HEAD && { SENT=1; return 0; }
+    sleep "$NAP"
+  done; echo "the desk could not be reached"; return 1
+}
+trap 'c=$?; [ $SENT = 1 ] && [ $c = 0 ] || [ "${DRY:-0}" = 1 ] || desk send $c; exit $c' EXIT
 if python3 jobs/election.py list | grep -q "^ALL PUBLISHING IS PAUSED"; then say "OpenYourEyes: publishing is paused, so today's update did not run. To start again: python3 jobs/election.py resume"; exit 0; fi
 for i in 1 2 3 4 5; do curl -s -m 8 -o /dev/null "$API" && break; sleep 60; done
 # the connection can drop in the middle of this download (it did on 28 December 2026), so it is tried five times in about half an hour.
@@ -40,6 +52,7 @@ python3 jobs/test_daily.py --site "$S" >log/test.txt 2>&1 || { tail -5 log/test.
 LOST=$(python3 jobs/publish.py restore "$REPO" "$KEPT") || { back; G reset -q --hard; say "OpenYourEyes: could not put back the data that waits on this machine, so nothing was done. It is still in $KEPT."; exit 1; }
 [ -n "$LOST" ] && { echo "changed in both places, GitHub kept: $LOST"; say "OpenYourEyes: the same record was changed on GitHub and here. The version on GitHub was kept: $(head -3 <<<"$LOST")"; }
 [ "${NOREAD:-0}" = 1 ] || timeout 60m python3 jobs/mlc.py jobs/mlc_jobs.json affidavits/mlc_read.json >>log/mlc.txt 2>&1   # only papers nobody has read yet; never stops the day's work
+desk take
 timeout 7h python3 jobs/daily.py --site "$S" --state "$B/state.json" --out "$OUT" || { back; say "OpenYourEyes: the daily job stopped early and published nothing. Details: $LOG"; exit 1; }
 rm -rf "$B/.sources.bak"; G add -A
 if G diff --cached --name-only | grep -vE '^(india-political-map/public/data/(filed|here|m|w|v/[a-z-]+)/[a-z0-9-]+\.json)$'; then G reset -q --hard; say "OpenYourEyes: the daily job tried to change a file that is not data, so it published nothing."; exit 1; fi
@@ -94,5 +107,6 @@ elif [ "${DRY:-0}" != 1 ] && [ "$WHEN" = now ]; then
     mkdir -p "$B/rejected"; rm -rf "$B/rejected/$DAY"; mv "$KEPT.out" "$B/rejected/$DAY"; python3 jobs/publish.py drop "$MEM"
     G "${ME[@]}" revert --no-edit HEAD >/dev/null && send; say "OpenYourEyes: the site did not come up correctly after today's update, so I undid it. The data is in $B/rejected/$DAY and will not go out by itself."; exit 1; fi; fi
 fi
-msg=$(python3 jobs/message.py "$OUT/result.json" "$B/.told" "$DONE") && [ -n "$msg" ] && say "$msg"
+[ "${DRY:-0}" = 1 ] || desk send 0
+msg=$(python3 jobs/message.py "$OUT/result.json" "$B/.told" "$DONE" "$SENT") && [ -n "$msg" ] && say "$msg"
 find log -name '*.log' -mtime +60 -delete; echo "done"
