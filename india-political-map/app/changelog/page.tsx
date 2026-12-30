@@ -4,6 +4,9 @@ export const metadata: Metadata = { title: "What changed", description: "Changes
 export default function Page() {
   return <Doc t="What changed" h="/changelog/" date={false} lead={<>Changes to our rules, our words and how the site works. Corrections to a person’s record are on the <a href="/corrections/#log">corrections page</a>.</>} parts={[
     sec("2026-12-30", "30 December 2026", <ul>
+      <li><a href="/record/">India’s record</a> is new: growth, prices, jobs, poverty, health, riots, corruption and scams since 1951, with the Prime Minister of the time.</li>
+      <li>The <a href="/promises/">promise tracker</a> now counts whole manifestos of four Union governments. It replaces 13 promises that we had picked by hand.</li>
+      <li>We no longer compare or rank parties by criminal cases, on any page. We show how many people declared a case and how many did not.</li>
       <li>Claude, an outside AI model by Anthropic, now checks open questions about court results that went in a person’s favour. It cannot approve a case count or anything about a conviction. <a href="/ai-policy/#news">More</a>.</li>
     </ul>),
     sec("2026-12-27", "27 December 2026", <ul>

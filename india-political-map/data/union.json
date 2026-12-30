@@ -1,0 +1,2251 @@
+{
+"2004": [
+{
+"n": 1,
+"s": "economy",
+"t": "A law giving every rural household 100 days of paid work a year",
+"due": "Immediately",
+"st": "kept",
+"what": "The National Rural Employment Guarantee Act was passed in 2005.",
+"os": "Lok Sabha question 5656, 16 May 2007",
+"url": " "
+},
+{
+"n": 2,
+"s": "economy",
+"t": "One crore new jobs a year, and one job in every family",
+"due": "No date",
+"st": "noproof",
+"what": "We found no official count of jobs created each year in this term."
+},
+{
+"n": 3,
+"s": "economy",
+"t": "A national commission for small, informal businesses",
+"due": "No date",
+"st": "kept",
+"what": "The National Commission for Enterprises in the Unorganised Sector was set up and gave its reports.",
+"os": "Lok Sabha question 604, 24 February 2009",
+"url": " "
+},
+{
+"n": 4,
+"s": "economy",
+"t": "A yearly jobs report to the nation on 1 May",
+"due": "Every year",
+"st": "noproof",
+"what": "We found no such report."
+},
+{
+"n": 5,
+"s": "economy",
+"t": "Growth of 8 to 10% every year",
+"due": "Every year",
+"st": "not",
+"what": "Growth was 8% or more in two of the five years: 2005-06 and 2006-07. It fell to 4.3% in 2008-09.",
+"os": "Economic Survey 2025-26, statistical appendix",
+"url": "https://www.indiabudget.gov.in/economicsurvey/doc/Statistical-Appendix-in-English.pdf"
+},
+{
+"n": 6,
+"s": "economy",
+"t": "No revenue deficit in the Union budget within five years",
+"due": "2009",
+"st": "not",
+"what": "The deficit remained. In 2010-11 it was still estimated at 3.4% of GDP.",
+"os": "Union Budget speech 2011-12",
+"url": "https://www.indiabudget.gov.in/doc/bspeech/bs201112.pdf"
+},
+{
+"n": 7,
+"s": "economy",
+"t": "Taxes equal to 18% of GDP by the end of the decade",
+"due": "2010",
+"st": "not",
+"what": "Union taxes rose from 9.2% of GDP in 2003-04 to 11.9% in 2007-08, then slipped back.",
+"os": "Lok Sabha question 7033, 18 May 2012",
+"url": " "
+},
+{
+"n": 8,
+"s": "economy",
+"t": "Replace sales tax with VAT, working with traders",
+"due": "No date",
+"st": "kept",
+"what": "VAT began in 2005. By August 2007 almost every state was using it.",
+"os": "Lok Sabha question 2522, 30 August 2007",
+"url": " "
+},
+{
+"n": 9,
+"s": "economy",
+"t": "A council to make manufacturing competitive",
+"due": "No date",
+"st": "kept",
+"what": "The National Manufacturing Competitiveness Council was set up.",
+"os": "Lok Sabha question 3196, 19 December 2008",
+"url": " "
+},
+{
+"n": 10,
+"s": "economy",
+"t": "A legal place in cities for hawkers and vendors",
+"due": "No date",
+"st": "late",
+"what": "The Street Vendors Act came in 2014, five years after this term ended.",
+"os": "Lok Sabha question 1512, 12 February 2019",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/17/AU1512.pdf?source=lsapps"
+},
+{
+"n": 11,
+"s": "farm",
+"t": "Double farm credit in three years",
+"due": "2007",
+"st": "kept",
+"what": "It went from ₹86,981 crore in 2003-04 to ₹2,03,297 crore in 2006-07.",
+"os": "Lok Sabha question 332, 7 December 2007",
+"url": " "
+},
+{
+"n": 12,
+"s": "farm",
+"t": "A special programme for dry-land farming",
+"due": "No date",
+"st": "part",
+"what": "A National Rainfed Area Authority was set up. We found no count of farmers reached.",
+"os": "Lok Sabha question 1322, 27 October 2008",
+"url": " "
+},
+{
+"n": 13,
+"s": "farm",
+"t": "A protective law for all farm workers",
+"due": "No date",
+"st": "noproof",
+"what": "We found no separate law for farm workers from this term."
+},
+{
+"n": 14,
+"s": "farm",
+"t": "A national programme to record land titles",
+"due": "No date",
+"st": "kept",
+"what": "The National Land Records Modernisation Programme was approved in 2008.",
+"os": "Lok Sabha question 317, 19 December 2008",
+"url": "https://sansad.in/getFile/Annexture_New/lsq14/14/as317.htm?source=loksabhadocs"
+},
+{
+"n": 15,
+"s": "farm",
+"t": "Change the Constitution to free cooperatives from control",
+"due": "No date",
+"st": "late",
+"what": "The 97th Amendment was made in 2011, in the next term.",
+"os": "Lok Sabha question 2922, 27 August 2013",
+"url": " "
+},
+{
+"n": 16,
+"s": "farm",
+"t": "Repair all public tubewells, by a fixed date",
+"due": "No date",
+"st": "noproof",
+"what": "We found no public count."
+},
+{
+"n": 17,
+"s": "home",
+"t": "Reliable power for every household in three to five years",
+"due": "2009",
+"st": "not",
+"what": "The scheme set up for this missed its 2009 date and was extended twice.",
+"os": "CAG, Report 27 of 2013",
+"url": "https://cag.gov.in/en/audit-report/details/913"
+},
+{
+"n": 18,
+"s": "home",
+"t": "Add 6,000 to 8,000 MW of power every year",
+"due": "Every year",
+"st": "not",
+"what": "The Tenth Plan, 2002 to 2007, added 21,180 MW in five years, about 4,200 MW a year.",
+"os": "Lok Sabha question 413, 4 May 2012",
+"url": " "
+},
+{
+"n": 19,
+"s": "home",
+"t": "A national rainwater harvesting programme",
+"due": "No date",
+"st": "noproof",
+"what": "We found no programme that measured the promised 1% of rain."
+},
+{
+"n": 20,
+"s": "home",
+"t": "A big programme to rebuild cities",
+"due": "No date",
+"st": "kept",
+"what": "The Jawaharlal Nehru National Urban Renewal Mission began in 2005.",
+"os": "Lok Sabha question 479, 20 February 2009",
+"url": "https://sansad.in/getFile/Annexture_New/lsq14/15/au479.htm?source=loksabhadocs"
+},
+{
+"n": 21,
+"s": "health",
+"t": "Spend at least 2 to 3% of GDP on public health",
+"due": "2009",
+"st": "not",
+"what": "Public health spending was 0.9% of GDP in 2009.",
+"os": "World Bank, public health spending",
+"url": "https://data.worldbank.org/indicator/SH.XPD.GHED.GD.ZS?locations=IN"
+},
+{
+"n": 22,
+"s": "health",
+"t": "Health insurance for families below the poverty line",
+"due": "No date",
+"st": "kept",
+"what": "Rashtriya Swasthya Bima Yojana was launched, with ₹30,000 of cashless cover.",
+"os": "Lok Sabha question 3293, 22 December 2008",
+"url": " "
+},
+{
+"n": 23,
+"s": "health",
+"t": "A health worker in the community",
+"due": "No date",
+"st": "kept",
+"what": "6.25 lakh ASHA workers had been chosen by December 2008.",
+"os": "Lok Sabha question 180, 10 December 2008",
+"url": " "
+},
+{
+"n": 24,
+"s": "health",
+"t": "An anganwadi in every settlement",
+"due": "No date",
+"st": "part",
+"what": "The target was 14 lakh habitations. In March 2008 centres were still being approved to reach it.",
+"os": "Lok Sabha question 2211, 14 March 2008",
+"url": " "
+},
+{
+"n": 25,
+"s": "health",
+"t": "Antyodaya food cards for every family at risk of hunger",
+"due": "No date",
+"st": "part",
+"what": "The scheme was widened to 2.5 crore families. We found no figure showing it reached everyone at risk.",
+"os": "Lok Sabha question 392, 30 April 2007",
+"url": "https://sansad.in/getFile/Annexture_New/lsq14/10/as392.htm?source=loksabhadocs"
+},
+{
+"n": 26,
+"s": "health",
+"t": "A fresh survey of poor families every two years",
+"due": "Every two years",
+"st": "not",
+"what": "In February 2009 the lists in use still came from the 2002 survey.",
+"os": "Lok Sabha question 2, 13 February 2009",
+"url": " "
+},
+{
+"n": 27,
+"s": "school",
+"t": "Spend at least 6% of GDP on education",
+"due": "No date",
+"st": "not",
+"what": "Public education spending was 3.3% of GDP in 2009.",
+"os": "World Bank, public education spending",
+"url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS?locations=IN"
+},
+{
+"n": 28,
+"s": "school",
+"t": "A tax to pay for basic education",
+"due": "No date",
+"st": "kept",
+"what": "The education cess was added to central taxes.",
+"os": "Lok Sabha question 775, 25 February 2009",
+"url": " "
+},
+{
+"n": 29,
+"s": "school",
+"t": "A national commission to share out education money",
+"due": "No date",
+"st": "part",
+"what": "A National Knowledge Commission gave advice. We found no body that shared out money.",
+"os": "Lok Sabha question 134, 25 February 2009",
+"url": " "
+},
+{
+"n": 30,
+"s": "school",
+"t": "A finance company for low-cost education loans",
+"due": "No date",
+"st": "not",
+"what": "In October 2008 the government told Parliament the plan had been shelved.",
+"os": "Lok Sabha question 421, 21 October 2008",
+"url": " "
+},
+{
+"n": 31,
+"s": "school",
+"t": "Free education at every stage for Dalit and Adivasi children",
+"due": "No date",
+"st": "noproof",
+"what": "We found no scheme that covered every stage."
+},
+{
+"n": 32,
+"s": "school",
+"t": "Cooked midday meals in primary and secondary schools",
+"due": "No date",
+"st": "part",
+"what": "Meals reached primary and upper primary classes, not secondary.",
+"os": "Lok Sabha question 561, 24 February 2009",
+"url": "https://sansad.in/getFile/Annexture_New/lsq14/15/au561.htm?source=loksabhadocs"
+},
+{
+"n": 33,
+"s": "school",
+"t": "An industrial training institute in every block",
+"due": "No date",
+"st": "not",
+"what": "In December 2013 a scheme to reach blocks with none was still being planned.",
+"os": "Lok Sabha question 1760, 16 December 2013",
+"url": " "
+},
+{
+"n": 34,
+"s": "women",
+"t": "One third of seats for women in Parliament and assemblies",
+"due": "No date",
+"st": "not",
+"what": "The Rajya Sabha passed a Bill in 2010. The Lok Sabha never voted on it.",
+"os": "Press Information Bureau, 70 Years of the Constitution, page 52",
+"url": "https://static.pib.gov.in/WriteReadData/ebooklat/Flip-Book/constfiles/files/basic-html/page52.html"
+},
+{
+"n": 35,
+"s": "women",
+"t": "Equal rights in property for women",
+"due": "No date",
+"st": "part",
+"what": "Daughters got equal inheritance rights in 2005. We found no law on equal shares in marital property.",
+"os": "Lok Sabha question 5656, 16 May 2007",
+"url": " "
+},
+{
+"n": 36,
+"s": "women",
+"t": "Make it compulsory to register marriages",
+"due": "No date",
+"st": "not",
+"what": "In 2012 some states still had no such rule.",
+"os": "Lok Sabha question 2630, 29 March 2012",
+"url": " "
+},
+{
+"n": 37,
+"s": "women",
+"t": "30% of panchayat funds for women and children",
+"due": "No date",
+"st": "noproof",
+"what": "We found no public count."
+},
+{
+"n": 38,
+"s": "justice",
+"t": "A law against communal violence",
+"due": "No date",
+"st": "not",
+"what": "A Bill was introduced in December 2005. It never became law.",
+"os": "Lok Sabha question 2602, 16 December 2008",
+"url": " "
+},
+{
+"n": 39,
+"s": "justice",
+"t": "A commission for minority education institutions",
+"due": "No date",
+"st": "kept",
+"what": "It was set up and had issued 1,666 certificates by February 2009.",
+"os": "Lok Sabha question 69, 17 February 2009",
+"url": "https://sansad.in/getFile/Annexture_New/lsq14/15/au69.htm?source=loksabhadocs"
+},
+{
+"n": 40,
+"s": "justice",
+"t": "Ownership of minor forest produce for Adivasis",
+"due": "No date",
+"st": "kept",
+"what": "The Forest Rights Act was passed in 2006.",
+"os": "Lok Sabha question 3230, 19 December 2008",
+"url": " "
+},
+{
+"n": 41,
+"s": "justice",
+"t": "Talks with companies on jobs for Dalits and Adivasis",
+"due": "No date",
+"st": "noproof",
+"what": "We have not yet found an official record of the result."
+},
+{
+"n": 42,
+"s": "justice",
+"t": "Special recruitment drives to fill reserved posts",
+"due": "No date",
+"st": "kept",
+"what": "Drives were held. The Assam Rifles and BSF reported posts filled in 2006, 2007 and 2008.",
+"os": "Lok Sabha question 2539, 16 December 2008",
+"url": " "
+},
+{
+"n": 43,
+"s": "justice",
+"t": "Social security for workers without formal jobs",
+"due": "No date",
+"st": "part",
+"what": "The Unorganised Workers’ Social Security Act was passed in 2008. In 2014 its board was still recommending schemes.",
+"os": "Lok Sabha question 3312, 12 February 2014",
+"url": " "
+},
+{
+"n": 44,
+"s": "gov",
+"t": "A commission to redesign government administration",
+"due": "No date",
+"st": "kept",
+"what": "The Second Administrative Reforms Commission was set up and gave its reports.",
+"os": "Lok Sabha question 96, 20 February 2009",
+"url": " "
+},
+{
+"n": 45,
+"s": "gov",
+"t": "A stronger Right to Information law",
+"due": "No date",
+"st": "kept",
+"what": "The Right to Information Act was passed in 2005.",
+"os": "Lok Sabha question 2974, 5 September 2007",
+"url": " "
+},
+{
+"n": 46,
+"s": "gov",
+"t": "Legal protection for whistleblowers",
+"due": "No date",
+"st": "not",
+"what": "In February 2014, five years after the term, it was still only a Bill.",
+"os": "Lok Sabha question 4202, 19 February 2014",
+"url": " "
+},
+{
+"n": 47,
+"s": "gov",
+"t": "Village courts close to home",
+"due": "No date",
+"st": "part",
+"what": "The Gram Nyayalayas Bill was introduced in 2007 and passed at the end of the term. The courts opened later.",
+"os": "Lok Sabha question 15, 17 October 2008",
+"url": " "
+},
+{
+"n": 48,
+"s": "gov",
+"t": "A commission on reforms in the states",
+"due": "No date",
+"st": "noproof",
+"what": "We found no such commission."
+},
+{
+"n": 49,
+"s": "gov",
+"t": "A plan with dates within 100 days, and a yearly progress report",
+"due": "Every 2 October",
+"st": "noproof",
+"what": "We have not yet found a report against this manifesto."
+},
+{
+"n": 50,
+"s": "safe",
+"t": "A department for the welfare of ex-servicemen",
+"due": "No date",
+"st": "kept",
+"what": "The department was created in the Ministry of Defence.",
+"os": "Lok Sabha question 6432, 12 April 2017",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/11/AU6432.pdf?source=lsapps"
+},
+{
+"n": 51,
+"s": "safe",
+"t": "Settle the one rank, one pension demand",
+"due": "No date",
+"st": "not",
+"what": "In December 2008 ex-servicemen were still asking for it.",
+"os": "Lok Sabha question 2323, 15 December 2008",
+"url": " "
+},
+{
+"n": 52,
+"s": "safe",
+"t": "A debate in Parliament on the Kargil review report",
+"due": "Immediately",
+"st": "noproof",
+"what": "We have not yet found a record of it."
+}
+],
+"2014": [
+{
+"n": 1,
+"s": "economy",
+"t": "Bring in GST with the states",
+"due": "No date",
+"st": "kept",
+"what": "GST started on 1 July 2017.",
+"url": "https://cag.gov.in/webroot/uploads/download_audit_report/2025/Revenue-E-WayReport_12_English_03-07-2025_signed-1-0689c4f51f03662.09044099.pdf",
+"ai": "https://auditindia.org/en/fact-checks/promise-2014-gst-implement-a-unified-goods-and-services-tax/",
+"os": "CAG audit report"
+},
+{
+"n": 2,
+"s": "economy",
+"t": "A task force and new laws to bring back black money",
+"due": "No date",
+"st": "kept",
+"what": "A special team was set up in May 2014 and a law on hidden foreign money was passed in 2015. Very little money has come back.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/187/AU4983_2rRrKa.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2014-black-money-task-force-global-recovery-and-asset-repatriatio/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 3,
+"s": "economy",
+"t": "A national skills mission",
+"due": "No date",
+"st": "kept",
+"what": "The National Skill Development Mission was launched on 15 July 2015.",
+"os": "Lok Sabha question 2148, 24 December 2018",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/16/AU2148.pdf?source=lsapps"
+},
+{
+"n": 4,
+"s": "economy",
+"t": "A fund to keep food prices steady",
+"due": "No date",
+"st": "kept",
+"what": "The Price Stabilisation Fund was set up in 2014-15.",
+"os": "Lok Sabha question 133, 12 February 2019",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/17/AS133.pdf?source=lsapps"
+},
+{
+"n": 5,
+"s": "economy",
+"t": "Special courts against hoarding",
+"due": "No date",
+"st": "noproof",
+"what": "We found no record of these courts."
+},
+{
+"n": 6,
+"s": "economy",
+"t": "An export promotion mission",
+"due": "No date",
+"st": "noproof",
+"what": "We found no such mission from this term."
+},
+{
+"n": 7,
+"s": "economy",
+"t": "50 themed tourist circuits",
+"due": "No date",
+"st": "not",
+"what": "The scheme covered 15 circuits.",
+"url": "https://cag.gov.in/webroot/uploads/download_audit_report/2023/Report-No.-17-Complete-Page-21.07.2023-064d3a794cf1905.74176946.pdf",
+"ai": "https://auditindia.org/en/fact-checks/promise-2014-fifty-tourist-circuits-in-mission-mode/",
+"os": "CAG audit report"
+},
+{
+"n": 8,
+"s": "economy",
+"t": "Review the labour laws with everyone involved",
+"due": "No date",
+"st": "late",
+"what": "Four codes were passed in 2019 and 2020. They came into force on 21 November 2025.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU194_Vb1Me0.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2014-labour-codes-consolidate-44-central-labour-laws-into-4-codes/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 9,
+"s": "economy",
+"t": "A task force to revive small businesses",
+"due": "No date",
+"st": "noproof",
+"what": "We have not yet found a record of this task force."
+},
+{
+"n": 10,
+"s": "economy",
+"t": "A national land use policy",
+"due": "No date",
+"st": "not",
+"what": "In February 2017 the government told Parliament it had not framed one.",
+"os": "Lok Sabha question 179, 2 February 2017",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/11/AU179.pdf?source=lsapps"
+},
+{
+"n": 11,
+"s": "farm",
+"t": "Prices that give farmers 50% profit over cost",
+"due": "No date",
+"st": "part",
+"what": "Since 2018-19 support prices are set at least 50% above cost. The cost used leaves out rent and interest on land and capital.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/185/AU244_Z2R9zf.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2014-doubling-farmers-income-by-2022/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 12,
+"s": "farm",
+"t": "Launch the ‘Gram Sinchayee Yojana’, water for every field",
+"due": "No date",
+"st": "kept",
+"what": "The Pradhan Mantri Krishi Sinchayee Yojana began in 2015.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU3016_faHoYo.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2014-irrigation-pradhan-mantri-krishi-sinchai-yojana-water-to-eve/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 13,
+"s": "farm",
+"t": "One national farm market",
+"due": "No date",
+"st": "part",
+"what": "e-NAM started in 2016. By February 2019 it linked 585 markets in 18 states and union territories.",
+"os": "Lok Sabha question 1521, 12 February 2019",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/17/AU1521.pdf?source=lsapps"
+},
+{
+"n": 14,
+"s": "farm",
+"t": "Break up the Food Corporation into three parts",
+"due": "No date",
+"st": "not",
+"what": "It was not split.",
+"url": "https://cag.gov.in/webroot/uploads/download_audit_report/2023/Report-No.-20-of-2023_PA-on-FCI_English-PDF-A-066b9d3c33f4c35.05840530.pdf",
+"ai": "https://auditindia.org/en/fact-checks/promise-2014-radically-transform-and-unbundle-the-food-corporation-of-india/",
+"os": "CAG audit report"
+},
+{
+"n": 15,
+"s": "farm",
+"t": "Soil testing for farmers",
+"due": "No date",
+"st": "kept",
+"what": "The Soil Health Card scheme began in 2014-15.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU3822_D4tCq0.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2014-soil-health-cards-every-farmer-receives-a-soil-health-card-e/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 16,
+"s": "farm",
+"t": "A national board for Indian cattle breeds",
+"due": "No date",
+"st": "kept",
+"what": "The Rashtriya Kamdhenu Aayog was set up on 21 February 2019.",
+"os": "Lok Sabha question 68, 25 July 2023",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1712/AS68.pdf?source=lsapps"
+},
+{
+"n": 17,
+"s": "farm",
+"t": "A rail network for milk and vegetables",
+"due": "No date",
+"st": "late",
+"what": "Kisan Rail started in August 2020, in the next term.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU4089_7zA8Ze.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2019-kisan-rail-refrigerated-freight-trains-to-reduce-post-harves/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 18,
+"s": "home",
+"t": "A pucca house for every family by 2022",
+"due": "2022",
+"st": "part",
+"what": "By August 2026, 3.13 crore rural houses were built against a target of 4.95 crore.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU3887_bcDcPM.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2014-housing-for-all-by-2022-pucca-house-for-every-family/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 19,
+"s": "home",
+"t": "100 new cities",
+"due": "No date",
+"st": "not",
+"what": "The Smart Cities Mission improved parts of 100 existing cities. No new city was founded under it.",
+"url": "https://cag.gov.in/uploads/download_audit_report/2025/English-Print-final-06981dd464a8a09.83668109.pdf",
+"ai": "https://auditindia.org/en/fact-checks/promise-2014-smart-cities-mission-develop-100-cities-as-smart-cities/",
+"os": "CAG audit report"
+},
+{
+"n": 20,
+"s": "home",
+"t": "Electricity, tap water, clean fuel and a toilet in every home",
+"due": "No date",
+"st": "part",
+"what": "Millions of homes got each one. None reached every home by 2019.",
+"url": "https://cag.gov.in/uploads/download_audit_report/2025/REPORT-NO-17--of-2025-_English-06944e9f0974b28.79742615.pdf",
+"ai": "https://auditindia.org/en/fact-checks/promise-2014-24-7-electricity-to-every-household-end-load-shedding-electr/",
+"os": "CAG audit report"
+},
+{
+"n": 21,
+"s": "home",
+"t": "A clean India, free of open defecation, by October 2019",
+"due": "2019",
+"st": "part",
+"what": "The country was declared free of open defecation on 2 October 2019. A national survey found 19% of homes with no toilet in 2019-21, down from 39% in 2015-16.",
+"os": "National Family Health Survey 2019-21, Government of India",
+"url": "https://dhsprogram.com/pubs/pdf/FR375/FR375.pdf"
+},
+{
+"n": 22,
+"s": "home",
+"t": "A bigger solar mission",
+"due": "No date",
+"st": "kept",
+"what": "The target went from 20,000 MW to 1,00,000 MW in July 2015.",
+"url": "https://cag.gov.in/uploads/download_audit_report/2025/Report-No.-13-of-2025_Solar-English-(16-07-2025)-0689dd00e3c73c7.54926606.pdf",
+"ai": "https://auditindia.org/en/fact-checks/promise-2014-renewable-and-solar-energy-ambitious-expansion-of-clean-ener/",
+"os": "CAG audit report"
+},
+{
+"n": 23,
+"s": "health",
+"t": "A new national health policy",
+"due": "No date",
+"st": "kept",
+"what": "The National Health Policy was adopted in 2017.",
+"os": "Lok Sabha question 985, 8 February 2019",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/17/AU985.pdf?source=lsapps"
+},
+{
+"n": 24,
+"s": "health",
+"t": "Universal health care that people can afford",
+"due": "No date",
+"st": "part",
+"what": "PM-JAY began in 2018 for poorer families. It does not cover everyone.",
+"url": "https://cag.gov.in/webroot/uploads/download_audit_report/2023/Report-No.-11-of-2023_PA-on-PMJAY_English-PDF-A-064d22bab2b83b5.38721048.pdf",
+"ai": "https://auditindia.org/en/fact-checks/promise-2019-ayushman-bharat-pmjay-5-lakh-health-cover-for-10-74-crore-fa/",
+"os": "CAG audit report"
+},
+{
+"n": 25,
+"s": "health",
+"t": "An AIIMS-like institute in every state",
+"due": "No date",
+"st": "part",
+"what": "15 were set up in ten years, short of one in every state.",
+"os": "BJP manifesto 2024, list of achievements",
+"url": "https://www.isignal.in/h-library/bjp-2024.pdf"
+},
+{
+"n": 26,
+"s": "health",
+"t": "A national mission on mosquito control",
+"due": "No date",
+"st": "noproof",
+"what": "We found no such mission."
+},
+{
+"n": 27,
+"s": "health",
+"t": "A national authority for digital health",
+"due": "No date",
+"st": "noproof",
+"what": "We found no such authority from this term."
+},
+{
+"n": 28,
+"s": "school",
+"t": "An education commission within two years, then a new policy",
+"due": "2016",
+"st": "late",
+"what": "No such commission was set up. The new policy came in July 2020, in the next term.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU3598_3ViWRD.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2014-national-education-policy-overhaul-the-34-year-old-npe-1986/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 29,
+"s": "school",
+"t": "Turn the UGC into a Higher Education Commission",
+"due": "No date",
+"st": "not",
+"what": "In March 2022 the Bill was still being drafted.",
+"os": "Lok Sabha question 2882, 21 March 2022",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/178/AU2882.pdf?source=lsapps"
+},
+{
+"n": 30,
+"s": "school",
+"t": "A national talent search for sport",
+"due": "No date",
+"st": "kept",
+"what": "The National Sports Talent Search Portal was started.",
+"os": "Lok Sabha question 2274, 20 December 2022",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1710/AU2274.pdf?source=lsapps"
+},
+{
+"n": 31,
+"s": "school",
+"t": "A national e-library",
+"due": "No date",
+"st": "kept",
+"what": "The National Digital Library was opened.",
+"os": "Lok Sabha question 1244, 11 February 2019",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/17/AU1244.pdf?source=lsapps"
+},
+{
+"n": 32,
+"s": "school",
+"t": "A national youth advisory council",
+"due": "No date",
+"st": "noproof",
+"what": "It appears in a scheme’s rules. We have not found a record of it meeting.",
+"os": "Lok Sabha question 3444, 21 March 2023",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1711/AU3444.pdf?source=lsapps"
+},
+{
+"n": 33,
+"s": "roads",
+"t": "High speed trains on four sides of the country",
+"due": "No date",
+"st": "not",
+"what": "One line, Mumbai to Ahmedabad, is being built. None of it was running by 2019 or by December 2026.",
+"os": "Lok Sabha question 1437, 30 December 2026",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/189/AU1437_wOoX4S.pdf?source=lsapps"
+},
+{
+"n": 34,
+"s": "roads",
+"t": "Finish the freight corridors faster",
+"due": "No date",
+"st": "late",
+"what": "Both corridors are now complete, long after the term ended.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU2903_tRuWZy.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2014-dedicated-freight-corridors-build-eastern-and-western-dfcs-t/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 35,
+"s": "roads",
+"t": "An all-weather road to every village",
+"due": "No date",
+"st": "part",
+"what": "By December 2023, 714 of the 1,57,230 habitations approved under the scheme were still waiting.",
+"os": "Lok Sabha question 2721, 19 December 2023",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1714/AU2721.pdf?source=lsapps"
+},
+{
+"n": 36,
+"s": "roads",
+"t": "End unmanned railway crossings",
+"due": "No date",
+"st": "kept",
+"what": "All those on broad gauge lines were gone by 31 January 2019.",
+"os": "Lok Sabha question 881, 7 February 2024",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1715/AU881.pdf?source=lsapps"
+},
+{
+"n": 37,
+"s": "roads",
+"t": "Optical fibre to every village",
+"due": "No date",
+"st": "part",
+"what": "By June 2026, 2.21 lakh panchayats were ready for service. Fewer than half had a working connection.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU2768_IUE510.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2019-national-cyber-security-policy-protect-critical-infrastructu/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 38,
+"s": "women",
+"t": "One third of seats for women in Parliament and assemblies",
+"due": "No date",
+"st": "late",
+"what": "The law passed in 2023, nine years later. No general election has used it yet.",
+"os": "Press Information Bureau, December 2026",
+"url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/dec/doc_10736_20261212_18275401.pdf"
+},
+{
+"n": 39,
+"s": "women",
+"t": "A national campaign to save and educate girls",
+"due": "No date",
+"st": "kept",
+"what": "Beti Bachao Beti Padhao began on 22 January 2015.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU2086_0EfUqE.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2014-beti-bachao-beti-padhao-improve-declining-child-sex-ratio-an/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 40,
+"s": "women",
+"t": "A fund for acid attack victims",
+"due": "No date",
+"st": "part",
+"what": "A general fund for crime victims gave states ₹200 crore once, in 2016-17.",
+"os": "Lok Sabha question 1075, 8 February 2019",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/17/AU1075.pdf?source=lsapps"
+},
+{
+"n": 41,
+"s": "women",
+"t": "Fast-track courts for rape cases",
+"due": "No date",
+"st": "late",
+"what": "A scheme for these courts began in October 2019, after the term ended.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU2120_ipvTJU.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2014-women-s-safety-fast-track-courts-for-sexual-violence-stronge/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 42,
+"s": "justice",
+"t": "Pass the Rights of Persons with Disabilities Bill",
+"due": "No date",
+"st": "kept",
+"what": "It became law in 2016.",
+"os": "Lok Sabha question 1810, 13 February 2019",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/17/AU1810.pdf?source=lsapps"
+},
+{
+"n": 43,
+"s": "justice",
+"t": "A national welfare plan for tribal people",
+"due": "No date",
+"st": "kept",
+"what": "Vanbandhu Kalyan Yojana was launched in 2014-15.",
+"os": "Lok Sabha question 1363, 11 February 2019",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/17/AU1363.pdf?source=lsapps"
+},
+{
+"n": 44,
+"s": "justice",
+"t": "Bring the 100 most backward districts up to par",
+"due": "No date",
+"st": "part",
+"what": "117 ‘aspirational districts’ were chosen for special attention. We found no figure showing they had caught up.",
+"os": "Lok Sabha question 3524, 2 January 2019",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/16/AU3524.pdf?source=lsapps"
+},
+{
+"n": 45,
+"s": "justice",
+"t": "Identity cards for workers without formal jobs",
+"due": "No date",
+"st": "late",
+"what": "The e-Shram register opened on 26 August 2021, in the next term.",
+"os": "Lok Sabha question 406, 5 February 2024",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1715/AU406.pdf?source=lsapps"
+},
+{
+"n": 46,
+"s": "justice",
+"t": "A uniform civil code",
+"due": "No date",
+"st": "not",
+"what": "No national draft was published.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/183/AU4316_xI6wum.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2019-uniform-civil-code-implement-ucc-across-india/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 47,
+"s": "gov",
+"t": "A judicial commission to appoint judges",
+"due": "No date",
+"st": "part",
+"what": "The law was passed and came into force in April 2015. The Supreme Court struck it down on 16 October 2015.",
+"os": "Lok Sabha question 125, 19 December 2018",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/16/AS125.pdf?source=lsapps"
+},
+{
+"n": 48,
+"s": "gov",
+"t": "Double the number of lower court judges",
+"due": "No date",
+"st": "not",
+"what": "Approved posts rose from 20,214 in 2014 to 22,833 in 2018.",
+"os": "Lok Sabha question 675, 6 February 2019",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/17/AU675.pdf?source=lsapps"
+},
+{
+"n": 49,
+"s": "gov",
+"t": "Bring the Inter-State Council back to life",
+"due": "No date",
+"st": "part",
+"what": "It met for the 11th time. In December 2017 the next meeting had still not been held.",
+"os": "Lok Sabha question 521, 19 December 2017",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/13/AU521.pdf?source=lsapps"
+},
+{
+"n": 50,
+"s": "gov",
+"t": "Set up an effective Lokpal",
+"due": "No date",
+"st": "part",
+"what": "The first Lokpal was appointed in March 2019, at the end of the term.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/187/AU5330_EHdWlJ.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2014-appoint-lokpal-set-up-the-independent-anti-corruption-ombuds/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 51,
+"s": "gov",
+"t": "Government services online",
+"due": "No date",
+"st": "kept",
+"what": "Digital India began in July 2015.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU2768_IUE510.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2014-e-governance-paperless-government-digital-services-for-all-c/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 52,
+"s": "gov",
+"t": "A mission for computing in Indian languages",
+"due": "No date",
+"st": "noproof",
+"what": "We found no mission by the promised name, e-Bhasha."
+},
+{
+"n": 53,
+"s": "safe",
+"t": "One rank, one pension",
+"due": "No date",
+"st": "kept",
+"what": "It was notified in November 2015.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/185/AU2143_SfoEGp.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2014-orop-one-rank-one-pension-for-all-defence-veterans/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 54,
+"s": "safe",
+"t": "A national war memorial",
+"due": "No date",
+"st": "kept",
+"what": "It was built in New Delhi and opened in February 2019.",
+"os": "Lok Sabha question 3282, 5 August 2022",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/179/AU3282.pdf?source=lsapps"
+},
+{
+"n": 55,
+"s": "safe",
+"t": "A national maritime authority",
+"due": "No date",
+"st": "noproof",
+"what": "We found no authority by this name from this term."
+},
+{
+"n": 56,
+"s": "safe",
+"t": "End the special status of Jammu and Kashmir under Article 370",
+"due": "No date",
+"st": "late",
+"what": "It was done in August 2019, just after this term.",
+"os": "Supreme Court of India, In Re Article 370, 11 December 2023",
+"url": "https://api.sci.gov.in/supremecourt/2019/29796/29796_2019_1_1501_49019_Judgement_11-Dec-2023.pdf"
+},
+{
+"n": 57,
+"s": "safe",
+"t": "A dignified return for Kashmiri Pandits",
+"due": "No date",
+"st": "part",
+"what": "3,000 more state jobs were approved for them. We found no figure for families who returned.",
+"os": "Lok Sabha question 403, 15 September 2020",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/174/AU403.pdf?source=lsapps"
+},
+{
+"n": 58,
+"s": "env",
+"t": "Clean the Ganga",
+"due": "No date",
+"st": "part",
+"what": "The Namami Gange programme began. By late 2018, 254 projects had been approved, and most were not finished.",
+"os": "Lok Sabha question 3904, 3 January 2019",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/16/AU3904.pdf?source=lsapps"
+},
+{
+"n": 59,
+"s": "env",
+"t": "A national mission on the Himalayas",
+"due": "No date",
+"st": "kept",
+"what": "The National Mission on Himalayan Studies started in 2015-16.",
+"os": "Lok Sabha question 6205, 11 April 2017",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/11/AU6205.pdf?source=lsapps"
+},
+{
+"n": 60,
+"s": "env",
+"t": "A fund and a university for the Himalayas",
+"due": "No date",
+"st": "noproof",
+"what": "We have not found a record of either."
+},
+{
+"n": 61,
+"s": "culture",
+"t": "A Ram temple, within the Constitution",
+"due": "No date",
+"st": "late",
+"what": "The Supreme Court decided the case in November 2019. The temple was built in the next term.",
+"url": "https://api.sci.gov.in/supremecourt/2010/36350/36350_2010_1_1502_18205_Judgement_09-Nov-2019.pdf",
+"ai": "https://auditindia.org/en/fact-checks/promise-2014-ram-temple-facilitate-construction-of-ram-mandir-in-ayodhya/",
+"os": "Official record"
+},
+{
+"n": 62,
+"s": "culture",
+"t": "More public money for yoga and Ayush",
+"due": "No date",
+"st": "kept",
+"what": "A separate ministry was created in November 2014.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU3447_LXbQrP.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2014-yoga-and-ayush-public-investment-integrated-courses-and-vali/",
+"os": "Lok Sabha reply"
+}
+],
+"2019": [
+{
+"n": 1,
+"s": "farm",
+"t": "Double farmers’ income",
+"due": "2022",
+"st": "noproof",
+"what": "A 2018-19 survey put a farm household’s income at ₹10,218 a month. No official figure shows it doubled by 2022.",
+"os": "PIB, survey figures",
+"url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1842783"
+},
+{
+"n": 2,
+"s": "farm",
+"t": "10,000 new farmer producer organisations",
+"due": "2022",
+"st": "late",
+"what": "10,000 had been formed when the government reported in August 2026.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU2600_fbyPO3.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2019-10-000-farmer-producer-organisations-fpos-by-2024-give-small/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 3,
+"s": "farm",
+"t": "Enough market access for farmers to get support prices",
+"due": "2022",
+"st": "vague",
+"what": "Too vague to check."
+},
+{
+"n": 4,
+"s": "farm",
+"t": "PM-KISAN income support for as many farmers as possible",
+"due": "2022",
+"st": "kept",
+"what": "The two-hectare limit was removed in May 2019, so it covers all land-owning farmers.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU2633_OAFJMR.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2019-pm-kisan-6-000-year-direct-income-support-to-all-small-and-m/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 5,
+"s": "farm",
+"t": "A pension scheme for small farmers",
+"due": "2022",
+"st": "kept",
+"what": "It was launched. By March 2024 it had 19.49 lakh members, against a target of 5 crore.",
+"url": "https://cag.gov.in/webroot/uploads/download_audit_report/2026/CAG--Report-No.-15-of-2026_(English)-06a7d57ab831c62.45914606.pdf",
+"ai": "https://auditindia.org/en/fact-checks/promise-2019-comprehensive-social-security-for-unorganised-labour-and-farmer-pension/",
+"os": "CAG audit report"
+},
+{
+"n": 6,
+"s": "farm",
+"t": "Finish all irrigation projects under the PM’s scheme",
+"due": "2022",
+"st": "part",
+"what": "58 of the 99 priority projects were complete in February 2024.",
+"os": "Lok Sabha question 1028, 8 February 2024",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1715/AU1028.pdf?source=lsapps"
+},
+{
+"n": 7,
+"s": "farm",
+"t": "Crop loans up to ₹1 lakh at 0% interest",
+"due": "2022",
+"st": "not",
+"what": "In February 2024 the lowest rate was still 4%.",
+"os": "Lok Sabha question 602, 6 February 2024",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1715/AU602.pdf?source=lsapps"
+},
+{
+"n": 8,
+"s": "farm",
+"t": "More farmland under irrigation",
+"due": "2022",
+"st": "kept",
+"what": "It grew from 692.70 lakh hectares in 2016-17 to 777.29 lakh in 2020-21.",
+"os": "Lok Sabha question 3168, 8 August 2023",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1712/AU3168.pdf?source=lsapps"
+},
+{
+"n": 9,
+"s": "farm",
+"t": "Put land records on computer",
+"due": "2022",
+"st": "part",
+"what": "Ownership records were done in 94.63% of villages by March 2023. Maps were further behind.",
+"os": "Lok Sabha question 4538, 28 March 2023",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1711/AU4538.pdf?source=lsapps"
+},
+{
+"n": 10,
+"s": "roads",
+"t": "An all-weather road to every village",
+"due": "2022",
+"st": "part",
+"what": "By December 2023, 714 of 1,57,230 approved habitations were still waiting.",
+"os": "Lok Sabha question 2721, 19 December 2023",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1714/AU2721.pdf?source=lsapps"
+},
+{
+"n": 11,
+"s": "farm",
+"t": "A new scheme with storage for fishers",
+"due": "2022",
+"st": "kept",
+"what": "The Matsya Sampada Yojana started in 2020-21 with ₹20,050 crore.",
+"os": "Lok Sabha question 566, 6 February 2024",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1715/AU566.pdf?source=lsapps"
+},
+{
+"n": 12,
+"s": "home",
+"t": "Treat all liquid waste",
+"due": "2022",
+"st": "part",
+"what": "Work was still going on when the government reported in 2026.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/187/AU2076_yH69Ww.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2019-swachh-bharat-phase-2-odf-sustain-open-defecation-free-statu/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 13,
+"s": "school",
+"t": "Digital boards in all secondary schools",
+"due": "2022",
+"st": "noproof",
+"what": "We have not found a count of schools covered."
+},
+{
+"n": 14,
+"s": "school",
+"t": "₹1 lakh crore for higher education",
+"due": "2022",
+"st": "noproof",
+"what": "We have not found a figure for how much was invested."
+},
+{
+"n": 15,
+"s": "school",
+"t": "More seats in top management institutes",
+"due": "2022",
+"st": "noproof",
+"what": "We have not yet found an official count for the term."
+},
+{
+"n": 16,
+"s": "school",
+"t": "More seats in top engineering institutes",
+"due": "2022",
+"st": "noproof",
+"what": "We have not yet found an official count for the term."
+},
+{
+"n": 17,
+"s": "school",
+"t": "More seats in top law institutes",
+"due": "2022",
+"st": "noproof",
+"what": "We have not yet found an official count for the term."
+},
+{
+"n": 18,
+"s": "school",
+"t": "A tinkering lab in every block",
+"due": "2022",
+"st": "part",
+"what": "10,000 labs were set up by July 2022. No figure shows that every block has one.",
+"os": "Lok Sabha question 183, 2 August 2023",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1712/AS183.pdf?source=lsapps"
+},
+{
+"n": 19,
+"s": "economy",
+"t": "An ‘Entrepreneurial Northeast’ scheme",
+"due": "2022",
+"st": "noproof",
+"what": "We found no scheme by this name."
+},
+{
+"n": 20,
+"s": "home",
+"t": "A pucca house for every family",
+"due": "2022",
+"st": "part",
+"what": "2.55 crore of 2.95 crore planned rural houses were done by February 2024.",
+"os": "Lok Sabha question 1048, 8 February 2024",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1715/AU1048.pdf?source=lsapps"
+},
+{
+"n": 21,
+"s": "home",
+"t": "A gas connection for every poor rural home",
+"due": "2022",
+"st": "part",
+"what": "8 crore were reached in September 2019, and 1.60 crore more by December 2022. More were still being approved in 2025-26.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/187/AU2122_N9cSLk.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2019-pm-ujjwala-phase-2-extend-lpg-to-migrant-workers-and-homeles/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 22,
+"s": "home",
+"t": "Electricity in every home",
+"due": "2022",
+"st": "part",
+"what": "A national survey found 97% of homes had it in 2019-21. The scheme closed in March 2022.",
+"os": "National Family Health Survey 2019-21, Government of India",
+"url": "https://dhsprogram.com/pubs/pdf/FR375/FR375.pdf"
+},
+{
+"n": 23,
+"s": "economy",
+"t": "A bank account for every citizen",
+"due": "2022",
+"st": "part",
+"what": "In 2021, 77.5% of adults had an account.",
+"os": "World Bank, adults with an account",
+"url": "https://data.worldbank.org/indicator/FX.OWN.TOTL.ZS?locations=IN"
+},
+{
+"n": 24,
+"s": "home",
+"t": "A toilet in every home",
+"due": "2022",
+"st": "part",
+"what": "A national survey found 19% of homes with none in 2019-21, down from 39% in 2015-16.",
+"os": "National Family Health Survey 2019-21, Government of India",
+"url": "https://dhsprogram.com/pubs/pdf/FR375/FR375.pdf"
+},
+{
+"n": 25,
+"s": "home",
+"t": "Safe drinking water for every home",
+"due": "2022",
+"st": "part",
+"what": "14.21 crore of 19.26 crore rural homes had a tap by February 2024.",
+"os": "Lok Sabha question 1356, 9 February 2024",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1715/AU1356.pdf?source=lsapps"
+},
+{
+"n": 26,
+"s": "roads",
+"t": "Finish phase one of the Bharatmala highways",
+"due": "2022",
+"st": "not",
+"what": "15,549 km of the 34,800 km was complete in December 2023.",
+"os": "Lok Sabha question 932, 8 February 2024",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1715/AU932.pdf?source=lsapps"
+},
+{
+"n": 27,
+"s": "roads",
+"t": "Double the length of national highways",
+"due": "2022",
+"st": "part",
+"what": "It grew 1.6 times, from 91,287 km in 2014 to 1,46,145 km in 2024.",
+"os": "Lok Sabha question 1105, 8 February 2024",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1715/AU1105.pdf?source=lsapps"
+},
+{
+"n": 28,
+"s": "home",
+"t": "Collect all waste in cities and villages",
+"due": "2022",
+"st": "part",
+"what": "The waste programme for villages runs to 2024-25. In February 2024, 26,208 of Bihar’s 36,814 villages had met the first stage.",
+"os": "Lok Sabha question 1139, 8 February 2024",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1715/AU1139.pdf?source=lsapps"
+},
+{
+"n": 29,
+"s": "home",
+"t": "Every village and city free of open defecation",
+"due": "2022",
+"st": "part",
+"what": "All were declared free in October 2019. A national survey found 19% of homes with no toilet in 2019-21.",
+"os": "National Family Health Survey 2019-21, Government of India",
+"url": "https://dhsprogram.com/pubs/pdf/FR375/FR375.pdf"
+},
+{
+"n": 30,
+"s": "home",
+"t": "175 GW of renewable power",
+"due": "2022",
+"st": "part",
+"what": "166.36 GW was ready on 30 November 2022, counting large dams.",
+"os": "Lok Sabha question 2741, 22 December 2022",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1710/AU2741.pdf?source=lsapps"
+},
+{
+"n": 31,
+"s": "env",
+"t": "10% ethanol in petrol",
+"due": "2022",
+"st": "kept",
+"what": "It was reached in the 2021-22 supply year.",
+"os": "Lok Sabha question 3087, 21 December 2023",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1714/AU3087.pdf?source=lsapps"
+},
+{
+"n": 32,
+"s": "roads",
+"t": "Fast internet to every gram panchayat",
+"due": "2022",
+"st": "part",
+"what": "By June 2026, 2.21 lakh panchayats were ready for service. 80,472 had a working connection point.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU2768_IUE510.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2019-national-cyber-security-policy-protect-critical-infrastructu/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 33,
+"s": "home",
+"t": "Piped cooking gas in major cities",
+"due": "2022",
+"st": "noproof",
+"what": "Licences covered 98% of the population by February 2024. We found no count of homes connected against a target.",
+"os": "Lok Sabha question 1097, 8 February 2024",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1715/AU1097.pdf?source=lsapps"
+},
+{
+"n": 34,
+"s": "gov",
+"t": "One ministry for all water work",
+"due": "2022",
+"st": "kept",
+"what": "The Ministry of Jal Shakti was formed in 2019.",
+"os": "Lok Sabha question 936, 8 February 2024",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1715/AU936.pdf?source=lsapps"
+},
+{
+"n": 35,
+"s": "roads",
+"t": "150 working airports",
+"due": "2022",
+"st": "part",
+"what": "There were 149 in February 2024.",
+"os": "Lok Sabha question 1061, 8 February 2024",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1715/AU1061.pdf?source=lsapps"
+},
+{
+"n": 36,
+"s": "roads",
+"t": "Port capacity of 2,500 million tonnes a year",
+"due": "2022",
+"st": "late",
+"what": "It was 2,691 million tonnes in February 2024. We could not find the figure for 2022.",
+"os": "Lok Sabha question 1251, 9 February 2024",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1715/AU1251.pdf?source=lsapps"
+},
+{
+"n": 37,
+"s": "roads",
+"t": "Convert all viable rail lines to broad gauge",
+"due": "2022",
+"st": "noproof",
+"what": "We have not found an official count for 2022."
+},
+{
+"n": 38,
+"s": "roads",
+"t": "Electrify all railway lines",
+"due": "2022",
+"st": "late",
+"what": "About 99.6% of broad gauge was done by July 2026.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1811_hEDLX7.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2019-100-rail-electrification-electrify-entire-broad-gauge-rail-n/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 39,
+"s": "roads",
+"t": "Start building modern railway stations",
+"due": "2022",
+"st": "kept",
+"what": "The Amrit Bharat Station scheme was launched.",
+"os": "Lok Sabha question 72, 7 February 2024",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1715/AS72.pdf?source=lsapps"
+},
+{
+"n": 40,
+"s": "roads",
+"t": "Wi-Fi at all main railway stations",
+"due": "2022",
+"st": "kept",
+"what": "6,102 stations had it in July 2022.",
+"os": "Lok Sabha question 1831, 27 July 2022",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/179/AU1831.pdf?source=lsapps"
+},
+{
+"n": 41,
+"s": "roads",
+"t": "Finish the dedicated freight corridors",
+"due": "2022",
+"st": "late",
+"what": "Both were complete when the government reported in August 2026.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU2903_tRuWZy.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2014-dedicated-freight-corridors-build-eastern-and-western-dfcs-t/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 42,
+"s": "health",
+"t": "1.5 lakh health and wellness centres",
+"due": "2022",
+"st": "late",
+"what": "1,60,816 were working in July 2023. We could not confirm the count at the end of 2022.",
+"os": "Lok Sabha question 335, 11 August 2023",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1712/AS335.pdf?source=lsapps"
+},
+{
+"n": 43,
+"s": "health",
+"t": "Start 75 new medical colleges",
+"due": "2022",
+"st": "kept",
+"what": "157 new government colleges were approved and 108 were working by February 2024.",
+"os": "Lok Sabha question 106, 9 February 2024",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1715/AS106.pdf?source=lsapps"
+},
+{
+"n": 44,
+"s": "health",
+"t": "Telemedicine and tests at all health centres",
+"due": "2022",
+"st": "part",
+"what": "More than 19 crore phone or video consultations had been held by November 2023. We found no count of centres with every test.",
+"os": "Lok Sabha question 2231, 15 December 2023",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1714/AU2231.pdf?source=lsapps"
+},
+{
+"n": 45,
+"s": "women",
+"t": "Three times as many childcare centres",
+"due": "2022",
+"st": "noproof",
+"what": "The old crèche scheme ended in March 2022. We found no count showing three times as many.",
+"os": "Lok Sabha question 1328, 9 February 2024",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1715/AU1328.pdf?source=lsapps"
+},
+{
+"n": 46,
+"s": "health",
+"t": "A sharp fall in tuberculosis",
+"due": "2022",
+"st": "part",
+"what": "New cases per lakh people fell 16% between 2015 and 2022.",
+"os": "Lok Sabha question 160, 2 February 2024",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1715/AU160.pdf?source=lsapps"
+},
+{
+"n": 47,
+"s": "health",
+"t": "One doctor for every 1,400 people",
+"due": "2022",
+"st": "kept",
+"what": "The government put it at 1 for 834 in June 2022, counting Ayush doctors.",
+"os": "Lok Sabha question 101, 9 February 2024",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1715/AS101.pdf?source=lsapps"
+},
+{
+"n": 48,
+"s": "health",
+"t": "Less malnutrition, and faster progress",
+"due": "2022",
+"st": "part",
+"what": "Stunting in young children fell from 38.4% in 2015-16 to 35.5% in 2019-21. There is no later national survey.",
+"os": "Lok Sabha question 119, 9 February 2024",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1715/AS119.pdf?source=lsapps"
+},
+{
+"n": 49,
+"s": "economy",
+"t": "A better ‘ease of doing business’ rank",
+"due": "2022",
+"st": "kept",
+"what": "India reached 63rd in October 2019. The World Bank then stopped the ranking.",
+"os": "Lok Sabha question 693, 7 February 2024",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1715/AU693.pdf?source=lsapps"
+},
+{
+"n": 50,
+"s": "economy",
+"t": "A bigger share for manufacturing in GDP",
+"due": "2022",
+"st": "not",
+"what": "It fell from 14.9% in 2018 to 13.3% in 2022.",
+"os": "World Bank, manufacturing share of GDP",
+"url": "https://data.worldbank.org/indicator/NV.IND.MANF.ZS?locations=IN"
+},
+{
+"n": 51,
+"s": "economy",
+"t": "Double total exports",
+"due": "2022",
+"st": "not",
+"what": "They reached $776 billion in 2022-23, up 44% from about $538 billion in 2018-19.",
+"os": "Lok Sabha question 157, 13 December 2023",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1714/AS157.pdf?source=lsapps"
+},
+{
+"n": 52,
+"s": "economy",
+"t": "A traders’ welfare board and a retail trade policy",
+"due": "2022",
+"st": "not",
+"what": "In August 2025 the policy was still a draft.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/185/AU3876_c7A4F4.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2019-welfare-of-small-traders-board-retail-policy-merchant-credit-card/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 53,
+"s": "economy",
+"t": "One window for small businesses to comply and settle disputes",
+"due": "2022",
+"st": "noproof",
+"what": "A portal for late payments exists. We found no single window for both.",
+"os": "Lok Sabha question 809, 7 February 2024",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1715/AU809.pdf?source=lsapps"
+},
+{
+"n": 54,
+"s": "economy",
+"t": "Lower tax rates and better compliance",
+"due": "2022",
+"st": "kept",
+"what": "Company tax was cut in 2019 and collection has grown.",
+"os": "Lok Sabha question 295, 5 February 2024",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1715/AU295.pdf?source=lsapps"
+},
+{
+"n": 55,
+"s": "economy",
+"t": "A stable tax regime",
+"due": "2022",
+"st": "vague",
+"what": "Too vague to check."
+},
+{
+"n": 56,
+"s": "economy",
+"t": "Change company law so small mistakes are not crimes",
+"due": "2022",
+"st": "kept",
+"what": "Laws in 2019 and 2020 did this for many offences.",
+"os": "Lok Sabha question 27, 5 February 2024",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1715/AS27.pdf?source=lsapps"
+},
+{
+"n": 57,
+"s": "economy",
+"t": "Banking within 5 km of everyone",
+"due": "2022",
+"st": "part",
+"what": "99.63% of mapped villages were covered by July 2023.",
+"os": "Lok Sabha question 1710, 31 July 2023",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1712/AU1710.pdf?source=lsapps"
+},
+{
+"n": 58,
+"s": "gov",
+"t": "Fully digital courts",
+"due": "2022",
+"st": "part",
+"what": "In April 2022 several High Courts were still scanning files, and one had not started.",
+"os": "Lok Sabha question 4890, 1 April 2022",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/178/AU4890.pdf?source=lsapps"
+},
+{
+"n": 59,
+"s": "economy",
+"t": "More digital payments",
+"due": "2022",
+"st": "kept",
+"what": "They rose from 2,071 crore in 2017-18 to 13,462 crore in 2022-23.",
+"os": "Lok Sabha question 1157, 11 December 2023",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1714/AU1157.pdf?source=lsapps"
+},
+{
+"n": 60,
+"s": "gov",
+"t": "Fully digital government paperwork",
+"due": "2022",
+"st": "vague",
+"what": "Too vague to check."
+},
+{
+"n": 61,
+"s": "gov",
+"t": "Government services by phone and online",
+"due": "2022",
+"st": "kept",
+"what": "The UMANG app offered 1,928 services in November 2023.",
+"os": "Lok Sabha question 2867, 20 December 2023",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1714/AU2867.pdf?source=lsapps"
+},
+{
+"n": 62,
+"s": "env",
+"t": "Much cleaner air",
+"due": "2022",
+"st": "part",
+"what": "Coarse dust was lower in 103 of 130 cities in 2024-25 than in 2017-18. Fine dust, which does more harm, had fallen in only 40.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/187/AU4985_smUWIv.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2014-national-clean-air-programme-bring-all-131-polluted-cities-t/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 63,
+"s": "env",
+"t": "End the burning of crop waste",
+"due": "2022",
+"st": "not",
+"what": "Fires in the main states fell from 94,620 in 2020 to 56,600 in 2022.",
+"os": "Lok Sabha question 1908, 1 August 2023",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1712/AU1908.pdf?source=lsapps"
+},
+{
+"n": 64,
+"s": "school",
+"t": "An Indian in space on an Indian spacecraft",
+"due": "2022",
+"st": "not",
+"what": "The first crewed flight is now planned for 2028.",
+"os": "Lok Sabha question 1477, 30 December 2026",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/189/AU1477_g3qPJ4.pdf?source=lsapps"
+},
+{
+"n": 65,
+"s": "health",
+"t": "Every child fully vaccinated",
+"due": "2022",
+"st": "part",
+"what": "76.8% of children aged one to two were, in the 2019-21 survey.",
+"os": "Lok Sabha question 291, 5 February 2024",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1715/AU291.pdf?source=lsapps"
+},
+{
+"n": 66,
+"s": "justice",
+"t": "Every government building open to disabled people",
+"due": "2022",
+"st": "part",
+"what": "1,100 Union buildings were adapted. In the states, money was approved for 1,314.",
+"os": "Lok Sabha question 2548, 19 December 2023",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1714/AU2548.pdf?source=lsapps"
+},
+{
+"n": 67,
+"s": "justice",
+"t": "Finish six museums on tribal freedom fighters",
+"due": "2022",
+"st": "noproof",
+"what": "Ten were approved. We found no record that six were finished.",
+"os": "Lok Sabha question 107, 11 December 2023",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1714/AS107.pdf?source=lsapps"
+},
+{
+"n": 68,
+"s": "culture",
+"t": "Finish the ‘Panchteerth’ circuit on Dr Ambedkar",
+"due": "2022",
+"st": "noproof",
+"what": "We have not yet found an official record."
+},
+{
+"n": 69,
+"s": "economy",
+"t": "A pension scheme for shopkeepers",
+"due": "2022",
+"st": "kept",
+"what": "It was launched in September 2019.",
+"os": "Lok Sabha question 2358, 18 December 2023",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1714/AU2358.pdf?source=lsapps"
+},
+{
+"n": 70,
+"s": "justice",
+"t": "Full social security for all informal workers",
+"due": "2022",
+"st": "not",
+"what": "Workers can register on e-Shram. The pension scheme had 44.92 lakh members by March 2023, against a target of 10 crore.",
+"url": "https://cag.gov.in/webroot/uploads/download_audit_report/2026/CAG--Report-No.-15-of-2026_(English)-06a7d57ab831c62.45914606.pdf",
+"ai": "https://auditindia.org/en/fact-checks/promise-2019-comprehensive-social-security-for-unorganised-labour-and-farmer-pension/",
+"os": "CAG audit report"
+},
+{
+"n": 71,
+"s": "women",
+"t": "More women in paid work",
+"due": "2022",
+"st": "kept",
+"what": "The share rose from 24.5% in 2018-19 to 37% in 2022-23. This includes unpaid work in family businesses.",
+"os": "Lok Sabha question 1216, 9 February 2024",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1715/AU1216.pdf?source=lsapps"
+},
+{
+"n": 72,
+"s": "women",
+"t": "A law against instant triple talaq",
+"due": "2022",
+"st": "kept",
+"what": "The law was passed in July 2019.",
+"os": "Lok Sabha question 5000, 31 March 2023",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1711/AU5000.pdf?source=lsapps"
+},
+{
+"n": 73,
+"s": "env",
+"t": "A clean Ganga",
+"due": "2022",
+"st": "part",
+"what": "109 of 195 sewage projects were complete in December 2023.",
+"os": "Lok Sabha question 2061, 14 December 2023",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1714/AU2061.pdf?source=lsapps"
+},
+{
+"n": 74,
+"s": "culture",
+"t": "Finish all tourist circuit and pilgrimage projects",
+"due": "2022",
+"st": "noproof",
+"what": "We have not found a count of finished projects for 2022."
+},
+{
+"n": 75,
+"s": "culture",
+"t": "Put museum collections online",
+"due": "2022",
+"st": "part",
+"what": "3,06,582 objects from ten museums were online in January 2023.",
+"os": "Lok Sabha question 46, 6 February 2023",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/1711/AS46.pdf?source=lsapps"
+}
+],
+"2024": [
+{
+"n": 1,
+"s": "home",
+"t": "Free food grain for five more years",
+"due": "2028",
+"st": "kept",
+"what": "It has been extended for five years from 1 January 2024.",
+"os": "Lok Sabha question 4133, 12 August 2026",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU4133_MhXXaJ.pdf?source=lsapps"
+},
+{
+"n": 2,
+"s": "home",
+"t": "Three crore more homes for the poor",
+"due": "2029",
+"st": "run",
+"what": "Building goes on. 3.13 crore rural houses have been built since 2016.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU3887_bcDcPM.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2024-pm-awas-yojana-2-crore-rural-pucca-houses-women-prioritised/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 3,
+"s": "home",
+"t": "Rooftop solar and free power for poor homes",
+"due": "2026-27",
+"st": "run",
+"what": "About 40% of the one crore target was done by July 2026.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AS152_u4SoLD.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2024-pm-surya-ghar-muft-bijli-yojana-rooftop-solar-for-1-crore-ho/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 4,
+"s": "home",
+"t": "Tap water for every home",
+"due": "2028",
+"st": "run",
+"what": "82.28% of rural homes had a tap on 24 August 2026.",
+"url": "https://cag.gov.in/uploads/download_audit_report/2025/Combined-Pdf_JJM-Final-03.03.26-069c25b7fcf4287.01649139.pdf",
+"ai": "https://auditindia.org/en/fact-checks/promise-2024-har-ghar-jal-piped-drinking-water-to-every-rural-household-u/",
+"os": "CAG audit report"
+},
+{
+"n": 5,
+"s": "home",
+"t": "500 GW of renewable power",
+"due": "2030",
+"st": "run",
+"what": "297.36 GW of power without fossil fuels was ready on 30 June 2026.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU523_k3dafk.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2024-net-zero-2070-india-commits-to-net-zero-carbon-emissions-by/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 6,
+"s": "health",
+"t": "Free hospital cover for everyone aged 70 or more",
+"due": "2029",
+"st": "kept",
+"what": "They are now covered. Rajasthan alone has 23.55 lakh.",
+"os": "Lok Sabha question 3333, 7 August 2026",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU3333_oFNTTb.pdf?source=lsapps"
+},
+{
+"n": 7,
+"s": "health",
+"t": "More Jan Aushadhi shops for low-cost medicines",
+"due": "2029",
+"st": "kept",
+"what": "20,149 were open on 30 June 2026.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1029_AVvsCR.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2024-expanding-jan-aushadhi-kendras-for-affordable-medicines/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 8,
+"s": "health",
+"t": "An emergency and trauma care mission",
+"due": "2029",
+"st": "nosign",
+"what": "We have not found a mission by this name."
+},
+{
+"n": 9,
+"s": "economy",
+"t": "Double the Mudra loan limit to ₹20 lakh",
+"due": "2029",
+"st": "kept",
+"what": "A new ‘Tarun Plus’ loan offers up to ₹20 lakh.",
+"os": "Lok Sabha question 7, 21 December 2026",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/189/AS7_6IgzXf.pdf?source=lsapps"
+},
+{
+"n": 10,
+"s": "economy",
+"t": "India as the world’s third largest economy",
+"due": "2029",
+"st": "run",
+"what": "The term is still running."
+},
+{
+"n": 11,
+"s": "economy",
+"t": "Three times more electronics manufacturing",
+"due": "2029",
+"st": "run",
+"what": "118 component projects have been approved.",
+"os": "Lok Sabha question 1505, 30 December 2026",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/189/AU1505_iapG1P.pdf?source=lsapps"
+},
+{
+"n": 12,
+"s": "economy",
+"t": "Internships for one crore young people",
+"due": "2029",
+"st": "run",
+"what": "It is still a pilot, two years on.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU2474_yKH9lZ.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2024-pm-internship-scheme-1-crore-internships-in-top-500-companie/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 13,
+"s": "economy",
+"t": "Make chips in India",
+"due": "2029",
+"st": "run",
+"what": "Twelve projects have been approved. Plants are being built.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AS246_4supby.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2024-semiconductor-manufacturing-in-india-attract-fabs-and-osat-u/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 14,
+"s": "economy",
+"t": "Sign up gig workers for social security",
+"due": "2029",
+"st": "run",
+"what": "Registration is open on e-Shram.",
+"os": "Lok Sabha question 994, 28 December 2026",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/189/AU994_jlkwzg.pdf?source=lsapps"
+},
+{
+"n": 15,
+"s": "farm",
+"t": "A natural farming mission",
+"due": "2029",
+"st": "kept",
+"what": "The Cabinet approved it on 25 November 2024.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AS331_0bpiJC.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2024-natural-farming-expansion-pm-pranam-scheme-1-crore-farmers-a/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 16,
+"s": "farm",
+"t": "A national cooperative policy",
+"due": "2029",
+"st": "kept",
+"what": "It was released on 24 July 2025.",
+"os": "Lok Sabha question 1600, 28 July 2026",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1600_6ayvJs.pdf?source=lsapps"
+},
+{
+"n": 17,
+"s": "farm",
+"t": "A network of village grain stores",
+"due": "2029",
+"st": "run",
+"what": "Stores are being built through village credit societies.",
+"os": "Lok Sabha question 2613, 4 August 2026",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU2613_3T5tBF.pdf?source=lsapps"
+},
+{
+"n": 18,
+"s": "farm",
+"t": "Keep raising support prices",
+"due": "Every year",
+"st": "run",
+"what": "They have been raised each year so far.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/185/AU244_Z2R9zf.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2024-msp-based-procurement-ensure-fair-minimum-support-price-for/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 19,
+"s": "women",
+"t": "Three crore ‘Lakhpati Didis’",
+"due": "2029",
+"st": "kept",
+"what": "3.46 crore women in self-help groups had reached this income by March 2026, by the government’s count.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AS123_3PK8V5.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2024-3-crore-lakhpati-didis-enable-women-to-earn-1-lakh-year-thro/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 20,
+"s": "women",
+"t": "Put the women’s reservation law into effect",
+"due": "2029",
+"st": "run",
+"what": "The law is in force. Seats must be redrawn before any election uses it.",
+"os": "Press Information Bureau, December 2026",
+"url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/dec/doc_10736_20261212_18275401.pdf"
+},
+{
+"n": 21,
+"s": "school",
+"t": "A ₹1 lakh crore fund for research",
+"due": "2029",
+"st": "kept",
+"what": "The Research, Development and Innovation scheme has been set up.",
+"os": "Lok Sabha question 1570, 30 December 2026",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/189/AU1570_Yk7h5q.pdf?source=lsapps"
+},
+{
+"n": 22,
+"s": "school",
+"t": "One student ID for every student",
+"due": "2029",
+"st": "run",
+"what": "Over 23 crore had been made by December 2026.",
+"os": "Lok Sabha question 988, 28 December 2026",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/189/AU988_XASc79.pdf?source=lsapps"
+},
+{
+"n": 23,
+"s": "school",
+"t": "A digital university",
+"due": "2029",
+"st": "nosign",
+"what": "We have not found a record that it has opened."
+},
+{
+"n": 24,
+"s": "school",
+"t": "India’s first human space flight",
+"due": "2029",
+"st": "run",
+"what": "It is planned for 2028.",
+"os": "Lok Sabha question 1477, 30 December 2026",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/189/AU1477_g3qPJ4.pdf?source=lsapps"
+},
+{
+"n": 25,
+"s": "school",
+"t": "740 Eklavya schools in tribal areas",
+"due": "2029",
+"st": "run",
+"what": "404 were working in March 2024.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/186/AU1875_ZUqHLC.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2024-eklavya-model-residential-schools-expedite-remaining-740/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 26,
+"s": "culture",
+"t": "Bid for the 2036 Olympics",
+"due": "2029",
+"st": "kept",
+"what": "A letter of intent went in on 1 October 2024.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AS107_w2837k.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2024-facilitate-india-s-bid-to-host-the-2036-olympic-games/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 27,
+"s": "culture",
+"t": "Build the Yuge Yugeen Bharat National Museum",
+"due": "2029",
+"st": "run",
+"what": "Objects are being chosen for it.",
+"os": "Lok Sabha question 20, 21 December 2026",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/189/AS20_ayRtk2.pdf?source=lsapps"
+},
+{
+"n": 28,
+"s": "roads",
+"t": "Study bullet trains for the north, south and east",
+"due": "2029",
+"st": "kept",
+"what": "The 2026-27 budget named seven new routes.",
+"os": "Lok Sabha question 1437, 30 December 2026",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/189/AU1437_wOoX4S.pdf?source=lsapps"
+},
+{
+"n": 29,
+"s": "roads",
+"t": "15,000 km of fast, access-controlled highways",
+"due": "2029",
+"st": "run",
+"what": "The term is still running. We have not found a total so far."
+},
+{
+"n": 30,
+"s": "roads",
+"t": "More Vande Bharat and other new trains",
+"due": "2029",
+"st": "run",
+"what": "81 pairs of Vande Bharat chair car trains run now.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU4120_30efmN.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2024-new-age-trains-expand-vande-bharat-and-launch-vande-sleeper/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 31,
+"s": "justice",
+"t": "A uniform civil code",
+"due": "2029",
+"st": "nosign",
+"what": "There is no national draft yet.",
+"os": "Lok Sabha question 4316, 20 December 2024",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/183/AU4316_xI6wum.pdf?source=lsapps"
+},
+{
+"n": 32,
+"s": "justice",
+"t": "₹24,000 crore for the most vulnerable tribal groups",
+"due": "2029",
+"st": "run",
+"what": "The mission is running. Much of the building is not done.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU3232_LbodBE.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2024-pm-janman-comprehensive-welfare-for-75-particularly-vulnerab/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 33,
+"s": "justice",
+"t": "Mark 2025 as the year of tribal pride",
+"due": "2025",
+"st": "kept",
+"what": "It was held from November 2024 to November 2025.",
+"os": "Lok Sabha question 809, 4 December 2025",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/186/AU809_m8xkou.pdf?source=lsapps"
+},
+{
+"n": 34,
+"s": "gov",
+"t": "One election for the whole country",
+"due": "2029",
+"st": "run",
+"what": "A Bill was introduced on 17 December 2024. It has not passed.",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/183/AU4228_xwHAAC.pdf?source=lsapps",
+"ai": "https://auditindia.org/en/fact-checks/promise-2024-one-nation-one-election-simultaneous-elections-for-lok-sabha/",
+"os": "Lok Sabha reply"
+},
+{
+"n": 35,
+"s": "safe",
+"t": "A national forensics mission",
+"due": "2029",
+"st": "kept",
+"what": "A forensic infrastructure scheme has been approved, with seven more central labs.",
+"os": "Lok Sabha question 3819, 12 August 2025",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/185/AU3819_ocgpWi.pdf?source=lsapps"
+},
+{
+"n": 36,
+"s": "env",
+"t": "A national weather mission called Mausam",
+"due": "2029",
+"st": "kept",
+"what": "Mission Mausam is running.",
+"os": "Lok Sabha question 1404, 30 December 2026",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/189/AU1404_sKCbKs.pdf?source=lsapps"
+},
+{
+"n": 37,
+"s": "env",
+"t": "A green belt along the Aravallis",
+"due": "2029",
+"st": "kept",
+"what": "The Aravalli Green Wall Project has been launched.",
+"os": "Lok Sabha question 1032, 28 December 2026",
+"url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/189/AU1032_lihEiX.pdf?source=lsapps"
+}
+]
+}

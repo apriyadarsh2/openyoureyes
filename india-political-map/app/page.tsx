@@ -1,30 +1,53 @@
-import Charges from "@/components/Charges";
 import EyeHero from "@/components/EyeHero";
 import NextStates from "@/components/NextStates";
-import PartyBars from "@/components/PartyBars";
-import Promises from "@/components/Promises";
+import Scoreboard from "@/components/Scoreboard";
 import SeatPicker from "@/components/SeatPicker";
-import Tally from "@/components/Tally";
+import Sworn from "@/components/Sworn";
 import { Chip, Src } from "@/components/ui";
-import { colour, money } from "@/lib/data";
+import Era, { type Pm } from "@/components/Era";
+import { colour, money, people } from "@/lib/data";
 import { cr } from "@/lib/fmt";
-import { chargeList, chargeSets, marks, partyHouses } from "@/lib/props";
-import { CAND24, PEOPLE24, accused, promises } from "@/lib/record";
+import { counts, missing, pts, record } from "@/lib/union";
+
+/** [chart, title, how the value reads, link on the record page, the plain story] */
+const TILES: [string, string, (v: number) => string, string, string, { bars?: boolean; dots?: boolean; c?: string }][] = [
+  ["growth", "Economic growth", (v) => `${v}%`, "growth", "yearly growth of the economy", { bars: true }],
+  ["infl", "Price rise", (v) => `${v}%`, "prices", "yearly rise in prices", { bars: true }],
+  ["jobs", "Unemployment", (v) => `${v}%`, "jobs", "of people who want work have none", {}],
+  ["poverty", "Extreme poverty", (v) => `${v}%`, "poverty", "live on less than $3 a day", { dots: true }],
+  ["infant", "Infant deaths", (v) => `${Math.round(v)}`, "infants", "babies in every 1,000 die before one", {}],
+  ["riots", "Riots", (v) => v.toLocaleString("en-IN"), "riots", "riot cases registered by police", { bars: true, c: "#ff5a5f" }],
+];
 
 export default function Home() {
-  const n = (s: string[]) => promises.filter((p) => s.includes(p.st)).length, kept = n(["kept", "late"]), missed = n(["missed", "unfulfilled"]), rest = promises.length - kept - missed;
-  const pick = ["Piped water to every household by 2024", "₹2,500 a month for women", "Electricity for every household in five years", "A $5 trillion economy by 2025", "A legal right to 100 days of paid work", "Remove Article 370"];
-  const lead = pick.map((t) => promises.find((p) => p.t === t)!);
-  const bonds = money.bondsParty, riot = accused.mpsT[4] as unknown as Record<string, number>;
+  const bonds = money.bondsParty, pms = record.pms.map((p) => [...p, colour(p[1])] as Pm), sworn = people.filter((p) => p.e.some((e) => !e.na && e.cases !== undefined)), ever = sworn.filter((p) => p.e.some((e) => e.cases)).length;
   return (
     <>
-      <EyeHero><h1>We voted blind.</h1><p>See what candidates swore about themselves, before you vote again.</p><a className="btn" href="/here/">Who runs my area?</a></EyeHero>
+      <EyeHero><h1>We voted blind.</h1><p>What India was promised, what it got, and who asked for your vote. Since 1951.</p><a className="btn" href="/here/">Who runs my area?</a></EyeHero>
 
       <section className="sec">
-        <h2 className="shout" style={{ maxWidth: "none" }}>251 of 543 Lok Sabha seats were won by candidates who declared criminal cases in 2024.</h2>
-        <p className="lead">Every scratch on this wall is one seat won in 2024. Touch one to see who won it. Counted as people, that is {PEOPLE24.c} of {PEOPLE24.people}, because Rahul Gandhi won two seats. A pending case is not a conviction: 27 seats went to someone who declared a conviction. Most of those declared only fines, often for protests. Seven people had been given prison terms. Courts have since set one aside, and put three others on hold in full or in part.</p>
-        <Tally marks={marks} totals={[543, 251, 170, 27]} />
-        <Src>ADR, winning candidates, Lok Sabha 2024, from their own sworn affidavits. ADR counts seats, so we do too. Cases are as sworn in 2024 and may have ended since.</Src>
+        <h2 className="shout">India’s record.</h2>
+        <p className="lead">Growth, prices, jobs, poverty, riots and scams, year by year. The strip on top shows who was Prime Minister.</p>
+        <div className="tiles">{TILES.map(([k, t, f, h, say, o]) => { const p = pts(k), a = p[0], z = p.at(-1)!, yr = (y: number) => (k === "growth" ? `${y}-${String((y + 1) % 100).padStart(2, "0")}` : y); return <div key={k} className="tile"><h3><a href={`/record/#${h}`}>{t}</a></h3><p className="then"><span>{f(a[1])}<small>{yr(a[0])}</small></span><b>{f(z[1])}<small>{yr(z[0])}</small></b></p><p className="small soft">{say}</p><Era pts={p} pms={pms} h={190} dec={0} unit={k === "riots" || k === "infant" ? "" : "%"} fiscal={k === "growth"} label={`${t} since 1951`} {...o} /></div>; })}</div>
+        <p style={{ marginTop: 40 }}><a className="btn" href="/record/">See the full record, with scams and corruption</a></p>
+        <Src>Economic Survey 2025-26, World Bank and National Crime Records Bureau. Growth for 2025-26 is an estimate. Riot cases are not adjusted for population. A Prime Minister’s name beside a year does not mean they caused it.</Src>
+      </section>
+
+      <section className="sec">
+        <h2 className="shout">Promises, counted.</h2>
+        <p className="lead">We listed what each government promised in its manifesto, and checked every item against public records.</p>
+        <Scoreboard rows={counts} link="/promises/" />
+        <Src>Our own count, from the original manifestos. “No proof found” means no public record settles it. {missing.length} earlier elections have no score, because we could not find a full copy of the manifesto. <a href="/promises/#rules">How we counted</a>, and <a href="/promises/#others">what others found</a>.</Src>
+      </section>
+
+      <section className="sec">
+        <h2 className="shout">Who swore they had criminal cases?</h2>
+        <p className="lead">From 1951 to 1999, nobody had to tell you. Since a Supreme Court ruling in 2003, candidates must declare their cases on oath. In 2004, 125 of the winners did. In 2024 it was 251.</p>
+        <Sworn />
+        <div className="odds two"><div><b className="red">{ever}</b><span>people elected to the Lok Sabha since 2009 declared a case at least once</span></div><div className="lo"><b>{sworn.length - ever}</b><span>never declared one</span></div></div>
+        <p className="lead">A pending case is an accusation, not a conviction. Some are for protests.</p>
+        <p style={{ marginTop: 28 }}><a className="btn" href="/accused/">See what the cases are about</a></p>
+        <Src>ADR, winners’ affidavits, counted by seat. The <a href="https://www.adrindia.org/content/record-46-of-indian-mps-face-criminal-cases">2004 figure</a> is ADR’s printed total. ADR could check 542 winners in 2014 and 539 in 2019. The count of people comes from the affidavits we hold, from 2009.</Src>
       </section>
 
       <section className="sec black">
@@ -33,37 +56,6 @@ export default function Home() {
         <NextStates />
         <p style={{ marginTop: 32 }}><a className="btn" href="/next/">Find my assembly seat</a></p>
         <Src>ADR, sitting MLAs, December 2026. Elections are expected in February and March 2027. Dates are not announced yet.</Src>
-      </section>
-
-      <section className="sec red-sec">
-        <h2 className="shout">Candidates who declared criminal cases won more often in 2024.</h2>
-        <div className="odds">
-          <div><b>15.3%</b><span>of candidates who declared criminal cases won</span></div>
-          <div className="lo"><b>4.4%</b><span>of candidates who declared none won</span></div>
-        </div>
-        <p className="lead">Of {CAND24.n.toLocaleString("en-IN")} candidates checked in 2024, {CAND24.c.toLocaleString("en-IN")} declared criminal cases. This does not show that the cases helped anyone win.</p>
-        <Src>ADR, Lok Sabha 2024, candidates and winners reports. Big parties field more candidates with declared cases and also win more seats, which is part of the gap.</Src>
-      </section>
-
-      <section className="sec">
-        <h2 className="shout">Declared cases, by party.</h2>
-        <p className="lead">White is winners who declared criminal cases. Red is those who declared serious cases by ADR’s definition, such as murder, rape, kidnapping or corruption.</p>
-        <PartyBars houses={partyHouses} />
-        <p style={{ marginTop: 32 }}><a className="btn" href="/accused/">See it by seat, MP, MLA and MLC</a></p>
-      </section>
-
-      <section className="sec black">
-        <h2 className="shout">What the declared cases are about.</h2>
-        <p className="lead">{riot.riot} MPs declared a case that lists rioting. {riot.att} declared one for attempt to murder, and {riot.corr} one under the corruption law.</p>
-        <Charges offences={chargeList} sets={chargeSets} />
-        <Src>Our count of people with at least one such case, from ADR’s 2024 annexures. These are the cases sworn in 2024. One of the four murder cases had already ended in an acquittal, which is under appeal. For MPs, our totals for murder, attempt to murder, crimes against women, kidnapping and hate speech match the ones ADR printed. <a href="/accused/#sections">Which sections of law we counted</a>.</Src>
-      </section>
-
-      <section className="sec">
-        <h2 className="shout">Promise tracker.</h2>
-        <p className="score"><span><b>{promises.length}</b> we checked</span><span><b>{kept}</b> fulfilled</span><span><b>{missed}</b> past the deadline or unfulfilled</span><span><b>{rest}</b> partial, in progress or without enough evidence</span></p>
-        <Promises rows={lead} />
-        <p style={{ marginTop: 32 }}><a className="btn" href="/promises/">All {promises.length} promises, with sources</a></p>
       </section>
 
       <section className="sec black">
@@ -88,12 +80,6 @@ export default function Home() {
           <p style={{ marginTop: 28 }}><a className="btn" href="/politicians/">Look up any MP</a></p>
           <Src>ADR, Lok Sabha 2024, asset comparison of re-contesting MPs. As declared, not adjusted for inflation.</Src>
         </div>
-      </section>
-
-      <section className="sec black">
-        <h2 className="shout">A pending case is not a conviction.</h2>
-        <p className="lead">This record is only worth something if it is fair. In 2024, 27 seats went to someone who declared a conviction. In 17 of them the affidavit lists only fines or a warning, and in two it lists fines with custody until the court rose for the day. In eight it was a prison term. Every report card shows which.</p>
-        <p style={{ marginTop: 28 }}><a className="btn" href="/accused/">Read the declared cases</a></p>
       </section>
 
       <section className="sec red-sec ask">

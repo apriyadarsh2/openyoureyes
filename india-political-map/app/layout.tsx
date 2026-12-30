@@ -10,8 +10,8 @@ export const metadata: Metadata = {
   openGraph: OG,
   alternates: { canonical: "./" },
   twitter: { card: "summary_large_image" },
-  title: { default: "OpenYourEyes India | MP, MLA, Election Affidavits and Political Records", template: "%s | OpenYourEyes" },
-  description: "See the criminal cases, convictions and wealth that candidates declared before you vote. Taken from their sworn affidavits, with sources.",
+  title: { default: "OpenYourEyes | India’s political record since 1951", template: "%s | OpenYourEyes" },
+  description: "What India was promised and what it got since 1951: growth, prices, jobs, riots, scams, manifesto promises, and what candidates swore about themselves. With sources.",
 };
 export const viewport: Viewport = { themeColor: "#000000" };
 
@@ -25,8 +25,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <main id="main">{children}</main>
         <footer className="foot">
           <h2>Check it yourself.</h2>
-          <p style={{ marginTop: 20 }}>The figures here come from public records: Election Commission reports, candidates&rsquo; own sworn affidavits as compiled by ADR, the Reserve Bank of India, the Central Information Commission and ministry reports. Each page names the document it used.</p>
-          <p style={{ marginTop: 14 }}>A pending case is an accusation, not a conviction. A count of declared cases can include both pending cases and convictions. It is shown as sworn at that election, and later court orders may have changed it. Asset figures are what candidates declared and are not adjusted for inflation. This site gives no scores and backs no party. <a href="/disclaimer/">Read the full disclaimer</a>.</p>
+          <p style={{ marginTop: 20 }}>The figures here come from public records: Election Commission reports, candidates&rsquo; own sworn affidavits as compiled by ADR, the Reserve Bank of India, the Central Information Commission and ministry reports, the World Bank and the National Crime Records Bureau. Each page names the document it used.</p>
+          <p style={{ marginTop: 14 }}>A pending case is an accusation, not a conviction. A count of declared cases can include both pending cases and convictions. It is shown as sworn at that election, and later court orders may have changed it. Asset figures are what candidates declared and are not adjusted for inflation. This site rates no person and backs no party. <a href="/disclaimer/">Read the full disclaimer</a>.</p>
           <nav aria-label="More pages">
             <a href="/elections/">Past elections</a><a href="/parties/">Parties</a><a href="/states/">States</a><a href="/places/">Villages and wards</a><a href="/watchdogs/">Watchdogs</a><a href="/schemes/">Schemes</a><a href="/crime/">Riots and crime</a><a href="/rajya-sabha/">Rajya Sabha</a><a href="/sources/">Sources and gaps</a>
           </nav>

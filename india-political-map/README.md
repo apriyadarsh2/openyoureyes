@@ -72,6 +72,7 @@ Order: `parse_ge`, `mps`, `mps2`, `build2`, `build3`, `geo.mjs`, `tidy`.
 - Neutral words on report cards, tables and comparisons. The home page may speak plainly, but must be true and show its source.
 - Count seats when ADR counts seats, and say so.
 - Never put cases, convictions or money in the structured data (`components/Ld.tsx`).
-- No scores. Lists may be sorted by plain counts.
+- Rate no person and rank no party. Never split case counts by party. `data/union.json` holds the promises: the share fulfilled is a plain count, shown only for a manifesto we read in full.
+- `data/record.json` holds the yearly series, the Prime Ministers’ terms and the scams. No averages for each government.
 - A person approves anything that puts a name next to a crime: `jobs/approve.py`.
 - TCPD data is not used, because of its licence.

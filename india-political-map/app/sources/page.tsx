@@ -31,7 +31,13 @@ const S: [string, string, string, string, [string, string][]?][] = [
   ["Chennai wards", "Greater Chennai Corporation, councillors", "https://chennaicorporation.gov.in/gcc/council/council-address/", "192 named wards on 27 December 2026. Eight entries were missing or had no usable name."],
   ["Town and city ward members", "State Election Commissions of Andhra Pradesh, Assam, Bihar, Delhi, Goa, Gujarat, Haryana, Himachal Pradesh, Kerala, Maharashtra, Odisha, Punjab, Telangana, Tripura, Uttar Pradesh and Uttarakhand; the Tamil Nadu Government Gazette; Aizawl Municipal Corporation", "https://sec.bihar.gov.in/WinningCandidates.aspx", "Only the latest general election of each town, with by-elections where the same source lists them. Delhi’s wards and some Gujarati, Marathi and Haryana pages were read from the page image. Phone numbers, addresses, ages and relatives’ names printed there are not copied."],
   ["Village members", "eGramSwaraj, Ministry of Panchayati Raj", "https://egramswaraj.gov.in/ElectedRepresentativeReportVp.do", "Coverage varies by district. Only lists with usable names appear. Officials, filler text and members marked as dead are left out. eGramSwaraj prints no election dates."],
-  ["Promises", "Manifestos, and government, Parliament, court or auditor documents", "/promises/", "Each one links to its source."],
+  ["Promises of Union governments", "Congress manifesto 2004; BJP manifestos 2014, 2019 and 2024", "/promises/#rules", "Each promise links to a Parliament reply, audit report, court order or survey. We checked that the figure we quote is in that document.", [["Audit India, used to find documents on BJP promises", "https://auditindia.org/en/promises/"]]],
+  ["Growth, 1951-52 to 2025-26", "Economic Survey 2025-26, Statistical Appendix, table 1.5", "https://www.indiabudget.gov.in/economicsurvey/doc/Statistical-Appendix-in-English.pdf", "All 75 years were read from the table. The last three are estimates."],
+  ["Prices, jobs, income, poverty and health", "World Bank, World Development Indicators", "https://data.worldbank.org/country/india", "Taken from the World Bank’s own data service on 30 December 2026."],
+  ["Riots, 1953 to 2023", "National Crime Records Bureau, Crime in India, seven editions", "https://www.ncrb.mha.gov.in/crime-in-india.html", "All 71 years. Where two editions give the same year, the later one is used.", [["2011 edition, for 1953 to 2011", "https://www.latestlaws.com/wp-content/uploads/2018/07/National-Crime-Record-Bureau-Report-NCRB-2011.pdf"], ["2023 edition", "https://www.ncrb.mha.gov.in/uploads/files/1CrimeinIndia2023PartI.pdf"]]],
+  ["Corruption index, 2012 to 2025", "Transparency International", "https://www.transparency.org/en/countries/india", ""],
+  ["Scams", "Court judgments, Parliament replies and debates", "/record/#scams", "Each one links to its document."],
+  ["Winners who declared cases in 2004", "ADR, printed total", "https://www.adrindia.org/content/record-46-of-indian-mps-face-criminal-cases", "125 winners, or 23%. We do not hold the names."],
   ["Attendance and questions", "ADR, performance of MPs in the 16th and 17th Lok Sabha", "https://adrindia.org/sites/default/files/Lok_Sabha_MPs_Performance_2019-2024_FinalVer_English.pdf", "511 of 559 and 458 of 518 members were matched by name.", [["16th Lok Sabha report", "https://adrindia.org/content/16th-lok-sabha-analysis-performance-mps"]]],
   ["Rajya Sabha", "ADR, sitting Rajya Sabha MPs, March 2026", "https://www.adrindia.org/sites/default/files/Analysis_of_Criminal_Background_Financial_Education_Gender_and_other_details_of_Sitting_Rajya_Sabha_MPs_March2026_Eng_0.pdf", "Matches ADR's 73 with cases and 36 serious, plus one corrected from the affidavit. Case numbers for 23 members were lowered to the cases ADR actually lists."],
   ["Party income and spending", "ADR analyses of audited accounts, 2015-16 to 2024-25", "https://adrindia.org/content/Analysis-of-income-and-expenditure-of-National-Parties-FY-2024-25", "Party figures add up to the printed income total in all ten years.", [["Regional parties, 2024-25", "https://adrindia.org/content/Analysis-of-Income-and-Expenditure-Regional-Parties-FY-2024-25"], ["Reports for earlier years", "https://adrindia.org/ppw-combined-reports"]]],
@@ -62,7 +68,9 @@ const G = [
   cover.filed ? `${num(cover.filed)} people have filed for the 2027 assembly elections. We have read ${num(cover.filedRead)} of their affidavits.` : "Nobody had filed for the 2027 assembly elections when this page was built. The record shown is from the last election.",
   "Outside the five states that vote next, ADR names MLAs only for murder, attempt to murder and rape charges.",
   "People are linked across elections by name, seat and ADR's lists of re-elected MPs. Pairs with the same name are checked one by one before each release.",
-  "District crime data stops at 2012.",
+  "Crime by state stops at 2012. The national count of riots runs to 2023.",
+  "Promises are counted for the Union governments elected in 2004, 2014, 2019 and 2024. For 14 other elections we found no full public copy of the manifesto.",
+  "The list of scams is not complete. The Bihar fodder scam, the stamp paper scam and the 2001 stock market scam are still to be added.",
   "Findings inside CAG reports and past state assembly results are not covered yet.",
 ];
 export default function Page() {
@@ -84,7 +92,7 @@ export default function Page() {
         <p><b>Declared cases</b> are those a candidate listed in their own sworn affidavit. ADR’s totals can include convictions as well as pending cases. A pending case is an accusation, and some may have ended since. Nobody here is called a criminal.</p>
         <p><b>Serious cases</b> follow ADR&rsquo;s definition, which covers offences with a maximum sentence of five years or more, non-bailable offences, and crimes such as murder, rape, assault and kidnapping.</p>
         <p><b>Declared assets</b> usually include the spouse and dependants. They are in the rupees of that year.</p>
-        <p><b>No scores.</b> Lists are sorted by plain counts, such as declared cases. The site does not rate or recommend any person or party.</p></div></section>
+        <p><b>No ratings.</b> The site does not rate or recommend any person or party, and does not rank parties by criminal cases. Promise percentages are plain counts, with every item shown.</p></div></section>
       <section className="sec split" id="corrections"><h2>Report a mistake</h2><div><p className="lead" style={{ marginTop: 0 }}>If a number about you, or anyone, is wrong, tell us in private. You do not need an account. You get a reference number and a reply with reasons.</p><p style={{ marginTop: 24 }}><a className="btn" href="/corrections/#form">Ask for a correction</a></p></div></section>
     </>
   );
