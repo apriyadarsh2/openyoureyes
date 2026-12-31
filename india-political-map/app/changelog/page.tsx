@@ -3,11 +3,15 @@ import Doc, { sec } from "@/components/Doc";
 export const metadata: Metadata = { title: "What changed", description: "Changes to how OpenYourEyes works, its rules and its words." };
 export default function Page() {
   return <Doc t="What changed" h="/changelog/" date={false} lead={<>Changes to our rules, our words and how the site works. Corrections to a person’s record are on the <a href="/corrections/#log">corrections page</a>.</>} parts={[
+    sec("2026-12-31", "31 December 2026", <ul>
+      <li>Claude, an outside AI model by Anthropic, may now also settle reported convictions, and convictions that a court paused or set aside. Before this, a person approved each one. It needs two separate newsrooms and the day of the order. <a href="/ai-policy/#news">More</a>.</li>
+      <li>We now say that the publisher has not checked every promise label. Before this, we said that the publisher reviews them.</li>
+    </ul>),
     sec("2026-12-30", "30 December 2026", <ul>
       <li><a href="/record/">India’s record</a> is new: growth, prices, jobs, poverty, health, riots, corruption and scams since 1951, with the Prime Minister of the time.</li>
       <li>The <a href="/promises/">promise tracker</a> now counts whole manifestos of four Union governments. It replaces 13 promises that we had picked by hand.</li>
       <li>We no longer compare or rank parties by criminal cases, on any page. We show how many people declared a case and how many did not.</li>
-      <li>Claude, an outside AI model by Anthropic, now checks open questions about court results that went in a person’s favour. It cannot approve a case count or anything about a conviction. <a href="/ai-policy/#news">More</a>.</li>
+      <li>Claude, an outside AI model by Anthropic, now checks open questions about court results that went in a person’s favour. It could not approve a case count or anything about a conviction on that day. <a href="/ai-policy/#news">More</a>.</li>
     </ul>),
     sec("2026-12-27", "27 December 2026", <ul>
       <li><a href="/places/">The local directory</a> lists villages, councils and wards by government code. The coverage table distinguishes places from member records.</li>

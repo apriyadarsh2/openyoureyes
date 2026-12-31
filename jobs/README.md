@@ -1,6 +1,6 @@
 # Daily job
 
-Runs on the GX10 every morning at 7:10, India time. It reads official sources and checks them. The data stays on the GX10 until it is published, on Mondays and Thursdays. Then it checks the site. A person approves every new case count above zero, and every new or changed conviction. The rest publishes by itself.
+Runs on the GX10 every morning at 7:10, India time. It reads official sources and checks them. The data stays on the GX10 until it is published, on Mondays and Thursdays. Then it checks the site. A person approves every new case count above zero. Unclear court results and convictions go to Claude (`desk.py`). The rest publishes by itself.
 
 **Sources:** the Election Commission's affidavit portal, Parliament's member lists and the Telangana government. Never Wikipedia. ADR's list of new reports is off: ADR's terms ask for written consent before automatic collection. With that consent, set `OYE_ADR=1` for the service. News is used only to check a count, never to make one.
 
@@ -102,7 +102,7 @@ When the Election Commission announces the dates, add one pause for each state a
 A private repository, `openyoureyes-desk`, so that nobody has to carry messages between the GX10 and Claude. It is off until `keys/desk` exists.
 - After each run the GX10 writes `report.json` there: how the day ended, and the open questions that Claude may settle.
 - A scheduled Claude task reads the reports, checks each question against the news, and writes `answers.json`. The next run uses the answers that pass the checks in `desk.py`.
-- Claude may settle only a result in the person's favour, beside a count that is already live, with two newsrooms. New counts above zero, convictions and changes to a conviction still wait for a person. `guard.py` enforces this again.
+- Claude may settle only a reported court result beside a count that is already live, with two newsrooms. Since 31 December 2026, on the owner's decision, that includes convictions and changes to a conviction. For a conviction the GX10 must be able to open both reports, and both must say so. New counts above zero still wait for a person. `guard.py` enforces this again.
 - `evidence.jsonl` records these answers with `by: claude`. To switch it off, remove `keys/desk`. Questions then come to Telegram again.
 
 **Releases made by hand:** the GX10 cannot stop a push to `master`. Add the same pause to `india-political-map/data/pauses.json`, with `state`, `start` and `end`. During it, Vercel builds the live site only for the daily job, or for a commit with `[correction]` in its message.
