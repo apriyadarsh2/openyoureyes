@@ -25,11 +25,12 @@ def get(u,wait=60,most=3_000_000):
     """-> (status, address it ended at, text). Certificates are checked. A refusal is an answer, and is not tried another way"""
     r=subprocess.run(['curl','-sSL','--compressed','-A',UA,'-m',str(wait),'--max-filesize',str(most),'--proto','=http,https','--proto-redir','=http,https','-w','\n%{http_code} %{url_effective}',u],capture_output=True); t=r.stdout.decode('utf8','ignore'); b,_,l=t.rpartition('\n'); c,_,e=l.partition(' ')
     return int(c) if c.isdigit() else 0,e or u,b if r.returncode==0 else (r.stderr.decode('utf8','ignore').strip()[-160:])
+def size_of(x): y=x.get('years',{}).get(str(YEAR)); return y['with_members'] if isinstance(y,dict) else 0
 # ---------- 1. what eGramSwaraj holds ----------
 def ask(s):
     for c,k in VILLAGE.items():
         old=s['villages'].get(k,{})
-        if old.get('done') and old.get('year')==YEAR: continue
+        if old.get('done') and old.get('year')==YEAR and (size_of(old) or (datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(old['at'])).days<6): continue      # a state without a list is asked again every week: after an election the portal fills up
         o=dict(at=now(),year=YEAR,years={},done=True)
         for y in (YEAR,YEAR-1,YEAR-2):
             z=None

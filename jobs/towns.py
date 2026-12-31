@@ -197,7 +197,23 @@ def rajasthan():
     print('RJ towns',len(towns),'left out',len(bad),bad[:40],flush=True); assert len(towns)>=.9*(len(towns)+len(bad)),'too many towns are not complete'
     short=lambda n:re.sub(r'(?i)\s+(nagar|municipal)\s+(nigam|palika|parishad|council|corporation|board)\s*$','',n).strip().title()
     return dict(u=u,y=2026,w=[[a.title(),short(b),c,n,p] for a,b,c,n,p in R])
-F={'rajasthan':rajasthan,'bihar':bihar,'andhra-pradesh':andhra_pradesh,'telangana':telangana,'uttarakhand':uttarakhand,'tripura':tripura,'punjab':punjab,'uttar-pradesh':uttar_pradesh,'kerala':kerala,'odisha':odisha}
+def chhattisgarh():
+    """The commission's own lists of the February 2025 general election: every councillor, and every mayor or chairperson. Both number their rows, so a missing one shows. Needs pymupdf"""
+    import deva_pdf as D
+    B='https://cgsec.gov.in/Notification2025/election/'; o=[]; bad=0
+    def read(f,n):
+        R=[r for r in D.rows(cu(B+Q.quote(f),'/dev/null',raw=True)) if len(r)==n and (r[0] or '').isdigit() and not all((c or '').isdigit() for c in r)]; k=sorted(int(r[0]) for r in R); assert k and k==list(range(1,len(k)+1)),f+': rows are missing'; return R
+    town=lambda t:re.sub(r'^नगर ?(पंचायत|पालिका परिषद\u094d?|पालिक निगम) *','',t).strip()
+    for r in read('Councillor 2025.pdf',7):
+        if r[5]: o.append([r[1],town(r[2]),r[3],r[5],r[6] or ''])
+        else: bad+=1
+    known={x[1] for x in o}
+    for r in read('Mayor-president 2025.pdf',5):
+        t={'डौण्डालोहारा':'डौण्डीलोहारा'}.get(town(r[2]),town(r[2])); assert t in known,'no councillors for '+t      # one name is misprinted in the second list
+        o.append([r[1],t,'Mayor' if 'निगम' in r[2] else 'Chairperson',r[3],r[4]])
+    print('CG rows',len(o),'names that could not be read',bad,flush=True); assert bad<10
+    return dict(u=B+'Councillor%202025.pdf',y=2025,w=o)
+F={'chhattisgarh':chhattisgarh,'rajasthan':rajasthan,'bihar':bihar,'andhra-pradesh':andhra_pradesh,'telangana':telangana,'uttarakhand':uttarakhand,'tripura':tripura,'punjab':punjab,'uttar-pradesh':uttar_pradesh,'kerala':kerala,'odisha':odisha}
 if __name__=='__main__':
     def run(s):
         try: r=F[s](); json.dump(r,open(f'{O}/{s}.json','w',encoding='utf8'),ensure_ascii=False); print(s,len(r['w']),'towns',len({(x[0],x[1]) for x in r['w']}),r['w'][:1],r['w'][-1:],flush=True)
