@@ -187,7 +187,7 @@ def rajasthan():
         for c,n,_ in sel(t)[P+'PanchayatSamitiDropDownList']:
             if c in('','0'): continue
             for i in range(3):
-                x=step(t,j,'PanchayatSamitiDropDownList',Period=v,DistrictDropDownList=d[0],PanchayatSamitiDropDownList=c); W={b for a,b,_ in sel(x)[P+'Constituencydrpdwn'] if a not in('','0')}; r=[[y[1],y[2],y[3],y[6],y[10]] for y in rows(x) if len(y)>11 and y[5]=='Winner' and y[2]==n and y[6]]; k=[y[2] for y in r]
+                x=step(t,j,'PanchayatSamitiDropDownList',Period=v,DistrictDropDownList=d[0],PanchayatSamitiDropDownList=c); W={b for a,b,_ in sel(x)[P+'Constituencydrpdwn'] if a not in('','0')}; r=[[y[1],y[2],y[3],y[6],y[10]] for y in rows(x) if len(y)>11 and re.fullmatch(r'(?i)(un-?opposed )?winner',y[5]) and y[2]==n and y[6]]; k=[y[2] for y in r]
                 if W and len(k)==len(set(k)) and set(k)==W: break
                 time.sleep(5)
             else: bad.append((d[1],n,len(W),len(k))); continue

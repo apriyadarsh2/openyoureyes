@@ -19,7 +19,7 @@ def J(p,tries=4):
     return None
 def tree(c,s):
     f=f'{D}/tree/{s}.json'
-    if os.path.exists(f) and time.time()-os.path.getmtime(f)<30*86400: return json.load(open(f))
+    if os.path.exists(f) and time.time()-os.path.getmtime(f)<30*86400 and os.path.getsize(f)>2: return json.load(open(f))
     z=J(f'ElectedStatePanReportGp.do?stateCode={c}&year={Y}'); o=[]
     if z is None: return []
     def dist(d):
