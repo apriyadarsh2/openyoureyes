@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import PcMap from "@/components/PcMap";
 import { Bars, Chip, Head, Src, Stack } from "@/components/ui";
-import { type Close, assetTotals, caseTotals, colour, elections as every } from "@/lib/data";
+import { type Close, assetTotals, caseTotals, colour, elections } from "@/lib/data";
 import { num } from "@/lib/fmt";
-const elections = every.filter((e) => e.party.length);     // 1991 has no official party totals yet
 type P = { params: Promise<{ year: string }> };
 export const dynamicParams = false;
 export const generateStaticParams = () => elections.map((e) => ({ year: String(e.y) }));
@@ -29,6 +28,7 @@ export default async function Page({ params }: P) {
         </dl>
       </Head>
       <section className="w" style={{ paddingBottom: 72 }}>
+        {y === 1991 && <p className="lead" style={{ marginBottom: 28 }}>These are the 521 seats that voted in May and June 1991. Punjab’s 13 seats voted in February 1992, and are not counted here. Jammu and Kashmir did not vote.</p>}
         <Stack parts={e.party} />
         <Bars lab={170} rows={top.map(([k, v]) => ({ t: <Chip k={k} />, v, d: v, c: colour(k) }))} />
         {rest.length > 0 && <p className="small" style={{ marginTop: 20, maxWidth: "90ch" }}>Also won: {rest.map(([k, v], j) => <span key={k}><Chip k={k} /> {v}{j < rest.length - 1 ? ", " : ""}</span>)}</p>}

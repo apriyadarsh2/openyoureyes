@@ -31,6 +31,22 @@ const READ = { "hibi-eden-ernakulam": "three days only if the fine is not paid",
 for (const [id, y] of Object.entries(files)) for (const c of y["2024"]?.conv ?? []) if (/impris|custod|\bjail|\b[RS]\.? ?I\b|month|year|r[ai]+sing|dismissal|adjourn/i.test(c[3]) && !A.prison[id] && !custody[id] && !court[id] && !READ[id]) no(id, `the punishment "${c[3].slice(0, 80)}" may mean custody, but the report card would say "No prison term". A person must decide`);
 // a sentence beside a court result must belong to a result we show
 const news = J("public/data/here/news.json").p; for (const k of Object.keys(J("data/result-notes.json").p)) { const q = k.split("|"), d = q.pop(), e = q.pop(); if (!news[q.join("|")]?.some((n) => n.e === e && n.d === d)) no(k, "is in data/result-notes.json, but there is no such result in news.json"); }
+// ---------- an unknown count is never a zero, and every year agrees ----------
+const rec = new Map(people.flatMap((p) => p.e.map((t) => [`${p.id}|${t.y}|${t.pc}`, { p, t }]))), held = {};
+for (const f of dir("public/data/c/")) for (const [y, L] of Object.entries(J(`public/data/c/${f.name}`))) {
+  held[y] = (held[y] ?? 0) + L.length; const w = L.filter((c) => c[10]); if (w.length !== 1) no(`${f.name} ${y}`, `${w.length} winners`);
+  for (const c of L) if (c[4] === null && (c[5] || c[6] || c[9]?.length)) no(`${f.name} ${y} ${c[0]}`, "no total, but it lists cases");
+  for (const c of w) { const r = rec.get(`${c[11]}|${y}|${parseInt(f.name)}`); if (!r) { no(`${f.name} ${y}`, `the winner ${c[0]} has no report card for that year`); continue; }
+    const told = r.t.cases ?? r.t.alt?.cases ?? null; if (told !== c[4]) no(`${c[11]} ${y}`, `report card says ${told ?? "not known"}, comparison says ${c[4] ?? "not known"}`); }
+}
+const STOOD = Object.fromEntries([...T("lib/count.ts").matchAll(/"(\d{4})": \[(\d+), (\d+)\]/g)].map((m) => [m[1], +m[3]]));
+for (const y of Object.keys({ ...held, ...STOOD })) if (held[y] !== STOOD[y]) no(y, `${held[y]} candidates in our files, but lib/count.ts tells readers ${STOOD[y]}`);
+// ---------- who holds a seat now ----------
+const now = J("public/data/current.json"), status = J("data/seat-status.json"), old = (d) => !/^\d{4}-\d{2}(-\d{2})?$/.test(d ?? "");
+for (const [k, x] of Object.entries(status.ac)) { const s = now.ac[k]; if (!s || s.k === "nopaper") no(k, "data/seat-status.json has a change for this seat, but public/data/current.json does not"); if (old(x.on) || !/^https:\/\//.test(x.src?.[1] ?? "")) no(k, "a change of member needs a day or month, and a link"); }
+for (const [pc, m] of Object.entries(nat.mp)) if (!!(m.vac || !m.id) !== !!now.ls[pc]) no(pc, "Parliament’s list and public/data/current.json disagree about who holds this seat");
+// ---------- a promise links to its own proof ----------
+for (const [y, L] of Object.entries(J("data/union.json"))) for (const r of L) { if (r.url && (/questions-and-answers\/?$/.test(r.url) || new URL(r.url).pathname.length < 2)) no(`promise ${y} ${r.n}`, "links to a front page, not to the paper itself"); if (r.url?.includes("qetFiltered") && !r.at) no(`promise ${y} ${r.n}`, "does not say which session and question"); if (!r.url && !["noproof", "vague", "nosign"].includes(r.st)) no(`promise ${y} ${r.n}`, `is marked "${r.st}" without a source`); }
 // ---------- nothing private in the published lists ----------
 const PRIVATE = /(?<!\d)(?:\+?91[- ]?)?[6-9]\d{9}(?!\d)|(?<!\d)\d{4}[ -]\d{4}[ -]\d{4}(?!\d)|[\w.+-]+@[\w-]+\.\w+/; let lists = 0;
 const scan = (path, t) => { lists++; const m = t.match(PRIVATE); if (m) no(path, `looks like a phone number, an ID number or an email address, at character ${m.index}`); };

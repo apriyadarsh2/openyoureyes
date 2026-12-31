@@ -1,6 +1,6 @@
 "use client";
 import { seatLabel } from "@/lib/pc";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 
 type M = { w: number; h: number; pc: Record<string, string>; st: Record<string, string> };
 type V = [number, number | null, number | null, number | null, string, string];
@@ -17,9 +17,13 @@ export default function PcMap({ state, start = "party", fixedYear }: { state?: s
   const [d, setD] = useState<{ m: M; p: P; l: L } | null>(null);
   const [mode, setMode] = useState<Mode>(start);
   const [yr, setYr] = useState(fixedYear ?? "2024");
-  const [tip, setTip] = useState<{ x: number; y: number; id: string } | null>(null);
-  useEffect(() => { Promise.all(["map", "pcs", "lookup"].map((f) => fetch(`/data/${f}.json`).then((r) => r.json()))).then(([m, p, l]) => setD({ m, p, l })); }, []);
-  const ids = useMemo(() => (d ? Object.keys(d.m.pc).filter((i) => d.p[i] && (!state || d.p[i][1] === state)) : []), [d, state]);
+  const [tip, setTip] = useState<{ x: number; y: number; id: string } | null>(null), [at, setAt] = useState(0), [err, setErr] = useState(false), [go, setGo] = useState(0);
+  const box = useRef<SVGSVGElement>(null);
+  useEffect(() => { Promise.all(["map", "pcs", "lookup"].map((f) => fetch(`/data/${f}.json`).then((r) => { if (!r.ok) throw 0; return r.json(); }))).then(([m, p, l]) => { setD({ m, p, l }); setErr(false); }).catch(() => setErr(true)); }, [go]);
+  const ids = useMemo(() => (d ? Object.keys(d.m.pc).filter((i) => d.p[i] && (!state || d.p[i][1] === state)).sort((a, b) => d.p[a][1].localeCompare(d.p[b][1]) || d.p[a][0].localeCompare(d.p[b][0])) : []), [d, state]);
+  // one Tab stop for the whole map. The arrow keys go through the seats, state by state and in alphabetical order
+  const keys = (e: KeyboardEvent) => { const by = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], to = by ? (at + by + ids.length) % ids.length : e.key === "Home" ? 0 : e.key === "End" ? ids.length - 1 : -1; if (e.key === "Escape") setTip(null); if (to < 0) return; e.preventDefault(); setAt(to); box.current?.querySelectorAll<SVGAElement>("a[data-s]")[to]?.focus(); };
+  const shown = (i: string, k: number, el: Element) => { const r = el.getBoundingClientRect(); setAt(k); setTip({ x: r.left + r.width / 2, y: r.top + r.height / 2, id: i }); };
   const view = useMemo(() => {
     if (!d) return "0 0 640 720";
     if (!state) return `0 0 ${d.m.w} ${d.m.h}`;
@@ -53,9 +57,11 @@ export default function PcMap({ state, start = "party", fixedYear }: { state?: s
         {mode === "party" ? <>{legend.slice(0, 8).map(([p, n]) => <span key={p} className="chip" style={{ "--c": d!.l.parties[p][2] ?? "#8f1d24" } as React.CSSProperties}>{d!.l.parties[p][0]} {n}</span>)}{legend.length > 8 && <span className="soft">and {legend.length - 8} more</span>}</>
           : (mode === "cases" ? CASE : TOT).map((x) => <span key={x[1]} className="chip" style={{ "--c": x[2] } as React.CSSProperties}>{x[1]}</span>)}
       </div>
-      <svg viewBox={view} style={{ marginTop: 16, aspectRatio: state ? undefined : "640/720" }} role="group" aria-label={`Map of ${state ?? "India"} by Lok Sabha constituency, ${yr}`} onPointerLeave={() => setTip(null)}>
-        {d && ids.map((i) => (
-          <a key={i} href={`/constituencies/${d.p[i][2]}/`} aria-label={seatLabel(i, d.p[i][0], +yr)} tabIndex={state ? 0 : -1}>
+      {err && <p className="note" role="alert">The map did not load. Check your connection. <button type="button" className="link" style={{ marginTop: 0 }} onClick={() => { setErr(false); setGo(go + 1); }}>Try again</button></p>}
+      <p className="small soft" style={{ marginTop: 10 }}>Touch or point at a seat. With a keyboard, press Tab to reach the map, then the arrow keys. <a href="/constituencies/#list">Or choose a seat by name</a>.</p>
+      <svg ref={box} onKeyDown={keys} viewBox={view} style={{ marginTop: 16, aspectRatio: state ? undefined : "640/720" }} role="group" aria-label={`Map of ${state ?? "India"} by Lok Sabha constituency, ${yr}`} onPointerLeave={() => setTip(null)}>
+        {d && ids.map((i, k) => (
+          <a key={i} data-s href={`/constituencies/${d.p[i][2]}/`} aria-label={`${seatLabel(i, d.p[i][0], +yr)}, ${d.p[i][1]}${d.p[i][3][yr] ? `. ${d.p[i][3][yr][4]}, ${d.l.parties[d.p[i][3][yr][0]][0]}` : ""}`} tabIndex={k === Math.min(at, ids.length - 1) ? 0 : -1} onFocus={(e) => shown(i, k, e.currentTarget)} onBlur={() => setTip(null)}>
             <path data-p d={d.m.pc[i]} fill={fill(i)} style={{ strokeWidth: 0.5 * sw }} onPointerMove={(e) => setTip({ x: e.clientX, y: e.clientY, id: i })} />
           </a>
         ))}

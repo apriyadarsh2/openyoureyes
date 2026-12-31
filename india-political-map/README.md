@@ -25,6 +25,7 @@ The private form needs two settings in the Vercel project: `RESEND_API_KEY`, and
 | `public/data/` | Small JSON files the browser loads for the eye, map and search |
 | `etl/` | First version of the data scripts. The current ones are in `../pipeline/` |
 | `scripts/trim.mjs` | Deletes router files the static site never requests |
+| `scripts/seats.mjs` | Writes `public/data/current.json` before each build: who holds each changed seat now. Search, MLAs, My area, the seat pages and the directory all read it |
 | `scripts/search-index.mjs` | Writes the search list before each build, from `data/people.json` |
 | `scripts/sitemap.mjs` | Writes the sitemaps before each build, from the data |
 | `scripts/share.mjs` | Draws the share pictures before each build. Finished ones are reused |
@@ -56,6 +57,8 @@ To refresh, review the dated [LGD archive](https://ramseraph.github.io/opendata/
 
 Election lists keep their own labels. Review the dated sources in `data/ward-sources.json`, `data/chennai.json` and `data/assembly-sources.json` when refreshing them. The parliamentary labels in `data/eci-2024.json` are keyed by stable historical IDs. Check them against the ECI gazette before changing numbers or historical URLs.
 
+A town list whose name is spelled or written differently is linked in `data/town-aliases.json`, with the reason. Lists under `open` fit more than one place, or none. Do not guess them. By-election winners in wards go in `data/ward-updates.json`.
+
 ## Rebuild the data
 
 The scripts in `etl/` expect the OpenYourEyes `data` folder beside them and text extracted from the PDFs in `txt/`.
@@ -72,6 +75,8 @@ Order: `parse_ge`, `mps`, `mps2`, `build2`, `build3`, `geo.mjs`, `tidy`.
 - Neutral words on report cards, tables and comparisons. The home page may speak plainly, but must be true and show its source.
 - Count seats when ADR counts seats, and say so.
 - Never put cases, convictions or money in the structured data (`components/Ld.tsx`).
+- When an MLA or MP dies, resigns, is disqualified or a court changes a result, add a line with a date and a link to `data/seat-status.json`. The assembly’s own site wins over that line, and the build says when a line can go.
+- A count we do not hold is `null`, and pages say “Not in our source” (`lib/count.ts`). Never show it as zero or “none declared”.
 - Rate no person and rank no party. Never split case counts by party. `data/union.json` holds the promises: the share fulfilled is a plain count, shown only for a manifesto we read in full.
 - `data/record.json` holds the yearly series, the Prime Ministers’ terms and the scams. No averages for each government.
 - A person approves every case count above zero: `jobs/approve.py`. Reported convictions may be settled by Claude, with two newsrooms: `jobs/desk.py`.

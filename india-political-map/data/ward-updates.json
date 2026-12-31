@@ -1,0 +1,23 @@
+{
+ "about": "By-elections and empty wards since the general election of a municipal corporation. ward: the number at the start of the label in public/data/w. Read from the State Election Commission's own notice, or the corporation's own list.",
+ "delhi": {
+  "voted": "30 November 2025",
+  "on": "3 December 2025",
+  "source": "Delhi State Election Commission, gazette of 3 December 2025",
+  "u": "https://sec.delhi.gov.in/sites/default/files/SEC/circulars-orders/list_of_elected_councillors_bye_election_2025.pdf#page=2",
+  "ward": [
+   "35",
+   "56",
+   "65",
+   "74",
+   "76",
+   "120",
+   "128",
+   "139",
+   "163",
+   "164",
+   "173",
+   "198"
+  ]
+ }
+}

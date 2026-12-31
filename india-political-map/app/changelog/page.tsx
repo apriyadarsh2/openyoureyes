@@ -5,6 +5,13 @@ export default function Page() {
   return <Doc t="What changed" h="/changelog/" date={false} lead={<>Changes to our rules, our words and how the site works. Corrections to a person’s record are on the <a href="/corrections/#log">corrections page</a>.</>} parts={[
     sec("2026-12-31", "31 December 2026", <ul>
       <li>Claude, an outside AI model by Anthropic, may now also settle reported convictions, and convictions that a court paused or set aside. Before this, a person approved each one. It needs two separate newsrooms and the day of the order. <a href="/ai-policy/#news">More</a>.</li>
+      <li>An unknown count is never shown as zero. The comparison page, the 2004 chart and the report cards say so when we do not hold a figure.</li>
+      <li>Search, the MLA page, My area and the seat pages now read one record of who holds a seat today, so they cannot disagree.</li>
+      <li>1991 is no longer blank. We added the 521 seats that voted that May and June, from the Election Commission’s own report.</li>
+      <li><a href="/places/">The local directory</a> now leads to an election list for 2,929 towns. It was 1,634. Lists in Hindi, Marathi and other scripts now meet the English names, and you can search in either.</li>
+      <li>A village, town or council in the directory has its own address, so you can share it. A village page loads one district, not the whole state.</li>
+      <li>Each promise that rests on a reply in Parliament now links to that exact reply. Where we found no source, it gives the day we last searched.</li>
+      <li>The maps of Lok Sabha seats work with the arrow keys. If a list or a map does not load, you can try again without leaving the page.</li>
       <li>We now say that the publisher has not checked every promise label. Before this, we said that the publisher reviews them.</li>
     </ul>),
     sec("2026-12-30", "30 December 2026", <ul>

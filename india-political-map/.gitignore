@@ -44,6 +44,8 @@ next-env.d.ts
 
 # written by scripts/search-index.mjs before each build
 /public/data/search.json
+# written by scripts/seats.mjs before each build
+/public/data/current.json
 # written by scripts/sitemap.mjs before each build
 /public/sitemap*.xml
 /public/share/

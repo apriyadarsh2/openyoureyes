@@ -10,7 +10,7 @@ const YEARS = [1951, 1957, 1962, 1967, 1971, 1977, 1980, 1984, 1989, 1991, 1996,
 const NOTE: Record<number, string> = {
   1951: "India votes for the first time.", 1957: "State borders are redrawn by language.", 1962: "Bombay has been split into Maharashtra and Gujarat.", 1967: "Punjab has been split. Haryana votes for the first time.",
   1971: "“Garibi hatao.” Remove poverty.", 1977: "The Emergency ends. Congress loses power for the first time.", 1980: "Congress returns.", 1984: "Indira Gandhi is assassinated. Congress wins its biggest majority.",
-  1989: "No party wins a majority.", 1991: "Our source file has winners for Punjab only, so the map stays dark.", 1996: "The BJP becomes the largest party.", 1998: "The BJP leads a coalition government.", 1999: "The third election in four years.",
+  1989: "No party wins a majority.", 1991: "Rajiv Gandhi is killed during the campaign. Punjab votes in 1992.", 1996: "The BJP becomes the largest party.", 1998: "The BJP leads a coalition government.", 1999: "The third election in four years.",
   2004: "“India Shining.” Congress forms the government.", 2009: "162 winners declare criminal cases.", 2014: "185 winners declare criminal cases.", 2019: "233 winners declare criminal cases.", 2024: "251 winners declare criminal cases.",
 };
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);

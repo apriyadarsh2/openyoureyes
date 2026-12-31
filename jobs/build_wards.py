@@ -9,7 +9,7 @@ IX=S+'w/index.json'; idx=J(IX) if os.path.exists(IX) else {}
 P={'aamaadmiparty':'AAP','bharatiyajanataparty':'BJP','indiannationalcongress':'INC','bijujanatadal':'BJD','independent':'IND','communistpartyofindiamarxist':'CPI(M)','cpim':'CPI(M)','भारतीय जनता पार्टी':'BJP','भारतीय राष्ट्रीय कांग्रेस':'INC','इण्डियन नेशनल कांग्रेस':'INC','इंडियन नेशनल कांग्रेस':'INC','निर्दलीय':'IND','समाजवादी पार्टी':'SP','बहुजन समाज पार्टी':'BSP','आम आदमी पार्टी':'AAP','राष्ट्रीय लोक दल':'RLD','bharatiyajantaparty':'BJP'}
 pk=lambda p:P.get(p.strip()) or P.get(re.sub('[^a-z]','',p.lower())) or p.strip()
 num=lambda w:(0 if not re.search(r'\d',w) else 1,int(re.search(r'\d+',w)[0]) if re.search(r'\d',w) else 0,w)
-FIX={'andhra-pradesh':({'Chitttoor':'Chittoor','Dr. B.R. Ambedkar Konaseema':'Dr.B.R.Ambedkar Konaseema','Panladu':'Palnadu','Pvp Manyam':'Parvathipuram Manyam','Sri Satya Sai':'Sri Sathya Sai','Y.S.R.':'Y.S.R.Kadapa','Ntr':'NTR'},{'Chitttoor':'Chittoor','Gvmc':'Greater Visakhapatnam','Proddutur':'Proddatur','Rajampeta':'Rajampet','Kadapa Kadapa Women-General':'Kadapa','Gollaprollu':'Gollaprolu','Narasaraopeta':'Narasaraopet','Pulivendula Women-General':'Pulivendula','Narsapuram':'Narasapur','Gudur (K)':'Gudur (Kurnool)'})}   # spelling slips in the official files
+FIX={'andhra-pradesh':({'Chitttoor':'Chittoor','Dr. B.R. Ambedkar Konaseema':'Dr.B.R.Ambedkar Konaseema','Panladu':'Palnadu','Pvp Manyam':'Parvathipuram Manyam','Sri Satya Sai':'Sri Sathya Sai','Y.S.R.':'Y.S.R.Kadapa','Ntr':'NTR'},{'Chitttoor':'Chittoor','Gvmc':'Greater Visakhapatnam','Proddutur':'Proddatur','Rajampeta':'Rajampet','Kadapa Kadapa Women-General':'Kadapa','Gollaprollu':'Gollaprolu','Narasaraopeta':'Narasaraopet','Pulivendula Women-General':'Pulivendula','Narsapuram':'Narasapur','Gudur (K)':'Gudur (Kurnool)'}),'odisha':({'Kanadhamal':'Kandhamal'},{}),'tamil-nadu':({},{'Nazerath':'Nazareth'})}   # spelling slips in the official files
 def towns(d):
     for f in sorted(os.listdir(d)):
         if not f.endswith('.json'): continue
@@ -19,8 +19,10 @@ def towns(d):
         fa,ft=FIX.get(s,({},{})); home=collections.defaultdict(collections.Counter); [home[ft.get(t,t)].update([fa.get(a,a)]) for a,t,*_ in x['w']]
         for a,t,w,nm,p in x['w']:
             t=ft.get(t,t); a=home[t].most_common(1)[0][0] if s=='andhra-pradesh' else fa.get(a,a)
+            t=re.sub(r'\s+BY THE COMMISSIONER.*$','',t)      # the printer's line at the foot of a gazette page
             if not nm or re.search(r'(?i)^nota$|vacant',nm): continue
             g.setdefault(a.strip(),{}).setdefault(t.strip(),[]).append([w.strip(),nm.strip(),pk(p)]); n+=1
+        if s=='tamil-nadu': g={a:{t:[list(r) for r in dict.fromkeys(map(tuple,L))] for t,L in v.items()} for a,v in g.items()}; n=sum(len(L) for v in g.values() for L in v.values())      # one ward was printed twice under two spellings
         o=dict(y=x['y'],u=x['u'],t=[[a,[[t,sorted(L,key=lambda r:num(r[0]))] for t,L in sorted(v.items())]] for a,v in sorted(g.items())]); W(f'{S}w/{s}.json',o); idx.setdefault(s,{}).update(y=x['y'],u=x['u'],n=n,t=sum(len(v) for v in g.values())); print('towns',s,n,'members',idx[s]['t'],'towns')
 def villages(d):
     for f in sorted(os.listdir(d+'/raw')):

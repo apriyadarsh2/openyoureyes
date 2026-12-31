@@ -40,6 +40,19 @@ def sitemaps(F):
     P_={'/'+os.path.relpath(os.path.dirname(f),O)+'/' if os.path.dirname(f)!=O else '/' for f in F if f.endswith('index.html')}-{'/404/','/_not-found/'}; L=[Q.unquote(u) for u in L]; bad=sorted(set(L)^P_)[:8]
     if len(L)!=len(set(L)): bad.append('a page is listed twice')
     print('sitemaps',len(S),'pages',len(L),'bad',bad); return bad or not idx
+def seats_now():
+    """nobody who left a seat may be shown as holding it, and everybody elected later can be found"""
+    J=lambda f:json.load(open(f'{O}/data/{f}',encoding='utf8')); N=J('current.json'); S=json.dumps(J('search.json'),ensure_ascii=False); bad=[]
+    for k,x in N['ls'].items():
+        if x['k']=='member' and x['n'] not in S: bad.append(('not in search',k,x['n']))
+    pages={}; 
+    for d,_,fs in os.walk(O+'/constituencies'):
+        for f in fs:
+            if f=='index.html': pages[d]=open(os.path.join(d,f),encoding='utf8').read()
+    told=lambda s:sum(s in re.sub(r'<!-- -->','',t) for t in pages.values())
+    for k,x in N['ls'].items():
+        if x.get('n') and not told(x['n']): bad.append(('no seat page names',k,x['n']))
+    print('seats that changed',len(N['ac'])+len(N['ls']),'bad',bad); return bad
 if __name__=='__main__':
     F=[os.path.join(d,x) for d,_,fs in os.walk(O) for x in fs if x.endswith('.html')]
     with P(6) as e: R=list(e.map(one,F,chunksize=40))
@@ -55,4 +68,4 @@ if __name__=='__main__':
     for f in n:
         d=json.load(open(f'{O}/data/c/{f}'))
         for y,L in d.items(): tot[y]+=len(L); win[y]+=sum(c[10] for c in L); dup+=any((c[6] or 0) and not c[4] for c in L)
-    print('candidates',tot,'winners',win,'convicted without a case',dup); sys.exit(bool(sitemaps(F) or people() or courts() or b or h or len(n)!=543 or set(win.values())!={543} or dup))
+    print('candidates',tot,'winners',win,'convicted without a case',dup); sys.exit(bool(sitemaps(F) or seats_now() or people() or courts() or b or h or len(n)!=543 or set(win.values())!={543} or dup))

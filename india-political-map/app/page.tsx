@@ -20,7 +20,7 @@ const TILES: [string, string, (v: number) => string, string, string, { bars?: bo
 ];
 
 export default function Home() {
-  const bonds = money.bondsParty, pms = record.pms.map((p) => [...p, colour(p[1])] as Pm), sworn = people.filter((p) => p.e.some((e) => !e.na && e.cases !== undefined)), ever = sworn.filter((p) => p.e.some((e) => e.cases)).length;
+  const bonds = money.bondsParty, pms = record.pms.map((p) => [...p, colour(p[1])] as Pm), sworn = people.filter((p) => p.e.some((e) => !e.na && e.cases !== undefined)), ever = sworn.filter((p) => p.e.some((e) => e.cases)).length, part = sworn.filter((p) => !p.e.some((e) => e.cases) && p.e.some((e) => e.cases === undefined)).length;
   return (
     <>
       <EyeHero><h1>We voted blind.</h1><p>What India was promised, what it got, and who asked for your vote. Since 1951.</p><a className="btn" href="/here/">Who runs my area?</a></EyeHero>
@@ -44,10 +44,10 @@ export default function Home() {
         <h2 className="shout">Who swore they had criminal cases?</h2>
         <p className="lead">From 1951 to 1999, nobody had to tell you. Since a Supreme Court ruling in 2003, candidates must declare their cases on oath. In 2004, 125 of the winners did. In 2024 it was 251.</p>
         <Sworn />
-        <div className="odds two"><div><b className="red">{ever}</b><span>people elected to the Lok Sabha since 2009 declared a case at least once</span></div><div className="lo"><b>{sworn.length - ever}</b><span>never declared one</span></div></div>
+        <div className="odds two"><div><b className="red">{ever}</b><span>people elected to the Lok Sabha since 2009 declared a case at least once</span></div><div className="lo"><b>{sworn.length - ever}</b><span>declared none in the papers we hold</span></div></div>
         <p className="lead">A pending case is an accusation, not a conviction. Some are for protests.</p>
         <p style={{ marginTop: 28 }}><a className="btn" href="/accused/">See what the cases are about</a></p>
-        <Src>ADR, winners’ affidavits, counted by seat. The <a href="https://www.adrindia.org/content/record-46-of-indian-mps-face-criminal-cases">2004 figure</a> is ADR’s printed total. ADR could check 542 winners in 2014 and 539 in 2019. The count of people comes from the affidavits we hold, from 2009.</Src>
+        <Src>ADR, winners’ affidavits, counted by seat. The <a href="https://www.adrindia.org/content/record-46-of-indian-mps-face-criminal-cases">2004 figure</a> is ADR’s printed total. It does not say how many of the other 418 papers were checked, so we show them as not known. ADR could check 542 winners in 2014 and 539 in 2019. The count of people comes from the affidavits we hold, from 2009. For {part} of those who declared none, one paper is missing.</Src>
       </section>
 
       <section className="sec black">

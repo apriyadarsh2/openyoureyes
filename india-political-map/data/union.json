@@ -8,7 +8,8 @@
 "st": "kept",
 "what": "The National Rural Employment Guarantee Act was passed in 2005.",
 "os": "Lok Sabha question 5656, 16 May 2007",
-"url": "https://sansad.in/ls/questions/questions-and-answers"
+"url": "https://sansad.in/api_ls/question/qetFilteredQuestionsAns?loksabhaNo=14&sessionNumber=10&pageNo=1&locale=en&pageSize=20&questionNumber=5656",
+"at": "14th Lok Sabha, session 10, unstarred question, “National advisory council”"
 },
 {
 "n": 2,
@@ -26,7 +27,8 @@
 "st": "kept",
 "what": "The National Commission for Enterprises in the Unorganised Sector was set up and gave its reports.",
 "os": "Lok Sabha question 604, 24 February 2009",
-"url": "https://sansad.in/ls/questions/questions-and-answers"
+"url": "https://sansad.in/api_ls/question/qetFilteredQuestionsAns?loksabhaNo=14&sessionNumber=15&pageNo=1&locale=en&pageSize=20&questionNumber=604",
+"at": "14th Lok Sabha, session 15, unstarred question, “National fund for unorganised sector”"
 },
 {
 "n": 4,
@@ -64,7 +66,8 @@
 "st": "not",
 "what": "Union taxes rose from 9.2% of GDP in 2003-04 to 11.9% in 2007-08, then slipped back.",
 "os": "Lok Sabha question 7033, 18 May 2012",
-"url": "https://sansad.in/ls/questions/questions-and-answers"
+"url": "https://sansad.in/api_ls/question/qetFilteredQuestionsAns?loksabhaNo=15&sessionNumber=10&pageNo=1&locale=en&pageSize=20&questionNumber=7033",
+"at": "15th Lok Sabha, session 10, unstarred question, “Increase in tax-GDP ratio”"
 },
 {
 "n": 8,
@@ -74,7 +77,8 @@
 "st": "kept",
 "what": "VAT began in 2005. By August 2007 almost every state was using it.",
 "os": "Lok Sabha question 2522, 30 August 2007",
-"url": "https://sansad.in/ls/questions/questions-and-answers"
+"url": "https://sansad.in/api_ls/question/qetFilteredQuestionsAns?loksabhaNo=14&sessionNumber=11&pageNo=1&locale=en&pageSize=20&questionNumber=2522",
+"at": "14th Lok Sabha, session 11, unstarred question, “Profit margins in medicines”"
 },
 {
 "n": 9,
@@ -84,7 +88,8 @@
 "st": "kept",
 "what": "The National Manufacturing Competitiveness Council was set up.",
 "os": "Lok Sabha question 3196, 19 December 2008",
-"url": "https://sansad.in/ls/questions/questions-and-answers"
+"url": "https://sansad.in/api_ls/question/qetFilteredQuestionsAns?loksabhaNo=14&sessionNumber=14&pageNo=1&locale=en&pageSize=20&questionNumber=3196",
+"at": "14th Lok Sabha, session 14, unstarred question, “Report on solar power”"
 },
 {
 "n": 10,
@@ -104,7 +109,8 @@
 "st": "kept",
 "what": "It went from ₹86,981 crore in 2003-04 to ₹2,03,297 crore in 2006-07.",
 "os": "Lok Sabha question 332, 7 December 2007",
-"url": "https://sansad.in/ls/questions/questions-and-answers"
+"url": "https://sansad.in/api_ls/question/qetFilteredQuestionsAns?loksabhaNo=14&sessionNumber=12&pageNo=1&locale=en&pageSize=20&questionNumber=332",
+"at": "14th Lok Sabha, session 12, starred question, “Agriculture rural credit programme”"
 },
 {
 "n": 12,
@@ -114,7 +120,8 @@
 "st": "part",
 "what": "A National Rainfed Area Authority was set up. We found no count of farmers reached.",
 "os": "Lok Sabha question 1322, 27 October 2008",
-"url": "https://sansad.in/ls/questions/questions-and-answers"
+"url": "https://sansad.in/api_ls/question/qetFilteredQuestionsAns?loksabhaNo=14&sessionNumber=14&pageNo=1&locale=en&pageSize=20&questionNumber=1322",
+"at": "14th Lok Sabha, session 14, unstarred question, “National rainfed area authority”"
 },
 {
 "n": 13,
@@ -142,7 +149,8 @@
 "st": "late",
 "what": "The 97th Amendment was made in 2011, in the next term.",
 "os": "Lok Sabha question 2922, 27 August 2013",
-"url": "https://sansad.in/ls/questions/questions-and-answers"
+"url": "https://sansad.in/api_ls/question/qetFilteredQuestionsAns?loksabhaNo=15&sessionNumber=14&pageNo=1&locale=en&pageSize=20&questionNumber=2922",
+"at": "15th Lok Sabha, session 14, unstarred question, “Development of cooperative sector”"
 },
 {
 "n": 16,
@@ -170,7 +178,8 @@
 "st": "not",
 "what": "The Tenth Plan, 2002 to 2007, added 21,180 MW in five years, about 4,200 MW a year.",
 "os": "Lok Sabha question 413, 4 May 2012",
-"url": "https://sansad.in/ls/questions/questions-and-answers"
+"url": "https://sansad.in/api_ls/question/qetFilteredQuestionsAns?loksabhaNo=15&sessionNumber=10&pageNo=1&locale=en&pageSize=20&questionNumber=413",
+"at": "15th Lok Sabha, session 10, starred question, “Power generation”"
 },
 {
 "n": 19,
@@ -208,7 +217,8 @@
 "st": "kept",
 "what": "Rashtriya Swasthya Bima Yojana was launched, with ₹30,000 of cashless cover.",
 "os": "Lok Sabha question 3293, 22 December 2008",
-"url": "https://sansad.in/ls/questions/questions-and-answers"
+"url": "https://sansad.in/api_ls/question/qetFilteredQuestionsAns?loksabhaNo=14&sessionNumber=14&pageNo=1&locale=en&pageSize=20&questionNumber=3293",
+"at": "14th Lok Sabha, session 14, unstarred question, “Pitiable conditions of cashew workers”"
 },
 {
 "n": 23,
@@ -218,7 +228,8 @@
 "st": "kept",
 "what": "6.25 lakh ASHA workers had been chosen by December 2008.",
 "os": "Lok Sabha question 180, 10 December 2008",
-"url": "https://sansad.in/ls/questions/questions-and-answers"
+"url": "https://sansad.in/api_ls/question/qetFilteredQuestionsAns?loksabhaNo=14&sessionNumber=14&pageNo=1&locale=en&pageSize=20&questionNumber=180",
+"at": "14th Lok Sabha, session 14, starred question, “National rural health mission”"
 },
 {
 "n": 24,
@@ -228,7 +239,8 @@
 "st": "part",
 "what": "The target was 14 lakh habitations. In March 2008 centres were still being approved to reach it.",
 "os": "Lok Sabha question 2211, 14 March 2008",
-"url": "https://sansad.in/ls/questions/questions-and-answers"
+"url": "https://sansad.in/api_ls/question/qetFilteredQuestionsAns?loksabhaNo=14&sessionNumber=13&pageNo=1&locale=en&pageSize=20&questionNumber=2211",
+"at": "14th Lok Sabha, session 13, unstarred question, “Setting up of anganwadi centres”"
 },
 {
 "n": 25,
@@ -248,7 +260,8 @@
 "st": "not",
 "what": "In February 2009 the lists in use still came from the 2002 survey.",
 "os": "Lok Sabha question 2, 13 February 2009",
-"url": "https://sansad.in/ls/questions/questions-and-answers"
+"url": "https://sansad.in/api_ls/question/qetFilteredQuestionsAns?loksabhaNo=14&sessionNumber=15&pageNo=1&locale=en&pageSize=20&questionNumber=2",
+"at": "14th Lok Sabha, session 15, unstarred question, “BPL list”"
 },
 {
 "n": 27,
@@ -268,7 +281,8 @@
 "st": "kept",
 "what": "The education cess was added to central taxes.",
 "os": "Lok Sabha question 775, 25 February 2009",
-"url": "https://sansad.in/ls/questions/questions-and-answers"
+"url": "https://sansad.in/api_ls/question/qetFilteredQuestionsAns?loksabhaNo=14&sessionNumber=15&pageNo=1&locale=en&pageSize=20&questionNumber=775",
+"at": "14th Lok Sabha, session 15, unstarred question, “Import duty on agricultural product”"
 },
 {
 "n": 29,
@@ -278,7 +292,8 @@
 "st": "part",
 "what": "A National Knowledge Commission gave advice. We found no body that shared out money.",
 "os": "Lok Sabha question 134, 25 February 2009",
-"url": "https://sansad.in/ls/questions/questions-and-answers"
+"url": "https://sansad.in/api_ls/question/qetFilteredQuestionsAns?loksabhaNo=14&sessionNumber=15&pageNo=1&locale=en&pageSize=20&questionNumber=134",
+"at": "14th Lok Sabha, session 15, starred question, “National knowledge commission”"
 },
 {
 "n": 30,
@@ -288,7 +303,8 @@
 "st": "not",
 "what": "In October 2008 the government told Parliament the plan had been shelved.",
 "os": "Lok Sabha question 421, 21 October 2008",
-"url": "https://sansad.in/ls/questions/questions-and-answers"
+"url": "https://sansad.in/api_ls/question/qetFilteredQuestionsAns?loksabhaNo=14&sessionNumber=14&pageNo=1&locale=en&pageSize=20&questionNumber=421",
+"at": "14th Lok Sabha, session 14, unstarred question, “Establishing higher education finance corporation”"
 },
 {
 "n": 31,
@@ -316,7 +332,8 @@
 "st": "not",
 "what": "In December 2013 a scheme to reach blocks with none was still being planned.",
 "os": "Lok Sabha question 1760, 16 December 2013",
-"url": "https://sansad.in/ls/questions/questions-and-answers"
+"url": "https://sansad.in/api_ls/question/qetFilteredQuestionsAns?loksabhaNo=15&sessionNumber=15&pageNo=1&locale=en&pageSize=20&questionNumber=1760",
+"at": "15th Lok Sabha, session 15, unstarred question, “Non accessing of vocational training”"
 },
 {
 "n": 34,
@@ -336,7 +353,8 @@
 "st": "part",
 "what": "Daughters got equal inheritance rights in 2005. We found no law on equal shares in marital property.",
 "os": "Lok Sabha question 5656, 16 May 2007",
-"url": "https://sansad.in/ls/questions/questions-and-answers"
+"url": "https://sansad.in/api_ls/question/qetFilteredQuestionsAns?loksabhaNo=14&sessionNumber=10&pageNo=1&locale=en&pageSize=20&questionNumber=5656",
+"at": "14th Lok Sabha, session 10, unstarred question, “National advisory council”"
 },
 {
 "n": 36,
@@ -346,7 +364,8 @@
 "st": "not",
 "what": "In 2012 some states still had no such rule.",
 "os": "Lok Sabha question 2630, 29 March 2012",
-"url": "https://sansad.in/ls/questions/questions-and-answers"
+"url": "https://sansad.in/api_ls/question/qetFilteredQuestionsAns?loksabhaNo=15&sessionNumber=10&pageNo=1&locale=en&pageSize=20&questionNumber=2630",
+"at": "15th Lok Sabha, session 10, unstarred question, “Registration of marriages”"
 },
 {
 "n": 37,
@@ -364,7 +383,8 @@
 "st": "not",
 "what": "A Bill was introduced in December 2005. It never became law.",
 "os": "Lok Sabha question 2602, 16 December 2008",
-"url": "https://sansad.in/ls/questions/questions-and-answers"
+"url": "https://sansad.in/api_ls/question/qetFilteredQuestionsAns?loksabhaNo=14&sessionNumber=14&pageNo=1&locale=en&pageSize=20&questionNumber=2602",
+"at": "14th Lok Sabha, session 14, unstarred question, “Communal violence”"
 },
 {
 "n": 39,
@@ -384,7 +404,8 @@
 "st": "kept",
 "what": "The Forest Rights Act was passed in 2006.",
 "os": "Lok Sabha question 3230, 19 December 2008",
-"url": "https://sansad.in/ls/questions/questions-and-answers"
+"url": "https://sansad.in/api_ls/question/qetFilteredQuestionsAns?loksabhaNo=14&sessionNumber=14&pageNo=1&locale=en&pageSize=20&questionNumber=3230",
+"at": "14th Lok Sabha, session 14, unstarred question, “Tribal population dwelling in protected forests”"
 },
 {
 "n": 41,
@@ -402,7 +423,8 @@
 "st": "kept",
 "what": "Drives were held. The Assam Rifles and BSF reported posts filled in 2006, 2007 and 2008.",
 "os": "Lok Sabha question 2539, 16 December 2008",
-"url": "https://sansad.in/ls/questions/questions-and-answers"
+"url": "https://sansad.in/api_ls/question/qetFilteredQuestionsAns?loksabhaNo=14&sessionNumber=14&pageNo=1&locale=en&pageSize=20&questionNumber=2539",
+"at": "14th Lok Sabha, session 14, unstarred question, “Quota in recruitment in PMF”"
 },
 {
 "n": 43,
@@ -412,7 +434,8 @@
 "st": "part",
 "what": "The Unorganised Workers’ Social Security Act was passed in 2008. In 2014 its board was still recommending schemes.",
 "os": "Lok Sabha question 3312, 12 February 2014",
-"url": "https://sansad.in/ls/questions/questions-and-answers"
+"url": "https://sansad.in/api_ls/question/qetFilteredQuestionsAns?loksabhaNo=15&sessionNumber=15&pageNo=1&locale=en&pageSize=20&questionNumber=3312",
+"at": "15th Lok Sabha, session 15, unstarred question, “Workers under poverty line”"
 },
 {
 "n": 44,
@@ -422,7 +445,8 @@
 "st": "kept",
 "what": "The Second Administrative Reforms Commission was set up and gave its reports.",
 "os": "Lok Sabha question 96, 20 February 2009",
-"url": "https://sansad.in/ls/questions/questions-and-answers"
+"url": "https://sansad.in/api_ls/question/qetFilteredQuestionsAns?loksabhaNo=14&sessionNumber=15&pageNo=1&locale=en&pageSize=20&questionNumber=96",
+"at": "14th Lok Sabha, session 15, starred question, “Action taken on ARC recommendations on urban poor”"
 },
 {
 "n": 45,
@@ -432,7 +456,8 @@
 "st": "kept",
 "what": "The Right to Information Act was passed in 2005.",
 "os": "Lok Sabha question 2974, 5 September 2007",
-"url": "https://sansad.in/ls/questions/questions-and-answers"
+"url": "https://sansad.in/api_ls/question/qetFilteredQuestionsAns?loksabhaNo=14&sessionNumber=11&pageNo=1&locale=en&pageSize=20&questionNumber=2974",
+"at": "14th Lok Sabha, session 11, unstarred question, “Publicity of RTI Act”"
 },
 {
 "n": 46,
@@ -442,7 +467,8 @@
 "st": "not",
 "what": "In February 2014, five years after the term, it was still only a Bill.",
 "os": "Lok Sabha question 4202, 19 February 2014",
-"url": "https://sansad.in/ls/questions/questions-and-answers"
+"url": "https://sansad.in/api_ls/question/qetFilteredQuestionsAns?loksabhaNo=15&sessionNumber=15&pageNo=1&locale=en&pageSize=20&questionNumber=4202",
+"at": "15th Lok Sabha, session 15, unstarred question, “Zero tolerance”"
 },
 {
 "n": 47,
@@ -452,7 +478,8 @@
 "st": "part",
 "what": "The Gram Nyayalayas Bill was introduced in 2007 and passed at the end of the term. The courts opened later.",
 "os": "Lok Sabha question 15, 17 October 2008",
-"url": "https://sansad.in/ls/questions/questions-and-answers"
+"url": "https://sansad.in/api_ls/question/qetFilteredQuestionsAns?loksabhaNo=14&sessionNumber=14&pageNo=1&locale=en&pageSize=20&questionNumber=15",
+"at": "14th Lok Sabha, session 14, starred question, “Rural courts”"
 },
 {
 "n": 48,
@@ -488,7 +515,8 @@
 "st": "not",
 "what": "In December 2008 ex-servicemen were still asking for it.",
 "os": "Lok Sabha question 2323, 15 December 2008",
-"url": "https://sansad.in/ls/questions/questions-and-answers"
+"url": "https://sansad.in/api_ls/question/qetFilteredQuestionsAns?loksabhaNo=14&sessionNumber=14&pageNo=1&locale=en&pageSize=20&questionNumber=2323",
+"at": "14th Lok Sabha, session 14, unstarred question, “Representations of ex-servicemen on the report of the sixth pay commission”"
 },
 {
 "n": 52,
@@ -1969,7 +1997,9 @@
 "t": "India as the world’s third largest economy",
 "due": "2029",
 "st": "run",
-"what": "The term is still running."
+"what": "The IMF’s October 2026 figures put India sixth, at about $4.06 trillion, behind Germany, Japan and the United Kingdom. The term is still running.",
+"os": "IMF, World Economic Outlook, October 2026, as listed by Worldometer",
+"url": "https://www.worldometers.info/gdp/gdp-by-country/"
 },
 {
 "n": 11,
@@ -2162,7 +2192,9 @@
 "t": "15,000 km of fast, access-controlled highways",
 "due": "2029",
 "st": "run",
-"what": "The term is still running. We have not found a total so far."
+"what": "The government told Parliament in July 2026 that 4,809 km of high-speed corridors were complete and 5,580 km were being built. The term is still running.",
+"os": "Reply in Parliament, as reported by Asianet Newsable, 23 July 2026",
+"url": "https://newsable.asianetnews.com/business/over-10000-km-of-high-speed-corridors-awarded-4809-km-complete-articleshow-xwg0ize"
 },
 {
 "n": 30,
