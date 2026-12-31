@@ -12,7 +12,7 @@ What may happen by itself, and what may not:
 - If the search or the model does not answer, a new count waits. It never goes live unchecked."""
 import json,re,os,sys,html,time,hashlib,datetime,difflib,unicodedata,urllib.request as U,urllib.parse as Q,urllib.robotparser as R,urllib.error
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import affidavit as V
-H=os.path.dirname(os.path.abspath(__file__)); UA='OpenYourEyesBot/1.0 (public election records; checks once a day)'; SX=os.environ.get('OYE_SEARCH','http://localhost:8888/search'); OKF=os.environ.get('OYE_NEWS_OK',H+'/../news_ok.json')
+H=os.path.dirname(os.path.abspath(__file__)); UA='OpenYourEyesBot/1.0 (public election records; checks once a day)'; SX=os.environ.get('OYE_SEARCH','http://localhost:8080/search'); OKF=os.environ.get('OYE_NEWS_OK',H+'/../news_ok.json')
 GOOD={'acquitted','discharged','quashed','withdrawn','set_aside','stayed'}; ALONE={'acquitted','discharged','quashed','withdrawn'}; BADE={'convicted'}; EV=GOOD|BADE
 class Wait(Exception): "the search or the model is not answering: check again another day"
 day=lambda s:datetime.date.fromisoformat(s[:10]); today=lambda:datetime.date.today()
