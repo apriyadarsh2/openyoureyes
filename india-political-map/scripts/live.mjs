@@ -30,6 +30,8 @@ const fixed = [
   page("/", "We voted blind"), ...["/corrections/", "/sources/", "/privacy/"].map((p) => page(p)),
   check("/robots.txt", async () => status(await get("/robots.txt"), 200)),
   check("search list", async () => { const r = await get("/data/people.json"), s = status(r, 200); return s || (JSON.stringify(await r.json()).length > 10_000 ? "" : "almost empty"); }),
+  ...[["search.json", 100_000], ["current.json", 1_000], ["places/assemblies.json", 1_000], ["places/goa/names.json", 2]].map(([f, n]) => check(`the file ${f}`, async () => { const r = await get("/data/" + f), s = status(r, 200); return s || (JSON.stringify(await r.json()).length >= n ? "" : "almost empty"); })),
+  page("/elections/1991/", "521"), page("/places/"),
   check("a page that does not exist", async () => status(await get("/no-such-page-live-check/"), 404)),
   // A post from nowhere must be refused by our own code: that shows the function runs, and it sends no mail
   check("correction form", async () => { const r = await get("/api/correction/", { method: "POST" }); return r.status === 403 && (await r.text()).includes("origin") ? "" : r.status === 403 ? "refused, answer 403" : status(r, 403); }),

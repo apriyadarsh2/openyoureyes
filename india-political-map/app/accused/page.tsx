@@ -18,12 +18,12 @@ export default function Page() {
       <h2>Lok Sabha winners since 1951</h2>
       <Sworn />
       <p style={{ marginTop: 28 }}>Candidates did not have to declare cases before 2004. The <a href="https://indiankanoon.org/doc/15059075/">Supreme Court</a> settled in March 2003 that voters must be told. So nobody can say how many earlier winners had cases.</p>
-      <Src>ADR, counted by seat, from winners’ affidavits. The <a href="https://www.adrindia.org/content/record-46-of-indian-mps-face-criminal-cases">2004 figure</a> is ADR’s printed total of 125, or 23%. We show the other seats as “declared none”, though ADR may not have had every paper that year. ADR could check 542 winners in 2014 and 539 in 2019.</Src>
+      <Src>ADR, counted by seat, from winners’ affidavits. The <a href="https://www.adrindia.org/content/record-46-of-indian-mps-face-criminal-cases">2004 figure</a> is ADR’s printed total of 125, or 23%. ADR does not say how many of the other 418 papers were checked, so we show them as not known. ADR could check 542 winners in 2014 and 539 in 2019.</Src>
       <h3 style={{ marginTop: 64 }}>Declared, and did not declare</h3>
       <div className="tw"><table><thead><tr><th>Who</th><th className="n">Checked</th><th className="n">Declared a case</th><th className="n">Declared none</th><th className="n">Share that declared</th></tr></thead><tbody>
         {([["People elected to the Lok Sabha, 2009 to 2024", sworn.length, ever], ["Candidates for the Lok Sabha, 2024", CAND24.n, CAND24.c], ["Rajya Sabha members, March 2026", accused.rsT[0], accused.rsT[1]], ["MLAs, December 2026", mla.n, mla.c]] as [string, number, number][]).map(([t, n, c]) => <tr key={t}><td>{t}</td><td className="n">{n.toLocaleString("en-IN")}</td><td className="n"><b className="red">{c.toLocaleString("en-IN")}</b></td><td className="n"><b>{(n - c).toLocaleString("en-IN")}</b></td><td className="n">{Math.round((c / n) * 100)}%</td></tr>)}
       </tbody></table></div>
-      <Src>ADR reports, and for the first row the affidavits we hold. In that row each person counts once, and “declared” means at any of those elections. We do not rank parties by cases, because a party that wins more seats would always come out on top.</Src>
+      <Src>ADR reports, and for the first row the affidavits we hold. In that row each person counts once, and “declared” means at any of those elections. “Declared none” means none in the papers we hold: for a few people one paper is missing. We do not rank parties by cases, because a party that wins more seats would always come out on top.</Src>
     </section>
 
     <section className="sec" id="wall"><h2>251 of 543 seats in 2024</h2>

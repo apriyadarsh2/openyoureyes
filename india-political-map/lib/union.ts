@@ -1,7 +1,7 @@
 import unionJson from "@/data/union.json";
 import recordJson from "@/data/record.json";
 export type St = "kept" | "late" | "part" | "not" | "noproof" | "vague" | "run" | "nosign";
-export type Pledge = { n: number; s: string; t: string; due: string; st: St; what: string; os?: string; url?: string; ai?: string };
+export type Pledge = { n: number; s: string; t: string; due: string; st: St; what: string; os?: string; url?: string; ai?: string; /** which Lok Sabha, session and question, so a reader can find it on Parliament’s own site */ at?: string };
 export type Term = { y: string; p: string; gov: string; pm: string; span: string; list: string; src: string; url: string; running?: boolean; rows: Pledge[] };
 const U = unionJson as unknown as Record<string, Pledge[]>;
 /** Every government whose full manifesto we could read. `list` says how its promises were listed. */

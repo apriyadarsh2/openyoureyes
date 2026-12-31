@@ -14,6 +14,8 @@ export type Perf = { held: number; att: number; q: number; pos: string; pg: numb
 export type Term = {
   y: number; p: string; pc: number; age?: number; edu?: string; sex?: string; cases?: number; ser?: number;
   tot?: number; mov?: number; imm?: number; li?: number; src: string; pg?: number; cpg?: number; perf?: Perf; mpl?: number; na?: number;
+  /** alt: figures from a second source where ADR could not analyse the paper. mix: ADR gave the figures of someone with the same name. */
+  alt?: { cases: number; tot: number; li?: number }; mix?: number;
 };
 export type Person = { id: string; n: string; e: Term[] };
 export type Party = { k: string; n: string; c: string | null; slug: string };

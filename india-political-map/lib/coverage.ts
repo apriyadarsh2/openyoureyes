@@ -16,6 +16,7 @@ const list = (a: string[]) => (a.length < 2 ? a.join("") : `${a.slice(0, -1).joi
 const cms = Object.entries(st.st).filter(([, v]) => v.cm), councils = [...Object.entries(st.st).filter(([, v]) => v.mlc?.length).map(([s, v]) => ({ s: name(s), m: v.mlc! })), { s: "Telangana", m: tel.mlc }];
 const filed = readdirSync("public/data/filed").filter((f) => f.endsWith(".json")).map((f) => Object.values(J(`filed/${f}`).rows as Record<string, unknown[][]>).flat()).flat();
 const last = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const perf = (y: number) => people.reduce((a, p) => a + p.e.filter((e) => e.y === y && e.perf).length, 0);
 const seatOf = people.flatMap((p) => p.e.map((e) => `${e.y}|${e.pc}`));
 export const cover = {
   cm: cms.length, cmTwo: cms.filter(([, v]) => v.cm!.src !== "house").length, cmOne: list(cms.filter(([, v]) => v.cm!.src === "house").map(([s]) => name(s))),
@@ -24,6 +25,7 @@ export const cover = {
   towns: total(s=>s.municipalRows), townStates: areas.filter(s=>s.municipalRows).length, villages: total(s=>s.gpRows), villageStates: areas.filter(s=>s.gpRows).length, kerala: total(s=>s.keralaGpRows),
   filed: filed.length, filedRead: filed.filter((r) => r.length > 3).length,
   results: Object.keys(news.p).length, checked: Object.values(checked.p).filter((x) => x.news).length, checkable: Object.values(nat.mp).filter((x) => x.c !== undefined).length + mlaStates.reduce((a, s) => a + s.n, 0),
+  perf: { 2014: perf(2014), 2019: perf(2019) }, paired: total(s=>s.paired), lists: total(s=>s.municipalLists), openLists: total(s=>s.openLists), uneven: total(s=>s.uneven), noList: total(s=>s.municipalLists?0:s.towns),
   members: last(nat.asof), states: last(st.asof), news: last(news.asof),
   people: people.length, seats: new Set(seatOf).size, cons: conById.size,
 };

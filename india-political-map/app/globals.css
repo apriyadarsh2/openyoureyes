@@ -222,6 +222,7 @@ th button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offs
 @media(max-width:760px){.scams li{grid-template-columns:1fr}}
 /* who swore, 1951 to 2024 */
 .sworn{display:grid;grid-template-columns:repeat(13,minmax(0,1fr)) repeat(5,minmax(0,3.4fr));gap:clamp(2px,.5vw,8px);margin-top:26px;text-align:center}.sworn .col{display:flex;flex-direction:column;height:clamp(240px,34vw,440px);gap:2px}.sworn i{flex:1 1 0;background:var(--ink);color:#000;font-style:normal;display:grid;place-items:center;font-size:clamp(17px,2.4vw,36px);font-stretch:78%}.sworn .d{background:var(--red);color:#fff}.sworn .na .col{border:1.5px dashed #5c5c5c}.sworn small{display:block;margin-top:8px;font-size:15px;color:var(--soft)}
+.sworn i.u{background:none;border:2px dashed var(--line);color:inherit}
 @media(max-width:900px){.sworn .na small{visibility:hidden;white-space:nowrap;width:0}.sworn .na:first-child small{visibility:visible}.sworn .na:first-child small::after{content:" to 1999"}.sworn small{font-size:14px}}
 @media(max-width:560px){.sworn{grid-template-columns:repeat(13,minmax(0,1fr)) repeat(5,minmax(0,4fr))}}
 .odds.two{align-items:start}.odds.two b{font-size:clamp(72px,13vw,200px)}.odds.two .lo b{font-size:clamp(72px,13vw,200px)}.odds.two span{max-width:22ch}

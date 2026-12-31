@@ -8,6 +8,8 @@ import { courtOf, custodyOf, open, stands, type Court, type Custody } from "@/li
 import { OFFENCE, accused, READ_AT, caseFiles, declaredConv, readOf, type CaseFile } from "@/lib/record";
 import { cr, inr } from "@/lib/fmt";
 import { mpKey } from "@/lib/news";
+import { seatNow } from "@/lib/now";
+import { told } from "@/lib/seat";
 import Notice from "@/components/Notice";
 import { alsoStood } from "@/lib/twice";
 import { otherSeat } from "@/lib/won";
@@ -27,7 +29,8 @@ const last = (n: number) => `${n} ${n === 1 ? "case" : "cases"}`;
 /** What the affidavit says, in neutral words. */
 function Answers({ t, f, after, jail, held, adr = 0 }: { t: Term; f?: CaseFile; after?: Court; jail?: string; held?: Custody; adr?: number }) {
   const pf = t.perf, minister = !!pf && pf.att === 0 && pf.q === 0, house = t.y === 2019 ? "17th" : "16th", v = f?.conv.length ?? adr, court = v ? after : undefined;
-  if (t.na) return <p className="note">ADR could not analyse this affidavit, so cases and assets are not available for {t.y}.</p>;
+  if (t.na) return <p className="note">ADR could not analyse this affidavit for {t.y}.{t.alt ? <> The 2004 to 2019 affidavit file, a second source, lists {last(t.alt.cases)} and assets of {inr(t.alt.tot)}. ADR’s report does not confirm them, so they are not in our totals.</> : " So cases and assets are not available."}</p>;
+  if (t.mix) return <p className="note"><b>No figures for {t.y}.</b> Two other independents with nearly the same name stood in this seat. ADR’s list of winners gives the age and assets of one of them. We removed those figures. We have not found the winner’s own affidavit yet.</p>;
   return (
     <dl className="answers">
       <div className={t.cases ? "bad" : ""}><dt>Criminal cases declared in the election affidavit</dt><dd>{t.cases === undefined ? "Not in our source" : t.cases ? last(t.cases) : "None declared"}{t.cases !== undefined && <small>As sworn in {t.y}</small>}</dd></div>
@@ -70,6 +73,7 @@ export default async function Page({ params }: P) {
         <p className="rc-k">Report card</p>
         <h1>{p.n}</h1>
         <p className="lead"><Chip k={t.p} long /> <span>{t.y === 2024 ? "Elected in 2024" : `Last elected in ${t.y}`} from {p.e.filter((x) => x.y === t.y).map((x, i) => { const k = conById.get(x.pc)!; return <span key={k.id}>{i ? " and " : ""}<a href={pcHref(k)}>{seatLabel(k.id, k.n, x.y)}, {k.s}</a></span>; })}</span>{t.age ? <span>Age {t.age} then</span> : null}<span>Won in {n === 1 ? "one election" : `${n} elections`} since 2009</span></p>
+        {t.y === 2024 && p.e.filter((x) => x.y === 2024 && seatNow(x.pc)).map((x) => { const s = seatNow(x.pc), k = conById.get(x.pc)!; return <p className="note" key={x.pc}><b>{s.k === "vacant" ? `${seatLabel(k.id, k.n)} has no MP now.` : `${s.n} is the MP for ${seatLabel(k.id, k.n)} now.`}</b> {told(s, "MP")}{s.src && <> <a href={s.src[1]}>{s.src[0]}</a>.</>}</p>; })}
         <Notice y={t.y} k={mpKey(p.id)} />
         <Answers t={t} f={f} after={t.y === 2024 ? courtOf(p.id) : undefined} jail={accused.prison[p.id]} held={t.y === 2024 ? custodyOf(p.id) : undefined} adr={t.y === 2024 ? declaredConv(p.id) : 0} />
         <Also t={t} />

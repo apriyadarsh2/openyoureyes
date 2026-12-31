@@ -4,7 +4,7 @@ export type Coverage = {
   districts:number; subdistricts:number; villages:number; towns:number; urbanWards:number;
   gps:number; priWards:number; traditional:number; municipalLists:number; municipalRows:number;
   wardLabels:number; gpLists:number; gpRows:number; keralaGpLists:number; keralaGpRows:number;
-  paired:number; links:number; noWards:number; sharedMap:string[];
+  paired:number; links:number; noWards:number; uneven:number; openLists:number; sharedMap:string[];
 };
 export const areas: Coverage[] = JSON.parse(readFileSync("public/data/places/coverage.json","utf8"));
 export const exceptions: [string,string,string,string,string,string][] = JSON.parse(readFileSync("public/data/places/exceptions.json","utf8"));

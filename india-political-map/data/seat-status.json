@@ -1,0 +1,473 @@
+{
+ "about": "What happened to a seat after the election or after ADR’s December 2026 report, with the report that says so. A person or Claude reads the source before a line is added. Key: state/seat for assemblies, the seat number for the Lok Sabha. k: vacant, changed (someone else now holds it) or member (elected later). why: died, resigned, disqualified or other seat (kept another seat). on: the day, or the month where sources differ on the day. scripts/seats.mjs joins this with the official lists that the daily job reads. When a by-election fills a seat, remove its line.",
+ "asof": "2026-12-31",
+ "ac": {
+  "chhattisgarh/ahiwara": {
+   "k": "vacant",
+   "n": "Domanlal Korsewada",
+   "why": "died",
+   "on": "2026-10-30",
+   "src": [
+    "UNI",
+    "https://www.uniindia.com/north-india/people-cgrh-mla-demise/231224"
+   ]
+  },
+  "goa/ponda": {
+   "k": "vacant",
+   "n": "Ravi Naik",
+   "why": "died",
+   "on": "2025-10",
+   "src": [
+    "Akashvani News",
+    "https://www.newsonair.gov.in/bombay-hc-bench-at-goa-quashes-notification-for-ponda-assembly-by-election"
+   ]
+  },
+  "goa/taleigao": {
+   "k": "vacant",
+   "n": "Jennifer Monserrate",
+   "why": "died",
+   "on": "2026-07-19",
+   "src": [
+    "The Goan",
+    "https://www.thegoan.net/goa-news/bjp-loses-second-sitting-mla-in-10-months/151372.html"
+   ]
+  },
+  "himachal-pradesh/rampur": {
+   "k": "vacant",
+   "n": "Nand Lal",
+   "why": "died",
+   "on": "2026-11-03",
+   "src": [
+    "ETV Bharat",
+    "https://www.etvbharat.com/hi/state/rampur-congress-mla-nandlal-passes-away-journey-political-career-rajiv-gandhi-chandrashekhar-spg-officer-hps26110301163"
+   ]
+  },
+  "jammu-and-kashmir/anantnag": {
+   "k": "vacant",
+   "n": "Peerzada Mohammad Syed",
+   "why": "died",
+   "on": "2026-11-26",
+   "src": [
+    "Kashmir Life",
+    "https://kashmirlife.net/anantnag-assembly-seat-declared-vacant-464040/"
+   ]
+  },
+  "jharkhand/chaibasa": {
+   "k": "vacant",
+   "n": "Deepak Birua",
+   "why": "died",
+   "on": "2026-12-18",
+   "src": [
+    "ETV Bharat",
+    "https://www.etvbharat.com/en/state/jharkhand-transport-minister-deepak-birua-passes-away-enn26121803726"
+   ]
+  },
+  "jharkhand/giridih": {
+   "k": "vacant",
+   "n": "Sudivya Kumar",
+   "why": "died",
+   "on": "2026-09-06",
+   "src": [
+    "India TV",
+    "https://www.indiatvnews.com/jharkhand/jharkhand-minister-sudibya-kumar-sonu-passes-away-after-sudden-illness-jmm-hemant-soren-latest-updates-2026-09-06-1053443"
+   ]
+  },
+  "karnataka/hiriyur": {
+   "k": "vacant",
+   "n": "D. Sudhakar",
+   "why": "died",
+   "on": "2026-05-10",
+   "src": [
+    "India TV",
+    "https://www.indiatvnews.com/karnataka/karnataka-minister-d-sudhakar-passes-away-after-prolonged-illness-in-bengaluru-latest-updates-2026-05-10-1040545"
+   ]
+  },
+  "madhya-pradesh/vijaypur": {
+   "k": "changed",
+   "n": "Ramniwas Rawat",
+   "p": "BJP",
+   "was": "Mukesh Malhotra",
+   "on": "2026-12-09",
+   "why": "The Supreme Court upheld a High Court order that cancelled the 2024 by-election win of Mukesh Malhotra and declared Ramniwas Rawat elected.",
+   "src": [
+    "Deccan Herald",
+    "https://www.deccanherald.com/india/madhya-pradesh/supreme-court-declares-election-of-mp-congress-mla-null-and-void-upholds-hc-orders-4247573"
+   ]
+  },
+  "manipur/patsoi": {
+   "k": "vacant",
+   "n": "Sapam Kunjakeswor Singh",
+   "why": "died",
+   "on": "2026-11-20",
+   "src": [
+    "Assam Tribune",
+    "https://assamtribune.com/north-east/bjp-mla-kunjakeswors-death-adds-patsoi-to-manipur-assemblys-2-existing-vacancies-1623174"
+   ]
+  },
+  "manipur/tadubi": {
+   "k": "vacant",
+   "n": "N. Kayisii",
+   "why": "died",
+   "on": "2025-01-18",
+   "src": [
+    "India Today",
+    "https://www.indiatoday.in/india/story/manipur-mla-n-kayisii-dies-prolonged-illness-58-2666786-2025-01-18"
+   ]
+  },
+  "manipur/thanlon": {
+   "k": "vacant",
+   "n": "Vungzagin Valte",
+   "why": "died",
+   "on": "2026-02",
+   "src": [
+    "Morung Express",
+    "https://morungexpress.com/manipur-bjp-mla-vungzagin-valte-dies-at-62-pm-modi-says-he-will-be-remembered-for-outstanding-service"
+   ]
+  },
+  "punjab/amritsar-north": {
+   "k": "vacant",
+   "n": "Kunwar Vijay Pratap Singh",
+   "why": "resigned",
+   "on": "2026-11-02",
+   "src": [
+    "Punjab assembly notice",
+    "https://cms.neva.gov.in/NeVA/PB/FileStructures/Notices/2016419e-6b0e-4da9-9f16-a5a90b19bb68.pdf"
+   ]
+  },
+  "punjab/amritsar-west": {
+   "k": "vacant",
+   "n": "Jasbir Singh Sandhu",
+   "why": "disqualified",
+   "on": "2026-12",
+   "src": [
+    "The Tribune",
+    "https://www.tribuneindia.com/news/punjab/punjab-speaker-disqualifies-two-former-aap-mlas-under-anti-defection-law/"
+   ]
+  },
+  "punjab/baba-bakala": {
+   "k": "vacant",
+   "n": "Dalbir Singh Tong",
+   "why": "disqualified",
+   "on": "2026-12",
+   "src": [
+    "The Tribune",
+    "https://www.tribuneindia.com/news/punjab/punjab-speaker-disqualifies-two-former-aap-mlas-under-anti-defection-law/"
+   ]
+  },
+  "punjab/bathinda-urban": {
+   "k": "vacant",
+   "n": "Jagroop Singh Gill",
+   "why": "resigned",
+   "on": "2026-12",
+   "src": [
+    "The Statesman, from IANS",
+    "https://www.thestatesman.com/india/punjab-aap-faces-10-mla-defections-ahead-of-2027-assembly-elections-1503677208.html"
+   ]
+  },
+  "punjab/chamkaur-sahib": {
+   "k": "vacant",
+   "n": "Charanjit Singh",
+   "why": "resigned",
+   "on": "2026-11-30",
+   "src": [
+    "ThePrint, from PTI",
+    "https://theprint.in/india/punjab-chamkaur-sahib-seat-declared-vacant-after-speaker-accepts-resignation-of-aap-mla-charanjit-singh/3113601/"
+   ]
+  },
+  "punjab/faridkot": {
+   "k": "vacant",
+   "n": "Gurdit Singh Sekhon",
+   "why": "resigned",
+   "on": "2026-12-04",
+   "src": [
+    "The Tribune",
+    "https://www.tribuneindia.com/news/bathinda/faridkot-seat-vacant-after-mlas-resignation"
+   ]
+  },
+  "punjab/patti": {
+   "k": "vacant",
+   "n": "Laljit Singh Bhullar",
+   "why": "died",
+   "on": "2026-12-10",
+   "src": [
+    "Jagran",
+    "https://www.jagran.com/punjab/tarantaran-former-minister-punjab-laljit-singh-bhullar-last-rites-patti-vidhansabha-seat-vacant-tarn-taran-40470906.html"
+   ]
+  },
+  "punjab/samana": {
+   "k": "vacant",
+   "n": "Chetan Singh Jouramajra",
+   "why": "resigned",
+   "on": "2026-11",
+   "src": [
+    "PTC News",
+    "https://ptcnews.tv/punjab/jouramajra-resigns-mla-samana-seat-vacant-aap-91-punjab-4431312"
+   ]
+  },
+  "punjab/sanour": {
+   "k": "vacant",
+   "n": "Harmeet Singh Pathanmajra",
+   "why": "resigned",
+   "on": "2026-11-02",
+   "src": [
+    "Punjab assembly notice",
+    "https://cms.neva.gov.in/NeVA/PB/FileStructures/Notices/2016419e-6b0e-4da9-9f16-a5a90b19bb68.pdf"
+   ]
+  },
+  "punjab/shutrana": {
+   "k": "vacant",
+   "n": "Kulwant Singh Bazigar",
+   "why": "resigned",
+   "on": "2026-12",
+   "src": [
+    "The Statesman, from IANS",
+    "https://www.thestatesman.com/india/punjab-aap-faces-10-mla-defections-ahead-of-2027-assembly-elections-1503677208.html"
+   ]
+  },
+  "punjab/tarn-taran": {
+   "k": "vacant",
+   "n": "Harmeet Singh Sandhu",
+   "why": "resigned",
+   "on": "2026-12-22",
+   "src": [
+    "Punjab assembly notice",
+    "https://cms.neva.gov.in/NeVA/PB/FileStructures/Notices/35c8e29b-9a08-43f6-bb25-660025a9fd42.pdf"
+   ]
+  },
+  "rajasthan/behror": {
+   "k": "vacant",
+   "n": "Jaswant Singh Yadav",
+   "why": "died",
+   "on": "2026-11-08",
+   "src": [
+    "ETV Bharat",
+    "https://www.etvbharat.com/en/state/four-time-rajasthan-mla-jaswant-yadav-passes-away-in-jaipur-hospital-at-73-enn26110801668"
+   ]
+  },
+  "tamil-nadu/ambasamudram": {
+   "k": "vacant",
+   "n": "Esakki Subaya",
+   "why": "resigned",
+   "on": "2026-05-26",
+   "src": [
+    "TN Verdict",
+    "https://tnverdict.in/articles/tamil-nadu-by-elections-2027-vacant-seats-dates"
+   ]
+  },
+  "tamil-nadu/karur": {
+   "k": "vacant",
+   "n": "M. R. Vijayabhaskar",
+   "why": "resigned",
+   "on": "2026-06",
+   "src": [
+    "Deccan Chronicle",
+    "https://www.deccanchronicle.com/southern-states/tamil-nadu/karur-assembly-seat-declared-vacant-tn-set-for-bypolls-in-7-constituencies-1967255"
+   ]
+  },
+  "tamil-nadu/kolathur": {
+   "k": "vacant",
+   "n": "V. S. Babu",
+   "why": "died",
+   "on": "2026-11-19",
+   "src": [
+    "Deccan Herald",
+    "https://www.deccanherald.com/india/tamil-nadu-mla-vs-babu-passes-away-in-chennai-after-prolonged-illness-4223960"
+   ]
+  },
+  "tamil-nadu/perundurai": {
+   "k": "vacant",
+   "n": "S. Jayakumar",
+   "why": "resigned",
+   "on": "2026-05-25",
+   "src": [
+    "TN Verdict",
+    "https://tnverdict.in/articles/tamil-nadu-by-elections-2027-vacant-seats-dates"
+   ]
+  },
+  "tamil-nadu/tiruchirappalli-east": {
+   "k": "vacant",
+   "n": "C. Joseph Vijay",
+   "why": "other seat",
+   "on": "2026-05-10",
+   "src": [
+    "The New Indian Express",
+    "https://www.newindianexpress.com/states/tamil-nadu/2026/May/10/vijay-resigns-as-member-of-trichy-east-assembly-constituency"
+   ]
+  },
+  "tamil-nadu/viralimalai": {
+   "k": "vacant",
+   "n": "C. Vijayabaskar",
+   "why": "resigned",
+   "on": "2026-06",
+   "src": [
+    "Deccan Chronicle",
+    "https://www.deccanchronicle.com/southern-states/tamil-nadu/karur-assembly-seat-declared-vacant-tn-set-for-bypolls-in-7-constituencies-1967255"
+   ]
+  },
+  "telangana/khairatabad": {
+   "k": "vacant",
+   "n": "Danam Nagender",
+   "why": "disqualified",
+   "on": "2026-09-18",
+   "src": [
+    "Deccan Chronicle",
+    "https://www.deccanchronicle.com/southern-states/telangana/telangana-hc-disqualifies-danam-nagender-as-mla-1988472"
+   ]
+  },
+  "uttar-pradesh/duddhi": {
+   "k": "vacant",
+   "n": "Vijay Singh Gond",
+   "why": "died",
+   "on": "2026-01-08",
+   "src": [
+    "Uttar Pradesh assembly",
+    "https://uplegisassembly.gov.in/Members/main_members_hi.aspx#/Dead/18"
+   ]
+  },
+  "uttar-pradesh/faridpur": {
+   "k": "vacant",
+   "n": "Shyam Bihari Lal",
+   "why": "died",
+   "on": "2026-01-02",
+   "src": [
+    "India TV",
+    "https://www.indiatvnews.com/uttar-pradesh/bjp-mla-shyam-bihari-lal-passes-away-after-heart-attack-in-bareilly-cm-yogi-expresses-grief-reactions-latest-updates-2026-01-02-1024230"
+   ]
+  },
+  "uttar-pradesh/fatehabad": {
+   "k": "vacant",
+   "n": "Chhote Lal Verma",
+   "why": "died",
+   "on": "2026-09-24",
+   "src": [
+    "Akashvani News",
+    "https://newsonair.gov.in/bjp-mla-from-fatehabad-in-agra-chhote-lal-verma-passes-away/"
+   ]
+  },
+  "uttar-pradesh/ghosi": {
+   "k": "vacant",
+   "n": "Sudhakar Singh",
+   "why": "died",
+   "on": "2025-11-20",
+   "src": [
+    "Amar Ujala",
+    "https://www.amarujala.com/uttar-pradesh/varanasi/samajwadi-party-mla-sudhakar-singh-passed-away-ghosi-assembly-seat-of-mau-2025-11-20"
+   ]
+  },
+  "uttar-pradesh/nizamabad": {
+   "k": "vacant",
+   "n": "Alam Badi",
+   "why": "died",
+   "on": "2026-07",
+   "src": [
+    "Hindusthan Samachar",
+    "https://english.hindusthansamachar.in/Encyc/2026/8/3/Legislative-Assembly-adjourned.php"
+   ]
+  },
+  "uttar-pradesh/rasara": {
+   "k": "vacant",
+   "n": "Umashankar Singh",
+   "why": "died",
+   "on": "2026-08-05",
+   "src": [
+    "The Indian Express",
+    "https://indianexpress.com/article/cities/lucknow/bsps-lone-up-mla-uma-shankar-singh-dies-after-battle-with-cancer-10819939/"
+   ]
+  },
+  "uttar-pradesh/shikarpur": {
+   "k": "vacant",
+   "n": "Anil Sharma",
+   "why": "died",
+   "on": "2026-09-02",
+   "src": [
+    "India TV",
+    "https://www.indiatvnews.com/uttar-pradesh/bjp-mla-and-former-up-minister-anil-sharma-passes-away-cm-yogi-expresses-grief-latest-updates-2026-09-02-1053060"
+   ]
+  },
+  "west-bengal/kamarhati": {
+   "k": "vacant",
+   "n": "Madan Mitra",
+   "why": "died",
+   "on": "2026-12-04",
+   "src": [
+    "ETV Bharat",
+    "https://www.etvbharat.com/en/state/senior-tmc-mla-and-ex-bengal-minister-madan-mitra-dies-at-72-in-kolkata-enn26120403453"
+   ]
+  }
+ },
+ "ls": {
+  "102": {
+   "k": "vacant",
+   "n": "Aga Syed Ruhullah Mehdi",
+   "why": "resigned",
+   "on": "2026-11-03",
+   "src": [
+    "Parliament’s list of vacant seats",
+    "https://sansad.in/api_ls/member/vacantConstituency?loksabha=18&locale=en"
+   ]
+  },
+  "1701": {
+   "k": "vacant",
+   "n": "Ricky Andrew J. Syngkon",
+   "why": "died",
+   "on": "2026-02-19",
+   "src": [
+    "Parliament’s list of vacant seats",
+    "https://sansad.in/api_ls/member/vacantConstituency?loksabha=18&locale=en"
+   ]
+  },
+  "1918": {
+   "k": "vacant",
+   "n": "Sk Nurul Islam",
+   "why": "died",
+   "on": "2024-09-25",
+   "src": [
+    "Parliament’s list of vacant seats",
+    "https://sansad.in/api_ls/member/vacantConstituency?loksabha=18&locale=en"
+   ]
+  },
+  "1930": {
+   "k": "vacant",
+   "n": "Abhijit Gangopadhyay",
+   "why": "died",
+   "on": "2026-12-01",
+   "src": [
+    "The Tribune",
+    "https://www.tribuneindia.com/news/india/bjp-mp-and-former-calcutta-hc-judge-abhijit-gangopadhyay-dies-after-falling-ill-in-parliament/"
+   ]
+  },
+  "1810": {
+   "k": "member",
+   "on": "2026-10",
+   "how": "by-election",
+   "was": "Pradyut Bordoloi",
+   "why": "resigned",
+   "src": [
+    "Election Commission, October 2026",
+    "https://results.eci.gov.in/ResultPcByeOct2026/index.htm"
+   ]
+  },
+  "2716": {
+   "k": "member",
+   "on": "2024-11",
+   "how": "by-election",
+   "was": "Vasantrao Chavan",
+   "why": "died",
+   "src": [
+    "Parliament’s list of members",
+    "https://sansad.in/ls/members"
+   ]
+  },
+  "3204": {
+   "k": "member",
+   "on": "2024-11",
+   "how": "by-election",
+   "was": "Rahul Gandhi",
+   "why": "other seat",
+   "src": [
+    "Parliament’s list of members",
+    "https://sansad.in/ls/members"
+   ]
+  }
+ }
+}

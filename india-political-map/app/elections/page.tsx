@@ -17,7 +17,7 @@ export default function Page() {
       <section className="sec split">
         <div><h2>Turnout</h2><p className="lead">In 1951, {elections[0].turnout}% of voters cast a ballot. In 2024, {elections.at(-1)!.turnout}% did.</p></div>
         <div><Lines label="Voter turnout by general election" xs={elections.map((e) => e.y)} unit="%" series={[{ name: "Turnout", c: "#f2f2f2", v: elections.map((e) => e.turnout) }]} />
-          <Src>Election Commission of India, statistical reports for 1951 to 2004, and the ECI Atlas 2024 for turnout. Winners from 2009 come from ADR reports. For 1991 we hold no official file yet, so its party totals are left out.</Src></div>
+          <Src>Election Commission of India, statistical reports for 1951 to 2004, and the ECI Atlas 2024 for turnout. Winners from 2009 come from ADR reports. The 1991 figures cover the 521 seats that voted in May and June 1991. Punjab’s 13 seats voted in February 1992. Jammu and Kashmir did not vote.</Src></div>
       </section>
     </>
   );

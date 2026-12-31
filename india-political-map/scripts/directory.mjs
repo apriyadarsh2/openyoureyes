@@ -34,6 +34,8 @@ while (offset < data.length) {
 assert.equal(files.size,manifest.parts);
 const ac = from("here/ac/seats"), national = from("here/national").mp, official = from("here/states").st;
 const eci = json("data/eci-2024.json"), other = json("data/assembly-sources.json"), chennai = json("data/chennai.json");
+const aliases = json("data/town-aliases.json");
+const status = json("data/seat-status.json").ac;
 const seats = json("data/constituencies.json"), members = from("w/index"), assemblies = [], coverage = [];
 const trim = (n) => n.normalize("NFC").toLowerCase().replace(/[\s.\-\u200b-\u200d]/gu,"");
 const townKey = (n) => trim(n.replace(/^(?:city corporation|municipal (?:corporation of|council)|नगर (?:पंचायत|पालिका परिषद|परिषद|निगम))[, ]+/iu,"").replace(/\s+(?:municipality|municipal (?:corporation|council)|nagar panchayat|n[.\s]*a[.\s]*c\.?)$/iu,""));
@@ -70,8 +72,9 @@ for (const [key, s] of Object.entries(states)) {
     assert(n && pcs.some(c=>c.id===pc) && geometry.get(id)?.[1]===pc, key+"/"+id);
     const extra = onFile.has(id) ? "" : official[key]?.nm?.[id]?.[0] ?? other[key+"/"+id]?.n ?? "";
     assemblies.push([key,id,n,s.name,extra]);
-    if (!onFile.has(id) || f.vac.some(a=>a[0]===id) || !geometry.get(id).at(-1).length) {
-      exceptions.push([key,id,n,s.name,!onFile.has(id) ? "No affidavit profile" : f.vac.some(a=>a[0]===id) ? "Listed as vacant" : "",
+    const empty = status[key+"/"+id]?.k==="vacant" || f.vac.some(a=>a[0]===id) || official[key]?.nv?.[id]==="", moved = status[key+"/"+id]?.k==="changed" || !!official[key]?.nv?.[id];
+    if (!onFile.has(id) || empty || moved || !geometry.get(id).at(-1).length) {
+      exceptions.push([key,id,n,s.name,!onFile.has(id) ? "No affidavit profile" : moved ? "Someone else holds the seat now" : empty ? "Empty now" : "",
         geometry.get(id).at(-1).length ? "" : id==="sangha" ? "Non-territorial seat" : "Shared map area"]);
     }
   }
@@ -107,8 +110,10 @@ for (const [key, s] of Object.entries(states)) {
   };
   const names = unique(reps,r=>gpKey(...r)), councilNames = unique(councils,directoryKey);
   let links=0;
+  // Two councils can share a name once spaces and dashes are ignored. Then only the name exactly as printed may link them.
+  const exact = unique(reps,r=>[r[0],r[1],r[2]].join("|")), exactKey = (c) => { const p = byId.get(c[3]); return p && c[4]===3 ? [p[4]===1 ? p[0] : p[3],p[1],c[1]].join("|") : ""; }, exactCouncil = unique(councils,exactKey);
   for (const c of councils) {
-    const id = directoryKey(c), match = id && councilNames.get(id) && names.get(id);
+    const id = directoryKey(c), match = id && (councilNames.get(id) && names.get(id) || exactCouncil.get(exactKey(c)) && exact.get(exactKey(c)));
     if (match) { c.push(match); links++; }
     if (c[6]) assert(files.has(key+"/w"+Math.floor(c[0]/1000)));
   }
@@ -121,21 +126,33 @@ for (const [key, s] of Object.entries(states)) {
     const english=cities.get(id) && printed.get(id), local=localNames.get(alt) && printed.get(alt);
     return english && local && english!==local ? null : english || local;
   });
+  // Names that differ in spelling or script: data/town-aliases.json, each pair checked by district, by sound and by the number of wards.
+  const listed = new Map(towns.map(t=>[t[0]+"|"+t[1],t]));
+  for (const [i,t] of urban.entries()) {
+    const a = aliases.link[key]?.[t[0]]; if (!a) continue;
+    const list = listed.get(a[0]+"|"+a[1]);
+    if (!list) console.warn("town-aliases.json: no list "+key+" / "+a[0]+" / "+a[1]+" any more");      // a new list must not stop a release
+    else linksByName[i] = list;
+  }
   const shared = new Set(), used = new Set();
   for (const match of linksByName) if (match) {
     if (used.has(match)) shared.add(match);
     used.add(match);
   }
-  let paired=0, noWards=0;
+  let paired=0, noWards=0, uneven=0;
   for (const [index,t] of urban.entries()) {
     const r = linksByName[index];
     if (t[4].length===0) noWards++;
     if (!r || shared.has(r)) continue;
     // This is a link between lists, never an assignment of people to individual LGD wards.
-    t.push([r[0],r[1]]);
+    const wards = new Set(r[2].filter(x=>!post.test(x[0])).map(x=>x[0])).size;
+    t.push([r[0],r[1],wards]);      // the ward count lets the page say when the list and the directory differ
+    if (wards && wards!==t[4].length) uneven++;
     paired++;
   }
   write(key+"/towns",urban);
+  // the English name beside each election list, so that a search in either script finds it
+  write(key+"/names",Object.fromEntries(urban.filter(t=>t[5] && t[5][1]!==t[1]).map(t=>[t[5][0]+"|"+t[5][1],t[1]])));
   let wardCount = 0;
   for (const path of files) if (path.startsWith(key+"/w")) {
     const w = tab(path);
@@ -150,6 +167,9 @@ for (const [key, s] of Object.entries(states)) {
   assert.equal(sum(urban,t=>t[4].length),s.urbanWards);
   for (const [d,,sub,,count] of s.districts) {
     const [sd,,v] = tab(key+"/d"+d);
+    // the councils that these villages belong to, and their parents: a phone need not load the whole state
+    const need = new Set(); for (const x of v) for (let i of x[3]) for (let n=0; i && n<4 && byId.has(i); n++) { need.add(i); i = byId.get(i)[3]; }
+    write(key+"/g"+d,[...need].map(i=>byId.get(i)));
     assert.equal(sd.length,sub);
     assert.equal(v.length,count);
   }
@@ -157,7 +177,7 @@ for (const [key, s] of Object.entries(states)) {
     districts:s.districts.length,subdistricts:s.subdistricts,villages:s.villages,towns:s.towns,urbanWards:s.urbanWards,
     gps:s.panchayats,priWards:s.priWards,traditional:s.traditional,municipalLists:towns.length,municipalRows:sum(towns,t=>t[2].length),
     wardLabels:sum(towns,t=>new Set(t[2].filter(r=>!post.test(r[0])).map(r=>r[0])).size),
-    gpLists:reps.length,gpRows:info.v??0,keralaGpLists:rural.length,keralaGpRows:sum(rural,t=>t[2].length),paired,links,noWards,
+    gpLists:reps.length,gpRows:info.v??0,keralaGpLists:rural.length,keralaGpRows:sum(rural,t=>t[2].length),paired,links,noWards,uneven,openLists:towns.length-paired,
     sharedMap:maps.ac.filter(a=>!a.at(-1).length).map(a=>a[0])});
 }
 coverage.sort((a,b)=>a.name.localeCompare(b.name));
