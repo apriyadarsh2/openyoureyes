@@ -174,7 +174,30 @@ def bihar():
         print('bihar',ph,len(N),'towns',len(R),'winners, unanswered',len(miss),flush=True)
     assert len(miss)<4,miss[:5]
     return dict(u='https://sec.bihar.gov.in/WinningCandidates.aspx',y=2022,w=[[d,t,w,n,''] for (d,t,w),n in out.items()])
-F={'bihar':bihar,'andhra-pradesh':andhra_pradesh,'telangana':telangana,'uttarakhand':uttarakhand,'tripura':tripura,'punjab':punjab,'uttar-pradesh':uttar_pradesh,'kerala':kerala,'odisha':odisha}
+def rajasthan():
+    """The commission's page of winners and runners-up, one town at a time: general election of September 2026. A town goes in only if every ward that the page lists has exactly one winner."""
+    u='https://sec.rajasthan.gov.in/Winner_Runner.aspx?code=CEM'; P='ctl00$ContentPlaceHolder1$'
+    def sel(t): return {html.unescape(re.search(r'name="([^"]+)"',a)[1]):[((re.search(r'value="([^"]*)"',x) or ['',''])[1],tx(b),'selected' in x) for x,b in re.findall(r'(?is)<option([^>]*)>(.*?)</option>',c)] for a,c in re.findall(r'(?is)<select([^>]*name="[^"]+"[^>]*)>(.*?)</select>',t)}
+    def step(t,j,tgt,**kv):
+        f={html.unescape(m[1]):html.unescape((re.search(r'\bvalue="([^"]*)"',m[0]) or ['',''])[1]) for m in re.finditer(r'<input[^>]*type="hidden"[^>]*?name="([^"]+)"[^>]*>',t)}; f.update({n:next((v for v,_,k in o if k),o[0][0]) for n,o in sel(t).items() if o}); f.update({P+k:v for k,v in kv.items()}); f.update({'__EVENTTARGET':P+tgt,'__EVENTARGUMENT':''}); return cu(u,j,f)
+    def first(j): t=cu(u,j); v=next(v for v,n,_ in sel(t)[P+'Period'] if '2026' in n); return v,step(t,j,'Period',Period=v)
+    v,t=first('/tmp/rj_s.jar'); D=[(a,b) for a,b,_ in sel(t)[P+'DistrictDropDownList'] if a not in('','0')]; assert len(D)>=41; bad=[]; towns=[]
+    def job(d):
+        j=f'/tmp/rj_{d[0]}.jar'; v,t=first(j); t=step(t,j,'DistrictDropDownList',Period=v,DistrictDropDownList=d[0]); o=[]
+        for c,n,_ in sel(t)[P+'PanchayatSamitiDropDownList']:
+            if c in('','0'): continue
+            for i in range(3):
+                x=step(t,j,'PanchayatSamitiDropDownList',Period=v,DistrictDropDownList=d[0],PanchayatSamitiDropDownList=c); W={b for a,b,_ in sel(x)[P+'Constituencydrpdwn'] if a not in('','0')}; r=[[y[1],y[2],y[3],y[6],y[10]] for y in rows(x) if len(y)>11 and y[5]=='Winner' and y[2]==n and y[6]]; k=[y[2] for y in r]
+                if W and len(k)==len(set(k)) and set(k)==W: break
+                time.sleep(5)
+            else: bad.append((d[1],n,len(W),len(k))); continue
+            towns.append(n); o+=r
+        print('rajasthan',d[1],len(o),flush=True); return o
+    with Pool(2) as e: R=[x for r in e.map(job,D) for x in r]
+    print('RJ towns',len(towns),'left out',len(bad),bad[:40],flush=True); assert len(towns)>=.9*(len(towns)+len(bad)),'too many towns are not complete'
+    short=lambda n:re.sub(r'(?i)\s+(nagar|municipal)\s+(nigam|palika|parishad|council|corporation|board)\s*$','',n).strip().title()
+    return dict(u=u,y=2026,w=[[a.title(),short(b),c,n,p] for a,b,c,n,p in R])
+F={'rajasthan':rajasthan,'bihar':bihar,'andhra-pradesh':andhra_pradesh,'telangana':telangana,'uttarakhand':uttarakhand,'tripura':tripura,'punjab':punjab,'uttar-pradesh':uttar_pradesh,'kerala':kerala,'odisha':odisha}
 if __name__=='__main__':
     def run(s):
         try: r=F[s](); json.dump(r,open(f'{O}/{s}.json','w',encoding='utf8'),ensure_ascii=False); print(s,len(r['w']),'towns',len({(x[0],x[1]) for x in r['w']}),r['w'][:1],r['w'][-1:],flush=True)
