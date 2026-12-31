@@ -1,7 +1,7 @@
 import newsJson from "@/public/data/here/news.json";
 import notesJson from "@/data/result-notes.json";
 import disputedJson from "@/public/data/here/disputed.json";
-/** What the news reports about a case after the affidavit was sworn. jobs/news.py writes this, and only when two separate newsrooms agree or a person has decided. The sworn count never changes. */
+/** What the news reports about a case after the affidavit was sworn. jobs/news.py writes this, and only when two separate newsrooms agree, or a person or Claude (jobs/desk.py) has decided. The sworn count never changes. */
 export type Said = { e: string; d: string; src: [string, string][]; on: string; by?: string };
 export const newsOf = (key: string): Said[] => ((newsJson as unknown as { p: Record<string, Said[]> }).p[key] ?? []);
 /** What a reader needs beside a bare result, such as how small the sentence was. */

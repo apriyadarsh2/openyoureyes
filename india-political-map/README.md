@@ -67,12 +67,12 @@ Order: `parse_ge`, `mps`, `mps2`, `build2`, `build3`, `geo.mjs`, `tidy`.
 - Every number names its source. Checks and known gaps are listed on `/sources/`.
 - "Declared case", never "criminal". A declared case is not a conviction.
 - A conviction that a court has set aside, paused or put on hold goes in `data/court.json`, from the court record or the sworn affidavit. `scripts/check.py` fails if its label goes missing.
-- A result reported in the news goes beside the count (`public/data/here/news.json`), never into it. `jobs/news.py` adds it when two separate newsrooms agree that a case ended. A change to a conviction always waits for a person. Anything less waits for a person.
+- A result reported in the news goes beside the count (`public/data/here/news.json`), never into it. `jobs/news.py` adds it when two separate newsrooms agree that a case ended. Anything less, and any conviction or change to one, waits for a person or for Claude (`jobs/desk.py`).
 - Case counts say which year they were sworn in. Say "declared a case", not "faces charges".
 - Neutral words on report cards, tables and comparisons. The home page may speak plainly, but must be true and show its source.
 - Count seats when ADR counts seats, and say so.
 - Never put cases, convictions or money in the structured data (`components/Ld.tsx`).
 - Rate no person and rank no party. Never split case counts by party. `data/union.json` holds the promises: the share fulfilled is a plain count, shown only for a manifesto we read in full.
 - `data/record.json` holds the yearly series, the Prime Ministers’ terms and the scams. No averages for each government.
-- A person approves anything that puts a name next to a crime: `jobs/approve.py`.
+- A person approves every case count above zero: `jobs/approve.py`. Reported convictions may be settled by Claude, with two newsrooms: `jobs/desk.py`.
 - TCPD data is not used, because of its licence.
