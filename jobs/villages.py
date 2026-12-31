@@ -1,10 +1,11 @@
 """Elected members of every gram panchayat, from eGramSwaraj (Ministry of Panchayati Raj). Run: python3 villages.py DIR
 Slow on purpose: three requests at a time. It can be stopped and started again; finished panchayats are not asked for twice.
+The portal counts in financial years: from January to March the year is still the one that began in April.
 Keeps only name, post and ward. Phone numbers are never stored. DIR/raw/<state>.jsonl holds one panchayat a line."""
 import json,os,sys,time,subprocess,re,threading
 from concurrent.futures import ThreadPoolExecutor as Pool
-D=sys.argv[1]; os.makedirs(D+'/raw',exist_ok=True); os.makedirs(D+'/tree',exist_ok=True); E='https://egramswaraj.gov.in/'; UA='OpenYourEyesBot/1.0 (public election records; checks once a day)'; Y=time.strftime('%Y'); L=threading.Lock(); bad=[0]
-ST={36:'telangana',27:'maharashtra',3:'punjab',6:'haryana',5:'uttarakhand',2:'himachal-pradesh',23:'madhya-pradesh',22:'chhattisgarh',24:'gujarat',20:'jharkhand',21:'odisha',19:'west-bengal',32:'kerala',18:'assam',16:'tripura',12:'arunachal-pradesh',11:'sikkim',30:'goa',14:'manipur',9:'uttar-pradesh',10:'bihar',8:'rajasthan',28:'andhra-pradesh',29:'karnataka',33:'tamil-nadu',1:'jammu-and-kashmir'}
+D=sys.argv[1]; os.makedirs(D+'/raw',exist_ok=True); os.makedirs(D+'/tree',exist_ok=True); E=os.environ.get('OYE_EGRAM','https://egramswaraj.gov.in/'); UA='OpenYourEyesBot/1.0 (public election records; checks once a day)'; T=time.localtime(); Y=os.environ.get('OYE_YEAR') or str(T.tm_year-(T.tm_mon<4)); L=threading.Lock(); bad=[0]
+ST={36:'telangana',27:'maharashtra',3:'punjab',6:'haryana',5:'uttarakhand',2:'himachal-pradesh',23:'madhya-pradesh',22:'chhattisgarh',24:'gujarat',20:'jharkhand',21:'odisha',19:'west-bengal',32:'kerala',18:'assam',16:'tripura',12:'arunachal-pradesh',11:'sikkim',30:'goa',14:'manipur',9:'uttar-pradesh',10:'bihar',8:'rajasthan',28:'andhra-pradesh',29:'karnataka',33:'tamil-nadu',1:'jammu-and-kashmir',31:'lakshadweep',34:'puducherry',35:'andaman-and-nicobar-islands',37:'ladakh',38:'dadra-and-nagar-haveli-and-daman-and-diu'}
 def J(p,tries=4):
     for i in range(tries):
         r=subprocess.run(['curl','-s','-A',UA,'-m','150',E+p],capture_output=True).stdout
