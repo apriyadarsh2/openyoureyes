@@ -5,6 +5,7 @@ import { num } from "@/lib/fmt";
 import directory from "@/data/directory/states.json";
 import chennai from "@/data/chennai.json";
 import updates from "@/data/ward-updates.json";
+import EmptySeats, { nameless } from "./EmptySeats";
 
 type IdName = [number,string];
 type Row = [string,string,string];
@@ -102,7 +103,8 @@ function TownDetails({area,t}:{area:string;t:Town}) {
     {t[0]===252294 ? <><Members rows={chennai.rows as Row[]} url={chennai.u} source="Greater Chennai Corporation, 27 December 2026"/><p>The corporation’s list marks wards {chennai.vacant.join(", ").replace(/, (\d+)$/," and $1")} as vacant. It has no entry that we could find for wards {chennai.missing.join(", ").replace(/, (\d+)$/," and $1")}, so we cannot say who represents them.</p></> :
     link ? <Load<{t:Source;u:string;y:number|string}> file={area==="tamil-nadu"?"places/tamil-nadu/elected":"w/"+area}>{d=><Members rows={d.t.find(x=>x[0]===link[0])?.[1].find(x=>x[0]===link[1])?.[1]} url={d.u} source={"Election list, "+d.y}/>}</Load>
     : <p className="small soft">No municipal member list linked here. That does not mean that nobody holds the office. <a href={`/here/?state=${area}`}>Check My area</a>.</p>}
-    {link && t[0]!==252294 && link[2]!==own && <p className="note">{link[2] ? <>The election list has {num(link[2])} ward labels and the directory has {num(own)}. Boundaries or numbers may have changed, so the same number can mean a different ward.</> : <>The election list names only the head of this body, not its ward members.</>}</p>}
+    {link && <EmptySeats slug={area} district={link[0]} town={link[1]}/>}
+    {link && t[0]!==252294 && link[2]+nameless(area,link[0],link[1])!==own && <p className="note">{link[2] ? <>The election list has {num(link[2])} ward labels and the directory has {num(own)}. Boundaries or numbers may have changed, so the same number can mean a different ward.</> : <>The election list names only the head of this body, not its ward members.</>}</p>}
     <WardList list={t[4]}/>
   </>;
 }

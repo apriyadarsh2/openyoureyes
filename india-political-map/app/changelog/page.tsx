@@ -5,8 +5,9 @@ export default function Page() {
   return <Doc t="What changed" h="/changelog/" date={false} lead={<>Changes to our rules, our words and how the site works. Corrections to a person’s record are on the <a href="/corrections/#log">corrections page</a>.</>} parts={[
     sec("2027-01-01", "1 January 2027", <ul>
       <li><a href="/mlas/">The MLA page</a> and <a href="/here/">My area</a> now show the sworn cases of 19 sitting MLAs who are not in ADR’s report. Claude, an outside AI model by Anthropic, read their papers, and the publisher approved every count above zero. Two of them also show what a court decided later. <a href="/ai-policy/#read">More</a>.</li>
+      <li>Madhya Pradesh now shows the councillors of all 413 towns, 7,653 people and the mayors of the 16 cities. Before this, it showed Indore only. The state commission publishes no list of names, so a computer and Claude, an outside AI model by Anthropic, read them from scanned state gazettes. The number of wards and of winners for each party agrees with the commission’s published totals where we could find them. 25 seats that were empty in August 2026 show no name.</li>
       <li>Jharkhand’s towns now show their mayor or chairperson and the deputy, 96 people in 48 towns, from the state commission’s 2026 report. The report does not name the ward councillors.</li>
-      <li>We added the councillors of three cities: Chandigarh, which voted on 23 December 2026, Port Blair and Indore.</li>
+      <li>We added the councillors of Chandigarh, which voted on 23 December 2026, and Port Blair.</li>
       <li>The papers for Jharkhand, Chandigarh and Port Blair are pictures. Claude, an outside AI model by Anthropic, read the names from them. We compared Jharkhand and Port Blair with a separate text reader, and Chandigarh with a newspaper’s list.</li>
       <li><a href="/here/">My area</a> now says why there are no village members for Uttar Pradesh, Tamil Nadu, and Jammu and Kashmir: the councils’ terms are over. It links to a report for each.</li>
     </ul>),

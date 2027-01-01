@@ -137,7 +137,7 @@ It tests the new version on that machine first, keeps the old one, and changes n
 `states.py` reads the Chief Minister of each state from NeVA (the legislatures' own portal) and checks the name against a second state government site, and reads the councils of Bihar, Uttar Pradesh and Andhra Pradesh. If only NeVA answers, the last confirmed name stays: NeVA was months out of date for Karnataka. `districts.json` and `seatnotes.json` go with it. Seat borders are built once, on the Mac, by `pipeline/build_ac.py`.
 
 ## Wards, villages and council papers (since 26 December 2026)
-- `towns.py` reads town ward members from each State Election Commission. `scanlist.py` reads a scanned list twice and keeps rows where both reads agree.
+- `towns.py` reads town ward members from each State Election Commission. Madhya Pradesh comes from `mp-towns.json`, which was read once from scanned gazettes: add a new by-election or an empty seat there and in `data/ward-updates.json`. `scanlist.py` reads a scanned list twice and keeps rows where both reads agree.
 - `villages.py` collects village members from eGramSwaraj, three requests at a time, and can be stopped and resumed. `build_wards.py` turns both into `data/w` and `data/v`; the collection gate requires a response for at least 97% of expected panchayat codes. Empty lists and records that fail the quality checks can still leave gaps. See the site README for the separate LGD directory refresh.
 
 ## Filling gaps (since 31 December 2026)

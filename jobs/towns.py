@@ -213,19 +213,27 @@ def chhattisgarh():
         o.append([r[1],t,'Mayor' if 'निगम' in r[2] else 'Chairperson',r[3],r[4]])
     print('CG rows',len(o),'names that could not be read',bad,flush=True); assert bad<10
     return dict(u=B+'Councillor%202025.pdf',y=2025,w=o)
-def madhya_pradesh():
-    """Indore only, from the corporation's own list, which it keeps up to date. It also prints phone numbers and addresses: only ward and name are taken. The state commission gives no names"""
-    u='https://imcindore.mp.gov.in/councillors'; D=json.loads(re.search(r'(?s)__NEXT_DATA__[^>]*>(.*?)</script>',cu(u,'/dev/null'))[1])['props']['pageProps']['data']['data']['attributes']['details']; N=85; g={}; lost=[]
-    for x in D:
-        o=x['otherContent'] or {}; n=re.sub(r'(?i)^(mr|mrs|ms|smt|shri)\b\.?\s*','',re.sub(r'\s+',' ',o.get('title') or '').strip()); n=re.sub(r' Husband \w+','',n); w=re.search(r'\d+',o.get('wardNumber') or ''); w=int(w[0]) if w else None
-        assert w not in g or w is None,f'ward {w} is there twice'
-        if w is None: lost.append(n)
-        else: g[w]=n
-    left=sorted(set(range(1,N+1))-set(g))
-    if len(left)==len(lost)==1: g[left[0]]=lost[0]      # one entry without its ward number, and one number without an entry
-    assert set(g)==set(range(1,N+1)),f'wards {left[:9]} are missing'
-    w=[['Indore','Indore',str(k),n,''] for k,n in sorted(g.items()) if n and not re.search('(?i)pending|vacant|court',n)]; print('MP Indore',len(w),'without a name',[k for k,n in sorted(g.items()) if not n or re.search('(?i)pending|vacant|court',n)]); assert len(w)>=75
-    return dict(u=u,y=2022,w=w)
+def madhya_pradesh(live=None):
+    """Every town, from mp-towns.json: the scanned gazettes, read once by computer and by eye. New by-elections are added there by hand.
+    Indore's corporation keeps its own list up to date, so that list decides who sits there. It also prints phone numbers and addresses: only ward and name are taken"""
+    M=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/mp-towns.json',encoding='utf8')); I='इन्दौर'; was=M['indore']; gone=set(M['empty'][I+'|'+I])
+    if live is None:
+        D=json.loads(re.search(r'(?s)__NEXT_DATA__[^>]*>(.*?)</script>',cu('https://imcindore.mp.gov.in/councillors','/dev/null'))[1])['props']['pageProps']['data']['data']['attributes']['details']; N=85; g={}; lost=[]
+        for x in D:
+            o=x['otherContent'] or {}; n=re.sub(r'(?i)^(mr|mrs|ms|smt|shri)\b\.?\s*','',re.sub(r'\s+',' ',o.get('title') or '').strip()); n=re.sub(r' Husband \w+','',n); w=re.search(r'\d+',o.get('wardNumber') or ''); w=int(w[0]) if w else None
+            assert w not in g or w is None,f'ward {w} is there twice'
+            if w is None: lost.append(n)
+            else: g[w]=n
+        left=sorted(set(range(1,N+1))-set(g))
+        if len(left)==len(lost)==1: g[left[0]]=lost[0]      # one entry without its ward number, and one number without an entry
+        assert set(g)==set(range(1,N+1)),f'wards {left[:9]} are missing'
+        live={str(k):n for k,n in g.items() if n and not re.search('(?i)pending|vacant|court',n)}
+    assert len(live)>=75; paper={r[2]:r for r in M['w'] if r[:2]==[I,I]}; w=[r for r in M['w'] if r[:2]!=[I,I] or r[2]=='Mayor']
+    for k,n in sorted(live.items(),key=lambda x:int(x[0])):
+        if was.get(k)==n: w+=[paper[k]] if k in paper else []      # the person the gazette names still sits there. An empty seat stays out
+        else: w.append([I,I,k,n,'']); print('MP Indore ward',k,'has a new name:',n)
+    print('MP',len(w),'towns',len({(r[0],r[1]) for r in w}),'Indore wards without a name',sorted(set(map(str,range(1,86)))-set(live)|gone,key=int)); assert len(w)>7600
+    return dict(u=M['u'],y=M['y'],w=w)
 F={'madhya-pradesh':madhya_pradesh,'chhattisgarh':chhattisgarh,'rajasthan':rajasthan,'bihar':bihar,'andhra-pradesh':andhra_pradesh,'telangana':telangana,'uttarakhand':uttarakhand,'tripura':tripura,'punjab':punjab,'uttar-pradesh':uttar_pradesh,'kerala':kerala,'odisha':odisha}
 if __name__=='__main__':
     def run(s):

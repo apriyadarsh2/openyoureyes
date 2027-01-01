@@ -54,6 +54,14 @@ test("one record says who holds a seat, and the newest official name wins", () =
   const won = run({ "goa/a": left }, { a: "New Name" }); assert.equal(won.out.ac["goa/a"].k, "changed"); assert.equal(won.out.ac["goa/a"].n, "New Name"); assert.equal(won.warn.length, 1);      // a by-election must not stop the daily job
   const mps = run({}, {}, { 1: { id: "x", c: 0 }, 2: { vac: "Died" }, 3: { n: "Later", p: "Y" } }).out.ls; assert.deepEqual(Object.keys(mps), ["2", "3"]); assert.equal(mps[3].n, "Later");
 });
+test("Madhya Pradesh: every ward of 413 towns has one name, or is listed as empty", () => {
+  const M = JSON.parse(readFileSync(HERE + "../jobs/mp-towns.json", "utf8")), U = JSON.parse(readFileSync(HERE + "data/ward-updates.json", "utf8"))["madhya-pradesh"], T = new Map();
+  assert.deepEqual(U.empty, M.empty); assert.deepEqual(U.by, Object.fromEntries(Object.entries(M.by).map(([k, v]) => [k, Object.fromEntries(v)])));
+  for (const [d, t, w, n, p] of M.w) { const k = `${d}|${t}`; assert.ok(n && p, k + " " + w); T.set(k, [...(T.get(k) ?? []), w]); }
+  assert.equal(T.size, 413); assert.equal(M.w.filter((r) => r[2] === "Mayor").length, 16);
+  for (const [k, L] of T) { const w = [...L.filter((x) => x !== "Mayor"), ...(M.empty[k] ?? [])].map(Number).sort((a, b) => a - b); assert.deepEqual(w, w.map((_, i) => i + 1), k); }
+  for (const k of [...Object.keys(M.empty), ...Object.keys(M.by)]) assert.ok(T.has(k), k);
+});
 test("town lists are linked once each, and namesakes are left open", () => {
   const A = JSON.parse(readFileSync(HERE + "data/town-aliases.json", "utf8")), W = (s) => JSON.parse(readFileSync(`${HERE}public/data/w/${s}.json`, "utf8")).t;
   for (const [s, L] of Object.entries(A.link)) { const to = Object.values(L).map((x) => x[0] + "|" + x[1]); assert.equal(new Set(to).size, to.length, s + ": one list, two towns"); for (const x of A.open[s] ?? []) assert.ok(!to.includes(x[0] + "|" + x[1]), `${s}: ${x[1]} is both open and linked`); for (const x of A.open[s] ?? []) assert.ok(x[2], "an open list needs a reason"); }
