@@ -29,6 +29,7 @@ const VNONE: Record<string, [string, string]> = {
 const NOV = new Set(["delhi", "puducherry", "meghalaya", "nagaland", "mizoram"]);   // no gram panchayats on eGramSwaraj
 const PART: Record<string, string> = {
   "madhya-pradesh": "Only Indore is here, from the corporation’s own list. It gives no name for ward 58 and says that a court decision is pending for ward 44. It prints no party names. The state commission’s 2022 report gives totals only, and the names for other towns are in separate state gazettes.",
+  chandigarh: "All 35 wards are here. Ward 19 was settled by a second vote at one polling station on 27 December 2026.",
   "andaman-and-nicobar-islands": "Port Blair is the only town council here.",
   jharkhand: "The state commission’s 2026 report names the mayor or chairperson and the deputy of all 48 towns that voted. It does not name the ward councillors. It prints no party names.",
   maharashtra: "The 29 city corporations, Mumbai and Pune among them, are missing: the commission’s site gives only their party totals. So are the nagar panchayats elected in 2022.",
