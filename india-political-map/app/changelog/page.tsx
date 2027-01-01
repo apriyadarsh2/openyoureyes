@@ -4,7 +4,9 @@ export const metadata: Metadata = { title: "What changed", description: "Changes
 export default function Page() {
   return <Doc t="What changed" h="/changelog/" date={false} lead={<>Changes to our rules, our words and how the site works. Corrections to a person’s record are on the <a href="/corrections/#log">corrections page</a>.</>} parts={[
     sec("2027-01-01", "1 January 2027", <ul>
-      <li>Jharkhand’s towns now show their mayor or chairperson and the deputy, 96 people in 48 towns, from the state commission’s 2026 report. The report is made of pictures. Claude, an outside AI model by Anthropic, read the two pages with the names, and a text reader checked them. The report does not name the ward councillors.</li>
+      <li>Jharkhand’s towns now show their mayor or chairperson and the deputy, 96 people in 48 towns, from the state commission’s 2026 report. The report does not name the ward councillors.</li>
+      <li>We added the councillors of three cities: Chandigarh, which voted on 23 December 2026, Port Blair and Indore.</li>
+      <li>The papers for Jharkhand, Chandigarh and Port Blair are pictures. Claude, an outside AI model by Anthropic, read the names from them. We compared Jharkhand and Port Blair with a separate text reader, and Chandigarh with a newspaper’s list.</li>
       <li><a href="/here/">My area</a> now says why there are no village members for Uttar Pradesh, Tamil Nadu, and Jammu and Kashmir: the councils’ terms are over. It links to a report for each.</li>
     </ul>),
     sec("2026-12-31", "31 December 2026", <ul>

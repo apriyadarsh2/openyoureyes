@@ -14,7 +14,6 @@ type Keep = { slug: string; k: "t" | "v"; a: string; b: string; c: string };
 // why a state's towns, or some of them, are missing
 const NONE: Record<string, string> = {
   karnataka: "The state commission publishes party totals for towns, not the names of the winners.",
-  "madhya-pradesh": "The state commission’s 2022 report gives totals only. The names are in a separate state gazette for each town.",
   chhattisgarh: "The state commission’s 2025 report gives totals only, not the names of the winners.",
   rajasthan: "Towns voted in September 2026, but the state commission’s site does not open for us.",
   "west-bengal": "We found no list of elected councillors on the state commission’s site.",
@@ -29,6 +28,8 @@ const VNONE: Record<string, [string, string]> = {
 };
 const NOV = new Set(["delhi", "puducherry", "meghalaya", "nagaland", "mizoram"]);   // no gram panchayats on eGramSwaraj
 const PART: Record<string, string> = {
+  "madhya-pradesh": "Only Indore is here, from the corporation’s own list. It gives no name for ward 58 and says that a court decision is pending for ward 44. It prints no party names. The state commission’s 2022 report gives totals only, and the names for other towns are in separate state gazettes.",
+  "andaman-and-nicobar-islands": "Port Blair is the only town council here.",
   jharkhand: "The state commission’s 2026 report names the mayor or chairperson and the deputy of all 48 towns that voted. It does not name the ward councillors. It prints no party names.",
   maharashtra: "The 29 city corporations, Mumbai and Pune among them, are missing: the commission’s site gives only their party totals. So are the nagar panchayats elected in 2022.",
   "tamil-nadu": "The gazettes cover municipalities and town panchayats without party labels. Chennai has a separate municipal list. Other city corporations are missing.",
