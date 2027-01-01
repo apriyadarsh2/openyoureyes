@@ -40,6 +40,12 @@ test("a count we do not hold is never called zero or none", () => {
   assert.equal(kinds(null, [], true), UNKNOWN); assert.equal(kinds(null, [], false), UNKNOWN); assert.equal(kinds(0, [], true), "None declared"); assert.equal(kinds(2, [], true), "Other offences"); assert.equal(kinds(2, [], false), UNKNOWN); assert.equal(kinds(2, ["Murder"], false), "Murder");
 });
 test("one record says who holds a seat, and the newest official name wins", () => {
+  {
+    const go = (n, papers) => current({ states: { goa: { nv: {}, nm: { b: [n, "Some Party"] } } }, mla: { goa: { seats: [], vac: [] } }, other: {}, nat: { asof: "2026-12-31", mp: {} }, st: { asof: "2026-12-31", ac: {}, ls: {} }, papers });
+    const paper = { "goa/b": { n: "Asha Naik", p: "INC", c: null, v: 0, y: 2026, s: "why" } }, hit = go("Asha M. Naik", paper), miss = go("Ravi Kumar", paper);
+    assert.deepEqual(hit.out.ac["goa/b"].w, { n: "Asha Naik", p: "INC", c: null, v: 0, y: 2026, s: "why" }); assert.equal(hit.warn.length, 0);
+    assert.equal(miss.out.ac["goa/b"].w, undefined); assert.equal(miss.warn.length, 1);      // a paper never moves to the next MLA
+  }
   const row = ["a", "Seat A", "", "Old Name"], run = (st = {}, nv = {}, mp = {}, ls = {}) => current({ states: { goa: { nv } }, mla: { goa: { seats: [row], vac: [] } }, other: {}, nat: { asof: "2026-12-31", mp }, st: { asof: "2026-12-31", ac: st, ls } });
   const left = { k: "vacant", n: "Old Name", why: "resigned", on: "2026-11-02", src: ["x", "https://example.org"] };
   assert.deepEqual(run().out.ac, {});                                                                                    // nothing happened

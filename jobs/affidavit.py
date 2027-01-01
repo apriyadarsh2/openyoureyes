@@ -1,19 +1,24 @@
 """Reads a scanned Form 26 affidavit with the GX10's own model. Standard library, plus pdftoppm.
   python3 affidavit.py FILE.pdf   ->  {"ok":true,"cases":..,"convicted":..,"assets":..,"pages":[..],"why":[..]}
 Rule: a figure counts only if two separate reads agree, and the total agrees with the list of cases. If not, ok is false and nothing may be published."""
-import sys,os,re,json,time,base64,subprocess,tempfile,urllib.request as U
+import sys,os,re,json,time,base64,subprocess,tempfile,threading,urllib.request as U
 from concurrent.futures import ThreadPoolExecutor as T
 URL=os.environ.get('OYE_LLM','http://localhost:8000/v1/chat/completions'); MODEL=os.environ.get('OYE_MODEL','qwen38-flash-next')
-_T=[0]
-def cool(hot=85,ok=79,low=5):
-    """waits while the GX10 is too hot (deg C) or short of memory (GB), so that reading never brings it down"""
-    if time.time()-_T[0]<15 or not os.path.exists('/proc/meminfo'): return
-    lim=hot
-    for _ in range(120):
-        t=subprocess.run(['nvidia-smi','--query-gpu=temperature.gpu','--format=csv,noheader'],capture_output=True,text=True).stdout.strip(); m=int(re.search(r'MemAvailable:\s+(\d+)',open('/proc/meminfo').read())[1])/1e6
-        if (not t.isdigit() or int(t)<lim) and m>low: _T[0]=time.time(); return
-        lim=ok; print(time.strftime('%T'),f'pausing: {t} C, {m:.0f} GB free',flush=True); time.sleep(30)
-    raise RuntimeError('waiting: the GX10 stayed too hot or short of memory for an hour')
+_T=[0]; _L=threading.Lock()
+def heat(): t=subprocess.run(['nvidia-smi','--query-gpu=temperature.gpu','--format=csv,noheader'],capture_output=True,text=True).stdout.strip(); return int(t) if t.isdigit() else 0
+def cool(hot=None,ok=None,low=5):
+    """waits while the GX10 is warm (deg C) or short of memory (GB), so that reading never brings it down. It stops at OYE_HOT and goes on only below OYE_OK. One reading starts at a time"""
+    hot=int(hot or os.environ.get('OYE_HOT','76')); ok=int(ok or os.environ.get('OYE_OK','66'))
+    if not os.path.exists('/proc/meminfo'): return
+    with _L:
+        if time.time()-_T[0]<3: time.sleep(3)
+        lim=hot
+        for n in range(240):
+            t=heat(); m=int(re.search(r'MemAvailable:\s+(\d+)',open('/proc/meminfo').read())[1])/1e6
+            if t<lim and m>low: _T[0]=time.time(); return
+            if n%20==0: print(time.strftime('%T'),f'pausing: {t} C, {m:.0f} GB free',flush=True)
+            lim=ok; time.sleep(15)
+    raise RuntimeError('waiting: the GX10 stayed too warm or short of memory for an hour')
 def ask(imgs,q,n=500):
     cool()
     c=[{'type':'image_url','image_url':{'url':'data:image/jpeg;base64,'+base64.b64encode(open(i,'rb').read()).decode()}} for i in imgs]+[{'type':'text','text':q}]

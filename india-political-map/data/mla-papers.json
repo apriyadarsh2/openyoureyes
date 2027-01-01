@@ -1,0 +1,25 @@
+{
+ "about": "MLAs who are not in ADR's December 2026 report. Claude read each sworn paper on the Election Commission's portal on 1 January 2027, and the publisher approved every count above zero the same day. c: pending criminal cases declared, or null if the scan does not show the number. v: convictions declared. y: the year it was sworn. s: what a reader has to know. u: the source of that, where it is not the paper itself. Wealth is left out on purpose. Key: state/seat. scripts/seats.mjs joins it to public/data/current.json. A line whose name no longer fits the sitting MLA is not used.",
+ "asof": "2027-01-01",
+ "ac": {
+  "andhra-pradesh/puttaparthi": {"n": "Palle Sindura Reddy", "p": "TDP", "c": 1, "v": 0, "y": 2024, "s": "The scan has no summary page, so this is counted from the list of cases. The other cases on that list are against her father-in-law."},
+  "arunachal-pradesh/sagalee": {"n": "Ratu Techi", "p": "BJP", "c": 6, "v": 0, "y": 2024},
+  "gujarat/shehra": {"n": "Jethabhai Ghelabhai Ahir (Bharwad)", "p": "BJP", "c": 1, "v": 0, "y": 2022},
+  "gujarat/umreth": {"n": "Harshadbhai Govindbhai Parmar", "p": "BJP", "c": 1, "v": 0, "y": 2026},
+  "gujarat/visavadar": {"n": "Gopalbhai Gordhanbhai Italia", "p": "AAP", "c": 21, "v": 0, "y": 2025},
+  "jharkhand/bermo": {"n": "Kumar Jaymangal", "p": "INC", "c": 1, "v": 0, "y": 2024},
+  "karnataka/davanagere-south": {"n": "Samarth Shamanuru Mallikarjuna", "p": "INC", "c": 0, "v": 0, "y": 2026},
+  "karnataka/sarvagnanagar": {"n": "K. J. George", "p": "INC", "c": 0, "v": 0, "y": 2023},
+  "kerala/elathur": {"n": "Vidya Balakrishnan", "p": "INC", "c": 7, "v": 21, "y": 2026},
+  "kerala/kattakkada": {"n": "M. R. Baiju", "p": "INC", "c": null, "v": 0, "y": 2026, "s": "The paper says that cases are pending and that a list is attached. The list is not in the scan on the Election Commission’s site, so we do not know how many."},
+  "kerala/peerumade": {"n": "Cyriac Thomas", "p": "INC", "c": 4, "v": 10, "y": 2026},
+  "kerala/thiruvananthapuram": {"n": "C P John", "p": "Communist Marxist Party", "c": 7, "v": 1, "y": 2026},
+  "kerala/thrikkakara": {"n": "Uma Thomas", "p": "INC", "c": 6, "v": 0, "y": 2026},
+  "maharashtra/malshiras-sc": {"n": "Uttamrao Shivdas Jankar", "p": "NCP(SP)", "c": 11, "v": 0, "y": 2024},
+  "maharashtra/mumbra-kalwa": {"n": "Awhad Jitendra Satish", "p": "NCP(SP)", "c": 45, "v": 0, "y": 2024},
+  "tamil-nadu/dharapuram": {"n": "Sathyabama P.", "p": "TVK", "c": 3, "v": 0, "y": 2026, "s": "From her paper for the by-election of autumn 2026."},
+  "tamil-nadu/thiruvallur": {"n": "T Arunkumar", "p": "TVK", "c": 0, "v": 0, "y": 2026},
+  "telangana/jubilee-hills": {"n": "Naveen Yadav V.", "p": "INC", "c": 7, "v": 0, "y": 2025},
+  "west-bengal/noapara": {"n": "Arjun Singh", "p": "BJP", "c": 119, "v": 0, "y": 2026, "s": "In August 2026 the police told the Calcutta High Court that they had closed ten cases against him. We do not know if the 119 include them.", "u": ["LiveLaw", "https://www.livelaw.in/high-court/calcutta-high-court/calcutta-high-court-disposes-of-plea-by-bjp-leader-arjun-singh-after-state-says-firs-against-him-were-closed-as-mistake-of-fact-547606"]}
+ }
+}

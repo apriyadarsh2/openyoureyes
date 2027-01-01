@@ -237,6 +237,9 @@ def everyone():
             if x.get('c') is not None: o.append((x['c'],news.person('rs|'+x['n'],x['n'],SN_.get(s,s.title()),SN_.get(s,s.title()),y=x.get('y') or datetime.date.today().year-1)))
     for fn in sorted(os.listdir(D+'m')):
         f=J(D+'m/'+fn); [o.append((r[9],news.person(f'mla|{fn[:-5]}|{r[0]}|{r[3]}',r[3],r[1],f['st'],y=r[17]))) for r in f['seats']]
+    q=SITE+'/data/mla-papers.json'      # MLAs who are not in ADR's report: their papers were read by hand. None: the number is not known
+    for k,w in (J(q)['ac'] if os.path.exists(q) else {}).items():
+        s,i=k.split('/'); m=D+f'm/{s}.json'; o.append((1 if w['c'] is None else w['c'],news.person(f"mla|{s}|{i}|{w['n']}",w['n'],re.sub(r'-(sc|st)$','',i).replace('-',' ').title(),J(m)['st'] if os.path.exists(m) else s.replace('-',' ').title(),y=w['y'])))
     for s,d in (J(D+'here/states.json') if os.path.exists(D+'here/states.json') else {'st':{}})['st'].items():
         for m in d.get('mlc',[]):
             if 'c' in m: o.append((m['c'],news.person(f"mlc|{s}|{m['n']}",m['n'],m.get('a') or s.replace('-',' ').title(),s.replace('-',' ').title(),y=m.get('y') or 2020)))

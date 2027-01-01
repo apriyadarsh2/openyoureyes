@@ -5,10 +5,10 @@ import { seatLabel } from "@/lib/pc";
 type Region = {st: string; slug: string; direct: {id:string; n:string}[]};
 const acLabel = (key:string) => key === "jubilee-hills" ? "Jubilee Hills" : key.split("-").map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(" ");
 import Since from "@/components/Since";
-import { told, type Current } from "@/lib/seat";
+import { PORTAL, told, type Current } from "@/lib/seat";
 import Ward, { KEEP_WARD } from "@/components/Ward";
 import { mlaKey, mlcKey, mpKey, rsKey } from "@/lib/news";
-type Per = { nk?: string; n?: string; p?: string; id?: string; c?: number; s?: number; v?: number; t?: number; off?: string[]; vac?: string; u?: string; y?: number; k?: string };
+type Per = { nk?: string; n?: string; p?: string; id?: string; c?: number; s?: number; v?: number; t?: number; off?: string[]; vac?: string; u?: string; y?: number; k?: string; own?: boolean };
 type Mp = Per & { seat: string; st: string; slug: string };
 type Nat = { asof: string; pm: Mp; mp: Record<string, Mp>; rs: Record<string, Per[]> };
 type Tel = { mlc: (Per & { n: string; p: string; of: string; d: string[] })[]; ac: [string, number, string, number[][]][]; body: Record<string, { b: string; t: string; u: string }> };
@@ -128,6 +128,7 @@ export default function Here({ states, offence, parties }: { states: Region[]; o
   const file = sf && slugOf(sf.st) === ps ? sf : null, me = spot ? sts?.st[spot.slug] : undefined, at = spot?.seat ? seats?.[spot.slug]?.[spot.seat] : undefined;
   const mla = spot && file?.seats.find((r) => r[0] === spot.seat), mp = spot?.pc && nat ? nat.mp[spot.pc] : null;
   const now = spot ? cur?.ac[`${spot.slug}/${spot.seat}`] : undefined, gone = now && now.k !== "nopaper" ? now : undefined, noPaper = now?.k === "nopaper" ? now : undefined, later = spot?.pc ? cur?.ls[spot.pc] : undefined;
+  const own = noPaper?.w, paper: Per | undefined = spot && noPaper && own && own.c !== null ? { nk: mlaKey(spot.slug, spot.seat, own.n), n: noPaper.n, p: own.p, c: own.c, v: own.v, y: own.y, own: true } : undefined;
   const pcName = mp && spot ? seatLabel(spot.pc,mp.seat) : "";
   const rec = (r: Row): Per => ({ nk: mlaKey(ps, r[0], r[3]), n: r[3], p: r[4], c: r[9], s: r[10], t: r[7], off: r[12], v: Array.isArray(r[13]) && r[13][0] !== "aside" ? 1 : 0 });
   const seatName = (i: string) => file?.seats.find((r) => r[0] === i)?.[1] ?? file?.vac.find((v) => v[0] === i)?.[1] ?? seats?.[ps]?.[i]?.[2] ?? acLabel(i);
@@ -143,12 +144,13 @@ export default function Here({ states, offence, parties }: { states: Region[]; o
         <div className={x.c ? "red" : ""}><dt>Criminal cases declared</dt><dd>{x.c}</dd></div>{x.s !== undefined && <div className={x.s ? "red" : ""}><dt>Serious charges, ADR classification</dt><dd>{x.s}</dd></div>}{x.t !== undefined && <div><dt>Declared assets</dt><dd>{money(x.t)}</dd></div>}</dl>}
       {x.k && <p className="off">{x.k}.</p>}
       {x.u && <p className="more"><a href={x.u}>Sworn in {x.y}. See the affidavit</a></p>}
+      {x.own && <p className="more">Sworn in {x.y}. <a href={PORTAL}>Find the paper by name on the Election Commission’s portal</a></p>}
       {!!x.off && open(x.id, x.off).length > 0 && <p className="off">Types of case declared: {open(x.id, x.off).map((k) => offence[k]).join(", ")}.</p>}
-      {!!x.v && courtOf(x.id) ? <p className="off"><b>Conviction: {courtOf(x.id)!.head.toLowerCase()}.</b> {courtOf(x.id)!.out}</p> : !!x.v && <p className="off"><b>{x.v === 1 ? "Declared a conviction." : `Declared ${x.v} convictions.`}</b> The report card gives the punishment. Many are small fines.</p>}
+      {!!x.v && courtOf(x.id) ? <p className="off"><b>Conviction: {courtOf(x.id)!.head.toLowerCase()}.</b> {courtOf(x.id)!.out}</p> : !!x.v && <p className="off"><b>{x.v === 1 ? "Declared a conviction." : `Declared ${x.v} convictions.`}</b> {x.own ? "The paper gives the punishment for each." : "The report card gives the punishment. Many are small fines."}</p>}
       {(x.nk || x.id) && <Since small k={x.nk ?? mpKey(x.id!)} />}
       {href && <p className="more"><a href={href}>Full report card</a></p>}
     </article>);
-  const all: Per[] = [...(mla && !gone ? [rec(mla)] : []), ...mlcT, ...mine, ...(mp && !mp.vac ? [mp] : []), ...rs, ...(cmRow ? [rec(cmRow)] : []), ...(nat ? [nat.pm] : [])], uniq = [...new Map(all.map((x) => [x.n, x])).values()], known = uniq.filter((x) => x.c !== undefined), accused = known.filter((x) => x.c);
+  const all: Per[] = [...(mla && !gone ? [rec(mla)] : []), ...(paper ? [paper] : []), ...mlcT, ...mine, ...(mp && !mp.vac ? [mp] : []), ...rs, ...(cmRow ? [rec(cmRow)] : []), ...(nat ? [nat.pm] : [])], uniq = [...new Map(all.map((x) => [x.n, x])).values()], known = uniq.filter((x) => x.c !== undefined), accused = known.filter((x) => x.c);
   return (
     <div className="here">
       <div className="here-ask"><button className="btn big" onClick={locate} disabled={busy}>{busy ? "Finding you…" : spot ? "Find me again" : "Use my location"}</button>
@@ -172,7 +174,7 @@ export default function Here({ states, offence, parties }: { states: Region[]; o
         <p className="here-sum"><b className={accused.length ? "red" : ""}>{accused.length}</b> of the {known.length} people we hold a sworn record for have declared criminal cases.</p>
         <ol className="ladder">
           {spot.slug && <li><h4>Your ward<small>Town or village council</small></h4><a href={`/places/?state=${spot.slug}`}>Check the local directory</a>{body && <div className="gap" style={{ marginBottom: 18 }}><b>{body.b}</b><p>{body.t} <a href={body.u}>Official site</a></p></div>}<Ward key={spot.slug} slug={spot.slug} state={spot.st} at={spot.at} pn={pn} pc={pc} /></li>}
-          {spot.slug && !direct && <li><h4>Your MLA<small>{spot.seat ? `${seatName(spot.seat)}, state assembly` : "State assembly"}</small></h4>{gone ? <><div className="gap"><b>{gone.k === "vacant" ? "This seat is empty" : gone.n}</b><p>{gone.k === "changed" && gone.p ? `${pn(gone.p)}. ` : ""}{told(gone)}{gone.src && <> <a href={gone.src[1]}>{gone.src[0]}</a>.</>}{gone.k === "changed" && " We hold no sworn record for the new MLA yet."}</p></div>{mla && <p className="off"><a href={`/mlas/?state=${ps}&seat=${spot.seat}`}>What {mla[3]} swore when elected in {mla[17]}</a></p>}</> : mla ? card(rec(mla), `/mlas/?state=${ps}&seat=${spot.seat}`, `Elected ${mla[17]}`) : noPaper ? <div className="gap"><b>{noPaper.n}</b><p>{noPaper.t && `${noPaper.t}. `}{told(noPaper)}{noPaper.src && <> <a href={noPaper.src[1]}>{noPaper.src[0]}</a>.</>} A later change may be missing.</p></div> : spot.seat ? <div className="gap"><b>No record</b><p>ADR’s list of sitting MLAs has no entry for this seat.</p></div> : <div className="gap"><b>Pick your seat above</b><p>Then we can show your MLA.</p></div>}</li>}
+          {spot.slug && !direct && <li><h4>Your MLA<small>{spot.seat ? `${seatName(spot.seat)}, state assembly` : "State assembly"}</small></h4>{gone ? <><div className="gap"><b>{gone.k === "vacant" ? "This seat is empty" : gone.n}</b><p>{gone.k === "changed" && gone.p ? `${pn(gone.p)}. ` : ""}{told(gone)}{gone.src && <> <a href={gone.src[1]}>{gone.src[0]}</a>.</>}{gone.k === "changed" && " We hold no sworn record for the new MLA yet."}</p></div>{mla && <p className="off"><a href={`/mlas/?state=${ps}&seat=${spot.seat}`}>What {mla[3]} swore when elected in {mla[17]}</a></p>}</> : mla ? card(rec(mla), `/mlas/?state=${ps}&seat=${spot.seat}`, `Elected ${mla[17]}`) : paper ? <>{card(paper)}<p className="small soft">{told(noPaper!)}{noPaper!.src && <> <a href={noPaper!.src[1]}>{noPaper!.src[0]}</a>.</>} {own!.s}{own!.u && <> <a href={own!.u[1]}>{own!.u[0]}</a>.</>} A later change may be missing.</p></> : noPaper ? <div className="gap"><b>{noPaper.n}</b><p>{noPaper.t && `${noPaper.t}. `}{own?.s && <><b>{own.s}</b> <a href={PORTAL}>Election Commission’s portal</a>. </>}{told(noPaper)}{noPaper.src && <> <a href={noPaper.src[1]}>{noPaper.src[0]}</a>.</>} A later change may be missing.</p></div> : spot.seat ? <div className="gap"><b>No record</b><p>ADR’s list of sitting MLAs has no entry for this seat.</p></div> : <div className="gap"><b>Pick your seat above</b><p>Then we can show your MLA.</p></div>}</li>}
           {mlcT.length > 0 && <li><h4>Your MLCs<small>State council. Graduates, teachers or local bodies vote for them, not everyone.</small></h4>{mlcT.map((m) => card(m, undefined, `Elected by ${m.of.toLowerCase()}`))}</li>}
           {council.length > 0 && <li><h4>State council<small>{council.length} members (MLCs). Graduates, teachers, local bodies or MLAs vote for them, not everyone.</small></h4>
             {(() => { const k = council.filter((m) => m.c !== undefined), x = k.filter((m) => m.c); return k.length ? <p className="here-sum" style={{ marginTop: 0 }}><b className={x.length ? "red" : ""}>{x.length}</b> of the {k.length} whose sworn papers we could read declared criminal cases.</p> : null; })()}

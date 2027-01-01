@@ -2,9 +2,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Since from "@/components/Since";
 import type { MlaState } from "@/lib/mla";
-import { filedKey, mlaKey } from "@/lib/news";
+import { filedKey, mlaKey, newsOf } from "@/lib/news";
 import { hits } from "@/lib/find";
-import { told, type Current } from "@/lib/seat";
+import { PORTAL, told, type Current, type Now } from "@/lib/seat";
+const label = (i: string) => i.replace(/-(sc|st)$/, "").split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
 type Link = { ls: string; c: number; s: number; v: number; t: number; off: string[]; won: number; id: string | null; a: number | null };
 type Row = [string, string, string, string, string, number | null, string, number, number, number, number, string | null, string[], [string, string] | 0 | null, string | null, number, number | null, number];
 type Ann = [string, string, string, number, Link | null];
@@ -32,7 +33,9 @@ export default function MlaTool({ states, offence, parties, path }: { states: Ml
   const pickState = (s: string) => { if (s === st) return; setSt(s); setId(""); setD(null); setFiled(null); setQ(""); setN(25); url(s, ""); };
   const pick = (i: string) => { jump.current = true; setId(i); setQ(""); url(st, i); };
   const S = states.find((x) => x.slug === st), pn = (k: string) => (k === "IND" ? "Independent" : parties[k]?.[0] ?? k), pc = (k: string) => parties[k]?.[1] ?? "#8a8a8a";
-  const names = useMemo(() => (d ? [...d.seats.map((r) => ({ i: r[0], s: r[1], r: r[2] })), ...d.vac.map((v) => ({ i: v[0], s: v[1], r: "" }))].sort((a, b) => a.s.localeCompare(b.s)) : []), [d]);
+  // sitting MLAs who are not in ADR’s report: we read their papers ourselves
+  const ours = useMemo(() => Object.entries(cur?.ac ?? {}).filter(([k, x]) => st && k.startsWith(`${st}/`) && x.k === "nopaper" && x.w).map(([k, x]) => [k.slice(st.length + 1), x] as [string, Now]), [cur, st]);
+  const names = useMemo(() => (d ? [...ours.map(([i]) => ({ i, s: label(i), r: "" })), ...d.seats.map((r) => ({ i: r[0], s: r[1], r: r[2] })), ...d.vac.map((v) => ({ i: v[0], s: v[1], r: "" }))].sort((a, b) => a.s.localeCompare(b.s)) : []), [d, ours]);
   const list = useMemo(() => { if (!d) return []; const r = d.seats.filter((x) => hits(q, x[1], x[3]) || (d.ann[x[0]] ?? []).some((a) => hits(q, a[0]))); return r.sort((a, b) => (by === "n" ? a[1].localeCompare(b[1]) : by === "t" ? b[7] - a[7] : b[9] - a[9] || b[10] - a[10])); }, [d, q, by]);
   const row = d?.seats.find((r) => r[0] === id), vac = d?.vac.find((v) => v[0] === id), now = cur?.ac[`${st}/${id}`], gone = now && now.k !== "nopaper" ? now : undefined, nowOf = (i: string) => { const x = cur?.ac[`${st}/${i}`]; return x && x.k !== "nopaper" ? x : undefined; }, empty = Object.entries(cur?.ac ?? {}).filter(([k, x]) => k.startsWith(`${st}/`) && x.k === "vacant").length, ann = d?.ann[id] ?? [], other = ann.filter((a) => !a[3]);
   const of = (r: Row) => { const t = r[12].map((k) => offence[k]).join(", "); return !r[9] ? "Nothing declared" : r[13] !== null ? t || "Other offences" : t ? `${t}, and maybe more` : "Not named in our source"; };
@@ -47,7 +50,16 @@ export default function MlaTool({ states, offence, parties, path }: { states: Ml
       </div>
       {err && <p className="note" role="alert">{st ? "This state" : "The list of seats"} did not load. Check your connection. <button type="button" className="link" style={{ marginTop: 0 }} onClick={() => { setErr(false); setGo(go + 1); }}>Try again</button></p>}
       {st && !(d && cur) && !err && <p className="soft" style={{ marginTop: 24 }}>Loading {S?.st}…</p>}
-      <div ref={card} style={{ scrollMarginTop: 84 }}>{d && cur && id && (row || vac) && <>
+      <div ref={card} style={{ scrollMarginTop: 84 }}>{d && cur && id && !row && !vac && ours.filter(([i]) => i === id).map(([i, x]) => <div key={i}>
+        <div className="cmp-h"><h2>{label(i)}<small>{d.st}</small></h2></div>
+        <div className="cards" style={{ "--n": 1 } as React.CSSProperties}><article className="card won" style={{ "--c": pc(x.w!.p) } as React.CSSProperties}>
+          <header><span className="pty">{pn(x.w!.p)}</span><h3>{x.n}</h3><b className="stamp">Your MLA</b></header>
+          <dl><div className={x.w!.c ? "bad" : ""}><dt>Criminal cases declared</dt><dd className={x.w!.c === null ? "sm" : undefined}>{x.w!.c ?? "Declared, number not known"}</dd></div>
+            <div className={x.w!.v ? "bad" : ""}><dt>Convictions declared</dt><dd>{x.w!.v || "None"}</dd></div></dl>
+          <Since small k={mlaKey(st, i, x.w!.n)} />
+          <p className="src">Sworn in {x.w!.y}. {told(x)}{x.src && <> <a href={x.src[1]}>{x.src[0]}</a>.</>} {x.w!.s}{x.w!.u && <> <a href={x.w!.u[1]}>{x.w!.u[0]}</a>.</>} <a href={PORTAL}>Find the paper by name</a>.</p>
+        </article></div></div>)}
+      {d && cur && id && (row || vac) && <>
         <div className="cmp-h"><h2>{row?.[1] ?? vac![1]}<small>{d.st}{row?.[2] ? `, reserved (${row[2]})` : ""}</small></h2></div>
         {gone && <p className="note"><b>{gone.k === "vacant" ? "This seat is empty." : `The MLA is now ${gone.n}${gone.p ? `, ${pn(gone.p)}` : ""}.`}</b> {told(gone)}{gone.src && <> <a href={gone.src[1]}>{gone.src[0]}</a>.</>} {row ? "The record below is what the last MLA swore. It says nothing about anyone who comes next." : ""}</p>}
         <div className="cards" style={{ "--n": Math.max(1, (row ? 1 : 0) + other.length) } as React.CSSProperties}>
@@ -89,6 +101,10 @@ export default function MlaTool({ states, offence, parties, path }: { states: Ml
         <div className="tw" style={{ marginTop: 14 }}><table><thead><tr><th>Seat</th><th>MLA</th><th className="n">Cases</th><th className="n">Assets</th>{S.ann > 0 && <th>Announced for 2027</th>}</tr></thead><tbody>
           {list.slice(0, n).map((r) => <tr key={r[0]} className={r[0] === id ? "on" : ""}><td><button className="rowb" onClick={() => pick(r[0])}>{r[1]}</button></td><td>{r[3]}{nowOf(r[0]) && <span className="small soft"> {nowOf(r[0])!.k === "vacant" ? "Former MLA, seat empty" : `Former MLA, now ${nowOf(r[0])!.n}`}</span>}<br /><span className="chip small" style={{ "--c": pc(r[4]), whiteSpace: "normal" } as React.CSSProperties}>{pn(r[4])}</span></td><td className={`n${r[9] ? " red" : ""}`}><b>{r[9]}</b></td><td className="n">{money(r[7])}</td>{S.ann > 0 && <td>{(d.ann[r[0]] ?? []).map((a) => <span key={a[0]} style={{ display: "block" }}>{a[3] ? "The same MLA" : a[0]} <span className="soft">{a[1]}</span></span>)}</td>}</tr>)}
         </tbody></table></div>
+        {ours.length > 0 && <><h3 style={{ marginTop: 36 }}>Not in ADR’s report</h3><p className="small soft" style={{ marginTop: 6 }}>{ours.length === 1 ? "This MLA has" : "These MLAs have"} no profile there, so we read the sworn {ours.length === 1 ? "paper" : "papers"} on the <a href={PORTAL}>Election Commission’s portal</a>. They are not part of the totals above. A pending case is an accusation, not a conviction.</p>
+          <div className="tw" style={{ marginTop: 10 }}><table><thead><tr><th>Seat</th><th>MLA</th><th className="n">Cases declared</th><th className="n">Convictions declared</th></tr></thead><tbody>
+            {ours.map(([i, x]) => <tr key={i} className={i === id ? "on" : ""}><td><button className="rowb" onClick={() => pick(i)}>{label(i)}</button></td><td>{x.n}{newsOf(mlaKey(st, i, x.w!.n)).some((e) => e.e === "convicted") && <span className="small soft"> Convicted in a case since then</span>}<br /><span className="chip small" style={{ "--c": pc(x.w!.p), whiteSpace: "normal" } as React.CSSProperties}>{pn(x.w!.p)}</span></td><td className={`n${x.w!.c !== 0 ? " red" : ""}`}>{x.w!.c === null ? <span className="small">Not known</span> : <b>{x.w!.c}</b>}</td><td className={`n${x.w!.v ? " red" : ""}`}>{x.w!.v}</td></tr>)}
+          </tbody></table></div></>}
         {!list.length && <p style={{ marginTop: 16 }}>Nothing matches “{q}”.</p>}
         {list.length > n && <button className="link" onClick={() => setN(n + 100)}>Show more of {list.length} seats</button>}
       </>}
