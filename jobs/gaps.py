@@ -4,7 +4,7 @@
 3. collects the village lists that exist, smallest state first, with villages.py. It can be stopped and started again
 It publishes nothing. The daily job takes a state once it is complete and has passed its checks (build_wards.py). Only the current year's lists are collected: an older one names people who may have left office.
 gaps/status.json holds the result. With keys/desk it also goes to the private mailbox as gaps.json, so that Claude can write the missing collectors without a person in between."""
-import json,os,re,sys,time,html,subprocess,datetime,fcntl,urllib.parse as Q,urllib.request
+import json,os,re,sys,time,html,socket,subprocess,datetime,fcntl,urllib.parse as Q,urllib.request
 H=os.path.dirname(os.path.abspath(__file__)); B=os.environ.get('OYE_BASE',H+'/..'); G=B+'/gaps'; V=os.environ.get('OYE_VILLAGES',B+'/villages'); F=G+'/status.json'; E=os.environ.get('OYE_EGRAM','https://egramswaraj.gov.in/')
 UA='OpenYourEyesBot/1.0 (public election records; checks once a day)'; NAP=float(os.environ.get('OYE_NAP','20')); PAGES=int(os.environ.get('OYE_PAGES','40')); SEARX=os.environ.get('OYE_SEARX','http://localhost:8080')
 T=time.localtime(); YEAR=T.tm_year-(T.tm_mon<4)
@@ -108,6 +108,16 @@ def progress(k):
     w={x[3] for x in json.load(open(t))} if os.path.exists(t) else None
     return dict(read=len(g&w) if w is not None else len(g),of=len(w) if w is not None else None,complete=bool(w) and len(g&w)>=.97*len(w))
 def busy(): return subprocess.run(['pgrep','-f','[v]illages.py '],capture_output=True).returncode==0
+def online():
+    try: return bool(socket.getaddrinfo(Q.urlsplit(E).hostname,443))
+    except OSError: return False
+def wait():
+    """waits while this machine has no connection, up to a week. -> seconds waited. On 31 December 2026 the line went at night, and the run gave up after a few hours of no answers"""
+    t=time.time()
+    if online(): return 0
+    print(now(),'no connection, waiting',flush=True)
+    while not online() and time.time()-t<7*86400: time.sleep(NAP*15)
+    print(now(),'connection is back' if online() else 'no connection for a week',flush=True); return time.time()-t
 def desk(s):
     K=B+'/keys/desk'; D=os.environ.get('OYE_DESK','git@github.com:apriyadarsh2/openyoureyes-desk.git')
     if not os.path.exists(K): return False
@@ -136,8 +146,10 @@ def run():
     os.makedirs(G,exist_ok=True); lock=open(G+'/.lock','w')
     try: fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     except OSError: print('already running'); return 0
-    s=s_=load(); end=time.time()+float(os.environ.get('OYE_HOURS','72'))*3600; ask(s); desk(s); look(s); desk(s); say(tell(s)); told=set(k for k,x in s['collected'].items() if x.get('complete')); fails=again=0
+    wait(); s=s_=load(); end=time.time()+float(os.environ.get('OYE_HOURS','72'))*3600; ask(s); desk(s); look(s); desk(s); say(tell(s)); told=set(k for k,x in s['collected'].items() if x.get('complete')); fails=again=0
     while time.time()<end:
+        w=wait()
+        if w: end+=w; fails=0; desk(s)
         todo=sorted((k for k in VILLAGE.values() if size(k) and not progress(k)['complete']),key=size)
         if not todo:
             if again>=int(os.environ.get('OYE_AGAIN','12')) or all(s['villages'].get(k,{}).get('done') for k in VILLAGE.values()): break

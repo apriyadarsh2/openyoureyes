@@ -38,4 +38,6 @@ ok('only government sites are taken from the search','wikipedia' not in raw and 
 ok('no person, phone number or address leaves the machine',not re.search('Sunita|Mohan|Ravi|Asha|98123|a@b',raw) and W2['tables']==[dict(rows=3,columns=['Ward','Name'])] and dict(select='ddlDistrict',options=2,first=['All','Bhopal']) in W2['forms'])
 sh('git','-C',W,'pull','-q','origin','main'); ok('the mailbox gets the result, and the answers in it stay',json.load(open(W+'/gaps.json'))['collected']['lakshadweep']['complete'] and os.path.exists(W+'/answers.json'))
 n=len(HIT); gaps.run(); ok('a second start goes on, and does not ask twice for what it has',sum('ElectedMember' in h for h in HIT[n:])==0 and not any('stateCode=31&year' in h and 'Pan' in h for h in HIT[n:]))
+real=gaps.online; ask=iter([False]*3); gaps.online=lambda:next(ask,True); ok('without a connection it waits, and goes on when it is back',gaps.wait()>0 and next(ask,None) is None and gaps.wait()==0); gaps.online=real
+n=len(HIT); gaps.online=iter([True]+[False]*3+[True]*99).__next__; os.remove(T+'/villages/tree/ladakh.json'); os.remove(T+'/villages/raw/ladakh.jsonl'); gaps.run(); ok('a line that drops during the run does not end it',gaps.progress('ladakh')['complete']); gaps.online=real
 srv.shutdown(); shutil.rmtree(T); print(f'\n{len(BAD)} failed'); sys.exit(bool(BAD))
