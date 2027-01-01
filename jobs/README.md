@@ -140,6 +140,15 @@ It tests the new version on that machine first, keeps the old one, and changes n
 - `towns.py` reads town ward members from each State Election Commission. `scanlist.py` reads a scanned list twice and keeps rows where both reads agree.
 - `villages.py` collects village members from eGramSwaraj, three requests at a time, and can be stopped and resumed. `build_wards.py` turns both into `data/w` and `data/v`; the collection gate requires a response for at least 97% of expected panchayat codes. Empty lists and records that fail the quality checks can still leave gaps. See the site README for the separate LGD directory refresh.
 
+## Filling gaps (since 31 December 2026)
+`gaps.py run` goes on by itself for up to three days and publishes nothing. It asks eGramSwaraj which states it has member lists for this year and collects them with `villages.py`. It also notes where each State Election Commission keeps its town results, so that a collector can be written. Only page layouts, links and counts go to the desk, as `gaps.json`: no person's row. The daily job publishes a village list once the state is complete and passes the checks.
+
+    systemd-run --user --unit=openyoureyes-gaps --collect -p Nice=10 -p MemoryMax=1500M -p WorkingDirectory=$HOME/ai-stack/openyoureyes -p StandardOutput=append:$HOME/ai-stack/openyoureyes/log/gaps.log -p StandardError=append:$HOME/ai-stack/openyoureyes/log/gaps.log python3 jobs/gaps.py run
+    python3 jobs/gaps.py show                    how far it is
+    systemctl --user stop openyoureyes-gaps      stop it. Started again, it goes on where it was
+
+An older year's list is reported and not collected, because it names people who may have left office. `python3 jobs/test_gaps.py` rehearses it.
+
 ### Village lists
 Panchayats type these lists in themselves, so `village_clean.py` leaves out filler ("abcd", "ward member"), officials, members marked as dead, and one name entered for four or more wards. In Gujarat most ward members carry an official's title; the title is dropped and the ward is shown.
 A new state is **held back**, and Telegram tells you once, when over 20% of its posts do not look elected or over 10% of its names are filler. Look at the list, teach `village_clean.py` what is needed, then add the state to `SEEN` in `build_wards.py`.

@@ -14,16 +14,24 @@ type Keep = { slug: string; k: "t" | "v"; a: string; b: string; c: string };
 // why a state's towns, or some of them, are missing
 const NONE: Record<string, string> = {
   karnataka: "The state commission publishes party totals for towns, not the names of the winners.",
-  "madhya-pradesh": "The state commission’s 2022 report gives totals only. The names are in a separate state gazette for each town.",
   chhattisgarh: "The state commission’s 2025 report gives totals only, not the names of the winners.",
-  jharkhand: "Towns voted in February 2026, but the state commission’s site has not published the winners’ names.",
   rajasthan: "Towns voted in September 2026, but the state commission’s site does not open for us.",
   "west-bengal": "We found no list of elected councillors on the state commission’s site.",
   "jammu-and-kashmir": "Town councils were last elected in 2018 for five years. We found no newer official list.",
   puducherry: "We found no list of elected councillors on the commission’s site.",
 };
+// why a state has no village member list: what happened to its panchayats, and who says so
+const VNONE: Record<string, [string, string]> = {
+  "uttar-pradesh": ["No village council in Uttar Pradesh has elected members now. The five-year term ended on 26 May 2026 and the elections are delayed. The outgoing pradhans run the councils as administrators.", "https://www.freepressjournal.in/uttar-pradesh/up-panchayat-elections-face-further-delay-as-govt-extends-gram-pradhans-tenure-by-6-months"],
+  "tamil-nadu": ["No village council in Tamil Nadu has elected members now. The terms ended in January 2025 in 28 districts and in October 2026 in the other nine. Special officers run the councils until April 2027.", "https://www.etvbharat.com/en/state/tamil-nadu-extends-special-officers-tenure-by-6-months-as-rural-local-body-polls-delayed-enn26102104350"],
+  "jammu-and-kashmir": ["The village councils of Jammu and Kashmir finished their five-year term on 9 January 2024. In September 2026 the government said there were no elected councils, and gave no date for an election.", "https://www.thekashmirmagazine.com/govt-gives-no-timeline-for-panchayat-polls-tells-assembly-sec-still-in-preparatory-phase/"],
+};
 const NOV = new Set(["delhi", "puducherry", "meghalaya", "nagaland", "mizoram"]);   // no gram panchayats on eGramSwaraj
 const PART: Record<string, string> = {
+  "madhya-pradesh": "Only Indore is here, from the corporation’s own list. It gives no name for ward 58 and says that a court decision is pending for ward 44. It prints no party names. The state commission’s 2022 report gives totals only, and the names for other towns are in separate state gazettes.",
+  chandigarh: "All 35 wards are here. Ward 19 was settled by a second vote at one polling station on 27 December 2026.",
+  "andaman-and-nicobar-islands": "Port Blair is the only town council here.",
+  jharkhand: "The state commission’s 2026 report names the mayor or chairperson and the deputy of all 48 towns that voted. It does not name the ward councillors. It prints no party names.",
   maharashtra: "The 29 city corporations, Mumbai and Pune among them, are missing: the commission’s site gives only their party totals. So are the nagar panchayats elected in 2022.",
   "tamil-nadu": "The gazettes cover municipalities and town panchayats without party labels. Chennai has a separate municipal list. Other city corporations are missing.",
   gujarat: "Towns that voted in 2025 are missing: the commission’s site has no list for them.",
@@ -65,7 +73,7 @@ export default function Ward({ slug, state, at, pn, pc }: { slug: string; state:
   const li = (n: string, sub: string, p?: string) => <li key={n + sub}><b>{n}</b> {p && <span className="chip small" style={{ "--c": pc(p) } as React.CSSProperties}>{pn(p)}</span>}<span className="small soft">{sub}</span></li>;
   if (bad) return <div className="gap" role="alert"><b>This did not load</b><p>Check your connection. <button type="button" className="link" style={{ marginTop: 0 }} onClick={() => { setBad(false); setTry(again + 1); }}>Try again</button></p></div>;
   if (!idx) return <p className="soft">Loading…</p>;
-  if (!me?.n && !me?.v) return <div className="gap"><b>Member list unavailable</b><p>{NONE[slug] ?? `We have no verified ward member list for ${state} yet.`} {!NOV.has(slug) && "We also have no published village member list here."} <a href={`/places/?state=${slug}`}>See the places we can identify</a>.</p></div>;
+  if (!me?.n && !me?.v) return <div className="gap"><b>Member list unavailable</b><p>{NONE[slug] ?? `We have no verified ward member list for ${state} yet.`} {VNONE[slug] ? <>{VNONE[slug][0]} <a href={VNONE[slug][1]}>Report</a>.</> : !NOV.has(slug) && "We also have no published village member list here."} <a href={`/places/?state=${slug}`}>See the places we can identify</a>.</p></div>;
   return (<div className="ward">
     {!!me.n && !!me.v && <div className="wkind" role="group" aria-label="Where do you live">{([["t", slug==="kerala" ? "Town and GP wards (SEC)" : "Town or city"], ["v", slug==="kerala" ? "Village (eGramSwaraj)" : "Village"]] as const).map(([i, n]) => <button key={i} aria-pressed={k === i} onClick={() => { setK(i); setA(""); setB(""); setC(""); setF(null); }}>{n}</button>)}</div>}
     {k && !here && <div className="wrow">
@@ -81,6 +89,7 @@ export default function Ward({ slug, state, at, pn, pc }: { slug: string; state:
     </ul>}
     {k === "t" && isChennai && <p className="small soft">The <a href="https://chennaicorporation.gov.in/gcc/council/council-address/">Greater Chennai Corporation list</a> gave 192 councillor names on 27 December 2026. It marks wards {sum(chennai.vacant)} as vacant. It has no entry that we could find for wards {sum(chennai.missing)}, so we cannot say who represents them.</p>}
     {k === "t" && T && !isChennai && <p className="small soft">Elected {T.y}, from the <a href={T.u}>published results</a>. {PART[slug] ?? "Some local bodies are missing from this list."} {slug === "delhi" ? <>Twelve wards voted again on {updates.delhi.voted}, and the list has the new councillors. {!!w && updates.delhi.ward.includes(w.split(" ")[0]) && <b>Yours is one of them. </b>}<a href={updates.delhi.u}>Official notice</a>. Later changes may be missing.</> : "By-elections since then may be missing too."} We hold no sworn records for ward members yet.</p>}
+    {k === "t" && !me.v && VNONE[slug] && <p className="small soft">{VNONE[slug][0]} <a href={VNONE[slug][1]}>Report</a>.</p>}
     {k === "v" && !me.n && NONE[slug] && <p className="small soft">{NONE[slug]}</p>}
     {k === "v" && <p className="small soft">From <a href={EG}>eGramSwaraj</a>, the government’s own panchayat system. It prints no election date, so a recent change may be missing. Entries that are not a person’s name are left out. {slug === "gujarat" && "In Gujarat the portal gives most ward members an official’s title, Talati or Vahivatdar. We show their ward and leave the title out. A name listed for several wards, or as the only one, is not shown: it may be an official. "}Village members are elected without party labels in most states. We hold no sworn records for them.</p>}
   </div>);

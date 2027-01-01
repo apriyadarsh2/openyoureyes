@@ -39,4 +39,4 @@ jobs:
       - name: The daily job's code can be read
         run: python3 -m compileall -q ../jobs && bash -n ../jobs/gx10/run.sh ../jobs/gx10/install.sh
       - name: Rehearse the daily job
-        run: python3 ../jobs/test_run.py
+        run: python3 ../jobs/test_run.py && python3 ../jobs/test_gaps.py

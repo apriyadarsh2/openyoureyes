@@ -174,7 +174,59 @@ def bihar():
         print('bihar',ph,len(N),'towns',len(R),'winners, unanswered',len(miss),flush=True)
     assert len(miss)<4,miss[:5]
     return dict(u='https://sec.bihar.gov.in/WinningCandidates.aspx',y=2022,w=[[d,t,w,n,''] for (d,t,w),n in out.items()])
-F={'bihar':bihar,'andhra-pradesh':andhra_pradesh,'telangana':telangana,'uttarakhand':uttarakhand,'tripura':tripura,'punjab':punjab,'uttar-pradesh':uttar_pradesh,'kerala':kerala,'odisha':odisha}
+def rajasthan():
+    """The commission's page of winners and runners-up, one town at a time: general election of September 2026. A town goes in only if every ward that the page lists has exactly one winner."""
+    u='https://sec.rajasthan.gov.in/Winner_Runner.aspx?code=CEM'; P='ctl00$ContentPlaceHolder1$'
+    def sel(t): return {html.unescape(re.search(r'name="([^"]+)"',a)[1]):[((re.search(r'value="([^"]*)"',x) or ['',''])[1],tx(b),'selected' in x) for x,b in re.findall(r'(?is)<option([^>]*)>(.*?)</option>',c)] for a,c in re.findall(r'(?is)<select([^>]*name="[^"]+"[^>]*)>(.*?)</select>',t)}
+    def step(t,j,tgt,**kv):
+        f={html.unescape(m[1]):html.unescape((re.search(r'\bvalue="([^"]*)"',m[0]) or ['',''])[1]) for m in re.finditer(r'<input[^>]*type="hidden"[^>]*?name="([^"]+)"[^>]*>',t)}; f.update({n:next((v for v,_,k in o if k),o[0][0]) for n,o in sel(t).items() if o}); f.update({P+k:v for k,v in kv.items()}); f.update({'__EVENTTARGET':P+tgt,'__EVENTARGUMENT':''}); return cu(u,j,f)
+    def first(j): t=cu(u,j); v=next(v for v,n,_ in sel(t)[P+'Period'] if '2026' in n); return v,step(t,j,'Period',Period=v)
+    v,t=first('/tmp/rj_s.jar'); D=[(a,b) for a,b,_ in sel(t)[P+'DistrictDropDownList'] if a not in('','0')]; assert len(D)>=41; bad=[]; towns=[]
+    def job(d):
+        j=f'/tmp/rj_{d[0]}.jar'; v,t=first(j); t=step(t,j,'DistrictDropDownList',Period=v,DistrictDropDownList=d[0]); o=[]
+        for c,n,_ in sel(t)[P+'PanchayatSamitiDropDownList']:
+            if c in('','0'): continue
+            for i in range(3):
+                x=step(t,j,'PanchayatSamitiDropDownList',Period=v,DistrictDropDownList=d[0],PanchayatSamitiDropDownList=c); W={b for a,b,_ in sel(x)[P+'Constituencydrpdwn'] if a not in('','0')}; r=[[y[1],y[2],y[3],y[6],y[10]] for y in rows(x) if len(y)>11 and re.fullmatch(r'(?i)(un-?opposed )?winner',y[5]) and y[2]==n and y[6]]; k=[y[2] for y in r]
+                if W and len(k)==len(set(k)) and set(k)==W: break
+                time.sleep(5)
+            else: bad.append((d[1],n,len(W),len(k))); continue
+            towns.append(n); o+=r
+        print('rajasthan',d[1],len(o),flush=True); return o
+    with Pool(2) as e: R=[x for r in e.map(job,D) for x in r]
+    print('RJ towns',len(towns),'left out',len(bad),bad[:40],flush=True); assert len(towns)>=.9*(len(towns)+len(bad)),'too many towns are not complete'
+    short=lambda n:re.sub(r'(?i)\s+(nagar|municipal)\s+(nigam|palika|parishad|council|corporation|board)\s*$','',n).strip().title()
+    return dict(u=u,y=2026,w=[[a.title(),short(b),c,n,p] for a,b,c,n,p in R])
+def chhattisgarh():
+    """The commission's own lists of the February 2025 general election: every councillor, and every mayor or chairperson. Both number their rows, so a missing one shows. Needs pymupdf"""
+    import deva_pdf as D
+    B='https://cgsec.gov.in/Notification2025/election/'; o=[]; bad=0
+    def read(f,n):
+        R=[r for r in D.rows(cu(B+Q.quote(f),'/dev/null',raw=True)) if len(r)==n and (r[0] or '').isdigit() and not all((c or '').isdigit() for c in r)]; k=sorted(int(r[0]) for r in R); assert k and k==list(range(1,len(k)+1)),f+': rows are missing'; return R
+    town=lambda t:re.sub(r'^नगर ?(पंचायत|पालिका परिषद\u094d?|पालिक निगम) *','',t).strip()
+    for r in read('Councillor 2025.pdf',7):
+        if r[5]: o.append([r[1],town(r[2]),r[3],r[5],r[6] or ''])
+        else: bad+=1
+    known={x[1] for x in o}
+    for r in read('Mayor-president 2025.pdf',5):
+        t={'डौण्डालोहारा':'डौण्डीलोहारा'}.get(town(r[2]),town(r[2])); assert t in known,'no councillors for '+t      # one name is misprinted in the second list
+        o.append([r[1],t,'Mayor' if 'निगम' in r[2] else 'Chairperson',r[3],r[4]])
+    print('CG rows',len(o),'names that could not be read',bad,flush=True); assert bad<10
+    return dict(u=B+'Councillor%202025.pdf',y=2025,w=o)
+def madhya_pradesh():
+    """Indore only, from the corporation's own list, which it keeps up to date. It also prints phone numbers and addresses: only ward and name are taken. The state commission gives no names"""
+    u='https://imcindore.mp.gov.in/councillors'; D=json.loads(re.search(r'(?s)__NEXT_DATA__[^>]*>(.*?)</script>',cu(u,'/dev/null'))[1])['props']['pageProps']['data']['data']['attributes']['details']; N=85; g={}; lost=[]
+    for x in D:
+        o=x['otherContent'] or {}; n=re.sub(r'(?i)^(mr|mrs|ms|smt|shri)\b\.?\s*','',re.sub(r'\s+',' ',o.get('title') or '').strip()); n=re.sub(r' Husband \w+','',n); w=re.search(r'\d+',o.get('wardNumber') or ''); w=int(w[0]) if w else None
+        assert w not in g or w is None,f'ward {w} is there twice'
+        if w is None: lost.append(n)
+        else: g[w]=n
+    left=sorted(set(range(1,N+1))-set(g))
+    if len(left)==len(lost)==1: g[left[0]]=lost[0]      # one entry without its ward number, and one number without an entry
+    assert set(g)==set(range(1,N+1)),f'wards {left[:9]} are missing'
+    w=[['Indore','Indore',str(k),n,''] for k,n in sorted(g.items()) if n and not re.search('(?i)pending|vacant|court',n)]; print('MP Indore',len(w),'without a name',[k for k,n in sorted(g.items()) if not n or re.search('(?i)pending|vacant|court',n)]); assert len(w)>=75
+    return dict(u=u,y=2022,w=w)
+F={'madhya-pradesh':madhya_pradesh,'chhattisgarh':chhattisgarh,'rajasthan':rajasthan,'bihar':bihar,'andhra-pradesh':andhra_pradesh,'telangana':telangana,'uttarakhand':uttarakhand,'tripura':tripura,'punjab':punjab,'uttar-pradesh':uttar_pradesh,'kerala':kerala,'odisha':odisha}
 if __name__=='__main__':
     def run(s):
         try: r=F[s](); json.dump(r,open(f'{O}/{s}.json','w',encoding='utf8'),ensure_ascii=False); print(s,len(r['w']),'towns',len({(x[0],x[1]) for x in r['w']}),r['w'][:1],r['w'][-1:],flush=True)
